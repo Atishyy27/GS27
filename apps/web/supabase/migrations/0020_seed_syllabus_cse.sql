@@ -41,7 +41,7 @@ select (select id from public.colleges where slug = 'sgsits'), v.* from (values
 on conflict (college_id, branch, code, scheme_year) do nothing;
 
 do $seed$
-declare c bigint := (select id from public.colleges where slug = 'sgsits'); s bigint; r record;
+declare c bigint := (select id from public.colleges where slug = 'sgsits'); s bigint; t bigint; r record;
 begin
   for r in select * from (values
     ('CO24057', 'Object Oriented Programming Systems', 3),
@@ -76,14 +76,40 @@ begin
     ('CO44706', 'Software Project Management', 8),
     ('CO44707', 'Block Chain Technology', 8)
   ) as t(code, name, semester) loop
-    -- match by code first (the timetable seed may spell the name differently), then by name
+    -- match by code first (the timetable seed 0019 names code-only subjects by their code), then by name
     s := null;
     select subject_id into s from public.subject_offerings where college_id = c and branch = 'CSE' and code = r.code limit 1;
+    if s is null then select subject_id into s from public.subject_offerings where college_id = c and code = r.code limit 1; end if;
+    if s is null then select id into s from public.subjects where code = r.code order by id limit 1; end if;
     if s is null then
       insert into public.subjects (branch, semester, name, code) values ('CSE', r.semester, r.name, r.code) on conflict do nothing;
       select id into s from public.subjects where lower(name) = lower(r.name);
-      insert into public.subject_offerings (college_id, subject_id, branch, semester, code)
-        values (c, s, 'CSE', r.semester, r.code) on conflict do nothing;
     end if;
+    -- a subject still named by its code (0019) takes the syllabus name; if a subject with that name already exists
+    -- (names are shared across branches), this branch's offering moves to it instead
+    if exists (select 1 from public.subjects where id = s and name = r.code) then
+      t := null;
+      select id into t from public.subjects where lower(name) = lower(r.name) and id <> s;
+      if t is null then
+        update public.subjects set name = r.name where id = s;
+      else
+        begin
+          update public.subject_offerings set subject_id = t where college_id = c and branch = 'CSE' and code = r.code and subject_id = s;
+        exception when unique_violation then
+          delete from public.subject_offerings where college_id = c and branch = 'CSE' and code = r.code and subject_id = s;
+        end;
+        s := t;
+      end if;
+    end if;
+    -- the syllabus states the semester; the Main & ATKT timetable files even-semester ATKT papers under the odd one
+    begin
+      update public.subject_offerings set semester = r.semester
+        where college_id = c and branch = 'CSE' and code = r.code and subject_id = s and semester <> r.semester;
+    exception when unique_violation then
+      delete from public.subject_offerings
+        where college_id = c and branch = 'CSE' and code = r.code and subject_id = s and semester <> r.semester;
+    end;
+    insert into public.subject_offerings (college_id, subject_id, branch, semester, code)
+      values (c, s, 'CSE', r.semester, r.code) on conflict do nothing;
   end loop;
 end $seed$;
