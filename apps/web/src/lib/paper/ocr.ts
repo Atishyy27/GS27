@@ -9,7 +9,23 @@ export function overallProgress(index: number, total: number, imageProgress: num
   return Math.min(1, (index + p) / total);
 }
 
-export async function ocrImages(images: Blob[], onProgress?: ProgressFn): Promise<string> {
+export type OcrOptions = {
+  /** Erase table lines first (clean.ts). Default true; falls back to the original image when there is no canvas. */
+  clean?: boolean;
+};
+
+async function prepare(img: Blob, clean: boolean): Promise<Blob> {
+  if (!clean) return img;
+  try {
+    const { cleanForOcr } = await import("./clean");
+    return await cleanForOcr(img);
+  } catch {
+    return img; // no canvas / createImageBitmap (old browser, tests): OCR the original
+  }
+}
+
+export async function ocrImages(images: Blob[], onProgress?: ProgressFn, opts: OcrOptions = {}): Promise<string> {
+  const clean = opts.clean ?? true;
   if (!images.length) return "";
   const { createWorker } = await import("tesseract.js");
   let current = 0;
@@ -23,7 +39,7 @@ export async function ocrImages(images: Blob[], onProgress?: ProgressFn): Promis
     const pages: string[] = [];
     for (let i = 0; i < images.length; i++) {
       current = i;
-      const { data } = await worker.recognize(images[i]);
+      const { data } = await worker.recognize(await prepare(images[i], clean));
       pages.push(data.text);
       onProgress?.({ stage: "ocr", progress: overallProgress(i, images.length, 1) });
     }

@@ -43,3 +43,6 @@ next-env.d.ts
 # playwright
 /e2e-shots
 /test-results
+
+# tesseract.js caches its language data here when OCR scripts run in node
+*.traineddata
