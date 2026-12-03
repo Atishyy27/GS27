@@ -7,6 +7,9 @@ import { ago } from "@/lib/time";
 import { getViewer } from "@/lib/viewer";
 import { getCollege } from "@/lib/college";
 import { isAdminHere, isModHere } from "@/components/social/college";
+import { getDataSource, load } from "@/lib/data";
+import PendingPapersView from "@/components/paper/PendingPapersView";
+import { reviewPaperAction } from "./actions";
 
 export const metadata = { title: "Moderation · GS27" };
 
@@ -35,9 +38,19 @@ export default async function Mod({ searchParams }: { searchParams: Promise<{ ta
         <Link href="/mod" className={`rounded-full px-3 py-1 ${!showLog ? "bg-accent font-bold text-bg" : "border border-white/15 text-dim"}`}>Queue</Link>
         <Link href="/mod?tab=log" className={`rounded-full px-3 py-1 ${showLog ? "bg-accent font-bold text-bg" : "border border-white/15 text-dim"}`}>Log</Link>
       </div>
-      {showLog ? <ModLog supabase={supabase} collegeId={college.id} /> : <Queue supabase={supabase} isAdmin={isAdmin} collegeId={college.id} />}
+      {showLog ? <ModLog supabase={supabase} collegeId={college.id} /> : (
+        <>
+          <PendingPapers collegeId={college.id} />
+          <Queue supabase={supabase} isAdmin={isAdmin} collegeId={college.id} />
+        </>
+      )}
     </main>
   );
+}
+
+async function PendingPapers({ collegeId }: { collegeId: number }) {
+  const { data, error } = await load(() => getDataSource().pendingPapers(collegeId));
+  return <PendingPapersView papers={data ?? []} error={error} reviewAction={reviewPaperAction} />;
 }
 
 type Supa = Awaited<ReturnType<typeof createClient>>;

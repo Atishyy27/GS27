@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Badge from "@/components/Badge";
 import GoogleButton from "@/components/GoogleButton";
+import AiKeySection from "@/components/paper/AiKeySection";
 import { BATCH_OPTIONS, BRANCH_OPTIONS } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 import { ago } from "@/lib/time";
@@ -78,6 +79,8 @@ export default async function Me() {
           <button className="self-start rounded-xl bg-accent px-4 py-2 font-bold text-bg">Save</button>
         </form>
       </section>
+
+      <AiKeySection />
 
       <section className="mt-8">
         <h2 className="font-bold">My posts <span className="text-sm font-normal text-faint">({posts?.length ?? 0})</span></h2>

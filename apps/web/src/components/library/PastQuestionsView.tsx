@@ -11,7 +11,7 @@ export default function PastQuestionsView({ questions, error }: { questions: Pas
         const newUnit = i === 0 || questions[i - 1].unit !== q.unit;
         return (
           <div key={q.id}>
-            {newUnit && <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-dim">Unit {q.unit}</h3>}
+            {newUnit && <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-dim">{q.unit != null ? `Unit ${q.unit}` : "Unit not tagged yet"}</h3>}
             <article className="mt-3 rounded-2xl border border-white/10 bg-card p-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-dim">
                 {q.papers && <span>{q.papers.year}</span>}

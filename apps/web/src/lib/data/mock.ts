@@ -1,4 +1,4 @@
-import type { DataSource, MockMode, PastQuestion, Syllabus } from "./types";
+import type { DataSource, MockMode, PastQuestion, PendingPaper, Syllabus } from "./types";
 
 // Synthetic fixtures: made-up questions and a made-up syllabus. No real student, file or exam content.
 const QUESTIONS: PastQuestion[] = [
@@ -28,6 +28,22 @@ const SYLLABUS: Syllabus = {
   source_url: "https://example.org/sample-syllabus.pdf", source_page: "39", source_note: "Synthetic fixture.",
 };
 
+// Papers submitted through the mock flow. On globalThis so the add-paper action, the mock mod page and the mock subject
+// page share one list in the same server process (route bundles may each load their own copy of this module).
+type Store = { papers: PendingPaper[]; nextId: number };
+const g = globalThis as typeof globalThis & { __gs27MockPapers?: Store };
+function store(): Store {
+  g.__gs27MockPapers ??= { papers: [], nextId: 1001 };
+  return g.__gs27MockPapers;
+}
+
+/** Test helper: forget every mock-submitted paper. */
+export function resetMockPapers() {
+  g.__gs27MockPapers = { papers: [], nextId: 1001 };
+}
+
+const SUBJECT_NAMES: Record<number, string> = { 1: "Sample subject" };
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function createMockSource(mode: MockMode = "ok", delayMs = 1500): DataSource {
@@ -36,7 +52,44 @@ export function createMockSource(mode: MockMode = "ok", delayMs = 1500): DataSou
     if (mode === "slow") await wait(delayMs);
   };
   return {
-    async pastQuestions() { await gate(); return mode === "empty" ? [] : QUESTIONS; },
+    async pastQuestions(subjectId) {
+      await gate();
+      if (mode === "empty") return [];
+      const submitted: PastQuestion[] = store().papers.filter((p) => p.status === "published" && p.subjectId === subjectId)
+        .flatMap((p) => p.questions.map((q, i) => ({
+          id: p.id * 100 + i, ...q, unit: null, papers: { exam: p.exam, year: p.year }, solutions: [], repeats: 0,
+        })));
+      return [...QUESTIONS, ...submitted];
+    },
     async syllabi(codes) { await gate(); return mode === "empty" ? [] : codes.includes(SYLLABUS.code) ? [SYLLABUS] : []; },
+
+    async submitPaper(input) {
+      await gate();
+      const s = store();
+      // like 0017: duplicates are only refused among published papers, when a mod approves
+      const id = s.nextId++;
+      s.papers.push({
+        id, subjectId: input.subjectId, subjectName: SUBJECT_NAMES[input.subjectId] ?? `subject #${input.subjectId}`,
+        exam: input.exam, year: input.year, status: "pending", uploader: "mock-student", source: input.source,
+        needsCleanup: input.needsCleanup, createdAt: new Date().toISOString(),
+        files: input.files.map((path) => ({ path, url: `#${path}` })), questions: input.questions.map((q) => ({ ...q })),
+      });
+      return { id };
+    },
+
+    async pendingPapers() {
+      await gate();
+      return mode === "empty" ? [] : store().papers.filter((p) => p.status === "pending");
+    },
+
+    async reviewPaper(paperId, status) {
+      await gate();
+      const p = store().papers.find((x) => x.id === paperId && x.status === "pending");
+      if (!p) throw new Error("Paper not found, already reviewed, or not your college.");
+      if (status === "published" && store().papers.some((x) => x.id !== p.id && x.subjectId === p.subjectId && x.exam === p.exam && x.status === "published")) {
+        throw new Error("A published paper for this exam already exists for this subject. Reject this one, or ask the uploader to fix the exam name.");
+      }
+      p.status = status;
+    },
   };
 }

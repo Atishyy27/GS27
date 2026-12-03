@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createMockSource } from "@/lib/data/mock";
 import { load } from "@/lib/data";
@@ -33,6 +34,11 @@ export default async function MockSubject({ params, searchParams }: {
       </div>
       {site && <StudySite site={{ ...site, frame: sp.frame === "0" ? false : site.frame }} />}
       <SyllabusView syllabi={sy.data ?? []} error={sy.error} />
+      <div className="mt-6">
+        <Link href={`/mock/add-paper/${upper}`} className="rounded-full border border-accent/60 px-4 py-2 text-sm font-semibold text-accent">
+          Add a past paper (photo or PDF)
+        </Link>
+      </div>
       <PastQuestionsView questions={pq.data ?? []} error={pq.error} />
     </main>
   );

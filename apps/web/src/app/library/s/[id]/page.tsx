@@ -90,7 +90,13 @@ export default async function SubjectPage({ params, searchParams }: {
       {studySite && <StudySite site={studySite} />}
       <SyllabusSection codes={hereCodes.filter((c): c is string => Boolean(c))} collegeId={college.id} />
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href={`/library/s/${id}/add-paper`} className="rounded-full border border-accent/60 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/10">
+          Add a past paper (photo or PDF)
+        </Link>
+      </div>
+
+      <div className="mt-3">
         {onboarded ? <UploadForm subjectId={id} userId={v!.userId} /> : (
           <p className="text-sm text-dim">
             <Link href={v ? `/onboarding?next=/library/s/${id}` : `/login?next=/library/s/${id}`} className="text-accent hover:underline">

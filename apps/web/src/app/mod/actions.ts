@@ -5,6 +5,7 @@ import { createClient, hasSupabase } from "@/lib/supabase/server";
 import { getCollege } from "@/lib/college";
 import { getViewer } from "@/lib/viewer";
 import { isAdminHere, isModHere } from "@/components/social/college";
+import { getDataSource } from "@/lib/data";
 
 type ItemType = "post" | "comment" | "resource";
 const ITEM_TYPES: ItemType[] = ["post", "comment", "resource"];
@@ -47,4 +48,16 @@ export async function revealAuthor(type: string, id: number, reason: string): Pr
   if (error) return { error: error.message };
   const row = (data as { email: string; handle: string }[] | null)?.[0];
   return row ? { email: row.email, handle: row.handle } : { error: "Author not found (account deleted?)." };
+}
+
+/** Approve or reject a student-submitted paper. Mods of the paper's college only; RLS ("papers mod") re-checks it. */
+export async function reviewPaperAction(formData: FormData): Promise<void> {
+  if (!hasSupabase) return;
+  const [v, college] = await Promise.all([getViewer(), getCollege()]);
+  if (!v || !isModHere(v, college)) return;
+  const paperId = Number(formData.get("paperId"));
+  const decision = formData.get("decision");
+  if (!Number.isInteger(paperId) || (decision !== "published" && decision !== "rejected")) return;
+  await getDataSource().reviewPaper(paperId, decision, v.userId).catch((e) => console.error("reviewPaper", paperId, e));
+  revalidatePath("/mod");
 }
