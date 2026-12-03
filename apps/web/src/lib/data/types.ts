@@ -12,6 +12,9 @@ export type Syllabus = {
   prerequisites: string | null; units: SyllabusUnit[]; source_url: string | null; source_page: string | null; source_note: string | null;
 };
 
+/** One exam sitting of a subject code, from the college's published timetable (0019_exam_dates.sql). */
+export type ExamDate = { code: string; exam: string; exam_date: string; session: string | null; source_url: string | null };
+
 export type PaperStatus = "pending" | "published" | "rejected";
 
 /** A student's checked paper, ready to save as pending. Mirrors PaperDraft (src/lib/paper/types.ts) plus where it goes. */
@@ -39,6 +42,8 @@ export type PendingPaper = {
 export interface DataSource {
   pastQuestions(subjectId: number): Promise<PastQuestion[]>;
   syllabi(codes: string[], collegeId: number): Promise<Syllabus[]>;
+  /** Exam dates of these codes at one college, earliest first. */
+  examDates(codes: string[], collegeId: number): Promise<ExamDate[]>;
   /** Saves the paper as pending with its questions. Returns the new paper id. */
   submitPaper(input: PaperSubmission): Promise<{ id: number }>;
   /** Pending papers of one college, oldest first, for the mod queue. */

@@ -12,6 +12,8 @@ import NotConfigured from "@/components/library/NotConfigured";
 import UploadForm from "@/components/library/UploadForm";
 import StudySite from "@/components/library/StudySite";
 import { studySiteFor } from "@/data/study-sites";
+import { getDataSource, load } from "@/lib/data";
+import ExamDates from "@/components/library/ExamDates";
 import PastQuestions from "./PastQuestions";
 import SyllabusSection from "./SyllabusSection";
 
@@ -44,6 +46,8 @@ export default async function SubjectPage({ params, searchParams }: {
   const here = offerings.find((o) => o.college_id === college.id);
   const hereCodes = offerings.filter((o) => o.college_id === college.id).map((o) => o.code as string | null);
   const studySite = studySiteFor(hereCodes);
+  const codes = hereCodes.filter((c): c is string => Boolean(c));
+  const exams = await load(() => getDataSource().examDates(codes, college.id));
   const onboarded = Boolean(v?.profile?.branch && v?.profile?.batch && v?.profile?.college_id);
   const myCollegeOnly = scope === "mine";
 
@@ -76,7 +80,9 @@ export default async function SubjectPage({ params, searchParams }: {
       </nav>
       <div className="mt-2 flex flex-wrap items-baseline gap-3">
         <h1 className="text-3xl font-extrabold sm:text-4xl">{subject.name}</h1>
-        {here?.code && <span className="text-sm text-faint">{here.code}</span>}
+        {/* subjects seeded from the exam timetable (0019) carry only their code until a syllabus names them */}
+        {here?.code && here.code !== subject.name && <span className="text-sm text-faint">{here.code}</span>}
+        {here?.code === subject.name && <span className="text-sm text-faint">subject name not added yet</span>}
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
         <span className="text-xs text-dim">Taught at:</span>
@@ -86,9 +92,10 @@ export default async function SubjectPage({ params, searchParams }: {
           </span>
         )) : <span className="text-xs text-faint">no college lists it yet</span>}
       </div>
+      <ExamDates dates={exams.data ?? []} error={exams.error} />
 
       {studySite && <StudySite site={studySite} />}
-      <SyllabusSection codes={hereCodes.filter((c): c is string => Boolean(c))} collegeId={college.id} />
+      <SyllabusSection codes={codes} collegeId={college.id} />
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link href={`/library/s/${id}/add-paper`} className="rounded-full border border-accent/60 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/10">

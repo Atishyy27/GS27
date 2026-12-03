@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import type { DataSource, PastQuestion, PendingPaper, Syllabus } from "./types";
+import type { DataSource, ExamDate, PastQuestion, PendingPaper, Syllabus } from "./types";
 
 type Row = Omit<PastQuestion, "repeats">;
 
@@ -37,6 +37,17 @@ export const realSource: DataSource = {
       .eq("college_id", collegeId).in("code", codes).order("scheme_year", { ascending: false });
     if (error) throw new Error(error.message);
     return (data ?? []) as unknown as Syllabus[];
+  },
+
+  async examDates(codes, collegeId) {
+    const wanted = [...new Set(codes.map((c) => c.replace(/\s+/g, "").toUpperCase()))].filter(Boolean);
+    if (!wanted.length) return [];
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("exam_dates")
+      .select("code, exam, exam_date, session, source_url")
+      .eq("college_id", collegeId).in("code", wanted).order("exam_date", { ascending: true });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as ExamDate[];
   },
   async submitPaper(input) {
     const supabase = await createClient();

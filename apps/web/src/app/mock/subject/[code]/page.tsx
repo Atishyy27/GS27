@@ -6,6 +6,7 @@ import type { MockMode } from "@/lib/data/types";
 import { studySiteFor } from "@/data/study-sites";
 import StudySite from "@/components/library/StudySite";
 import SyllabusView from "@/components/library/SyllabusView";
+import ExamDates from "@/components/library/ExamDates";
 import PastQuestionsView from "@/components/library/PastQuestionsView";
 
 // A fixture-backed copy of the subject page sections, used by the browser tests. It exists only when GS27_MOCK is set (never in production).
@@ -23,7 +24,9 @@ export default async function MockSubject({ params, searchParams }: {
   const source = createMockSource(mode, 800);
   const upper = code.toUpperCase();
   const site = studySiteFor([upper]);
-  const [pq, sy] = await Promise.all([load(() => source.pastQuestions(1)), load(() => source.syllabi([upper], 1))]);
+  const [pq, sy, ex] = await Promise.all([
+    load(() => source.pastQuestions(1)), load(() => source.syllabi([upper], 1)), load(() => source.examDates([upper], 1)),
+  ]);
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-24">
@@ -32,6 +35,7 @@ export default async function MockSubject({ params, searchParams }: {
         <h1 className="text-3xl font-extrabold sm:text-4xl">Sample subject</h1>
         <span className="text-sm text-faint">{upper}</span>
       </div>
+      <ExamDates dates={ex.data ?? []} error={ex.error} />
       {site && <StudySite site={{ ...site, frame: sp.frame === "0" ? false : site.frame }} />}
       <SyllabusView syllabi={sy.data ?? []} error={sy.error} />
       <div className="mt-6">

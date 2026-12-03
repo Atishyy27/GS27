@@ -1,4 +1,4 @@
-import type { DataSource, MockMode, PastQuestion, PendingPaper, Syllabus } from "./types";
+import type { DataSource, ExamDate, MockMode, PastQuestion, PendingPaper, Syllabus } from "./types";
 
 // Synthetic fixtures: made-up questions and a made-up syllabus. No real student, file or exam content.
 const QUESTIONS: PastQuestion[] = [
@@ -26,6 +26,12 @@ const SYLLABUS: Syllabus = {
   prerequisites: "ME 26005 and ME 36509",
   units: [1, 2, 3, 4, 5].map((no) => ({ no, text: `Sample topics for unit ${no}: one, two, three.` })),
   source_url: "https://example.org/sample-syllabus.pdf", source_page: "39", source_note: "Synthetic fixture.",
+};
+
+// The one real-shaped date: ME46018 sits on 18 Nov 2026 in the college timetable (seed-data/endsem-2026-11.json).
+const EXAM_DATE: ExamDate = {
+  code: "ME46018", exam: "End-sem Nov-Dec 2026", exam_date: "2026-11-18", session: "02:00 PM to 5:00 PM",
+  source_url: "https://example.org/sample-timetable.pdf",
 };
 
 // Papers submitted through the mock flow. On globalThis so the add-paper action, the mock mod page and the mock subject
@@ -62,6 +68,7 @@ export function createMockSource(mode: MockMode = "ok", delayMs = 1500): DataSou
       return [...QUESTIONS, ...submitted];
     },
     async syllabi(codes) { await gate(); return mode === "empty" ? [] : codes.includes(SYLLABUS.code) ? [SYLLABUS] : []; },
+    async examDates(codes) { await gate(); return mode === "empty" ? [] : codes.includes(EXAM_DATE.code) ? [EXAM_DATE] : []; },
 
     async submitPaper(input) {
       await gate();
