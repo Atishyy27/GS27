@@ -1,0 +1,54 @@
+{
+ "report": {
+  "u1": {
+   "built": true,
+   "errors": 0,
+   "topics": 4,
+   "pyqs": 31,
+   "examples": 0,
+   "figures": 0
+  },
+  "u2": {
+   "built": true,
+   "errors": 0,
+   "topics": 3,
+   "pyqs": 15,
+   "examples": 0,
+   "figures": 0
+  },
+  "u3": {
+   "built": true,
+   "errors": 0,
+   "topics": 2,
+   "pyqs": 12,
+   "examples": 0,
+   "figures": 0
+  },
+  "u4": {
+   "built": true,
+   "errors": 0,
+   "topics": 3,
+   "pyqs": 11,
+   "examples": 0,
+   "figures": 0
+  },
+  "u5": {
+   "built": true,
+   "errors": 0,
+   "topics": 2,
+   "pyqs": 9,
+   "examples": 0,
+   "figures": 0
+  }
+ },
+ "stats": {
+  "checks": 238,
+  "checks_failed": 0
+ },
+ "errors": [],
+ "warnings": [
+  "[u2] pyq 23-2b: topic u1-t4 belongs to another unit (cross-reference)",
+  "[u3] pyq 23-3b: topic u1-t4 belongs to another unit (cross-reference)",
+  "[u3] pyq 24-3c: topic u1-t4 belongs to another unit (cross-reference)"
+ ]
+}

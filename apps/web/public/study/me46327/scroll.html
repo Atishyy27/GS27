@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>DS/ML scroll: every question type, every step, unit by unit</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:10px;background:#fdfcf8;color:#111}
+h1{font-size:19px;margin:2px 0 4px}p.s{margin:0 0 8px;color:#555;font-size:13px}
+h2{font-size:17px;background:#1f3a5f;color:#fff;padding:7px 10px;border-radius:8px;margin:18px 0 6px;position:sticky;top:0;z-index:2}
+nav a{margin-right:10px;font-weight:700}
+table{border-collapse:collapse;width:100%;background:#fff}
+th{background:#e8edf3;text-align:left;padding:6px;font-size:14px}
+td{border:1px solid #ddd;padding:6px 8px;vertical-align:top}
+td:first-child{width:22%}td:last-child{width:22%;color:#0b5a2a;font-size:14px}
+.why{color:#8a2b00;font-size:13.5px}ol{margin:0;padding-left:18px}li{margin:0 0 3px}
+.katex-display{margin:4px 0;overflow-x:auto;overflow-y:hidden}
+@media(max-width:800px){td,th{display:block;width:auto!important}tr{display:block;border-bottom:3px solid #1f3a5f}}
+</style></head><body>
+<h1>DS/ML ME46327: the scroll (question types, steps, why, answer to check)</h1>
+<p class="s">One row = one type of question. Left: what it is and how to spot it. Middle: the steps to WRITE, with <span class="why">red = why / when (the bit you forget)</span>. Right: our checked answer from the past paper. Full working: <a href="/#/oneshot">One-shot</a>.</p>
+<p class="s"><b>Exam strategy:</b> each Q is (a) OR (b), 14 marks; take the numerical option; 2025 Q4 was "any 2 of 3" at 7 each. Yellow NEW = past question added; pink = never asked but on sir's board list.</p><div style="background:#e9f7ee;border:2px solid #9c9;border-radius:8px;padding:8px 12px;margin:6px 0"><b>TYPES (theory lists)</b><ul>
+<li><b>Regression types</b>: simple linear, multiple linear, polynomial, ridge (L2), lasso (L1), elastic net, logistic (classification), kernel, KNN regression, stepwise (forward / backward).</li>
+<li><b>KNN types</b>: KNN classification (vote), KNN regression (average), weighted KNN (1/d); distances Euclidean, Manhattan, Minkowski, cosine, Hamming.</li>
+<li><b>K-means types</b>: standard (Lloyd), K-means++ (smart start), mini-batch, K-medoids (PAM), fuzzy C-means.</li>
+<li><b>ML types</b>: supervised (regression, classification), unsupervised (clustering, PCA), reinforcement (reward).</li>
+<li><b>Gradient descent types</b>: batch, stochastic, mini-batch, momentum, Nesterov, AdaGrad, RMSProp, Adam.</li>
+<li><b>Missing data types</b>: MCAR, MAR, MNAR. <b>Errors</b>: Type I, Type II. <b>Tests</b>: z, t, two-sample z, chi-square.</li>
+<li><b>Scaling types</b>: min-max, z-score, robust, max-abs, unit vector, log. <b>Kernels</b>: Gaussian, Epanechnikov, uniform, triangular.</li></ul></div>
+<nav><a href="#u1">U1</a><a href="#u2">U2</a><a href="#u3">U3</a><a href="#u4">U4</a><a href="#u5">U5</a></nav>
+
+<h2 id="u1">Unit 1: Linear algebra (Q1)</h2>
+<div style="background:#fff6e0;border:2px solid #e3c88b;border-radius:8px;padding:8px 12px;margin:6px 0"><b>FARRA U1</b> (weight: least squares 5 papers &gt; SVD 2 &gt; eigen 2 (2022, MST-1 '26) &gt; projection 1)<ul>
+<li><b>Least squares</b>: $m&gt;n$ (more equations, e.g. 4×2): $x=(A^TA)^{-1}A^Tb$. $m&lt;n$ (fewer equations): $x=A^T(AA^T)^{-1}b$. $m=n$: $x=A^{-1}b$. Then $e=b-Ax$, $A^Te=0$, $\lVert e\rVert^2$.</li>
+<li>2×2: $\det=ad-bc$; inverse $\frac{1}{\det}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$; Cramer $x_1=\frac{pd-bq}{\det}$, $x_2=\frac{aq-cp}{\det}$.</li>
+<li><b>Eigen decomposition</b> (square only, MST-1 '26 $\begin{bmatrix}2&3\\2&1\end{bmatrix}$): $\lambda^2-(\text{tr})\lambda+\det=0$ → each $\lambda$: $(A-\lambda I)v=0$ → $P=[v_1\ v_2]$, $D=\text{diag}(\lambda_1,\lambda_2)$ (eigenvalues on the diagonal, same order as $P$) → $A=PDP^{-1}$.</li>
+<li><b>SVD</b> (any shape): $A^TA$ → $\lambda$ biggest first → $\sigma=\sqrt\lambda$ → $V$ = unit eigenvectors → $u_i=Av_i/\sigma_i$ → $A=U\Sigma V^T$. Wide $A$ ($m&lt;n$): use $AA^T$ for $U$, then $v_i=A^Tu_i/\sigma_i$.</li>
+<li>Eigen vs SVD: eigen needs square, $P$ not orthogonal, $D$ has $\lambda$; SVD any shape, $U,V$ orthonormal, $\Sigma$ has $\sigma=\sqrt{\lambda(A^TA)}$. Symmetric $A$: $\sigma=|\lambda|$.</li>
+<li>Pseudo-inverse $A^+=V\Sigma^{-1}U^T$, $x=A^+b$. Low rank $A_k=\sum_{i\le k}\sigma_iu_iv_i^T$.</li>
+<li>Projection ($v_1\perp v_2$): $p=\frac{X\cdot v_1}{v_1\cdot v_1}v_1+\frac{X\cdot v_2}{v_2\cdot v_2}v_2$. Rank = non-zero rows after reduction; null space = all $x$ with $Ax=0$.</li>
+<li><b>Projection matrix</b> (sir notes): $P=A(A^TA)^{-1}A^T$, projection of $b$ = $Pb$ (same as least squares).</li>
+<li>Theory heads: LS principle (projection, $A^Te=0$); SVD applications (PCA, compression, recommender, denoise, pseudo-inverse, LSA); eigen geometry (stretch, no rotation).</li></ul></div>
+<table><tr><th>Type + how to spot</th><th>Steps to write</th><th>Check</th></tr>
+<tr><td><b>Least squares $Ax=b$</b><br>"inconsistent", "least square", more rows than columns (4×2, 3×2). <b>Every paper.</b></td><td><ol>
+<li>Write: minimise $E=\lVert Ax-b\rVert^2$. <span class="why">There is no exact x, so we find the x with the smallest error.</span></li>
+<li>$\nabla E=2A^T(Ax-b)=0\Rightarrow A^TAx=A^Tb$ (normal equations).</li>
+<li>$A^TA$: entry $(i,j)$ = column $i$ · column $j$ of $A$. $A^Tb$: each column · $b$. <span class="why">Result is always 2×2 and 2×1 when A has 2 columns.</span></li>
+<li>Solve the 2×2 by Cramer: $x_1=\frac{pd-bq}{ad-bc}$, $x_2=\frac{aq-cp}{ad-bc}$.</li>
+<li>$e=b-Ax$, $\lVert e\rVert^2$; show $A^Te=0$.</li>
+<li>Principle: $Ax$ = projection of $b$ on the column space; error ⟂ columns.</li></ol></td>
+<td>2023 = 2025: $A^TA=\begin{bmatrix}6&6\\6&42\end{bmatrix}$, $A^Tb=(6,-6)$, $x=(4/3,-1/3)$, $\lVert e\rVert^2=20$<br>2022 = MST: $x=(1,2)$, $\lVert e\rVert^2=84$<br>2024: $x=(10/9,-8/9)$</td></tr>
+<tr><td><b>SVD $A=U\Sigma V^T$</b><br>"construct SVD", "singular value". 2024, 2025.</td><td><ol>
+<li>$A^TA$ (2×2). <span class="why">Use $A^TA$, not $AA^T$: it is the small one.</span></li>
+<li>$\det(A^TA-\lambda I)=0$ → $\lambda_1\ge\lambda_2$. <span class="why">Order biggest first.</span></li>
+<li>$\sigma_i=\sqrt{\lambda_i}$ → $\Sigma=\text{diag}(\sigma_1,\sigma_2)$.</li>
+<li>Eigenvector of each $\lambda$, divided by its length → columns of $V$.</li>
+<li>$u_i=\dfrac{Av_i}{\sigma_i}$ → columns of $U$. <span class="why">This is how U is found without a second eigen problem.</span></li>
+<li>Write $A=U\Sigma V^T$; check one entry by multiplying.</li>
+<li>Applications: PCA, image compression (keep top $k$ σ), recommender systems, denoising, pseudo-inverse, LSA.</li></ol></td>
+<td>2025 $\begin{bmatrix}3&1\\2&2\\1&3\end{bmatrix}$: $\lambda=24,4$; $\sigma=4.899,2$; $v_1=\tfrac{1}{\sqrt2}(1,1)$, $v_2=\tfrac{1}{\sqrt2}(-1,1)$; $u_1=\tfrac{1}{\sqrt3}(1,1,1)$, $u_2=\tfrac{1}{\sqrt2}(-1,0,1)$<br>2024: $\lambda=6,1$; $\sigma=2.449,1$</td></tr>
+<tr><td><b>Eigen decomposition $A=PDP^{-1}$</b><br>"eigen values and eigen vectors", 2×2. 2022, MST.</td><td><ol>
+<li>$\lambda^2-(\text{trace})\lambda+\det=0$.</li>
+<li>For each λ: $(A-\lambda I)v=0$ → one row gives the ratio of $v$.</li>
+<li>$P=[v_1\ v_2]$, $D=\text{diag}(\lambda_1,\lambda_2)$, $P^{-1}=\frac{1}{\det P}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.</li>
+<li>Meaning: A only stretches $v$, by $\lambda$.</li></ol></td>
+<td>2022: $\lambda=10,1$; $v=(7,2),(1,-1)$<br>MST: $\lambda=4,-1$; $v=(3,2),(1,-1)$</td></tr>
+<tr><td><b>Projection on a subspace</b><br>"project the vector onto the space spanned by". 2023.</td><td><ol><li>Check $v_1\cdot v_2=0$.</li><li>$p=\frac{X\cdot v_1}{v_1\cdot v_1}v_1+\frac{X\cdot v_2}{v_2\cdot v_2}v_2$.</li><li>Error $X-p$ is ⟂ both.</li></ol></td><td>$p=(5/6,7/6,10/3)$</td></tr>
+<tr><td><b>Rank and null space</b> <span style="background:#f9c0c0;padding:0 4px;border-radius:4px;font-size:12px">never asked, on board list</span><br>"rank", "null space", "Ax = 0".</td><td><ol>
+<li>Row-reduce $A$ to echelon form. <b>Rank</b> = number of non-zero rows = number of independent columns.</li>
+<li><b>Null space</b> = all $x$ with $Ax=0$: write the reduced equations, set the free variable $=t$, solve the rest.</li>
+<li>Rank-nullity: $\text{rank}+\text{nullity}=n$ (number of columns).</li>
+<li>Meaning: rank &lt; n ⇒ columns dependent ⇒ $A^TA$ not invertible (least squares has no unique answer).</li></ol></td>
+<td>$\begin{bmatrix}1&2\\2&4\end{bmatrix}$: row 2 − 2·row 1 = 0 → rank 1; $x_1+2x_2=0$ → null space $t(-2,1)$</td></tr></table>
+
+<h2 id="u2">Unit 2: Statistics, PCA, LDA (Q2)</h2>
+<div style="background:#fff6e0;border:2px solid #e3c88b;border-radius:8px;padding:8px 12px;margin:6px 0"><b>FARRA U2</b> (weight: tests 5 papers &gt; missing values 4 &gt; scaling 2 &gt; PCA 1 + board &gt; LDA MST-1 '26)<ul>
+<li><b>Which test</b>: σ given → z; only $s$ → t (df $n-1$); two means, σ given → two-sample z; claim about variance → χ² (df $n-1$).</li>
+<li>$z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ · $z=\frac{\bar x_1-\bar x_2}{\sigma\sqrt{1/n_1+1/n_2}}$ · $t=\frac{\bar x-\mu_0}{s/\sqrt n}$ · $\chi^2=\frac{(n-1)s^2}{\sigma_0^2}$</li>
+<li><b>Tails</b>: "boost / increase / reduce / exceeds" = one-tailed; "is it equal / differs" = two-tailed. z: α 0.05 → 1.645 (one) / 1.96 (two); α 0.01 → 2.326 / 2.576.</li>
+<li>Reject $H_0$ if |stat| &gt; critical (or p-value &lt; α). Type I = reject true $H_0$ (α); Type II = keep false $H_0$ (β); power = $1-\beta$.</li>
+<li><b>PCA</b>: means → centre → $C$ (÷ $n-1$) → $\det(C-\lambda I)=0$ → LARGEST $\lambda$ → unit eigenvector $w$ → $z=w\cdot(x-\bar x)$ → % kept $=\lambda_1/\sum\lambda$.</li>
+<li><b>LDA</b>: $m_1,m_2$ → $S_i=\sum(x-m_i)(x-m_i)^T$ → $S_W=S_1+S_2$ → $w=S_W^{-1}(m_1-m_2)$ → project means + test → midpoint threshold → nearer side.</li>
+<li><b>Fisher criterion</b> (sir notes): $J(w)=\dfrac{w^TS_Bw}{w^TS_Ww}$, $S_B=(m_1-m_2)(m_1-m_2)^T$; maximising gives $w=S_W^{-1}(m_1-m_2)$. <b>CLT</b>: $ar X\sim N(\mu,\sigma^2/n)$, why z uses $\sigma/\sqrt n$.</li>
+<li><b>Scaling</b>: min-max $\frac{x-x_{min}}{x_{max}-x_{min}}$; z-score $\frac{x-\mu}{\sigma}$; robust $\frac{x-\text{med}}{IQR}$; max-abs $\frac{x}{|x|_{max}}$; unit vector $\frac{x}{\lVert x\rVert}$; log. Needed for KNN, K-means, GD; not trees.</li>
+<li><b>Missing</b>: MCAR/MAR/MNAR; delete (listwise, pairwise, column); mean/median/mode; ffill/bfill/interpolate; regression/KNN/MICE; missing flag.</li>
+<li>Stats: $s^2=\frac{\sum(x-\bar x)^2}{n-1}$, MAD $=\frac{\sum|x-\bar x|}{n}$; plots histogram, box, scatter, bar, Q-Q.</li></ul></div>
+<table><tr><th>Type + how to spot</th><th>Steps to write</th><th>Check</th></tr>
+<tr><td><b>z test</b><br>σ (population SD) given, one mean, "test at α". 2022, 2023, 2025, MST.</td><td><ol>
+<li>$H_0:\mu=\mu_0$; $H_1$: <span class="why">"boost / increase" → $\mu&gt;\mu_0$ (one-tailed); "reduce" → $&lt;$; "is it equal / differ" → $\ne$ (two-tailed).</span></li>
+<li>α and critical z (given in paper: 1.645, 1.96, 2.326, 2.576).</li>
+<li>$z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$ (two samples: $\dfrac{\bar x_1-\bar x_2}{\sigma\sqrt{1/n_1+1/n_2}}$).</li>
+<li>$|z|$ &gt; critical → reject $H_0$; else fail to reject.</li>
+<li>One plain line: "the course boosts SAT scores".</li>
+<li>Theory part: Type I = reject true $H_0$ (α); Type II = keep false $H_0$ (β); power $=1-\beta$.</li></ol></td>
+<td>2025: $z=3.0&gt;2.326$ reject<br>2023: $z=3.25&gt;1.96$ reject<br>MST: $z=3.776&gt;2.576$ reject<br>2022: $z=2.516&gt;1.645$ reject</td></tr>
+<tr><td><b>Chi-square for variance</b><br>"variance exceeds", $s^2$ given. 2024.</td><td><ol><li>$H_0:\sigma^2=\sigma_0^2$, $H_1:\sigma^2&gt;\sigma_0^2$.</li><li>$\chi^2=\dfrac{(n-1)s^2}{\sigma_0^2}$.</li><li>Compare with the given $\chi^2$ table value.</li></ol></td><td>$\chi^2=29.07&lt;30.14$ → fail to reject</td></tr>
+<tr><td><b>PCA 2D → 1D</b><br>"reduce dimension using PCA", table of X1, X2. 2025.</td><td><ol>
+<li>Means $\bar x_1,\bar x_2$; centred data $x-\bar x$.</li>
+<li>Covariance matrix $C=\begin{bmatrix}\text{var}(x_1)&\text{cov}\\\text{cov}&\text{var}(x_2)\end{bmatrix}$, divide by $n-1$. <span class="why">μ (mean) is used here: subtract it before multiplying.</span></li>
+<li>$\det(C-\lambda I)=0$. <span class="why">Take the LARGEST λ: it is the direction with the most spread (most information).</span></li>
+<li>Its eigenvector, divided by its length = PC1 ($w$).</li>
+<li>New 1-D value of each sample: $z=w\cdot(x-\bar x)$.</li>
+<li>% variance kept $=\lambda_1/(\lambda_1+\lambda_2)$.</li></ol></td>
+<td>Means $(3.5,7)$; $C=\begin{bmatrix}1.667&3.333\\3.333&6.667\end{bmatrix}$; $\lambda=8.333,0$; PC1 $=(1,2)/\sqrt5$; $z=(-3.354,-1.118,1.118,3.354)$</td></tr>
+<tr><td><b>LDA two classes</b><br>labelled points of class 1 and class 2, "LDA projection", "classify test point". MST-1 2026.</td><td><ol>
+<li>Class means $m_1$, $m_2$.</li>
+<li>Scatter $S_i=\sum (x-m_i)(x-m_i)^T$ for each class; $S_W=S_1+S_2$. <span class="why">PCA ignores labels; LDA uses them: spread classes apart, keep each class tight.</span></li>
+<li>$w=S_W^{-1}(m_1-m_2)$; $S_W^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.</li>
+<li>Project: $y=w\cdot m_1$, $w\cdot m_2$, $w\cdot x_{test}$.</li>
+<li>Threshold = midpoint of the two projected means; test point goes to the nearer side.</li></ol></td>
+<td>$m_1=(3,3.667)$, $m_2=(7,8)$; $S_W=\begin{bmatrix}4&1\\1&4.667\end{bmatrix}$; $w=(-0.811,-0.755)$; test $(5,6)$ → <b>class 2</b> (close)</td></tr>
+<tr><td><b>Missing values (theory)</b><br>Asked 4 times word for word.</td><td><ol><li>Define; types MCAR, MAR, MNAR (example each).</li><li>Detect: null counts, heatmap.</li><li>Delete: listwise, pairwise, drop column (&gt;50% missing).</li><li>Impute: mean, median (outliers), mode (categories), constant.</li><li>Time series: forward fill, back fill, interpolation.</li><li>Model-based: regression, KNN imputer, MICE.</li><li>Missing-flag column; tree models handle NaN.</li><li>Example: ages 25, NaN, 30, 35 → mean fill 30.</li></ol></td><td>8-12 points + 1 example table = full marks</td></tr>
+<tr><td><b>Feature scaling (theory)</b><br>2023, 2024 word for word.</td><td><ol><li>Why: KNN/K-means distances, faster gradient descent, fair regularisation.</li><li>Min-max $\frac{x-x_{min}}{x_{max}-x_{min}}$; z-score $\frac{x-\mu}{\sigma}$; robust $\frac{x-\text{median}}{IQR}$; max-abs; unit vector.</li><li>Small example column; trees don't need scaling.</li></ol></td><td></td></tr>
+<tr><td><b>t test</b> <span style="background:#f9c0c0;padding:0 4px;border-radius:4px;font-size:12px">never asked, on board list</span><br>σ NOT given, only sample $s$, small $n$.</td><td><ol>
+<li>Same $H_0$/$H_1$ rules as the z test.</li>
+<li>$t=\dfrac{\bar x-\mu_0}{s/\sqrt n}$, degrees of freedom $=n-1$. <span class="why">Use t when σ is unknown; use z when σ is given.</span></li>
+<li>Compare with the t-table value the paper gives; decide; one-line conclusion.</li></ol></td><td>Rule: σ given → z; only s → t; variance claim → χ²</td></tr>
+<tr><td><b>Mean, median, mode, variance, MAD + plots</b> <span style="background:#ffe08a;padding:0 4px;border-radius:4px;font-size:12px">NEW</span><br>2022 Q2(b).</td><td><ol>
+<li>Mean $\bar x=\frac{\sum x}{n}$; median = middle of sorted data; mode = most frequent.</li>
+<li>Variance $s^2=\frac{\sum(x-\bar x)^2}{n-1}$; SD $=\sqrt{s^2}$; MAD $=\frac{\sum|x-\bar x|}{n}$.</li>
+<li>Properties: mean affected by outliers, median robust, mode works for categories; variance in squared units.</li>
+<li>Plots: histogram (shape), box plot (median, IQR, outliers), scatter (relation), bar/pie (categories), line (trend), stem-leaf, Q-Q (normality).</li>
+<li>EDA = these summaries + plots + correlation before modelling.</li></ol></td><td>Data 2, 4, 4, 6, 9: mean 5, median 4, mode 4, $s^2=7$, MAD 2</td></tr>
+<tr><td><b>Probability distributions</b> <span style="background:#f9c0c0;padding:0 4px;border-radius:4px;font-size:12px">never asked, on board list</span></td><td><ol>
+<li>Normal: bell curve, $\mu$, $\sigma$; 68-95-99.7 rule; $z=\frac{x-\mu}{\sigma}$.</li>
+<li>Binomial: $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, mean $np$.</li>
+<li>Poisson: $P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}$, mean $=\lambda$.</li>
+<li>CLT: sample means are ~normal for large $n$, SD $\sigma/\sqrt n$ (why the z test works).</li></ol></td><td></td></tr></table>
+
+<h2 id="u3">Unit 3: Optimisation (Q3)</h2>
+<div style="background:#fff6e0;border:2px solid #e3c88b;border-radius:8px;padding:8px 12px;margin:6px 0"><b>FARRA U3</b> (weight: steepest descent / GD numerical 5 papers &gt; variants 1 &gt; Lagrange 1)<ul>
+<li><b>Steepest</b>: $g=\nabla f$, $S=-g$, $\lambda^*$ from $\frac{df(X+\lambda S)}{d\lambda}=0$ (quadratic: $\lambda^*=\frac{g^Tg}{g^TQg}$), $X_{new}=X+\lambda^*S$; repeat until $\nabla f=0$.</li>
+<li><b>Fixed α</b>: $X_{new}=X-\alpha\nabla f$; big α diverges, slightly big oscillates, small slow.</li>
+<li>Variants: batch, SGD, mini-batch, momentum $v=\beta v+\alpha\nabla J$, Nesterov, AdaGrad, RMSProp, Adam.</li>
+<li>Lagrange: $L=f-\lambda g$, all partials 0. Minimum: Hessian det &gt; 0 and $f_{x_1x_1}&gt;0$.</li></ul></div>
+<table><tr><th>Type + how to spot</th><th>Steps to write</th><th>Check</th></tr>
+<tr><td><b>Cauchy steepest descent</b><br>"steepest descent", $f(x_1,x_2)$ + start point. 2022, 2023, 2025.</td><td><ol>
+<li>$\nabla f=\left(\frac{\partial f}{\partial x_1},\frac{\partial f}{\partial x_2}\right)$.</li>
+<li>At $X_i$: $g_i=\nabla f(X_i)$, direction $S_i=-g_i$. <span class="why">Minus gradient = steepest way down.</span></li>
+<li>Put $X_i+\lambda S_i$ into $f$, get $f(\lambda)$, set $\frac{df}{d\lambda}=0$ → $\lambda^*$. <span class="why">Walk exactly as far as f keeps falling. Shortcut: $\lambda^*=\frac{g^Tg}{g^TQg}$.</span></li>
+<li>$X_{i+1}=X_i+\lambda^*S_i$, $f(X_{i+1})$.</li>
+<li>Is $\nabla f(X_{i+1})=0$? No → repeat. Table of 3 iterations.</li>
+<li>Optimum: solve $\nabla f=0$ directly; Hessian positive → minimum.</li></ol></td>
+<td>2023 = 2025: $(0,0)\to(-1,1)\to(-0.8,1.2)\to(-1,1.4)$; $\lambda^*=1,0.2,1$; optimum $(-1,1.5)$, $f=-1.25$<br>2022: $(1,0)\to(1,0.833)$; optimum $(48/23,40/23)$</td></tr>
+<tr><td><b>GD with learning rate α</b><br>"learning rate", fixed α. 2024, MST.</td><td><ol><li>$X_{new}=X-\alpha\nabla f(X)$, 3-4 iterations in a table.</li><li>Effect: α too big diverges, slightly big oscillates, small is slow, right converges.</li></ol></td><td>2024: $w\leftarrow(1-2\alpha)w$; α=2 diverges, 1 oscillates, 0.1 slow, 0.5 one step<br>MST: $(1,2)\to(0.8,1.2)\to(0.64,0.72)$</td></tr>
+<tr><td><b>Lagrange</b><br>"subjected to". 2022.</td><td><ol><li>$L=f-\lambda g$.</li><li>All partials = 0; solve.</li></ol></td><td>$x=(36/11,12/11)$, $f=26.18$</td></tr>
+<tr><td><b>GD variants (theory)</b> 2024</td><td>Batch, SGD, mini-batch, momentum, Nesterov, AdaGrad, RMSProp, Adam: update formula + one pro/con each; sketch the zig-zag on contours.</td><td></td></tr>
+</table>
+
+<h2 id="u4">Unit 4: Regression (Q4)</h2>
+<div style="background:#fff6e0;border:2px solid #e3c88b;border-radius:8px;padding:8px 12px;margin:6px 0"><b>FARRA U4</b> (weight: line + $R^2$ 4 papers &gt; ridge/lasso 2 &gt; kernel 2 &gt; poly 1 &gt; multiple 1)<ul>
+<li>$b_1=\frac{n\Sigma xy-\Sigma x\Sigma y}{n\Sigma x^2-(\Sigma x)^2}$, $b_0=\bar y-b_1\bar x$; $R^2=1-\frac{SSE}{SST}$; adj $R^2=1-(1-R^2)\frac{n-1}{n-k-1}$.</li>
+<li>Poly: 3 normal equations with $\Sigma x\dots\Sigma x^4$, $\Sigma y,\Sigma xy,\Sigma x^2y$. Multiple: $b=(X^TX)^{-1}X^Ty$.</li>
+<li>Ridge SSE $+\lambda\Sigma\beta^2$ (shrinks); Lasso SSE $+\lambda\Sigma|\beta|$ (zeros, feature selection); Elastic net both; λ=0 → OLS.</li>
+<li>Kernel $\hat y=\frac{\sum K(\frac{x-x_i}{h})y_i}{\sum K(\frac{x-x_i}{h})}$: Gaussian, Epanechnikov, uniform, triangular; small h wiggly.</li>
+<li>Assumptions: linearity, independent errors, constant variance, normal errors, no multicollinearity.</li></ul></div>
+<table><tr><th>Type + how to spot</th><th>Steps to write</th><th>Check</th></tr>
+<tr><td><b>Regression line + $R^2$</b><br>table of x, y, "linear relation", "coefficient of determination". 2022, 2024, 2025, MST.</td><td><ol>
+<li>Table: $x, y, x^2, xy$ + sums.</li>
+<li>$b_1=\dfrac{n\Sigma xy-\Sigma x\Sigma y}{n\Sigma x^2-(\Sigma x)^2}$, $b_0=\bar y-b_1\bar x$.</li>
+<li>Table 2: $\hat y$, $(y-\hat y)^2$, $(y-\bar y)^2$; SSE, SST.</li>
+<li>$R^2=1-\frac{SSE}{SST}$. <span class="why">Fraction of the variation of y that x explains.</span></li>
+<li>Adjusted $R^2=1-(1-R^2)\frac{n-1}{n-k-1}$, $k=1$. <span class="why">Penalises adding useless variables.</span></li>
+<li>Comment: close to 1 = good fit.</li></ol></td>
+<td>2025: $\hat y=1+1.8x$, $R^2=0.953$, adj 0.929<br>2024: $\hat y=3+1.7x$, $R^2=0.696$<br>2022: $\hat y=2.276+0.188x$, $R^2=0.997$<br>MST: $\hat y=2.4+0.4x$, $R^2=0.308$</td></tr>
+<tr><td><b>2nd-degree fit</b> "second degree polynomial". 2023.</td><td>3 normal equations with $\Sigma x,\dots,\Sigma x^4$, $\Sigma y,\Sigma xy,\Sigma x^2y$; solve by elimination.</td><td>$y=1.28-0.477x+0.314x^2$</td></tr>
+<tr><td><b>Regularised regression (theory)</b> 2023, 2025</td><td>Why (overfitting, multicollinearity); Ridge $+\lambda\Sigma\beta^2$ (shrinks); Lasso $+\lambda\Sigma|\beta|$ (some β = 0, feature selection); Elastic net (both); role of λ; comparison table.</td><td></td></tr>
+<tr><td><b>Kernel regression (theory)</b> 2023, 2025</td><td>$\hat y(x)=\frac{\sum K(\frac{x-x_i}{h})y_i}{\sum K(\frac{x-x_i}{h})}$; kernels Gaussian, Epanechnikov, uniform, triangular; bandwidth h small = wiggly, large = flat.</td><td></td></tr>
+<tr><td><b>Linear regression principle + assumptions</b> <span style="background:#ffe08a;padding:0 4px;border-radius:4px;font-size:12px">NEW</span><br>2023 Q4(a).</td><td><ol>
+<li>Model $y=b_0+b_1x+\varepsilon$; choose $b_0,b_1$ to minimise $\sum(y-\hat y)^2$ (least squares).</li>
+<li>Matrix form: $b=(X^TX)^{-1}X^Ty$.</li>
+<li>Assumptions: linearity, independent errors, constant error variance (homoscedasticity), normal errors, no multicollinearity.</li>
+<li>Then the regularised types (row below).</li></ol></td><td></td></tr>
+<tr><td><b>Multiple regression methods</b> <span style="background:#ffe08a;padding:0 4px;border-radius:4px;font-size:12px">NEW</span><br>2022 Q4(a).</td><td><ol>
+<li>$y=b_0+b_1x_1+\dots+b_kx_k$; $b=(X^TX)^{-1}X^Ty$.</li>
+<li>Methods: all variables at once (OLS), forward selection, backward elimination, stepwise, ridge/lasso, polynomial terms.</li>
+<li>Compare models with adjusted $R^2$; check multicollinearity (VIF).</li></ol></td><td></td></tr>
+<tr><td><b>KNN regression</b> <span style="background:#f9c0c0;padding:0 4px;border-radius:4px;font-size:12px">never asked, on board list</span></td><td><ol><li>Same distances as KNN classification.</li><li>Prediction = <b>average</b> of the K nearest $y$ values (not a vote). <span class="why">Classification votes, regression averages.</span></li></ol></td><td>Nearest y = 4, 6, 8 → $\hat y=6$</td></tr></table>
+
+<h2 id="u5">Unit 5: Classification and clustering (Q5)</h2>
+<div style="background:#fff6e0;border:2px solid #e3c88b;border-radius:8px;padding:8px 12px;margin:6px 0"><b>FARRA U5</b> (weight: confusion 5 papers &gt; KNN 2 &gt; neuron 2 &gt; K-means 1)<ul>
+<li>Acc $=\frac{TP+TN}{N}$, P $=\frac{TP}{TP+FP}$, R = TPR $=\frac{TP}{TP+FN}$, Spec $=\frac{TN}{TN+FP}$, FPR $=\frac{FP}{FP+TN}$, F1 $=\frac{2PR}{P+R}$. Multi-class: P = diag / column sum, R = diag / row sum, macro avg.</li>
+<li>ROC = TPR vs FPR as threshold moves; AUC; diagonal = random.</li>
+<li><b>KNN</b>: classification = vote; regression = average; weighted = $1/d$; Euclidean $\sqrt{\Sigma(x_i-y_i)^2}$, Manhattan $\Sigma|x_i-y_i|$, Minkowski; K odd, $\approx\sqrt n$.</li>
+<li><b>K-means</b>: K centroids → assign nearest → mean → repeat; elbow for K; K-means++ start; K-medoids, mini-batch.</li>
+<li>Neuron: $y=1$ if $w_1x_1+w_2x_2+b\ge0$; AND $b=-1.5$, OR $b=-0.5$ ($w=1,1$); rule $w\leftarrow w+\eta(t-y)x$. Logistic $p=\frac{1}{1+e^{-z}}$; BCE $=-[y\ln p+(1-y)\ln(1-p)]$.</li></ul></div>
+<table><tr><th>Type + how to spot</th><th>Steps to write</th><th>Check</th></tr>
+<tr><td><b>Confusion matrix</b><br>actual vs predicted table, "positive class". Every paper.</td><td><ol>
+<li>Say the positive class. Mark each row TP/TN/FP/FN. <span class="why">FP = predicted positive but actually negative.</span></li>
+<li>2×2: rows actual, columns predicted.</li>
+<li>Acc $=\frac{TP+TN}{N}$, P $=\frac{TP}{TP+FP}$, R = TPR $=\frac{TP}{TP+FN}$, Spec $=\frac{TN}{TN+FP}$, FPR $=\frac{FP}{FP+TN}$, F1 $=\frac{2PR}{P+R}$.</li>
+<li>ROC: TPR vs FPR as threshold varies; diagonal = random; AUC.</li>
+<li>3 classes: precision = diagonal / column sum, recall = diagonal / row sum, per class, then average.</li></ol></td>
+<td>2025 (Cat +): TP 4, FN 1, FP 2, TN 3; Acc 0.7, P 0.667, R 0.8, Spec 0.6, F1 0.727, FPR 0.4<br>2024 3-class: Acc 0.694, macro F1 0.691</td></tr>
+<tr><td><b>KNN</b><br>labelled training points + one new point + K. 2022, 2024.</td><td><ol><li>Distance $\sqrt{(x_1-a_1)^2+(x_2-a_2)^2}$ to every point (table).</li><li>Sort, take K nearest, majority vote.</li></ol></td><td>2024 (3,7): 3 Good, 3.61 Good, 4 Bad → <b>Good</b></td></tr>
+<tr><td><b>Neuron AND/OR + BCE</b> 2025, MST</td><td><ol><li>$y=1$ if $w_1x_1+w_2x_2+b\ge0$. AND: $w=1,1$, $b=-1.5$. OR: $b=-0.5$. Truth table with sums.</li><li>$BCE=-[y\log p+(1-y)\log(1-p)]$; ≥0, punishes confident wrong, convex.</li></ol></td><td>$y=1$: $p=0.9$ → 0.105; $p=0.1$ → 2.303</td></tr>
+<tr><td><b>K-means</b> "two clusters", unlabelled points. 2023.</td><td><ol><li>Pick K centroids (state: obs 1 and 5).</li><li>Distance table, assign to nearest.</li><li>New centroid = mean of its points; repeat till no change.</li></ol></td><td>{1,2,3,4}, {5,6,7,8}; $(1.075,1.05)$, $(3.095,3.145)$</td></tr>
+<tr><td><b>Logistic regression</b> <span style="background:#f9c0c0;padding:0 4px;border-radius:4px;font-size:12px">never asked, on board list</span><br>board Unit V headline.</td><td><ol>
+<li>$z=b_0+b_1x$; $p=\sigma(z)=\dfrac{1}{1+e^{-z}}$ (between 0 and 1).</li>
+<li>Class 1 if $p\ge0.5$ (i.e. $z\ge0$).</li>
+<li>Trained by minimising BCE; gradient $(p-y)x$; update $b\leftarrow b-\alpha(p-y)x$.</li>
+<li>Output feeds the confusion matrix and ROC (vary the 0.5 threshold).</li></ol></td><td>$z=0$ → $p=0.5$; $z=2$ → $p=0.881$</td></tr>
+<tr><td><b>All performance measures</b> <span style="background:#ffe08a;padding:0 4px;border-radius:4px;font-size:12px">NEW</span><br>2022 Q5(b).</td><td>Accuracy, error rate $=1-$acc, precision, recall/TPR, specificity, FPR, F1, ROC-AUC, PR curve, log loss (BCE), Cohen's κ, MCC: formula + one line each; draw the 2×2 matrix.</td><td>2025 matrix: κ = 0.4, MCC = 0.408</td></tr></table>
+<p class="s">Rule: in the exam, choose the numerical option. Write formula, then table, then answer, then one line of meaning.</p>
+<script src="/vendor/katex/katex.min.js"></script><script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});</script>
+</body></html>

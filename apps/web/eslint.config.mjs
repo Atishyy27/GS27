@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // imported static course sites (scripts/import_study_sites.py): copied as built, not authored here
+    "public/study/**",
   ]),
 ]);
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12244a">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Study platform</title>
+<meta name="storage-prefix" content="me46018:">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/app.css">
+<link id="katex-css" rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="preload" href="vendor/katex/katex.min.js" as="script">
+<link rel="preload" href="assets/app.js" as="script">
+<link rel="preload" href="data/course.js" as="script">
+<script>
+window.ME_BASE = "";
+window.ME_PFX = (document.querySelector('meta[name="storage-prefix"]') || {}).content || "app:";
+window.ME_DATA = ["data/course.js", "data/resources.js", "img/dims.js"];
+window.ME_MISSING = [];
+(function () {
+  var B = window.ME_BASE;
+  var CDN = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+  try { var qt = /[?&]theme=(light|dark)/.exec(location.search); var t = qt ? JSON.stringify(qt[1]) : localStorage.getItem(window.ME_PFX + "theme"); if (t) document.documentElement.setAttribute("data-theme", JSON.parse(t)); else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  document.getElementById("katex-css").onerror = function () { this.onerror = null; this.href = CDN + "katex.min.css"; };
+  function load(src, ok, bad, abs) {
+    var s = document.createElement("script");
+    s.async = false;
+    s.src = abs ? src : B + src;
+    s.onload = function () { ok(); };
+    s.onerror = function () { bad(); };
+    document.head.appendChild(s);
+  }
+  function batch(list, done) {
+    var n = list.length;
+    if (!n) return done();
+    list.forEach(function (f) {
+      load(f, function () { if (!--n) done(); }, function () { window.ME_MISSING.push(f); if (!--n) done(); });
+    });
+  }
+  function data(done) {
+    batch(window.ME_DATA, function () {
+      if (window.COURSE && window.COURSE.storagePrefix) window.ME_PFX = window.COURSE.storagePrefix;
+      var us = (window.COURSE && window.COURSE.units) || [];
+      batch(us.map(function (u) { return "data/" + u.id + ".js"; }), done);
+    });
+  }
+  function app() { load("assets/app.js", function () {}, function () { document.getElementById("main").innerHTML = "<p class='boot-err'>assets/app.js failed to load.</p>"; }); }
+  load("vendor/katex/katex.min.js", function () { data(app); }, function () {
+    load(CDN + "katex.min.js", function () { data(app); }, function () { data(app); }, true);
+  });
+})();
+</script>
+<link rel="stylesheet" href="assets/tweaks.css">
+</head>
+<body>
+<a class="skip" href="#main" data-act="skip">Skip to content</a>
+<div id="readbar" class="readbar" aria-hidden="true"><span></span></div>
+<div class="app" id="app">
+  <aside id="side" class="side" aria-label="Course navigation"></aside>
+  <div class="scrim" id="scrim" data-act="nav-close"></div>
+  <nav id="tabbar" class="tabbar" aria-label="Quick tabs"></nav>
+  <div class="col">
+    <header id="top" class="top"></header>
+    <main id="main" class="main" tabindex="-1"><div class="boot"><span class="spin"></span><span>Loading your questions...</span><div class="sk"><i></i><i></i><i></i><i></i></div></div></main>
+  </div>
+</div>
+<aside id="drawer" class="drawer" role="dialog" aria-label="Resource viewer" aria-hidden="true" hidden></aside>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer" aria-hidden="true" hidden></div>
+<noscript><p style="padding:2rem">This study site needs JavaScript.</p></noscript>
+<script src="assets/tweaks.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FEA farra: where you get stuck</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:10px;background:#fdfcf8;color:#111}
+h1{font-size:19px;margin:2px 0}p.s{margin:0 0 8px;color:#555;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+details{border:1px solid #c9c2b0;border-radius:8px;background:#fff;min-width:0}
+summary{font-weight:700;padding:9px 12px;cursor:pointer;font-size:16px;background:#1f3a5f;color:#fff;border-radius:8px}
+details[open] summary{border-radius:8px 8px 0 0}
+.b{padding:4px 12px 10px}
+.st{margin:10px 0 2px;font-weight:700;color:#8a2b00}
+.h{margin:12px 0 2px;font-weight:800;color:#1f3a5f;border-top:2px solid #1f3a5f;padding-top:6px}
+.fx{margin:0 0 4px}
+.ck{font-size:14px;color:#0b5a2a}
+ul,ol{margin:2px 0 4px;padding-left:20px}
+.katex-display{overflow-x:auto;overflow-y:hidden;margin:6px 0}
+table{border-collapse:collapse;font-size:14px}td{border:1px solid #ddd;padding:2px 6px}
+</style></head><body>
+<h1>FEA ME46020: the exact spots you get stuck</h1>
+<p class="s">Red = where you stall, under it the fix. Green = our verified answer, to check yours. Blue = the steps for that numerical. Full working: <a href="/#/oneshot">One-shot</a>.</p>
+<div class="grid">
+
+<details open><summary>Every question: 5 traps</summary><div class="b">
+<ul>
+<li><b>Count the DOF first.</b> Write which displacements are free and which are zero before building K.</li>
+<li><b>Units:</b> N, mm, MPa (= N/mm²). Area in mm², length in mm. MST-I Q2 trap: area and length swapped.</li>
+<li><b>Fixed DOF:</b> strike its row and column, solve the rest, then use the struck rows for reactions.</li>
+<li><b>2×2 by Cramer:</b> $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{Bmatrix}x_1\\x_2\end{Bmatrix}=\begin{Bmatrix}p\\q\end{Bmatrix}$ gives
+$$x_1=\frac{pd-bq}{ad-bc},\quad x_2=\frac{aq-cp}{ad-bc}$$ Dividing by the determinant at the end is normal.</li>
+<li><b>Formula first, then numbers.</b> Steps carry the marks.</li>
+</ul>
+<div class="st">Equivalent nodal loads</div>
+<table>
+<tr><td>Bar, distributed $q$</td><td>$\{qL/2,\ qL/2\}$</td></tr>
+<tr><td>Bar, self-weight</td><td>$\{\rho gAL/2,\ \rho gAL/2\}$</td></tr>
+<tr><td>Bar, temperature</td><td>$EA\alpha\Delta T\{-1,\ +1\}$</td></tr>
+<tr><td>Beam, UDL $w$ down</td><td>$\{-\tfrac{wL}{2},-\tfrac{wL^2}{12},-\tfrac{wL}{2},+\tfrac{wL^2}{12}\}$</td></tr>
+<tr><td>Beam, $P$ at midspan</td><td>$\{-\tfrac{P}{2},-\tfrac{PL}{8},-\tfrac{P}{2},+\tfrac{PL}{8}\}$</td></tr>
+</table>
+<div class="ck">w = 8, L = 4: {−16, −10.667, −16, +10.667}.</div>
+</div></details>
+
+<details open><summary>Assumptions (write these in theory answers)</summary><div class="b">
+<div class="st">FEM in general</div>
+<ul><li>Material linear elastic, homogeneous, isotropic (Hooke's law).</li><li>Small deformations, static loads (unless it is a vibration question).</li><li>Body split into elements joined only at nodes; inside an element the displacement follows the shape functions.</li><li>Neighbouring elements share node displacements (compatibility).</li></ul>
+<div class="st">Spring / bar</div>
+<ul><li>Axial load only; stress uniform over the cross-section.</li><li>A and E constant inside each element (a stepped bar = one element per step).</li></ul>
+<div class="st">Truss</div>
+<ul><li>Members pin-jointed: no moments, two-force members, axial force only.</li><li>Loads act only at the joints; self-weight neglected.</li><li>Members straight, deflections small.</li></ul>
+<div class="st">Beam (Euler-Bernoulli)</div>
+<ul><li>Plane sections stay plane and perpendicular to the neutral axis.</li><li>Shear deformation neglected; small slope.</li><li>Loads perpendicular to the axis; EI constant per element.</li></ul>
+<div class="st">CST / 2D</div>
+<ul><li>Thickness t constant.</li><li>Plane stress (thin plate): $\sigma_z=\tau_{xz}=\tau_{yz}=0$. Plane strain (long body): $\varepsilon_z=0$.</li><li>Displacement linear in x, y, so strain and stress are constant in the element; edges stay straight.</li><li>Isoparametric: the same N describes geometry and displacement.</li></ul>
+<div class="st">Weighted residual / Rayleigh-Ritz</div>
+<ul><li>Trial function satisfies the <b>essential</b> (value) BCs.</li><li>Residual forced to zero in a weighted-average sense; number of equations = number of unknown c's.</li><li>Rayleigh-Ritz: conservative system, minimum total potential energy.</li></ul>
+<div class="st">Vibration</div>
+<ul><li>Free vibration, no damping; harmonic motion $u=\phi\sin\omega t$.</li><li>Consistent mass uses the same N as stiffness; lumped puts half the element mass at each node.</li></ul>
+<div class="h">Must know (2-mark theory)</div>
+<ul>
+<li><b>Essential BC</b> = value given ($u$, $y$, $T$): the trial must satisfy it. <b>Natural BC</b> = derivative or force given ($u'$, flux): comes in through the weak form.</li>
+<li><b>Strong form</b> = the ODE itself. <b>Weak form</b> = multiply by $w$, integrate, integrate by parts once: lowers the derivative order on $T$, brings in the natural BC.</li>
+<li>Weak form 25-1c: $\displaystyle\int_0^L k\,w'T'\,dx=\int_0^L w\,q\,dx+\big[w\,k\,T'\big]_0^L$.</li>
+<li>K is symmetric, and singular before BCs ($\det K=0$, because of rigid-body motion). Spring/bar check: each row of K sums to 0.</li>
+<li>Convergence: completeness (rigid-body and constant-strain states included), compatibility ($C^0$ for bar, $C^1$ for beam, because slope must match).</li>
+<li>Shape functions: $N_i=1$ at own node, 0 at others, $\sum N_i=1$. Use Pascal's triangle to pick terms in 2D.</li>
+<li>Half bandwidth = (largest node-number difference in one element + 1) × DOF per node. Small numbering differences = smaller band.</li>
+<li>h-refinement = more, smaller elements. p-refinement = higher-order N.</li>
+<li>Isoparametric: same order for geometry and displacement. Subparametric: geometry lower. Superparametric: geometry higher.</li>
+</ul>
+</div></details>
+
+<details open><summary>ALL stiffness + mass matrices</summary><div class="b">
+<div class="st">Spring</div>
+$$k=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
+<div class="st">Bar, linear (AE case)</div>
+$$k=\frac{AE}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
+<div class="st">Bar, quadratic 3-node (nodes 1, 3 at the ends, 2 in the middle)</div>
+$$k=\frac{AE}{3L}\begin{bmatrix}7&-8&1\\-8&16&-8\\1&-8&7\end{bmatrix}$$
+<div class="st">Shaft in torsion</div>
+$$k=\frac{GJ}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
+<div class="st">2D truss, DOF $u_i\,v_i\,u_j\,v_j$</div>
+$$k=\frac{AE}{L}\begin{bmatrix}c^2&cs&-c^2&-cs\\cs&s^2&-cs&-s^2\\-c^2&-cs&c^2&cs\\-cs&-s^2&cs&s^2\end{bmatrix}$$
+<div class="st">Beam (EI case), DOF $v_i\,\theta_i\,v_j\,\theta_j$</div>
+$$k=\frac{EI}{L^3}\begin{bmatrix}12&6L&-12&6L\\6L&4L^2&-6L&2L^2\\-12&-6L&12&-6L\\6L&2L^2&-6L&4L^2\end{bmatrix}$$
+<div class="fx">If EI or L changes between elements, each element gets its own $EI/L^3$ before you add.</div>
+<div class="st">Beam supports: which DOF are zero</div>
+<table>
+<tr><td>Cantilever</td><td>fixed end: $v=0,\ \theta=0$</td></tr>
+<tr><td>Simply supported</td><td>both ends: $v=0$, $\theta$ free</td></tr>
+<tr><td>Fixed–fixed</td><td>both ends: $v=\theta=0$</td></tr>
+<tr><td>Propped cantilever</td><td>fixed: $v=\theta=0$; roller: $v=0$</td></tr>
+<tr><td>Middle support</td><td>that node: $v=0$, $\theta$ free</td></tr>
+</table>
+<div class="st">CST and quad</div>
+$$k_{CST}=t\,A\,B^TDB\qquad k_{quad}=\iint B^TDB\,t\,|J|\,d\xi\,d\eta$$
+<div class="st">Mass matrices</div>
+$$M_{bar}=\frac{\rho AL}{6}\begin{bmatrix}2&1\\1&2\end{bmatrix}\qquad M_{lump}=\frac{\rho AL}{2}\begin{bmatrix}1&0\\0&1\end{bmatrix}$$
+$$M_{beam}=\frac{\rho AL}{420}\begin{bmatrix}156&22L&54&-13L\\22L&4L^2&13L&-3L^2\\54&13L&156&-22L\\-13L&-3L^2&-22L&4L^2\end{bmatrix}$$
+</div></details>
+
+<details open><summary>U1: Galerkin, residuals, Rayleigh-Ritz, springs</summary><div class="b">
+<div class="st">Stuck: which trial function?</div>
+<div class="fx">A polynomial that satisfies the <b>displacement</b> BC. Bar fixed at $x=0$: $u=c_0+c_1x+c_2x^2$. Then $u(0)=0$ gives $c_0=0$, so $u=c_1x+c_2x^2$.</div>
+<div class="st">The "y" trial function, ready-made for each BC</div>
+<table>
+<tr><td>$y(0)=0,\ y(1)=0$</td><td>$\hat y=c\,x(1-x)$<br>2 terms: $+\,c_2x^2(1-x)$</td></tr>
+<tr><td>$y(0)=0,\ y'(1)=0$</td><td>$\hat y=c\,(2x-x^2)$</td></tr>
+<tr><td>$y(0)=y_0$ only</td><td>$\hat y=y_0+c_1x+c_2x^2$</td></tr>
+<tr><td>bar $u(0)=0,\ u'(L)=0$</td><td>$u=c\,(2Lx-x^2)$</td></tr>
+</table>
+<div class="fx">Galerkin weight = the function multiplying each c: $x(1-x)$, $(2x-x^2)$, or $x$ and $x^2$.</div>
+<div class="ck">25-1a (collocation at $x=\frac12$): $\hat y=-3.75\,x(1-x)$. 25-1b: $\hat y=-\frac56(2x-x^2)$, $\hat y(1)=-0.833$. 23-1a: $\hat y=200-16.966x+6.463x^2$.</div>
+<div class="st">Stuck: what is the residual?</div>
+<div class="fx">Put the trial into the governing equation; what is left over is $R$. Bar: $AE\,u''+q=0 \Rightarrow R=AE\,u''+q$. Self-weight: $R=E\,u''+\rho g$.</div>
+<div class="st">Stuck: the 4 weighted-residual methods</div>
+<ul>
+<li><b>Galerkin:</b> $\displaystyle\int_0^L w_i R\,dx=0$ with $w_i=\partial u/\partial c_i$ ($x$, $x^2$).</li>
+<li><b>Collocation:</b> $R(x_i)=0$ at as many points as unknowns.</li>
+<li><b>Subdomain:</b> $\int R\,dx=0$ over each part.</li>
+<li><b>Least squares:</b> $\int R\,\dfrac{\partial R}{\partial c_i}dx=0$.</li>
+</ul>
+<div class="st">Stuck: $c_1$ will not come out</div>
+<div class="fx">Apply the free-end BC to the trial too: $u'(L)=0\Rightarrow c_1+2c_2L=0$.</div>
+<div class="ck">Bar under own weight: $c_2=-\rho g/2E$, $c_1=\rho gL/E$, so $u=\frac{\rho g}{E}(Lx-\frac{x^2}{2})$, which is exact.</div>
+<div class="st">Stuck: Rayleigh-Ritz</div>
+$$\Pi=U-W,\quad U=\int_0^L\tfrac12EA(u')^2dx,\quad W=\int_0^L q\,u\,dx+P\,u(L)$$
+<div class="fx">Beam: $U=\int\frac12EI(v'')^2dx$. Then $\partial\Pi/\partial c_i=0$ for each $c$.</div>
+<div class="ck">Springs 23-1c: $u_2=2$, $u_3=3$, $R_1=-200$, $R_4=-300$.</div>
+<div class="h">Steps: Galerkin / collocation / subdomain / least squares</div>
+<ol>
+<li>Write the governing equation and both BCs.</li>
+<li>Trial with $c_0,c_1,c_2$; apply the displacement BC.</li>
+<li>Residual $R$.</li>
+<li>Weights by method (above).</li>
+<li>Integrate 0 to L, set to 0, one equation per $c$ (add $u'(L)=0$ if one is missing).</li>
+<li>Solve the c's, write $u(x)$, compare with exact at one point.</li>
+</ol>
+<div class="h">Steps: Rayleigh-Ritz</div>
+<ol>
+<li>Trial that satisfies the displacement BCs.</li>
+<li>Write $U$ and $W$.</li>
+<li>$\Pi=U-W$, then $\partial\Pi/\partial c_i=0$.</li>
+<li>Solve, write $u(x)$, stress $\sigma=E\,u'$.</li>
+</ol>
+<div class="h">Steps: springs</div>
+<ol>
+<li>Table: element, node i, node j, k.</li>
+<li>Each $k_e=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ placed at its two node numbers.</li>
+<li>Assemble K (size = number of nodes), add overlapping cells.</li>
+<li>Load vector F.</li>
+<li>Strike fixed nodes, solve $u$.</li>
+<li>Reactions $R=K_{row}u-F$; spring force $=k(u_j-u_i)$.</li>
+</ol>
+</div></details>
+
+<details open><summary>U2: 1D bar, stepped bar, shape functions</summary><div class="b">
+<div class="st">Stuck: deriving bar stiffness (2-case way)</div>
+<div class="fx">Case 1: $u_1=1,u_2=0\Rightarrow F_1=\frac{AE}{L},F_2=-\frac{AE}{L}$ (column 1). Case 2: $u_1=0,u_2=1\Rightarrow F_1=-\frac{AE}{L},F_2=\frac{AE}{L}$ (column 2).</div>
+<div class="fx">Formal way: $B=\dfrac{dN}{dx}=\begin{bmatrix}-\frac1L&\frac1L\end{bmatrix}$, $\;k=\displaystyle\int_0^L B^TEB\,A\,dx$.</div>
+<div class="st">Stuck: stepped bar</div>
+<div class="fx">Each step has its own A, E, L, so its own k. At the shared node the cell is $k_1+k_2$. Stress $\sigma=E\dfrac{u_j-u_i}{L}$.</div>
+<div class="ck">MST-I Q2: $u_2=-0.1463$ mm, $P=46.1$ kN.</div>
+<div class="st">Stuck: shape functions</div>
+<ul>
+<li>Linear: $N_1=1-\frac xL,\ N_2=\frac xL$. In $\xi$: $N_1=\frac{1-\xi}{2},\ N_2=\frac{1+\xi}{2}$.</li>
+<li>Quadratic (nodes $-1,0,1$): $N_1=\frac{\xi(\xi-1)}{2},\ N_2=1-\xi^2,\ N_3=\frac{\xi(\xi+1)}{2}$.</li>
+<li>$N_i=1$ at its own node and 0 at the others; $\sum N_i=1$.</li>
+</ul>
+<div class="h">Steps: bar / stepped bar</div>
+<ol>
+<li>Draw, number nodes; table: element, A, E, L, AE/L.</li>
+<li>$k_e=\frac{AE}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ each.</li>
+<li>Assemble; shared node = sum of both.</li>
+<li>F: point loads + $qL/2$ + thermal.</li>
+<li>Strike fixed ends, solve $u$ (Cramer for 2×2).</li>
+<li>Reactions from the struck rows.</li>
+<li>Strain $\frac{u_j-u_i}{L}$, stress $=E\times$strain (minus $E\alpha\Delta T$ if thermal).</li>
+<li>Check: reactions + loads = 0.</li>
+</ol>
+<div class="h">Steps: shape function / stiffness derivation</div>
+<ol>
+<li>$u=a_0+a_1x$ (add $a_2x^2$ for quadratic).</li>
+<li>Put each node in: $u(0)=u_1$, $u(L)=u_2$.</li>
+<li>Solve the a's, rearrange as $u=N_1u_1+N_2u_2$.</li>
+<li>Check the two properties.</li>
+<li>$B=dN/dx$, $k=\int B^TEBA\,dx$ (or the 2-case way).</li>
+</ol>
+</div></details>
+
+<details open><summary>U3: truss, beam, Hermite</summary><div class="b">
+<div class="st">Stuck: truss angle and c, s</div>
+<div class="fx">$\theta$ from node i towards node j, anticlockwise from +x. $c=\frac{x_j-x_i}{L}$, $s=\frac{y_j-y_i}{L}$. Node n has DOF $2n-1$ (u) and $2n$ (v).</div>
+<div class="st">Stuck: which DOF are free?</div>
+<div class="fx">Pin: u and v both 0. Roller: only the one normal to the surface is 0. Count first (25-3b: node 1 free in u and v, 2 elements, so a 2×2 system).</div>
+<div class="st">Stuck: member stress</div>
+$$\sigma=\frac{E}{L}\begin{bmatrix}-c&-s&c&s\end{bmatrix}\begin{Bmatrix}u_i\\v_i\\u_j\\v_j\end{Bmatrix}$$
+<div class="fx">+ = tension, − = compression.</div>
+<div class="ck">25-3b: $U_1=5.357\times10^{-3}$ mm, $V_1=-1.920\times10^{-2}$ mm, $\sigma_{31}=-1.44$ MPa, $\sigma_{21}=+1.50$ MPa.</div>
+<div class="st">Stuck: beam reactions</div>
+<div class="fx">$R=(K\,d)-F_{equivalent}$, using the struck rows.</div>
+<div class="ck">25-3c: $v_3=-8.577$ mm.</div>
+<div class="st">Stuck: Hermite shape functions ($\xi=x/L$)</div>
+$$N_1=1-3\xi^2+2\xi^3\qquad N_2=L(\xi-2\xi^2+\xi^3)$$
+$$N_3=3\xi^2-2\xi^3\qquad N_4=L(-\xi^2+\xi^3)$$
+<div class="fx">$N_1,N_3$ give the deflections, $N_2,N_4$ the slopes.</div>
+<div class="h">Steps: truss</div>
+<ol>
+<li>Node coordinates; table: element, i→j, L, θ, c, s.</li>
+<li>$k_e$ each, rows labelled $2i-1,2i,2j-1,2j$.</li>
+<li>Shortcut: build only the rows and columns of the free DOF.</li>
+<li>F at the free DOF.</li>
+<li>Solve the small system.</li>
+<li>$\sigma$ for each element, with its sign.</li>
+<li>Reactions from the struck rows if asked.</li>
+</ol>
+<div class="h">Steps: beam</div>
+<ol>
+<li>Nodes at supports and load points; table: element, L, EI.</li>
+<li>UDL to nodal loads for each loaded element.</li>
+<li>$k_e$ each (4×4: $v_i\,\theta_i\,v_j\,\theta_j$).</li>
+<li>Assemble, zero the DOF from the support table.</li>
+<li>Solve the reduced system (often $\theta_2, v_3, \theta_3$).</li>
+<li>Reactions $R=K\,d-F_{eq}$.</li>
+<li>Element end forces if asked: $k\,d-f_{eq}$.</li>
+</ol>
+</div></details>
+
+<details open><summary>U4: CST, quad, Gauss, plane stress</summary><div class="b">
+<div class="st">Stuck: CST area</div>
+$$2A=x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)$$
+<div class="fx">Number the nodes anticlockwise (a negative A means they are clockwise).</div>
+<div class="st">Stuck: CST shape functions</div>
+$$N_i=\frac{a_i+b_ix+c_iy}{2A}$$
+<div class="fx">$b_1=y_2-y_3,\ b_2=y_3-y_1,\ b_3=y_1-y_2$<br>$c_1=x_3-x_2,\ c_2=x_1-x_3,\ c_3=x_2-x_1$<br>$a_1=x_2y_3-x_3y_2$ (and cyclic)</div>
+<div class="fx">At a point: $u=\sum N_iu_i$, $v=\sum N_iv_i$; check $\sum N_i=1$.</div>
+<div class="ck">$N=(0.25,0.25,0.5)\Rightarrow u=3.75,\ v=2.25$.</div>
+<div class="st">Stuck: B and D</div>
+$$B=\frac{1}{2A}\begin{bmatrix}b_1&0&b_2&0&b_3&0\\0&c_1&0&c_2&0&c_3\\c_1&b_1&c_2&b_2&c_3&b_3\end{bmatrix}$$
+<div class="fx">B is constant: that is why it is called the constant strain triangle. $\varepsilon=B\,d$, $\sigma=D\,\varepsilon$.</div>
+$$D_{\sigma}=\frac{E}{1-\nu^2}\begin{bmatrix}1&\nu&0\\\nu&1&0\\0&0&\frac{1-\nu}{2}\end{bmatrix}$$
+$$D_{\varepsilon}=\frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix}1-\nu&\nu&0\\\nu&1-\nu&0\\0&0&\frac{1-2\nu}{2}\end{bmatrix}$$
+<div class="fx">Top = plane stress (thin plate), bottom = plane strain (long body).</div>
+<div class="st">Stuck: quad element</div>
+<div class="fx">$N_i=\frac14(1+\xi\xi_i)(1+\eta\eta_i)$, nodes $(-1,-1),(1,-1),(1,1),(-1,1)$. Isoparametric: $x=\sum N_ix_i$, $y=\sum N_iy_i$.</div>
+$$J=\begin{bmatrix}\frac{\partial x}{\partial\xi}&\frac{\partial y}{\partial\xi}\\\frac{\partial x}{\partial\eta}&\frac{\partial y}{\partial\eta}\end{bmatrix},\quad dA=|J|\,d\xi\,d\eta$$
+<div class="fx">Rectangle $a\times b$: $|J|=ab/4$.</div>
+<div class="st">Stuck: Gauss quadrature</div>
+<table>
+<tr><td>1 point</td><td>$\xi=0$</td><td>$w=2$</td></tr>
+<tr><td>2 points</td><td>$\xi=\pm0.57735$</td><td>$w=1,1$</td></tr>
+<tr><td>3 points</td><td>$\xi=0$<br>$\xi=\pm0.774597$</td><td>$w=8/9$<br>$w=5/9$</td></tr>
+</table>
+<div class="fx">n points are exact up to degree $2n-1$. Limits not $-1$ to $1$: $x=\frac{a+b}{2}+\frac{b-a}{2}\xi$, $dx=\frac{b-a}{2}d\xi$.</div>
+<div class="ck">PYQ: 1-pt 7.000, 2-pt 8.786 (exact 8.816). MST-II cos: 2-pt 1.2324, 3-pt 1.2741 (exact $4/\pi=1.2732$).</div>
+<div class="h">Steps: CST</div>
+<ol>
+<li>Coordinates anticlockwise.</li>
+<li>$2A$.</li>
+<li>$b_i$, $c_i$ ($a_i$ only if N is asked).</li>
+<li>N at the point, then $u,v$; or B.</li>
+<li>D for plane stress or plane strain.</li>
+<li>$k=tA\,B^TDB$, or $\varepsilon=Bd$, $\sigma=D\varepsilon$.</li>
+</ol>
+<div class="h">Steps: quad / isoparametric</div>
+<ol>
+<li>$N_i(\xi,\eta)$.</li>
+<li>$x=\sum N_ix_i$, $y=\sum N_iy_i$.</li>
+<li>Derivatives → J → |J|.</li>
+<li>Map the point, or integrate with $|J|\,d\xi\,d\eta$.</li>
+</ol>
+<div class="h">Steps: Gauss</div>
+<ol>
+<li>Change the limits to $-1..1$ (x and dx both).</li>
+<li>Pick n; write the ξ, w table.</li>
+<li>$I=\sum w_if(\xi_i)$; 2D: $\sum\sum w_iw_jf(\xi_i,\eta_j)$.</li>
+<li>Compare with exact, comment on the error.</li>
+</ol>
+</div></details>
+
+<details open><summary>U5: mass matrix, frequency, Hamilton</summary><div class="b">
+<div class="st">Stuck: mass matrix derivation</div>
+$$M=\int_0^L\rho A\,N^TN\,dx,\quad \int_0^L\!\Big(1-\frac xL\Big)^2dx=\frac L3,\ \int_0^L\!\Big(1-\frac xL\Big)\frac xL\,dx=\frac L6$$
+<div class="st">Stuck: natural frequency</div>
+$$\det(K-\omega^2M)=0,\qquad f=\frac{\omega}{2\pi}$$
+<div class="fx">Mode shape: put $\omega^2$ back into $(K-\omega^2M)\phi=0$, set $\phi_1=1$.</div>
+<div class="fx">One element fixed-free, $k=AE/L$:</div>
+$$\text{consistent } m=\frac{\rho AL}{3}\Rightarrow\omega=\frac{\sqrt3}{L}\sqrt{\frac E\rho}\qquad\text{lumped } m=\frac{\rho AL}{2}\Rightarrow\omega=\frac{\sqrt2}{L}\sqrt{\frac E\rho}$$
+<div class="ck">Exact $=\frac{1.571}{L}\sqrt{E/\rho}$. Consistent (1.732) comes out above it and lumped (1.414) below it: say this in a theory answer.</div>
+<div class="st">Stuck: Hamilton's principle</div>
+$$\delta\int_{t_1}^{t_2}(T-V+W)\,dt=0$$
+$$T=\tfrac12\int\rho A\,\dot u^2dx,\quad V=\tfrac12\int EA(u')^2dx\ \Rightarrow\ M\ddot u+Ku=F$$
+<div class="h">Steps: natural frequency</div>
+<ol>
+<li>Elements, k and M each (consistent or lumped, as asked).</li>
+<li>Assemble K and M.</li>
+<li>Strike the fixed DOF from both.</li>
+<li>$\det(K-\lambda M)=0$ with $\lambda=\omega^2$.</li>
+<li>Solve $\lambda$, $\omega=\sqrt\lambda$, $f=\omega/2\pi$.</li>
+<li>Mode shape with $\phi_1=1$.</li>
+<li>Compare with exact: consistent above, lumped below.</li>
+</ol>
+<div class="h">Steps: mass matrix derivation</div>
+<ol>
+<li>Write N.</li>
+<li>$M=\int\rho A\,N^TN\,dx$.</li>
+<li>Integrate each term (the two integrals above).</li>
+</ol>
+</div></details>
+
+</div>
+<p class="s">Phone off at the hall door. All the best.</p>
+<script src="/vendor/katex/katex.min.js"></script><script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});</script>
+</body></html>

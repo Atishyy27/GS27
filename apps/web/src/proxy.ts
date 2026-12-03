@@ -32,5 +32,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|campus.geojson|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // study/ and 2023/ are plain static sites: one page load fetches 15+ scripts, and each would cost a Supabase round trip
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|campus.geojson|study/|2023/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };
