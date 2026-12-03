@@ -1,0 +1,1068 @@
+{
+  "meta": {
+    "college_slug": "sgsits",
+    "branch": "CSE",
+    "scheme_year": "2023-24",
+    "source_title": "SGSITS Department of Computer Engineering, B.Tech. (Computer Science & Engineering) syllabus, Academic Year 2023-24",
+    "source_url": "https://www.sgsits.ac.in/uploads/downloads/Syllabus_B_Tech_2023-24_1784009303678.pdf",
+    "source_note": "Official PDF from the college downloads page (Syllabus, Computer Engineering), read from its text layer on 4 Dec 2026. The file has 128 pages though each footer says 'of 136', and no scheme table: the semester comes from each page header (II Year Sem-A = 3 ... IV Year Sem-B = 8). Unit wording is the PDF's, spacing and obvious typos tidied."
+  },
+  "subjects": [
+    {
+      "code": "CO10507",
+      "name": "Programming for Problem Solving",
+      "page": "2",
+      "ltp": "2-1-0",
+      "credits_total": 3,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Block Schematic of digital computer and it’s working. Introduction to computer hardware and software, Flowchart and algorithm. Structure of C programs, key words and identifiers, constants, variables and memory representation, Data types, Declarations, scope and life of variables."
+        },
+        {
+          "no": 2,
+          "text": "Various types of operators and expressions. Operator precedence and associativity. Programming errors and their handling. Data type conversion and promotion, Decision making and Branching: if-else, switch-case. Use of break, continue, default."
+        },
+        {
+          "no": 3,
+          "text": "Use of looping: While-do, for, do-while etc., nesting of loops. Functions and Recursive functions."
+        },
+        {
+          "no": 4,
+          "text": "Introduction and use of array, multidimensional array, character array, strings, structure, union, pointers and Files in the programming."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Object oriented Programming paradigm, Comparison of Procedural and Object Oriented Programming paradigm. OOPS concept: Class, object, inheritance, polymorphism, Overloading vs. Overriding etc."
+        }
+      ],
+      "unit_note": "Printed under B.Tech. I Year with no semester, so no semester is set."
+    },
+    {
+      "code": "CO10654",
+      "name": "Computer Programming Lab",
+      "page": "4",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": null,
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units. Printed under B.Tech. I Year with no semester, so no semester is set."
+    },
+    {
+      "code": "CO24057",
+      "name": "Object Oriented Programming Systems",
+      "semester": 3,
+      "page": "6",
+      "ltp": "3-1-2",
+      "credits_total": 5,
+      "prerequisites": "CO10504: Computer Programming",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Object Oriented Thinking & Object Oriented Programming: Comparison with Procedural Programming, features of Object oriented paradigm, Merits and demerits of OO methodology; Object model; Elements of OOPS, IO processing."
+        },
+        {
+          "no": 2,
+          "text": "Encapsulation and Data Abstraction- Concept of Objects: State, Behavior & Identity of an object; Classes: identifying classes and candidates for Classes Attributes and Services, Access modifiers, Static members of a Class, Instances, Message passing, and Construction and destruction of Objects."
+        },
+        {
+          "no": 3,
+          "text": "Relationships – Inheritance: purpose and its types, ‘is a’ relationship; Association, Aggregation. Concept of interfaces and Abstract classes."
+        },
+        {
+          "no": 4,
+          "text": "Polymorphism: Introduction, Method Overriding & Overloading, static and run time Polymorphism."
+        },
+        {
+          "no": 5,
+          "text": "Strings, Exceptional handling, Introduction of Multi-threading and Data collections. Case study like: ATM, Library management system."
+        }
+      ]
+    },
+    {
+      "code": "CO24009",
+      "name": "Computer Architecture",
+      "semester": 3,
+      "page": "8",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction, Milestones in Computer Architecture, Von Neumann Model: Processor Organization- ALU, Control Unit; System Bus, Memory, I/O Devices. Multilevel model of Computer, Concept of Instruction Execution."
+        },
+        {
+          "no": 2,
+          "text": "Review of Combinational and Sequential Circuits. Memory Organization: Memory Hierarchy, Memory Properties, Main Memory, Associative Memory, Cache Memory. Machine Language Level (ISA level): Instruction Formats, Addressing Modes, Instruction Types, Flow of Control. RISC v/s CISC."
+        },
+        {
+          "no": 3,
+          "text": "Memory mapped I/O and I/O mapped I/O, I/O Techniques: Programmed I/O, Concept of Interrupts, Interrupt driven I/O and DMA, I/O Device Interfaces, I/O Processors. Serial and Parallel Communication. Computer Buses."
+        },
+        {
+          "no": 4,
+          "text": "Concept of Hardwired and Micro Programmed Control. Micro Instructions, Instruction Fetch and Queuing, Micro Instruction Control, Design of the Micro Architecture Level."
+        },
+        {
+          "no": 5,
+          "text": "Parallel Architectures: On-chip Parallelism- Instruction Level Parallelism, On-chip Multithreading, Multicore Processor Architecture. Pipelining: RISC Pipeline, Exception handling of Pipelining, Hazards of Pipelining."
+        }
+      ]
+    },
+    {
+      "code": "CO24497",
+      "name": "Programming Practices",
+      "semester": 3,
+      "page": "10",
+      "ltp": "0-1-2",
+      "credits_total": 2,
+      "prerequisites": "CO10504: Computer Programming",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units. The PDF splits its lab list into 5 units (Linux, programming, GDB, project management, documentation); kept as a lab, not seeded as units."
+    },
+    {
+      "code": "CO24553",
+      "name": "Discrete Structures",
+      "semester": 4,
+      "page": "13",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "MA10001: Mathematics - I, MA10501: Mathematics - II",
+      "units": [
+        {
+          "no": 1,
+          "text": "Set Theory: Operations, Types, Set Identities, Computer Representation of sets; Principle of Mathematical Induction; Principle of Inclusion-Exclusion; Logic Theory: Prepositional Logic: Well formed formula, Truth Table, Algebra of Proposition; Introduction to Predicate logic."
+        },
+        {
+          "no": 2,
+          "text": "Counting Techniques and Combinatorics; Relations and Functions: Properties and types of relations and functions, Application to RDBMS and Hashing; Pigeonhole Principle."
+        },
+        {
+          "no": 3,
+          "text": "Graphs and Trees: Basic terminologies, Types, Properties, Shortest path Algorithms; Cutsets; Hamiltonian and Eulerian paths and circuits; Tree Traversals; Spanning Trees; Applications in computer science."
+        },
+        {
+          "no": 4,
+          "text": "Recurrence Relations and Generating Functions: Introduction, Problem Solving; Introduction to Complexity of Problems and Algorithms."
+        },
+        {
+          "no": 5,
+          "text": "Algebraic Systems: Groups, Rings, Fields, Integral Domain, Lattices, Boolean Algebra."
+        }
+      ]
+    },
+    {
+      "code": "CO24507",
+      "name": "Data Structures",
+      "semester": 4,
+      "page": "15",
+      "ltp": "3-1-2",
+      "credits_total": 5,
+      "prerequisites": "CO10504: Computer Programming, CO24497: Programming Practices",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Data Structure: Concepts of Data and Information, Classification of Data structures, Abstract Data Types, Implementation aspects: Memory representation. Data structures operations and its cost estimation. Introduction to linear data structures- Arrays, Linked List: Representation of linked list in memory, different implementation of linked list. Circular linked list, doubly linked list, etc. Application of linked list: polynomial manipulation using linked list, etc."
+        },
+        {
+          "no": 2,
+          "text": "Stacks: Stacks as ADT, Different implementation of stack, multiple stacks. Application of Stack: Conversion of infix to postfix notation using stack, evaluation of postfix expression, Recursion. Queues: Queues as ADT, Different implementation of queue, Circular queue, Concept of Dqueue and Priority Queue, Queue simulation, Application of queues."
+        },
+        {
+          "no": 3,
+          "text": "Tree: Definitions - Height, depth, order, degree etc. Binary Search Tree – Operations, Traversal, Search. AVL Tree, Heap, Applications and comparison of various types of tree; Introduction to forest, multi-way Tree, B tree, B+ tree, B* tree and red-black tree."
+        },
+        {
+          "no": 4,
+          "text": "Graphs: Introduction, Classification of graph: Directed and Undirected graphs, etc., Representation, Graph Traversal: Depth First Search (DFS), Breadth First Search (BFS), Graph algorithm: Minimum Spanning Tree (MST)-Kruskal, Prim’s algorithms. Dijkstra’s shortest path algorithm; Comparison between different graph algorithms. Application of graphs."
+        },
+        {
+          "no": 5,
+          "text": "Sorting: Introduction, Sort methods like: Bubble Sort, Quick sort. Selection sort, Heap sort, Insertion sort, Shell sort, Merge sort and Radix sort; comparison of various sorting techniques. Searching: Basic Search Techniques: Sequential search, Binary search, Comparison of search methods. Hashing & Indexing. Case Study: Application of various data structures in operating system, DBMS etc."
+        }
+      ]
+    },
+    {
+      "code": "CO24508",
+      "name": "Operating Systems",
+      "semester": 4,
+      "page": "17",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "CO24009: Computer Architecture",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Operating Systems: Function, Evolution, Desirable Characteristics and features of an O/S, Operating Systems Services: Types of Services, Different ways of providing these Services – Utility Programs, System Calls."
+        },
+        {
+          "no": 2,
+          "text": "Process Management: Concept of a process, Process State Diagram, Process based kernel, Dual mode of process execution, CPU scheduling algorithms, deterministic modeling, and System calls for Process Management, Concept of Threads: User level & Kernel level Threads. Process Management in UNIX & Windows Inter Process Communication: Real and Virtual Concurrency, Mutual Exclusion, Synchronization, Critical Section Problem, Solution to Critical Section Problem: Semaphores and their Operations and their implementation. Deadlocks: Deadlock Problems, Characterization, Prevention, Avoidance, Recovery. IPC in UNIX & Windows"
+        },
+        {
+          "no": 3,
+          "text": "Memory Management: Different Memory Management Techniques – Partitioning, Swapping, Segmentation, Paging, Paged Segmentation, Comparison of these techniques, Techniques for supporting the execution of large programs: Overlay, Dynamic Linking and Loading, Virtual Memory – Concept, Implementation by Demand Paging etc. Memory management in UNIX & Windows"
+        },
+        {
+          "no": 4,
+          "text": "File Systems Management: File Concept, User’s and System Programmer’s view of File System, Disk Organization, Tape Organization, Different Modules of a File System, Disk Space Allocation Methods – Contiguous, Linked, Indexed. Directory Structures, File Protection, System Calls for File Management, Disk Scheduling Algorithms. File Systems in UNIX & Windows."
+        },
+        {
+          "no": 5,
+          "text": "Input / Output Management: Principles and Programming, Input/Output Problems, Different I/O operations: Program Controlled, Interrupt Driven, Concurrent I/O, Asynchronous Operations, Logical structure of I/O function, I/O Buffering, Kernel I/o Subsystem. Introduction to Network, Distributed and Multiprocessor Operating Systems. I/O management in UNIX & Windows"
+        }
+      ]
+    },
+    {
+      "code": "CO24992",
+      "name": "Computer Workshop",
+      "semester": 4,
+      "page": "19",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "CO24009: Computer Architecture",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO24991",
+      "name": "Design Thinking Lab-I",
+      "semester": 4,
+      "page": "21",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": null,
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO34002",
+      "name": "Theory of Computation",
+      "semester": 5,
+      "page": "23",
+      "ltp": "3-1-0",
+      "credits_total": 4,
+      "prerequisites": "CO24553: Discrete Structures",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Review of Sets, Graphs, Trees, Mathematical formal proofs including proof by induction and by contradiction; Introduction to languages, grammars and automata: Alphabet, Representation of language and grammar, Types of Automata."
+        },
+        {
+          "no": 2,
+          "text": "Finite Automata- Deterministic Finite Automata, Nondeterministic Finite Automata, Regular Expressions, Regular Grammars and Languages, Properties of Regular Languages, Pumping Lemma for Regular Languages, Applications of Regular Expressions."
+        },
+        {
+          "no": 3,
+          "text": "Pushdown Automata- Context Free Grammar, Parsing, Ambiguity, Nondeterministic PDAs, Normal form of CFGs, CFG to NPDA, NPDA to CFGs, Deterministic PDA, Pumping Lemma for CFGs, Application of CFGs."
+        },
+        {
+          "no": 4,
+          "text": "Turing Machines – Turing Machine as acceptor, Recognizing a Language, Universal TMs, Linear Bounded Automata, Context Sensitive Languages, Recursive and Recursively Enumerable Languages, Unrestricted Grammars."
+        },
+        {
+          "no": 5,
+          "text": "Chomsky Hierarchy, Concept of Solvability and Unsolvability, Church’s Thesis, Complexity Theory – P and NP problems, Introduction to Petri Nets."
+        }
+      ]
+    },
+    {
+      "code": "CO34005",
+      "name": "Data Base Management Systems",
+      "semester": 5,
+      "page": "25",
+      "ltp": "3-1-2",
+      "credits_total": 5,
+      "prerequisites": "CO24553: Discrete Structures, CO24508: Operating Systems",
+      "units": [
+        {
+          "no": 1,
+          "text": "Basic Concepts of Data and DBMS, File organization and access methods; Introduction to DBMS, Difference between DBMS and traditional file storage system. Characteristics of DBMS. Data Models, Schemas and Instances, DBMS architecture, Components of DBMS. Data Independence. Study of Entity Relationship Model, Type of attributes, Entity types, Relationship and Cardinalities, Participation, Roles and constraints."
+        },
+        {
+          "no": 2,
+          "text": "Relational Data Model: Domains, Tuples, Attributes, Relations, keys and types of keys, Integrity Constraints, Relational Algebra: Queries using Select operation, project operation, renaming, joins, union, intersection, difference, division, and product etc. SQL –basic SQL queries, functions, constraints, joins and nested queries, Triggers, assertions, views and stored procedures and PL/SQL."
+        },
+        {
+          "no": 3,
+          "text": "Normalization Theory and Database methodologies: Relation Schemas, Functional Dependencies- Definition and rules of axioms, Normal forms- 1NF, 2NF, 3NF and BCNF, Dependency preservation, properties, loss less join decomposition."
+        },
+        {
+          "no": 4,
+          "text": "Transaction Processing: States of transaction and desirable properties, Introduction to Concurrency and Recovery, Schedules, Recoverability & Serializability, types of serializability and test for serializability, Concurrency Control: Two phase locking, Timestamp Based concurrency control. Deadlocks: Avoidance, Prevention, detection &resolution, Recovery: Basic concepts, techniques based on deferred update and immediate update, Shadow paging, check points."
+        },
+        {
+          "no": 5,
+          "text": "Storage structures: Secondary Storage Devices, Hashing & Indexing structures: Single level & multilevel indices, Query Processing and Optimization: Various algorithms to implement select, project & join operation of relational algebra, complexity measures. Case Study of any contemporary DBMS."
+        }
+      ]
+    },
+    {
+      "code": "CO34007",
+      "name": "Computer Networks",
+      "semester": 5,
+      "page": "27",
+      "ltp": "3-1-2",
+      "credits_total": 5,
+      "prerequisites": "EC24509: Digital Communication",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to computer networks & their uses, Different topologies, ISO-OSI model: Layered Architecture, Peer-to-Peer processes and encapsulation, Function and Services of OSI layers; The Physical layer: Digital Signals, Transmission Impairments and Maximum data rate of a channel, Shennons theorem, Nyquist theorem. Transmission media: Guided and Unguided media, Circuit, Packet and Message switching, virtual Circuit. Introduction to ISDN & its components."
+        },
+        {
+          "no": 2,
+          "text": "The data link layer: Design issues & function, Error detection & correction, Forward error correction Versus Retransmission, Hamming code & CRC codes, Framing: Fixed size and Variable size Frame, Bit stuffing and Byte stuffing. Data link layer protocols: Simplest, Stop and Wait, Sliding window protocols, PPP, SLIP, HDLC. The medium access sublayer: Static and Dynamic Channel Allocation, Protocols: ALOHA Protocol, CSMA (CSMA/CD, CSMA/CA), Collision Free Protocol- Bit Map."
+        },
+        {
+          "no": 3,
+          "text": "IEEE 802 standards for LANs (IEEE 802.3, IEEE 802.4, IEEE 802.5), LAN Devices: HUB, Switches- Learning, Cut-Through and store and forward switches, Bridges: IEEE 802.x to IEEE 802.y, Spanning Tree, Remote Bridge. Internetworking Devices: Routers & gateways. The network layer: Design issues and functions, Internal organization (Virtual Circuit & Datagrams)."
+        },
+        {
+          "no": 4,
+          "text": "Routing algorithms: Shortest path routing, Flooding, LSR, Distance Vector Routing, Hierarchical Routing. Introduction to TCP/IP Protocol stack: Protocol Architecture, Classful IP addressing, ARP, RARP, IP Datagrams with options and its delivery, ICMP."
+        },
+        {
+          "no": 5,
+          "text": "Subnet, Supernet, CIDR. Transport Layer: Congestion control, Load Shedding, Jitter control, addressing and multiplexing, Connection establishment and connection release, flow control. Application layer: Introduction to DNS and Email."
+        }
+      ]
+    },
+    {
+      "code": "CO34014",
+      "name": "Agile Software Methodology",
+      "semester": 5,
+      "page": "29",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Software Development Methodology: Fundamentals of Software Engineering Concepts and Process; Software Development Life Cycle: Important Steps and Effort Distribution; Overview of Software Development Models like Prototype Model, Incremental Model, Spiral Model, RAD."
+        },
+        {
+          "no": 2,
+          "text": "Fundamentals of Agile Development Methodology: The Genesis of Agile, Introduction and background, Agile Manifesto and principles, Agile development Lifecycle, Agile Development Methods: Adaptive Software Development (ASD), Dynamic Systems Development Methods (DSDM), Scrum, Extreme Programming (XP): XP lifecycle, Feature Driven development, Lean Software Development, Kanban, Agile project management, Test Driven Development, Key Principles, Examples, and Tools & Techniques for each Agile development methods."
+        },
+        {
+          "no": 3,
+          "text": "Agile Requirements, Design and Development: Impact of Agile Processes in Requirement Engineering Requirements Elicitation and Management, Agility in Design, Agile Architecture, Agile Design Practices, Role of Design Principles, Agile Product Development, and Automated build tools, Continuous Integration, Continuous Deployment, Refactoring, Team Dynamics and Collaboration."
+        },
+        {
+          "no": 4,
+          "text": "Agile Framework: Scrum: Introduction to Scrum, Agile Principles - Sprints Introduction, User Stories and Product Backlog, Estimation, Velocity, Burndown chart, Sprint Zero, Roles - Team Management and Structures, Product Owner, ScrumMaster / Team Lead, Implementation Team Members, Planning in Scrum - Planning, Planning Stakeholders, Planning Types (Portfolio, Product and Sprint), Sprint phases/meeting - Sprint Planning, Sprint Review, Sprint Retrospective, Product Demo, Daily Scrum calls."
+        },
+        {
+          "no": 5,
+          "text": "Agile Testing and Review: Agile Testing Principles, Practice and Processes, Difference between Testing in Traditional and Agile Approaches, Agile testing methods, techniques and tools, Estimating Test Efforts, Agile Metrics and Measurements, Agile Control: the 7 control parameters; Product Quality, Agile approach to Risk, Agile Approach to Configuration Management, Agility and Quality Assurance. Case study using any one of the framework."
+        }
+      ]
+    },
+    {
+      "code": "CO34451",
+      "name": "Skill Development Lab",
+      "semester": 5,
+      "page": "31",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "CO10504: Computer Programming, CO24497: Programming Practices",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO34452",
+      "name": "Design Thinking Lab-II",
+      "semester": 5,
+      "page": "33",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "CO24991: Design Thinking Lab-I",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO34553",
+      "name": "Machine Learning",
+      "semester": 6,
+      "page": "35",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "MA10501: Mathematics - II, CO34451: Skill Development Lab",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to machine learning (ML): Basics of ML, History of ML, Evolution of ML, ML Models, Learning and testing models, ML Algorithm and Convergence, ML Techniques, Types of ML, supervised and unsupervised learning, classification and clustering, Applications of ML, Bias-Variance tradeoff."
+        },
+        {
+          "no": 2,
+          "text": "Neural Networks: McCulloch Pitts Neuron models, Activation Functions, Loss Functions, perceptron, Gradient Descent, Multilayer neural networks: back-propagation, backpropagation calculus, Initialization, Training rules, issues in back-propagation, Bayesian Learning, Competitive learning and self-organization map."
+        },
+        {
+          "no": 3,
+          "text": "Support Vector Machines(SVM): SVM Formulation, Interpretation & Analysis, hard and soft margin, Hinge loss, SVM dual, SVM tuning parameters, SVM Kernels, twin SVM."
+        },
+        {
+          "no": 4,
+          "text": "Clustering: K-Means Clustering, Mean Shift Clustering, Agglomerative clustering, Association Rule Mining, Partition Clustering, Hierarchical Clustering, Birch Algorithm, CURE Algorithm, Density-based Clustering, Gaussian Mixture Models, and Expectation Maximization. Parameters estimations – MLE, MAP."
+        },
+        {
+          "no": 5,
+          "text": "Learning Theory: Probably Approximately Correct (PAC) Model, PAC Learnability, Agnostic PAC Learning, Theoretical analysis of machine learning problems and algorithms, Generalization error bounds, VC Model, ML Tools."
+        }
+      ]
+    },
+    {
+      "code": "CO34554",
+      "name": "Foundation of Information Security",
+      "semester": 6,
+      "page": "37",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "CO34007: Computer Network",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Needs for Security; Basic security terminologies e.g. threats, vulnerability, exploit etc.; Security principles(CIA), authentication, nonrepudiation; security attacks and their classifications; Mathematical foundation - Prime Number; Modular Arithmetic; Fermat’s and Euler’s Theorem; The Euclidean Algorithms; The Chinese Remainder Theorem; Discrete logarithms."
+        },
+        {
+          "no": 2,
+          "text": "Symmetric Key Cryptography: Classical cryptography – substitution, transposition and their cryptanalysis; Symmetric Cryptography Algorithm – DES, 3DES, AES etc.; Modes of operation: ECB, CBC etc.; Cryptanalysis of Symmetric Key Ciphers: Linear Cryptanalysis, Differential Cryptanalysis."
+        },
+        {
+          "no": 3,
+          "text": "Asymmetric Key Cryptography: Key Distribution and Management, Diffie-Hellman Key Exchange algorithm; Asymmetric Key Cryptography Algorithm– RSA, ECC etc.; Various types of attacks on Cryptosystems."
+        },
+        {
+          "no": 4,
+          "text": "Authentication & Integrity – MAC, Hash function, SHA, MD5, HMAC, Digital signature and authentication protocols; Authorization; Access control mechanism; X.509 Digital Certificate."
+        },
+        {
+          "no": 5,
+          "text": "E-mail, IP and Web Security: E-mail security – PGP, MIME, S/MIME; IP security protocols; Web security – TLS, SSL etc.; Secure Electronic Transaction(SET); Firewall and its types; Introduction to IDPS; Risk Management; Security Planning."
+        }
+      ]
+    },
+    {
+      "code": "CO34563",
+      "name": "Design & Analysis of Algorithms",
+      "semester": 6,
+      "page": "39",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "CO24507: Data Structures",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review of elementary Data Structures: Stacks, Queues, Lists, Trees, Hash, Graph. Internal representation of Data Structures, Code tuning techniques: Loop Optimization, Data Transfer Optimization, Logic Optimization, etc."
+        },
+        {
+          "no": 2,
+          "text": "Definitions of complexity, Time and Space Complexity; Time space tradeoff, various bounds on complexity, Asymptotic notation: O-notation, Ω-notation, Ө-notation, Recurrences and Recurrences solving techniques: Recursion-tree method and Master method, Average time analysis methods: Probabilistic methods. Amortized analysis."
+        },
+        {
+          "no": 3,
+          "text": "Design and analysis of algorithms using the brute-force, greedy, dynamic programming, divide-and-conquer and backtracking techniques."
+        },
+        {
+          "no": 4,
+          "text": "Algorithm for sorting and searching, string matching algorithm, Number-theoretic algorithms, linear programming, Matrix Manipulation algorithms, tree and Graph Algorithms."
+        },
+        {
+          "no": 5,
+          "text": "NP-hard and NP-complete problems, Approximations Algorithms, Data Stream Algorithms, Introduction to design and complexity of Parallel Algorithms."
+        }
+      ]
+    },
+    {
+      "code": "CO34881",
+      "name": "Internet of Things",
+      "semester": 6,
+      "page": "41",
+      "ltp": "0-1-2",
+      "credits_total": 2,
+      "prerequisites": "CO24992: Computer Workshop, CO34007: Computer Network",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO34601",
+      "name": "Data Science & Engineering",
+      "semester": 6,
+      "page": "43",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "MA10501: Mathematics-II, CO34451: Skill Development Lab",
+      "units": [
+        {
+          "no": 1,
+          "text": "Understanding Data: Types of data, Data Quality, Data Distributions, Data models, Data Wrangling and Exploratory Analysis, Introduction to contemporary tools. Data mathematics: probability, linear programming, statistics, calculus, metrics calculus: SVD, Eigen vectors, factorization."
+        },
+        {
+          "no": 2,
+          "text": "Data Preprocessing: Data Transformation & Cleaning, Aggregation, Sampling, Dimensionality reduction, Feature subset Selection, feature creation, PCA, LDA, Discretization &Binarization, variable transformation, Data Normalization, Data similarity measures, missing values, filters, Wrapper Method, Noise reduction techniques."
+        },
+        {
+          "no": 3,
+          "text": "Exploring Data: Summary Statistics, measures of location & spread, Multivariate summary statistics, Data Visualization: boxplots, histograms, scatterplots, features map visualization, t-SNE, learning model data visualization, OLAP & Multidimensional Data Analysis."
+        },
+        {
+          "no": 4,
+          "text": "Statistical & Probabilistic analysis of Data, Multiple hypothesis testing, Parameter Estimation methods, Confidence intervals, Correlation & Regression analysis, logistic regression, Shrinkage Methods, Lasso Regression, Bayesian statistics. L1 and L2 regularizations."
+        },
+        {
+          "no": 5,
+          "text": "Data Analysis, performance metrics, ROC curve, types of errors, Overfitting & Under fitting, evaluating performance of learning model: Holdout, Random sampling, cross validation and Bootstrap method. Bagging & boosting, Gradient Boosting, Random Forests, Committee Machines."
+        }
+      ],
+      "unit_note": "Elective-1."
+    },
+    {
+      "code": "CO34602",
+      "name": "Object Oriented Software Engineering",
+      "semester": 6,
+      "page": "49",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "CO24057: Object Oriented Programming Systems, CO34014: Agile Software Methodology",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review of Object Oriented Concepts and Principles: The Object Oriented Paradigm, Object Oriented Principles, Basic Concepts; Review of Software Engineering Concepts: Software Development Life Cycle, Models and Model Architectures."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to Rational Unified Process: Basic Concepts, Symptoms and Root Causes of Software Development Problems, Best Practices of RUP, RUP software life cycle, 4+1 view model, Various Workflows."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to UML: Notations, Relationships, Stereotypes, Study of UML based tools like Rational Rose, Poseidon, etc. Object Oriented Analysis: Conventional v/s OO analysis approach, Requirement analysis, Use case diagram, Activity diagram, Analysis class diagram."
+        },
+        {
+          "no": 4,
+          "text": "Object Oriented Design: Conventional v/s OO design approach, Design of CRC cards, Class diagram; Behavioural Modelling: Interaction Diagram, State chart Diagram; Implementation Diagram: Component Diagram, Deployment Diagram; Illustrative Case Studies like ATM, Payroll, Course and Registration System."
+        },
+        {
+          "no": 5,
+          "text": "Object Oriented Testing: Correctness and consistency of OOA and OOD models, Types of Testing, Testing Strategies and test cases for OO software process; Project Management, Rational Tool Mentors, Introduction to Design Patterns."
+        }
+      ],
+      "unit_note": "Elective-1."
+    },
+    {
+      "code": "CO34298",
+      "name": "Artificial Intelligence",
+      "semester": 5,
+      "page": "55",
+      "ltp": "3-1-0",
+      "credits_total": 4,
+      "prerequisites": "MA10501: Mathematics-II",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Artificial Intelligence (AI): Basics, The Foundations of AI, History of AI, Intelligent Agents; Problem Solving by Searching: Problem spaces and search, Uninformed strategies-BFS, DFS, Dijkstra, Informed Strategies- A* Search, Heuristic Functions, Hill-climbing, Adversarial Search- Minimax Algorithm, Alpha-beta Pruning, Constraint Satisfaction Problems."
+        },
+        {
+          "no": 2,
+          "text": "Knowledge Representation: Knowledge-Based Agents, Representations and Mappings, Issues, Propositional Logic and Predicate Logic, First Order Logic and Inference, Ontological Engineering, Semantic Networks, Categories and Objects, Events."
+        },
+        {
+          "no": 3,
+          "text": "Reasoning: Quantifying Uncertainty, Baye’s Rule and Its Use, Naive Bayes Models, Probabilistic Reasoning: Semantics and Inference in Bayesian Networks, Probabilistic Reasoning over Time: Time and Uncertainty, Inference in Temporal Models, Hidden Markov Models and other Models."
+        },
+        {
+          "no": 4,
+          "text": "Expert Systems: Architecture of Expert Systems, Features, Roles of Expert Systems: Knowledge Acquisition, Meta knowledge, Heuristics, Knowledge Representation in Expert Systems; Typical Expert Systems: MYCIN, DART, XCON etc.; Expert System Tools and Shells."
+        },
+        {
+          "no": 5,
+          "text": "AI Applications: Case Study of Various Applications of AI in Game Playing, Natural Language Processing, Computer-Vision, Robotics etc."
+        }
+      ],
+      "unit_note": "Open Elective-1, printed under III Year Semester-A."
+    },
+    {
+      "code": "CO34701",
+      "name": "Android Application Development",
+      "semester": 6,
+      "page": "57",
+      "ltp": "2-1-2",
+      "credits_total": 4,
+      "prerequisites": "Knowledge of Core Java, Object Oriented Programming Systems (OOPS), DBMS and SQL",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Android and its history, architecture, application life cycle, Setting up development environment: studio, Emulator, flutter; Dalvik Virtual Machine &.apk file extension, Android API levels (Versions & version names), Detailed Application Structure, AndroidManifest.xml; Basic Building blocks in android app: Activities, events and events handlers, Layouts & Drawable Resources."
+        },
+        {
+          "no": 2,
+          "text": "Resources and Uses-permission: Normal and critical, security aspects. Basic UI design : Form widgets, Text Fields, Menu, Images and media, button, Alert Dialogs, Toast and Popup etc."
+        },
+        {
+          "no": 3,
+          "text": "Navigation and Inter activity communication: Intents - Explicit Intents, Implicit intents. SQLite: SQLiteOpenHelper, SQLite Database, Cursor Reading and updating. Adapters."
+        },
+        {
+          "no": 4,
+          "text": "Services : Overview of services in Android, Service lifecycle. Implementing Service: Inter Process Communication and AIDL, Network connectivity. Push Notifications: Broadcast Receivers, Services and Notifications. Sensors: Android Sensor Framework. Firebase for JSON database and notifications, Testing app."
+        },
+        {
+          "no": 5,
+          "text": "overview of flutter, history, architecture, advantages, basic building blocks, widgets, child and children, images, icons, media, state management, connecting to native services, navigation, internet connectivity, intent equivalent in flutter."
+        }
+      ],
+      "unit_note": "Open Category Subject-II, printed under B.E. III Year Semester-B."
+    },
+    {
+      "code": "CO44242",
+      "name": "Cloud Computing",
+      "semester": 7,
+      "page": "63",
+      "ltp": "3-0-0",
+      "credits_total": null,
+      "prerequisites": "CO34007: Computer Network",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Service Oriented Architecture, RESTful services: Introduction to cloud computing: Definition, Characteristics, cloud services, Types; Software as a Service, Platform as a Service, Infrastructure as Service, Deployment model, Architecture of cloud computing, Application, benefits and limitations, basic technologies of cloud computing, Multi-tenancy and scalability"
+        },
+        {
+          "no": 2,
+          "text": "Study concept of Virtualization, characteristics, Virtualization applications in enterprises, Pitfalls of virtualization."
+        },
+        {
+          "no": 3,
+          "text": "Data in the cloud: Relational databases, Cloud file systems: GFS and HDFS, Features and comparisons among GFS, HDFS etc, BigTable, HBase and Dynamo. Map-Reduce and extensions: Parallel computing, The Map-Reduce model: Parallel efficiency of Map- Reduce, Relational operations, Enterprise batch processing, Example/Application of Map- Reduce."
+        },
+        {
+          "no": 4,
+          "text": "Cloud security fundamentals, Vulnerability"
+        },
+        {
+          "no": 5,
+          "text": "Issues in cloud computing; implementing real time application; QOS Issues in Cloud, Dependability, data migration, streaming in Cloud. Cloud Middleware. Mobile Cloud Computing. Inter Cloud issues. A grid of clouds, Sky computing, load balancing, Resource optimization, Resource dynamic reconfiguration, Monitoring in Cloud, Installing cloud platforms and performance evaluation, Features and functions of cloud computing platforms."
+        }
+      ],
+      "unit_note": "Elective-2. The credit columns are printed as '-' (marks include 40 SW and 60 Pr), so credits are left empty."
+    },
+    {
+      "code": "CO44251",
+      "name": "Deep Learning",
+      "semester": 7,
+      "page": "71",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "CO34451: Skill Development Lab, CO34553: Machine Learning",
+      "units": [
+        {
+          "no": 1,
+          "text": "History of Deep Learning, Deep Learning Success Stories, review of Neuron model, activation functions, Perceptron Learning, Multilayer Perceptrons (MLPs), Feedforward Neural Networks, Backpropagation, weight initialization methods, Batch Normalization, Representation Learning, GPU implementation, Decomposition – PCA and SVD."
+        },
+        {
+          "no": 2,
+          "text": "Deep Feedforward Neural Networks, Gradient Descent (GD), Momentum Based GD, Nesterov Accelerated GD, Stochastic GD, AdaGrad, Adam, RMSProp, Auto-encoder, Regularization in auto-encoders, Denoising auto-encoders, Sparse auto-encoders, Contractive auto-encoders, Variational auto-encoder, Auto-encoders relationship with PCA, Dataset augmentation."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to Convolutional neural Networks (CNN) and its architectures, CCN terminologies: ReLu activation function, Stride, padding, pooling, convolutions operations, Convolutional kernels, types of layers: Convolutional, pooling, fully connected, Visualizing CNN, CNN examples: LeNet, AlexNet, ZF-Net, VGGNet, GoogLeNet, ResNet, RCNN etc. Deep Dream, Deep Art. Regularization: Dropout, drop Connect, unit pruning, stochastic pooling, artificial data, injecting noise in input, early stopping, Limit Number of parameters, Weight decay etc."
+        },
+        {
+          "no": 4,
+          "text": "Introduction to Deep Recurrent Neural Networks and its architectures, Backpropagation Through Time (BPTT), Vanishing and Exploding Gradients, Truncated BPTT, Gated Recurrent Units (GRUs), Long Short Term Memory (LSTM), Solving the vanishing gradient problem with LSTMs, Encoding and decoding in RNN network, Attention Mechanism, Attention over images, Hierarchical Attention, Directed Graphical Models."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Deep Generative Models, Restricted Boltzmann Machines (RBMs), Gibbs Sampling for training RBMs, Deep belief networks, Markov Networks, Markov Chains, Autoregressive Models: NADE, MADE, PixelRNN, Generative Adversarial Networks (GANs), Applications of Deep Learning in Object detection, speech/ image recognition, video analysis, NLP, medical science etc."
+        }
+      ],
+      "unit_note": "Elective-3."
+    },
+    {
+      "code": "CO44252",
+      "name": "Big Data",
+      "semester": 7,
+      "page": "73",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Statistics, Java and DBMS.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Big data, Big data characteristics, Types of big data, Traditional versus Big data, Evolution of Big data, challenges with Big Data, Technologies available for Big Data, Infrastructure for Big data, Use of Data Analytics, Desired properties of Big Data system."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to Hadoop, Core Hadoop components, Hadoop Eco system, Hadoop limitations, RDBMS Versus Hadoop, Hadoop Distributed File system, Processing Data with Hadoop, MapReduce Concept, Mapreduce Programming, Managing Resources and Application with Hadoop YARN."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to Apache Spark, Parallel programming with spark, spark built-in libraries. Design of Key-Value Stores, Data Placement Strategies, CAP theorem, Consistency Solutions, CQL, Design of Zookeeper. Introduction to Hive, Introduction to Pig"
+        },
+        {
+          "no": 4,
+          "text": "Introduction to NoSQL, NoSQL Business Drivers, NoSQL Data architectural patterns-Key-value based, Column-based, Document-based, Graph-based, Variations of NOSQL architectural patterns, using NoSQL to Manage Big Data, BASE, Introduction of Hbase, Spark Streaming and Sliding window Analytics, Introduction to Kafka"
+        },
+        {
+          "no": 5,
+          "text": "Big Data Machine Learning, ML algorithm K-means using Map Reduce for Big Data Analytics, Parallel K-Means using Map Reduce on Big Data cluster Analysis, Decision trees for Big Data Analytics, Big Data Predictive analysis.."
+        }
+      ],
+      "unit_note": "Elective-3, printed under B.E. IV Year Semester-A."
+    },
+    {
+      "code": "CO44307",
+      "name": "Cyber Security and Forensics",
+      "semester": 7,
+      "page": "85",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "CO34007: Computer Networks, CO34554: Foundation of Information Security",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review of cryptographic security mechanisms, Definition and types of computer crimes, Distinction between computer crimes and conventional crimes, Types of computer crimes, Need for a Comprehensive Cyber Security Policy, Man-in-the- Middle Attacks"
+        },
+        {
+          "no": 2,
+          "text": "Review of Network Security: Threats on World Wide Web: phishing, Format string Attack, URL manipulation attack. Cross-site Scripting Attack, SQL Injection Attack etc.; Scrutinizing E-mail, Validating E-mail header information, Tracing Internet access, Browser Helper Objects"
+        },
+        {
+          "no": 3,
+          "text": "Security in Operating Systems, Memory and Address protection, File system protection, Cases- Windows, Linux O/s. DLL Injection, Virtual Machine Detection"
+        },
+        {
+          "no": 4,
+          "text": "Introduction to Cyber Forensics, Handling Preliminary Investigations, Controlling an Investigation; Introduction to Database security methods, Attacks against Privileged User Accounts and Escalation of Privileges"
+        },
+        {
+          "no": 5,
+          "text": "Memory Forensics, Conducting disk-based analysis, Investigating Information- hiding, Tracing memory in real-time, Memory Analysis Frameworks, Dumping Physical Memory, Installing and Using Volatility, Finding Hidden Processes, Volatility Analysis"
+        }
+      ],
+      "unit_note": "Elective-4. The marks row also lists 40 SW and 60 Pr although P and Pr. credit are '-'."
+    },
+    {
+      "code": "CO44308",
+      "name": "Web Technology",
+      "semester": 7,
+      "page": "87",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "HTTP: Headers, working, methods, MIME type and content encoding, Session tracking and Cookies; Web Sockets; HTML–SGML, Basic HTML Elements, Tags and usages, HTML Standards, Issues in HTML, DHTML: Introduction, Cascading Style Sheets."
+        },
+        {
+          "no": 2,
+          "text": "Browser: Working of a Browser, Plug-ins; Study of one browser such as Internet Explorer, Mozilla Firefox etc.; Search Engines- Evolution of search engines, Working of Search Engines; Search strategies, indexing."
+        },
+        {
+          "no": 3,
+          "text": "Client Side Programming: Java Script, JavaScript Regular expressions, Java script and HTML DOM, Advanced JavaScript and HTML forms, AJAX. Web Servers; Server-Side technologies- plug-in; Server Side Programming: CGI, Servlet, JSP."
+        },
+        {
+          "no": 4,
+          "text": "Host Objects: Browsers and the DOM, Introduction to the Document Object Model, Intrinsic Event Handling, Modifying Element Style, The Document Tree, DOM Event Handling, Accommodating Noncompliant Browsers, Additional Properties of window."
+        },
+        {
+          "no": 5,
+          "text": "XML – Basic Standards, Namespaces, DTDS, XML Schema, Linking & Presentation Standards, Parsing XML, XPath, XML Transformation; Web site planning and design; Application lifecycle; Android based web application."
+        }
+      ],
+      "unit_note": "Elective-4. The marks row also lists 40 SW and 60 Pr although P and Pr. credit are '-'."
+    },
+    {
+      "code": "CO44401",
+      "name": "System Operations Lab",
+      "semester": 7,
+      "page": "97",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "CO24497: Programming Practices, CO24508: Operating System",
+      "units": [],
+      "unit_note": "Practical-only course in the PDF (no theory credit): code, L-T-P and credits only, no units."
+    },
+    {
+      "code": "CO44608",
+      "name": "Game Design",
+      "semester": 8,
+      "page": "105",
+      "ltp": "2-0-0",
+      "credits_total": 2,
+      "prerequisites": "Any Programming Language (C/C++/Java/Python)",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction Game Terminologies: Language, Objects and verbs, Scenes, Context, Dialogue, Resistance, Storytelling, Classifications of games: genres of games, Commercial and psychological impact of games; Crowdsourcing knowledge game in science, Games for healthy minds, Fair play."
+        },
+        {
+          "no": 2,
+          "text": "Game Design Interfaces: Region based interface, Offline vs Online Interface, Hardware vs software interface, Game Design Controls, Defining behavior interface of objects, like car, gun, soldiers etc."
+        },
+        {
+          "no": 3,
+          "text": "Graphics and effects: Sprites: Layering with depth, sheets and the GPU, scaling, Animation, Tiling, Illusion of Depth, Particle System: Particle, Creating effects, Blending Types, Types of effects and Effect System, GPU Programming."
+        },
+        {
+          "no": 4,
+          "text": "Tools in game: Unity, Stencyl, GameMaker, Blender, Photoshop, Blender etc. Game design framework: MDA, Data Structures for game design: STL etc. Game Design Protocols and Communication Overheads."
+        },
+        {
+          "no": 5,
+          "text": "Case study of game: on quality and performance parameters, user engagement and interactivity, commercial and psychological impact."
+        }
+      ],
+      "unit_note": "Elective-5, printed under B.E. IV Year Semester-B."
+    },
+    {
+      "code": "CO44706",
+      "name": "Software Project Management",
+      "semester": 8,
+      "page": "119",
+      "ltp": "2-0-0",
+      "credits_total": 2,
+      "prerequisites": "CO34014: Agile Software Methodology",
+      "units": [
+        {
+          "no": 1,
+          "text": "Project Evaluation and Project Planning: Importance of Software Project Management, Activities Methodologies, Categorization of Software Projects, Setting Objectives, Management Principles, Management Control, Project portfolio Management, Cost, Benefit Evaluation Technology, Stepwise Project Planning."
+        },
+        {
+          "no": 2,
+          "text": "Project Life Cycle and Effort Estimation: Software Process and Process Models, Choice of Process Models, Agile Methods: Importance, Introduction to Extreme Programming and SCRUM; Basics of Software Estimation: Effort and Cost Estimation Techniques."
+        },
+        {
+          "no": 3,
+          "text": "Activity Planning and Risk Management: Objectives of Activity Planning, Project Schedules, Activities, Sequencing and Scheduling, Network Planning Models, Forward Pass and Backward Pass Techniques, Risk Identification."
+        },
+        {
+          "no": 4,
+          "text": "Project Management, Control and Staffing: Framework for Management and Control, Visualizing Progress, Cost Monitoring, Earned Value Analysis, Project Tracking, Change Control, Software Configuration Management, Managing People, Motivation, Decision Making, Team Structures, Project Closure: Analysis, Report Generation."
+        },
+        {
+          "no": 5,
+          "text": "Quality Management: Introduction, Product versus Process Quality Management, Quality Management Systems and Planning, Process Capability Models, Testing and Defect Prevention Planning; Case Studies on Project Management."
+        }
+      ],
+      "unit_note": "Elective-6."
+    },
+    {
+      "code": "CO44707",
+      "name": "Block Chain Technology",
+      "semester": 8,
+      "page": "123",
+      "ltp": "2-0-0",
+      "credits_total": 2,
+      "prerequisites": "Data Structure and Network Security",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Blockchain: Need for Distributed Record Keeping, Blockchain architecture, blockheader detailed design, Consensus algorithms: Bitcoin consensus Proof of Work (PoW), liveness and fairness - Proof of Stake (PoS) based Chains - Hybrid models (PoW + PoS), Types of Blockchain."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to cryptographic basics for cryptocurrency - a short description of Hashing, signature schemes, encryption schemes and elliptic curve cryptography verifiable random functions,."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to Bitcoin - Wallet - Blocks - Merkley Tree - hardness of mining - transaction verifiability, anonymity - forks - double spending - mathematical analysis of properties of Bitcoin. Blockchain 1.0,2.0 etc."
+        },
+        {
+          "no": 4,
+          "text": "Introduction to Ethereum - Ethereum Virtual Machine (EVM) - Wallets for Ethereum - Solidity - Smart Contract attacks on smart contracts, The Turing Completeness of Smart Contract Languages and verification challenges."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Blockchain Consensus Algorithm challenges, and solutions, Modeling faults and adversaries, Byzantine Generals problem, and Zero Knowledge proofs and protocols in Blockchain"
+        }
+      ],
+      "unit_note": "Elective-6, printed under B.E. IV Year Semester-B."
+    }
+  ],
+  "not_seeded": [
+    {
+      "name": "Compiler Construction",
+      "page": "45",
+      "semester_printed": "III Year Semester-B (Elective-1)",
+      "reason": "code printed blank (CO 3____)"
+    },
+    {
+      "name": "Wireless & Mobile Networks",
+      "page": "47",
+      "semester_printed": "III Year Semester-B (Elective-1)",
+      "reason": "code printed blank (CO 3____)"
+    },
+    {
+      "name": "Computer Graphics",
+      "page": "51",
+      "semester_printed": "III Year Semester-B (Elective-1)",
+      "reason": "code printed blank (CO 3____)"
+    },
+    {
+      "name": "Embedded Systems",
+      "page": "53",
+      "semester_printed": "III Year Semester-B (Elective-1)",
+      "reason": "code printed blank (CO 3____)"
+    },
+    {
+      "name": "Computational Intelligence",
+      "page": "59",
+      "semester_printed": "IV Year Semester-A (Elective-2)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Advanced Data Structures",
+      "page": "61",
+      "semester_printed": "IV Year Semester-A (Elective-2)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Software Architectures",
+      "page": "65",
+      "semester_printed": "IV Year Semester-A (Elective-2)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Multimedia System",
+      "page": "67",
+      "semester_printed": "IV Year Semester-A (Elective-2)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "VLSI System Design",
+      "page": "69",
+      "semester_printed": "IV Year Semester-A (Elective-2)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Human Computer Interaction",
+      "page": "75",
+      "semester_printed": "IV Year Semester-A (Elective-3)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Real Time Systems",
+      "page": "77",
+      "semester_printed": "IV Year Semester-A (Elective-3)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Software Verification",
+      "page": "79",
+      "semester_printed": "IV Year Semester-A (Elective-3)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Reinforcement Learning",
+      "page": "81",
+      "semester_printed": "IV Year Semester-A (Elective-4)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Advanced Databases",
+      "page": "83",
+      "semester_printed": "IV Year Semester-A (Elective-4)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Virtual Reality",
+      "page": "89",
+      "semester_printed": "IV Year Semester-A (Elective-4)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Robotics",
+      "page": "91",
+      "semester_printed": "IV Year Semester-A (Elective-4)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Natural Language Processing",
+      "page": "93",
+      "semester_printed": "IV Year Semester-A (Elective-IV)",
+      "reason": "code printed blank (CO______); page notes 'Passed in B.o.S on 06/06/23'"
+    },
+    {
+      "name": "Software Testing",
+      "page": "95",
+      "semester_printed": "IV Year Semester-A (Elective-4)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Bioinformatics Computing",
+      "page": "99",
+      "semester_printed": "IV Year Semester-B (Elective-5)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "High Performance Computing",
+      "page": "101",
+      "semester_printed": "IV Year Semester-B (Elective-5)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Machine Learning for Security",
+      "page": "103",
+      "semester_printed": "IV Year Semester-B (Elective-5)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Digital Signal Processing",
+      "page": "107",
+      "semester_printed": "IV Year Semester-B (Elective-5)",
+      "reason": "code printed blank (EC 4____)"
+    },
+    {
+      "name": "Security in Resource Constrained Environment",
+      "page": "109",
+      "semester_printed": "IV Year Semester-B (Elective-5)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Advanced Graph Theory",
+      "page": "111",
+      "semester_printed": "header says II Year Semester-B, also Elective-5",
+      "reason": "code printed blank (CO 44_______); year in header contradicts Elective-5"
+    },
+    {
+      "name": "Introduction to Soft Computing",
+      "page": "113",
+      "semester_printed": "IV Year, Elective-5 (Sem B)",
+      "reason": "code printed blank (CO4_____)"
+    },
+    {
+      "name": "Advanced Operating Systems",
+      "page": "115",
+      "semester_printed": "IV Year Semester-B (Elective-6)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Network Management and Maintenance",
+      "page": "117",
+      "semester_printed": "IV Year Semester-B (Elective-6)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Image Processing and Computer Vision",
+      "page": "121",
+      "semester_printed": "IV Year Semester-B (Elective-6)",
+      "reason": "code printed blank (CO 4____)"
+    },
+    {
+      "name": "Data Mining",
+      "page": "125",
+      "semester_printed": "IV Year, no semester printed",
+      "reason": "code printed blank (CO4_____)"
+    },
+    {
+      "name": "User Centric Computing for Human Computer Interaction",
+      "page": "127",
+      "semester_printed": "IV Year, Elective-6 (Sem B)",
+      "reason": "code printed blank (CO4_____)"
+    }
+  ]
+}
