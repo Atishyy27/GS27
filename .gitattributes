@@ -1,0 +1,2 @@
+# keep binary fixtures byte-exact on Windows checkouts (a hand-written PDF has no NUL byte, so git guessed text)
+*.pdf binary
