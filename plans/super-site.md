@@ -26,6 +26,16 @@ stage B rebuilds it as GS27 pages one part at a time, the old engine kept as the
 Syllabus seed for every SGSITS branch from the official scheme PDFs, the way the 10-subject Mechanical pilot
 was done (0016). Count per branch checked against its PDF.
 
+Sources found 4 Dec (Haiku sweep of web.archive.org; the full-domain CDX listing returned 503 twice, so files with
+unusual names may be missing):
+- Mech: full 2023-24 syllabus, confirmed (the pilot's source).
+- CSE: 2023-24 scheme only (some semesters), confirmed: .../20250918035502/https://www.sgsits.ac.in/files/Departments/Computer_Engineering/scheme/23-24_B.pdf
+- EI: 2023-27 all-year, confirmed (partial read): .../20241213090719/https://www.sgsits.ac.in/files/Departments/Elex__Instrumentation/2023-27_all_year.pdf
+- ECE: 2023-24 scheme on the live site only, unconfirmed: sgsits.ac.in/files/Departments/Elex__TC/B_Tech_Scheme_2023-24.pdf
+- IT, EE, Civil, IP, BME: nothing found.
+Plan: seed subject lists from what exists (Mech, CSE, EI, ECE once confirmed); retry the CDX listing; the missing
+branches fill in through student uploads (syllabus is a resource kind already).
+
 ## Stage D: retire the old URLs (blocked on him)
 Needs GS27 live: Supabase project, Vercel project and login (his hand). Then each old Vercel project gets a
 redirect to its GS27 subject page. Before that: export his progress from each old site's blob, because
