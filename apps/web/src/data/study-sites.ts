@@ -1,10 +1,12 @@
-// Course study sites built outside GS27, keyed by subject code (an offering's code). Both allowed framing on 25 Nov 2026
-// (no X-Frame-Options, no Content-Security-Policy). Set frame: false if an owner ever adds a header: the card then shows only the link.
+// Course study sites, keyed by subject code (an offering's code). Since 3 Dec 2026 they are served by GS27 itself from
+// public/study/<code>/ (copied in by scripts/import_study_sites.py), so the iframe is same-origin. Set frame: false
+// to show only the link card.
 export type StudySiteInfo = { code: string; title: string; url: string; frame: boolean };
 
 export const STUDY_SITES: StudySiteInfo[] = [
-  { code: "ME46018", title: "Automobile Engineering study site", url: "https://me46018-x7k2q.vercel.app", frame: true },
-  { code: "ME46020", title: "Finite Element Analysis study site", url: "https://me46020-fea9q.vercel.app", frame: true },
+  { code: "ME46018", title: "Automobile Engineering study site", url: "/study/me46018", frame: true },
+  { code: "ME46020", title: "Finite Element Analysis study site", url: "/study/me46020", frame: true },
+  { code: "ME46327", title: "Data Science and Machine Learning study site", url: "/study/me46327", frame: true },
 ];
 
 /** The first code of the subject that has a study site. */

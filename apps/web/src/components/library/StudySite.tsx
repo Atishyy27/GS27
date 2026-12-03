@@ -37,7 +37,8 @@ export default function StudySite({ site }: { site: StudySiteInfo }) {
                 title={site.title}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                sandbox="allow-scripts allow-same-origin allow-popups"
+                // no sandbox: the sites are our own files on the same origin, and allow-scripts plus
+                // allow-same-origin on a same-origin frame isolates nothing (the frame can lift its own sandbox)
                 onLoad={() => setLoaded(true)}
                 className="h-[75vh] w-full rounded-xl border border-white/10 bg-white"
               />

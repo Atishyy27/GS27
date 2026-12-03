@@ -1,12 +1,17 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { STUDY_SITES, studySiteFor } from "@/data/study-sites";
 import StudySite from "@/components/library/StudySite";
 
+const PUBLIC = join(__dirname, "..", "public");
+
 describe("study site map", () => {
-  it("maps the two subject codes to their sites", () => {
-    expect(studySiteFor(["ME46018"])?.url).toBe("https://me46018-x7k2q.vercel.app");
-    expect(studySiteFor(["ME46020"])?.url).toBe("https://me46020-fea9q.vercel.app");
+  it("maps the three subject codes to their GS27 paths", () => {
+    expect(studySiteFor(["ME46018"])?.url).toBe("/study/me46018");
+    expect(studySiteFor(["ME46020"])?.url).toBe("/study/me46020");
+    expect(studySiteFor(["ME46327"])?.url).toBe("/study/me46327");
   });
 
   it("ignores case, spaces and empty codes, and returns null for other subjects", () => {
@@ -15,9 +20,34 @@ describe("study site map", () => {
     expect(studySiteFor([])).toBeNull();
   });
 
-  it("only lists https urls", () => {
-    for (const s of STUDY_SITES) expect(s.url).toMatch(/^https:\/\/[a-z0-9-]+\.vercel\.app$/);
+  it("only lists same-origin /study paths named after the code", () => {
+    for (const s of STUDY_SITES) expect(s.url).toBe(`/study/${s.code.toLowerCase()}`);
   });
+});
+
+describe("imported study site files", () => {
+  for (const s of STUDY_SITES) {
+    const dir = join(PUBLIC, s.url);
+
+    it(`${s.code}: index.html, the engine and the data it loads are all in public${s.url}`, () => {
+      const index = readFileSync(join(dir, "index.html"), "utf8");
+      expect(existsSync(join(dir, "assets", "app.js"))).toBe(true);
+      // index.html loads these by relative path; a missing one leaves the site stuck on its loading screen
+      const listed = /window\.ME_DATA = (\[[^\]]*\])/.exec(index);
+      expect(listed).not.toBeNull();
+      for (const f of JSON.parse(listed![1]) as string[]) expect(existsSync(join(dir, f)), f).toBe(true);
+    });
+
+    it(`${s.code}: the old per-site progress sync is off`, () => {
+      const app = readFileSync(join(dir, "assets", "app.js"), "utf8");
+      expect(app).toContain("const SYNC_ON = false;");
+      expect(app).not.toMatch(/const SYNC_ON = \/\^https/);
+    });
+
+    it(`${s.code}: no deploy-only files were copied`, () => {
+      for (const f of [".vercel", "vercel.json", "api", "package.json"]) expect(existsSync(join(dir, f)), f).toBe(false);
+    });
+  }
 });
 
 describe("StudySite card", () => {
