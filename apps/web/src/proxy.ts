@@ -1,10 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 
 // Refreshes the Supabase session cookie on every request. No redirects here: pages decide.
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_KEY;
+  const url = SUPABASE_URL;
+  const key = SUPABASE_KEY;
   // college subdomain: <slug>.<root domain> -> x-gs27-college header (root set in GS27_ROOT_DOMAIN)
   const root = process.env.GS27_ROOT_DOMAIN;
   const host = request.headers.get("host")?.split(":")[0] ?? "";

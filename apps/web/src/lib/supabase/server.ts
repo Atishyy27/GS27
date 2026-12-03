@@ -1,8 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? "";
+import { SUPABASE_KEY, SUPABASE_URL } from "./env";
+
+export { SUPABASE_KEY, SUPABASE_URL };
 export const hasSupabase = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 // Server Components, Server Functions and Route Handlers. Cookie writes fail silently inside
