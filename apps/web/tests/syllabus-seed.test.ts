@@ -66,3 +66,23 @@ describe("0014_seed_me46020.sql", () => {
     expect(m).toContain("'ME46020'");
   });
 });
+
+describe("0018: Mech semester-7 offerings for subjects that had no page", () => {
+  const sql18 = read("../supabase/migrations/0018_offerings_mech_sem7.sql");
+  const pilotName = (code: string) => data.subjects.find((s) => s.code === code)?.name;
+
+  it("adds exactly ME46327, ME46051 and ME46220, all Mech semester 7", () => {
+    const codes = [...sql18.matchAll(/\('(ME\d{5})', '[^']+'\)/g)].map((m) => m[1]);
+    expect(codes).toEqual(["ME46327", "ME46051", "ME46220"]);
+    expect(sql18).toMatch(/values \('Mech', 7, r\.name, r\.code\)/);
+    expect(sql18).toMatch(/values \(c, s, 'Mech', 7, r\.code\)/);
+  });
+
+  it("uses the official PDF name where the pilot has the subject", () => {
+    for (const code of ["ME46327", "ME46051"]) expect(sql18).toContain(`('${code}', '${pilotName(code)}')`);
+  });
+
+  it("re-runs safely", () => {
+    expect(sql18.match(/on conflict do nothing/g)).toHaveLength(2);
+  });
+});
