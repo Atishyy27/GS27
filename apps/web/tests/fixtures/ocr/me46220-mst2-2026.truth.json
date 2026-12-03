@@ -1,0 +1,41 @@
+{
+ "pack": "ME46220",
+ "exam": "MST-2 15 Oct 2026",
+ "questions": [
+  {
+   "id": "m26b-1a",
+   "label": "MST-2 Q1(a)",
+   "marks": 4,
+   "or": false,
+   "text": "State the general solution procedure of finite volume method for diffusion problem."
+  },
+  {
+   "id": "m26b-1b",
+   "label": "MST-2 Q1(b)",
+   "marks": 6,
+   "or": false,
+   "text": "Consider a one-dimensional steady-state heat transfer in a rectangular fin of length 2 cm, thickness 2 mm, and breadth 20 cm is attached to a plane wall at a base temperature of 225 C. The fin is exposed to an ambient whose heat transfer coefficient is 15 W/m^2 C and is at a temperature of 25 C. Take k = 45 W/m C. Determine temperature distribution and heat loss from the surface of fin using finite volume method considering 4 equally spaced control volumes."
+  },
+  {
+   "id": "m26b-1c",
+   "label": "MST-2 Q1(c) (OR)",
+   "marks": 6,
+   "or": false,
+   "text": "Consider one-dimensional unsteady-state heat conduction in a plane slab of width 2a is initially at temperature of 120 C. At certain time t > 0, both the sides of the plane slab are exposed to ambient at a temperature of 20 C and convective heat transfer coefficient of 20 W/m^2 C. Take a = 0.1 m. The thermophysical properties of plane slab is given by: k = 2 W/mK, rho = 1000 kg/m^3, c = 20 J/kg.K. Calculate the transient temperature distribution of plane slab using the finite volume method considering FTCS scheme with fully explicit scheme considering 4 equally spaced control volumes."
+  },
+  {
+   "id": "m26b-2a",
+   "label": "MST-2 Q2(a)",
+   "marks": 10,
+   "or": false,
+   "text": "Air stream flows over a thin-film electronic plate of length 0.5 m at a uniform velocity of 0.4 m/s as shown in figure. The leading edge (x = 0) is subjected to a fixed inlet temperature of 200 C while the trailing edge (x = 0.5 m) is kept at an insulated (dT/dx = 0 at x = 0.5 m). An electric current passing through the plate creates a constant internal volumetric heat generation of 40 W/m^3. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.08 kg/m.s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the Central differencing scheme (CDS) considering 5 equally spaced control volume."
+  },
+  {
+   "id": "m26b-2b",
+   "label": "MST-2 Q2(b) (OR)",
+   "marks": 10,
+   "or": false,
+   "text": "Air stream flows over a flat plate of length 0.5 m at a uniform velocity of 0.1 m/s as shown in figure. The leading edge (x = 0) is subjected to a constant heating of 200 W/m^2, while the trailing edge (x = 0.5 m) is cooled at a fixed temperature of 30 C. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.02 kg/m.s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the upwind differencing scheme (UDS) considering 5 equally spaced control volume."
+  }
+ ]
+}

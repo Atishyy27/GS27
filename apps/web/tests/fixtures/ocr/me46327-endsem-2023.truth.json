@@ -1,0 +1,76 @@
+{
+ "pack": "ME46327",
+ "exam": "End-sem Nov-Dec 2023",
+ "questions": [
+  {
+   "id": "23-1a",
+   "label": "Q1(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Find a least-square solution of the inconsistent system Ax=b, where A = [[1, -2], [-1, 2], [0, 3], [2, 5]] (4x2) and b = [3, 1, -4, 2]^T. Discuss in brief the principle used in solving above equation."
+  },
+  {
+   "id": "23-1b",
+   "label": "Q1(b)",
+   "marks": 14,
+   "or": false,
+   "text": "Project the vector X = [1 2 3]^T onto the space spanned by the vectors v1 = [1 -1 -2]^T and v2 = [2 0 1]^T. What is the importance of the concept of projection in data science."
+  },
+  {
+   "id": "23-2a",
+   "label": "Q2(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Air crew escape systems are powered by a solid propellant. The burning rate of this propellant is an important product characteristic and follows Normal distribution. Specifications require that the mean burning rate must be 50 centimeters per second. We know that the standard deviation of burning rate is sigma = 2 centimeters per second. The experimenter decides to specify a type I error probability or significance level of alpha = 0.05 and selects a random sample of n = 25 and obtains a sample average burning rate of Xm = 51.3 centimeters per second. What conclusions should be drawn? Critical value for alpha = 0.05 is +-1.96."
+  },
+  {
+   "id": "23-2b",
+   "label": "Q2(b)",
+   "marks": 14,
+   "or": false,
+   "text": "Discuss the various ways to handle missing values in the data with suitable examples."
+  },
+  {
+   "id": "23-3a",
+   "label": "Q3(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Use the Cauchy's steepest descent method to minimize f(x1, x2) = x1 - x2 + 2x1^2 + 2x1x2 + x2^2 starting from the point X1 = (0,0)."
+  },
+  {
+   "id": "23-3b",
+   "label": "Q3(b)",
+   "marks": 14,
+   "or": false,
+   "text": "What is feature scaling and why is it important? What are the different methods of scaling?"
+  },
+  {
+   "id": "23-4a",
+   "label": "Q4(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Discuss the principle of Linear Regression. What are the different types of Regularized Regression and why are they used?"
+  },
+  {
+   "id": "23-4b",
+   "label": "Q4(b)",
+   "marks": 14,
+   "or": false,
+   "text": "What is Kernel Regression? Data for two variables are given below, fit a second degree polynomial connecting X and Y. X: 1, 1.5, 2, 2.5, 3.0; Y: 1.1, 1.3, 1.6, 2.0, 2.7."
+  },
+  {
+   "id": "23-5a",
+   "label": "Q5(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Discuss the confusion matrix for binary classification problems and define Accuracy, Precision, Recall, Specificity and F1 score. What is Receiver Operating Characteristics?"
+  },
+  {
+   "id": "23-5b",
+   "label": "Q5(b)",
+   "marks": 14,
+   "or": false,
+   "text": "What is K-Means Clustering technique? Apply this algorithm on the following data to obtain two clusters. (S.No, X, Y): (1, 1, 1), (2, 1.5, 1.5), (3, 1, 0.5), (4, 0.8, 1.2), (5, 3.3, 3.1), (6, 2.58, 3.68), (7, 3.5, 2.8), (8, 3, 3)."
+  }
+ ]
+}

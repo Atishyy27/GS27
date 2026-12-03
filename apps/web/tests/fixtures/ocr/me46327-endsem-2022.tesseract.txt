@@ -1,0 +1,74 @@
+\ NOV-DEC 2022 EXAMINATION il
+IV B.E. (4YDC) MECHANICAL ENGG. EXAM
+4
+Time : 3 Hrs] ME 46317 DATA SCIENCE
+| Max. Marks :70
+| Mim. Pass Marks 2%
+TOTAL NO. OF QUESTIONS IN THIS PAPER : 5
+Eire or eee SR ———
+Marks [CO BL | PI |
+Qi Find a least-square solution of the inconsistent system Ax=b i = i 112
+4 0 2
+A=l0 2| andb= 0]
+i § 21y
+E===| oR = El —
+frame Egan Eigen Vectors for the matrix Agiven | [14] | 1 | 3 | 1.1.1
+- i -
+a=[z il
+Discus its geometric interpretation.
+[En] == === =
+A product developer is interested in reducing the drying time of | [14] | 2 |3 [112
+a primer paint. Two formulations of the paint are tested:
+formulation 1 is the standard chemistry and formulation 2 has a
+new drying ingredient that should reduce the drying time. from
+experience, it is known that the standard deviation of drying time
+is 8 minutes, and this inherent variability should be unaffected
+by the addition of the new ingredient. Ten specimens are
+painted with formulation 1, and another 10 specimens are
+painted with formulation 2; the 20 specimens are painled in
+random order. The two-sample average drying time are x,;= 121
+minutes and x; = 112 minutes, respectively. What conclusions
+can the product developer draw about the effectiveness of the
+new Ingredient, using a = 0.057
+For normal Distribution ©(2.52) = 0.994132. |
+Uf eT es as i | I NE
+(1) Define the measure of central tendency and spread of [10] 2] 2: asa
+sample data Mean, Mode, Median, Variance, and MAD.
+Discuss the properties of all these quantities. +
+(I) Discuss the various methods / plots to represent the 14]
+sample data Graphically.
+Cor ea Te EI VR
+Use the Cauchy's steepest descent method to minimize EH RE EE
+F(X) = 4x4? + 3x* — 5x1 x2 - 8x1 starting from the point
+X: = (0,0)
+[Rm oom | | | [|
+(0) | Minimize 7(X) = 2x; + 4x3 4 [3 | 3 [112
+Subjected to 3x; + 2v; = 12 i |
+
+rr ar
+i! LS
+. rr pr ee OWE HEN
+oy a Tor we varBle ae given below, inde nar ton | [1] 2
+i 1 ye el] I + a oil
+l Find the coefficient of determination, adjusted coefficient of |
+| | | determination and comment on the goodness of fit.
+: Fee oe rE Ts 2 Tr
+[O55] (a) | Discuss the KNN method of classification in detail. | [14] | 5 | 2 |i.1.1
+EEE ss sas ocheames > — | | [| [|
+~ [Th) [What ara the diffarent performance measur for a dassifiers | [14] | 5 | 2 [111
+fo 2 iilialiaenl. <
+Ee 4 i
+A y ~ a g A f
+be. ¥
+a
+i! g RR 3
+Le Ea! {
+a < i of
+4 i
+1 dll
+[.
+od
+x
+|
+3 .
+

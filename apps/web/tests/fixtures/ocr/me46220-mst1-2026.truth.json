@@ -1,0 +1,34 @@
+{
+ "pack": "ME46220",
+ "exam": "MST-1 2 Sep 2026",
+ "questions": [
+  {
+   "id": "m26-1",
+   "label": "MST-1 Q1",
+   "marks": 4,
+   "or": false,
+   "text": "Draw the basic structure of computational fluid dynamics code using flow chart."
+  },
+  {
+   "id": "m26-2",
+   "label": "MST-1 Q2",
+   "marks": 6,
+   "or": false,
+   "text": "Consider two-dimensional velocity-potential equation for compressible fluid flow is described as: (1 - M_inf^2) d2phi/dx2 - 2 M_inf^2 d2phi/dxdy + (1 - M_inf^2) d2phi/dy2 = 0, where M_inf is free stream Mach number. Predict the mathematical behaviour of this equation for (i) Subsonic flow [M_inf (= 1/2) < 1], (ii) Sonic flow [M_inf = 1/sqrt(2)] and (iii) Supersonic flow [M_inf (= sqrt(2)) > 1]."
+  },
+  {
+   "id": "m26-3",
+   "label": "MST-1 Q3",
+   "marks": 10,
+   "or": false,
+   "text": "Consider one dimensional steady-state heat conduction with uniform heat generation of (1273 - T) W/m^3 in plane slab, which is governed by the following governing differential equation: k d2T/dx2 + q_G = 0, 0 cm <= x <= 50 cm, and subjected to boundary conditions: T at x = 0 cm = 373 K and q at x = 50 cm = 1000 W/m^2. Determine the steady-state temperature distribution in plane slab using finite difference method considering 5 equally spaced node points. Take k = 1 W/mK."
+  },
+  {
+   "id": "m26-4",
+   "label": "MST-1 Q4 (OR)",
+   "marks": 10,
+   "or": false,
+   "text": "Consider one-dimensional transient heat conduction in a plane slab, which is governed by the following differential equation: dT/dt = alpha d2T/dx2, 0 mm <= x <= 5 mm; subjected to initial condition T(x, t=0) = 30 C and boundary conditions: dT/dx at x = 0 mm = 0 and T at x = 5 mm = 250 C. The thermophysical properties of plane slab is given by: k = 0.25 W/mK, rho = 1300 kg/m^3 and c = 2000 J/kg.K. Determine the transient temperature distribution in the plane slab using the finite difference method considering FTCS Scheme with fully implicit scheme. Take dx = 1.25 mm and dt = 16.25 s."
+  }
+ ]
+}

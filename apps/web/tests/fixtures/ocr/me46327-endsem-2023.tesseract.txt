@@ -1,0 +1,82 @@
+465
+NOV-DEC 2023 EXAMINATION
+IV BE (4YDC )y MECH ANICAL ENGG. EXAM ENCE
+ME 463277 ME 46317 DATA SC TENCE & MAC HINE LE ARNING / ex oS 0
+Time : 3 Hrs] X | Min, Pass Marks 22
+(TOTAL NO. OF QU ESTIONS IN THIS PAPER 15 |
+pr _ —— Twes[oole [PL]
+fat Cl Find a least-square solution of the inconsistent sien Ba v2 [2]
+| 7 [7 | Ax=b, Where |
+| 1 -2 3
+I = 7 i was= 4].
+| 2 5 2 |
+| | Discuss in brief the principle used in solving above | |
+equation it |
+Fe ee = a 4 = 1 BE—-—
+| —t de = OR = 77
+) | Project the vecior X = [1 2 a)" onto the space spanned | [14] i DEH 12
+| | | by the vectors v, = [1 —1 —2ffandv, = [2 «0 iif | |
+What is the importance of the concept of projection in data
+| science
+sh
+[QZ] Ta) [Air crew escape Systems are powered by a soid | [14] | 2 147
+propellant. The buming rate of this propellant is an
+| important product characteristic and follows Normal
+| distribution. Specifications require that the mean buming
+rate must be 50 centimeters per second. We know that the
+standard deviation of burning rate is 0 = 2 centimeters per
+[ second. The experimenter decides to specify a type | error
+i probability or significance level of
+a = 00% and selects a random sample of n = 25 and
+obtains a sample average burning rate of Xm = 51.3
+| centimeters per second. What conclusions should be 1
+drawn?
+= Critical value for a= 0.05 is + 1.96.
+OR Ee —]
+| (b) | Discuss the various ways to handle missing values in the
+data with suitable examples. 1
+= =8
+r gm j= jo)
+Q3(a) | Use the Cauchy's steepest descent method to minimize Co
+fla. n)=xn-n+2d +2+33 i
+starting from the point X, = (0.0).
+Ll oR. Tae
+| [® What is feature scaling and why is it important? What are
+the different methods of scaling? jude ioe -
+EES i
+i
+3
+
+i 460
+{
+28 ~ | Macks | nd A]
+r G7 {ay | Discuss the principle of Linear Regression. What are the | [14] Ia 3 [112]
+|" | different types of Regularized Regression and why are ( |
+f 1 | they used? a a. - 12 aid er | |
+v OR |
+te _ — — — — 531
+[®) | What is Kemel Regression? TRERE [EEE
+| Data for two variables are given below, fita second degree | |
+| | polynomial connecting X and Y |
+Semen REGERTL CREE |
+| [fx 1 78 2 25 30
+| | Hv 11 13 [16 20 27 LA 4 |
+fas (a) | Discuss the confusion matrix for binary classification | [14] 1 5 2 [11a
+| | problems and define Accuracy, Precision, Recall
+| | | Specificity and F1 score. What is Receiver Operating |
+LLIN caer ae CSR Ee 1 bale 1
+— te I . SE——————
+| (b) | What is K-Means Clustering technique? Apply this | [14]] 5 | 3 Tz]
+| | | algorithm on the following data to obtain two clusters |
+| rr pa
+[Observation |X Y
+= Sto
+| i N 1 = 1
+[| i A 1)
+| | 3 I] [= 1) |
+| 4 0.8 42
+[ 5 33 [3d
+8 258 [388
+| | 7 35 28
+Le (A
+

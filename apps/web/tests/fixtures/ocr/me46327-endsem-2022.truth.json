@@ -1,0 +1,76 @@
+{
+ "pack": "ME46327",
+ "exam": "End-sem Nov-Dec 2022 (ME46317 Data Science)",
+ "questions": [
+  {
+   "id": "22-1a",
+   "label": "Q1(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Find a least-square solution of the inconsistent system Ax=b where A = [[4, 0], [0, 2], [1, 1]] (3x2) and b = [2, 0, 11]^T."
+  },
+  {
+   "id": "22-1b",
+   "label": "Q1(b)",
+   "marks": 14,
+   "or": false,
+   "text": "Find the Eigen values and Eigen Vectors for the matrix A given below: A = [[8, 7], [2, 3]]. Discuss its geometric interpretation."
+  },
+  {
+   "id": "22-2a",
+   "label": "Q2(a)",
+   "marks": 14,
+   "or": false,
+   "text": "A product developer is interested in reducing the drying time of a primer paint. Two formulations of the paint are tested: formulation 1 is the standard chemistry and formulation 2 has a new drying ingredient that should reduce the drying time. From experience, it is known that the standard deviation of drying time is 8 minutes, and this inherent variability should be unaffected by the addition of the new ingredient. Ten specimens are painted with formulation 1, and another 10 specimens are painted with formulation 2; the 20 specimens are painted in random order. The two-sample average drying time are x1 = 121 minutes and x2 = 112 minutes, respectively. What conclusions can the product developer draw about the effectiveness of the new ingredient, using alpha = 0.05? For normal distribution Phi(2.52) = 0.994132."
+  },
+  {
+   "id": "22-2b",
+   "label": "Q2(b)",
+   "marks": 14,
+   "or": false,
+   "text": "(I) Define the measure of central tendency and spread of sample data Mean, Mode, Median, Variance, and MAD. Discuss the properties of all these quantities. [10]  (II) Discuss the various methods / plots to represent the sample data graphically. [4]"
+  },
+  {
+   "id": "22-3a",
+   "label": "Q3(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Use the Cauchy's steepest descent method to minimize F(X) = 4x1^2 + 3x2^2 - 5x1x2 - 8x1 starting from the point X1 = (0,0)."
+  },
+  {
+   "id": "22-3b",
+   "label": "Q3(b)",
+   "marks": 14,
+   "or": false,
+   "text": "Minimize f(X) = 2x1^2 + 4x2^2 subjected to 3x1 + 2x2 = 12."
+  },
+  {
+   "id": "22-4a",
+   "label": "Q4(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Discuss the Multiple Regression Methods in detail."
+  },
+  {
+   "id": "22-4b",
+   "label": "Q4(b)",
+   "marks": 14,
+   "or": false,
+   "text": "Data for two variables are given below, find the linear relation connecting x and y. x: 50, 70, 100, 120; y: 12, 15, 21, 25. Find the coefficient of determination, adjusted coefficient of determination and comment on the goodness of fit."
+  },
+  {
+   "id": "22-5a",
+   "label": "Q5(a)",
+   "marks": 14,
+   "or": false,
+   "text": "Discuss the KNN method of classification in detail."
+  },
+  {
+   "id": "22-5b",
+   "label": "Q5(b)",
+   "marks": 14,
+   "or": false,
+   "text": "What are the different performance measure for a classifiers."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+mw 4 ’
+x CIP soianisili
+. “0g No. of Questions: 03 LC BAL p——— i i
+> A Sen B. TECH SEMESTER-B, MST-1, OCTOBER 2026 ¥
+%, De Ze 5 (Branch: Mechanicel Engineering)
+Lo, 2 MST-2, Date: 15-10-2026 : ; di
+KN Subject Code: ME46220 Subject Name: Computational Fluid Dynamics i |
+4 2 Tie One Hel Maximum Marks: 20 : >
+CID Note ll Es /
+(5555 ote: All questions arc compulsory. hE
+Ni [ @-No.[ Question statements i I [Marks [CO [ BL [ PI | Es
+24) i a oo ER Zap 12
+; 5 1. [(a) State the general solution procedure of finite volume method for diffusion| 4 CO3 | BL23|2:23 an
+Sa problem pat:
+’) / RED ry ~ _— ee Bt 3
+7 b (b) C onsider a one-dimensional steady-state heat transfer in a rectangular fin oA
+} - |of length Z cm, thickness 2 mm, and breadth 20 cm is attached to a plane Ce
+wall at a base temperature of 225°C. The fin is exposed to-an ambient whose
+> heatygansfer coefficient is 15 W/m?°C and is at a temperature of 25°C, Take £ 4
+4 k = 45W/m°C. Determine temperature distribution and heat loss from the a
+surface of fin using finite volume method considering 4 equally spaced oi
+control volumes. sia
+Aaa oR TT
+(c) Consider one-dimensional unsteady-state heat conduction in a plane slab| 6 § Cos | BL3 of pe Fi
+of width 2a is initially at temperature of 120°C. At certain time t > 0, bol Ri ~
+g the sides of the plan slab are exposed to ambient at a temperature of 20°C 2 7
+and convective heat transfer coefficient of 20 W /m2eC. Take a = 0.1m.| olgioh oi Ie
+The thermophysical properties of plane slab is given by: k = 2 W /mk, p = dle lei
+1000 kg/m? ¢ = 20 J/kg. K Calculate the transient temperature distribution 7 6. | gar i
+of plane slab using the finite volume method considering FTCS scheme with ; 3 pA ge 3
+11 licit scheme considering 4 equally spaced control volumes. a mee
+fully expligh SE DE PRY SRA Sara] 710) [CO BLAIS
+pr ~ 2 [(@) Air sticam flows over 2 thin-film electronic plate of length 0.5m a : Ty m—
+uniform velocity of 0.4 m/s as shown in figure. The leading edge (x = 0) is i A oo ey
+| |subiscend so iene pipet of 0CC RN Re fuie EE CI TIT BP
+| a ibm) SikepUat aif insulated: An electric cient pasipe GREE DE Sl SL] ¥
+a cs 2 constant ermal volumetiie lent SUSE VINES ; ai
+a hysical properties of air: p = 1.0 kg/m3and I’ = 0.08 kg/m.s. be or
+FE AE STE cc Ne A
+| -. | Egger ek 0.57 Seles od EEA
+L Sa domain using the | Soil a Lai
+1 2 tT 0 > domain using |
+fe Chloh gts lio 4
+or fox velaciiofl - 10 (GE
+

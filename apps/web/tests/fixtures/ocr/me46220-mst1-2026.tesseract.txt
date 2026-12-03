@@ -1,0 +1,38 @@
+——— ou
+i : 3 04 ROI NOL: covirsasssnsssssnnssssassssasssnaes
+| Vo. of Questions
+bs B. TECH SEMESTER-B, MST-1, SEPTEMBER 2026
+(Branch: Mechanical Engineering)
+MST-1, Date: 02-09-2026
+subject Code: ME46220 Subject Name: Computational Fluid Dynamics
+Maximum Marks i 20
+Zime : One Hou y
+Note i All questions are compulsory Z :
+2. No. [Question statements % 3 ig [Marks| CO| BL | PI ¥
+E17 | Draw the basic structure of computational fluid dynamics code using i |col| BL2 [224 |
+[ flow chart. / :
+2, [Consider two-dimensional _ velocity-potential equation for] 6 |COl| BL212.23 Sf
+A compressible fluid flow is described as: WE
+hap oy M2 Aaa ¥
+a-m o) ass 2M © 5ray t L M w)gor= 0,1 My S11 od Fr Pp
+where M,, is free stream Mach number. / 5 i
+de o
+Predict the mathematical behaviour of this equation for (i) Subsonic 5 : 28
+flow [Mn(= 1/2) <1], (ii) Sonic flow [M, = 1/v2] and (iii) We at
+Supersonic flow [Me (= V2) > 1]. SA : dete LR
+- - - — 2 . re GG
+3) [Consider one dimensional ae with-uniform [10 |CO2 | BL3. cs
+e heat generation of 1273 — T W/m? in plane slab, which is governéd| : ge Pi =
+by the following governing differential equation: 5 / = El mae
+ihe CC on ae z ee ge
+ko=+4c=0, Oem <x=50cm / | | es
+pe J 5 aa) Re a | | ea .
+25 ~ |and subjected to boundary conditions: SE = 4 Te ede | Se # |
+B Themo om =373K80 Glespon = 1008" “ml ob | el Eee
+BE om = os eee. seo alee dl Eas -
+~~ |using finite difference method considerin; 5 equal; , spaced node] | | ik
+fn. Reames pa es Ta, soe lo gl #
+k =1W/mK % be |
+eee 7 er
+ion |
+
