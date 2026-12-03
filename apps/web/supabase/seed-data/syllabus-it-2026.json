@@ -1,0 +1,1414 @@
+{
+  "meta": {
+    "college_slug": "sgsits",
+    "branch": "IT",
+    "scheme_year": "2026-27",
+    "source_title": "SGSITS Department of Information Technology, B.Tech. syllabus files II Year Sem A to IV Year Sem B (academic year 2026-27)",
+    "source_url": "https://www.sgsits.ac.in/api/v1/downloads?department_slug=information-technology&pageSize=200",
+    "source_note": "Official PDFs listed by the college downloads API (academic_year 2026-27). Read from the PDF text layer; unit wording is the PDF's, spacing and obvious typos tidied."
+  },
+  "subjects": [
+    {
+      "code": "IT38001",
+      "name": "Computer Networks",
+      "semester": 5,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic Knowledge of Programming.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to networks, network v/s distributed systems, Network hardware: broadcast, multicast, peer to peer and point to point. Introduction to LAN, MAN, WAN. Network software: protocol hierarchies, network architecture, protocol stack, Reference models: OSI, TCP/IP reference models, maximum data rate of a channel, transmission media, Switching: circuit, message, and packet switching. Virtual circuits v/s datagram subnets, sockets, DNS, HTTP."
+        },
+        {
+          "no": 2,
+          "text": "Data link layer: framing, error detection, error correction codes. Link layer protocols: simplex, simplex stop and wait, simplex protocol for noisy channel, sliding window, one bit sliding window, go back n, selective repeat, example layers: HDLC, SLIP, PPP."
+        },
+        {
+          "no": 3,
+          "text": "Channel allocation: static, dynamic, Multiple access protocols: pure ALOHA slotted ALOHA, persistent and non-persistent CSMA and CSMA/CD. Collision free protocols: bitmap, binary countdown, limited contention protocol, adaptive tree walk protocol. IEEE 802.1, IEEE 802.2, IEEE 802.3, IEEE 802.4, IEEE 802.5, IEEE 802.6 standards, spanning tree, Interconnections: hubs, link layer switches."
+        },
+        {
+          "no": 4,
+          "text": "Network layer design issues, IPv4 protocol overview, IPv4 packet structure, IPv addressing, subnetting, supernetting, introduction to CIDR, ARP/RARP, ICMP. Optimality principle, Routing algorithms: shortest path, flooding, distance vector, link state, hierarchical, traffic shaping: leaky bucket, token bucket. Internetworking: Concatenated virtual circuits, connectionless inter networking, NAT, Internetwork routing. Fragmentation: transparent and non-transparent fragmentation."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Transport layer services, Connectionless transport: UDP, UDP segment structure, Connection oriented transport: TCP, TCP segment structure, RTT estimation, flow control, TCP connection management, Email, file transfer protocols, remote access applications, introduction to firewalls."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf"
+    },
+    {
+      "code": "IT38002",
+      "name": "Theory of Computation",
+      "semester": 5,
+      "page": "4",
+      "ltp": "3-1-0",
+      "credits_total": 4,
+      "prerequisites": "Discrete Structures.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to theory of computation, Three basic concepts: languages, grammars, and Automata, Finite Automata: DFA and transition graphs, NFA with and without e-moves, equivalence of DFA, NFA without e-moves and NFA with e-moves, reduction of number of states in DFA."
+        },
+        {
+          "no": 2,
+          "text": "DFA with output: Mealy and Moore machine, equivalence of Mealy and Moore machine. Regular languages and regular grammars: regular expressions, connection between regular expressions and regular languages, Arden’s theorem, regular grammars, Properties of regular languages: closure properties of regular languages, Kleene’s theorem, and Pumping Lemma for regular languages."
+        },
+        {
+          "no": 3,
+          "text": "Pushdown Automata: context-free grammars, parsing and ambiguity, context-free grammars and programming languages, Simplification of CFG, normal forms of CFGs, membership algorithm, PDA, DPDA, Equivalence of PDA and CFG, Pumping Lemma for CFLs, closure properties of CFLs."
+        },
+        {
+          "no": 4,
+          "text": "Turing machines: Turing’s thesis, Turing machines as language accepters, Turing machines as transducers, universal Turing machines, context sensitive languages, linear bounded automata, phrase structured grammar, Chomsky hierarchy, Formal Languages and Automata."
+        },
+        {
+          "no": 5,
+          "text": "Recursively enumerable languages, Recursive languages, Partial Recursive functions, Total Recursive Functions, unrestricted grammars. algorithmic computation: decidability and undecidability, Turing machine halting problem, Turing machine models and complexity, class P and NP, basic NP-complete problems."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf"
+    },
+    {
+      "code": "IT38003",
+      "name": "Operating System",
+      "semester": 5,
+      "page": "6",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic knowledge of Computer Organization and Architecture.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Operating Systems: Functions, Different Types of Operating System. Desirable Characteristics and Features of an Operating System. Operating Systems Services: Types of Services, Different Ways of Providing these Services: Utility Programs, System Calls. Introduction to Processes and Threads, Process Concept, Process State Diagram, Threads, Threads v/s Processes, Advantages of Threads, Implementation of Threads: ULT and KLT, System Calls for Process Management."
+        },
+        {
+          "no": 2,
+          "text": "Processes Management: Scheduling Concepts, Types of Schedulers,Scheduling Algorithms, Algorithm Evaluation. Multiple Processor Scheduling. Process Synchronization: Concurrent Processes, Mutual Exclusion, Synchronization, Inter Process Communication, Critical Sections, Locks, Synchronization Hardware, and Semaphores. Classic Problems of Synchronization, Monitors. Deadlocks: Problem, Characterization, Prevention, Avoidance, Recovery. Case Studies Windows, Linux, Solaris etc."
+        },
+        {
+          "no": 3,
+          "text": "Memory Management: Different Memory Management Techniques: Partitioning, Swapping, Segmentation, Paging, Segmented Paging and Paged Segmentation, Comparison of These Techniques. Techniques for Supporting the Execution of Large Programs: Overlays, Dynamic Linking and Loading. Virtual Memory: Concept, Demand Paging, Page Replacement, Thrashing. Case Studies of Linux, Solaris, Windows etc."
+        },
+        {
+          "no": 4,
+          "text": "File Systems: File Concept, User’s and System Programmer’s View of File System. Access Method, Directory Structures, Disk Organization, Different Modules of a File System. Disk-Space Allocation Methods: Contiguous, Linked, and Indexed. Free Space Management, Directory Structures. File Protection. System Calls for File Management. Disk Scheduling Algorithms. Case Studies Ms dos, Unix, Windows, Linux etc."
+        },
+        {
+          "no": 5,
+          "text": "Input/Output: Principles and Programming I/O, Input/Output Problem, Asynchronous Operation, Speed Gap, Format Conversion, I/O Interfaces. Program Controlled I/O, Interrupt Driven I/O, Concurrent I/O. Protection and Security: Principal of Protection, Domain of Protection, Access Matrix, Access Control, Capability List. Security Problem, Program Threats, User Authentication."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf"
+    },
+    {
+      "code": "IT38007",
+      "name": "Design & Analysis of Algorithms",
+      "semester": 5,
+      "page": "9",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Data Structure, Discrete Structure, Programming Course on C/Java/Python",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to algorithms: design and analysis issues, types of algorithms, algorithm specification, Performance analysis: time and space complexity, mathematical preliminaries, functions and their growth rates, recurrence relations and series sums. Review of data structures: stack, queues, trees, dictionaries, priority queue, graphs."
+        },
+        {
+          "no": 2,
+          "text": "Divide and conquer approach: merge sort, quick sort, selection sort, Other sorting techniques: bubble sort, insertion sort, heap sort, counting sort, radix and bucket sort, searching minimum and maximum elements, Red-Black trees. Strassen’s matrix multiplication, analysis of linear and binary search."
+        },
+        {
+          "no": 3,
+          "text": "Dynamic programming: elements of dynamic programming, matrix chain multiplication, parsing, 0/1 knapsack problem, The Greedy Method: elements of greedy method, dynamic programming v/s greedy method, fractional knapsack problem, Graph algorithms: topological sorting, minimum spanning trees, Prims algorithm, Kruskals algorithm: union-find data structure. depth and breadth first search. Strongly connected components. Shortest path algorithm, transitive closure of a graph, all pair shortest path."
+        },
+        {
+          "no": 4,
+          "text": "Geometric Algorithms: plane sweep algorithm, Convex Hull. Backtracking and branch and bound techniques: state space, state space tree, 8-Queens Problem, sum of subsets, graph coloring, Hamiltonian cycles: branch and bound methods, 0/1 Knapsack problem. Least cost branch and bound: Traveling Salesmen problem."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to parallel algorithms: PRAM algorithms, computation model, fundamental techniques and algorithms, selection, merging and sorting. Classes of algorithm: P, NP, NP-completeness, cooks theorem, NP-Hard, introduction to reduction, satisfiability and 3-CNF SAT, Clique problem, Independent set problem, Vertex cover problem. Introduction to Approximation algorithms: Traveling Salesmen Problem."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf"
+    },
+    {
+      "code": "IT38005",
+      "name": "Artificial Intelligence",
+      "semester": 5,
+      "page": "13",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Artificial Intelligence (AI): The AI Problems, The Underlying Assumption, What is An AI Techniques, Characteristics of AI applications, Problem Solving, state space Search and Control Strategies, General problem solving, production systems, forward and backward chaining, exhausive searches: depth first search, breadth first search, Depth limited search, uniform cost search."
+        },
+        {
+          "no": 2,
+          "text": "Heuristic Search Techniques, Generate and Test, Hill climbing, branch and bound technique, best first search & A* algorithm, AND-OR graphs, problem reduction & AO* algorithm, constraint satisfaction problems, Means-ends analysis."
+        },
+        {
+          "no": 3,
+          "text": "Knowledge Representation: Representations And Mappings, Approaches To Knowledge Representation, issues, First Order Predicate logic, conversion to clause form, resolution, unification algorithm, forward and backward reasoning, Semantic Nets, Conceptual Dependency, frames and scripts."
+        },
+        {
+          "no": 4,
+          "text": "Game Playing: Overview, MiniMax, Alpha-Beta Cut-off, Refinements, Iterative deepening, The Blocks World, Components Of A Planning System, Goal Stack Planning, Nonlinear Planning Using Constraint Posting, Hierarchical Planning, Reactive Systems, Other Planning Techniques."
+        },
+        {
+          "no": 5,
+          "text": "Fuzzy Sets: fuzzy sets operations and properties, MF formulation and parameterization, fuzzy rules and fuzzy reasoning, fuzzy inference systems, fuzzy models. Introduction to genetic algorithm."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf"
+    },
+    {
+      "code": "IT38452",
+      "name": "System Software Laboratory-III",
+      "semester": 5,
+      "page": "15",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "None.",
+      "units": [
+        {
+          "no": 1,
+          "text": "System Administration in Linux Operating Systems: Partition management with linux and Installation of Linux, Post Install, Configuring run levels and consoles. Fstab and Crontab, file system, file and directory, Commands permissions, users, groups, devices, Linux services and daemons, searching with locate, updatedb."
+        },
+        {
+          "no": 2,
+          "text": "Concept of modules, Linux Backup and Recovery Services, kernel compilation, Compilation options, creating initial Ram disk image, Patch addition and module configuration in Linux. Extra installations using RPMs and Make utility, creating a Local Area Network using Red Hat Linux, Assigning static IP addresses, connecting to Internet."
+        },
+        {
+          "no": 3,
+          "text": "Network services, Network Security, Creating Linux Network-Dynamic IP addresses, DHCP server and Client Configuration, Host names, Name lookup on LAN. Filters and scripting for management of server using sed, grep, awk."
+        },
+        {
+          "no": 4,
+          "text": "NFS-Native file sharing service, Configuring NFS, Samba server, Creating Samba share and Samba users, Configuring Samba windows client Configuring FTP server and Client. Telnet and SSH, Running Telnet and SSH sessions, Configuring CUPS, NIS, DNS, Apache, SQUID, IPTABLES. Remote management and administration. Backup and Recovery Services"
+        },
+        {
+          "no": 5,
+          "text": "Database Administration: creation of database and its user, granting rights to users on tables. Database storage methods, backup and recovery. GUI development under LINUX: Qt, GUI Design: Characteristics, Essentials and Implementation, Wine utility configuration."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_A_1792655079642.pdf",
+      "unit_note": "Laboratory course; the PDF prints these five units for it."
+    },
+    {
+      "code": "IT38501",
+      "name": "Distributed Computing",
+      "semester": 6,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Characterization of Distributed Systems: Introduction, Examples of Distributed Systems, Resource Sharing and the Web Challenges, Architectural Models, Fundamental Models. The Operating System Layer, Protection, Processes and Threads, Communication and Invocation."
+        },
+        {
+          "no": 2,
+          "text": "Networking issues for distributed systems: External Data Representation and Marshalling Group Communication, Distributed Objects and Remote Invocation: Introduction, Communication between Distributed Objects, Remote Procedure Calling, Events and Notifications, Java RMI Case Study."
+        },
+        {
+          "no": 3,
+          "text": "Distributed File Systems: Introduction, File Service Architecture, Sun Network File System, The Andrew File System, Recent advances, Name Services and the Domain Name System, Directory and Discovery Services, Case study of the Global Name Service and X.500 Directory Service."
+        },
+        {
+          "no": 4,
+          "text": "Global States & Coordination: Introduction, Clocks, Events, and Process States, Synchronizing Physical Clocks, Logical Time and Logical Clocks, Global States, Distributed debugging, Failure Detectives, Distributed Mutual Exclusion, Elections, Multi cast Communication, Consensus and Related Problems."
+        },
+        {
+          "no": 5,
+          "text": "Transactions and Concurrency Control: Introduction, Transactions, Nested Transactions, Locks, Optimistic Concurrency Control, Flat and Nested Distributed Transactions, Atomic Commit Protocols, Concurrency Control in Distributed Transactions, Distributed Deadlocks, Transaction Recovery, Case Study of CORBA: CORBA RMI, CORBA Services."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf"
+    },
+    {
+      "code": "IT38513",
+      "name": "Database Management System",
+      "semester": 6,
+      "page": "4",
+      "ltp": "3-1-2",
+      "credits_total": 4,
+      "prerequisites": "Basic knowledge of set theory and Operating System",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: database, database users, comparison to conventional system, characteristics of databases. Data models, schemas and instances, DBMS architecture and data independence, database languages and interfaces, classification of DBMS. Data modeling using ER-model : Basic concepts, weak entity types, ER-diagrams, subclasses, super classes, and inheritance, specialization and generalization."
+        },
+        {
+          "no": 2,
+          "text": "Relational data model and relational algebra: relational data model concept, Constraints- key: super key, primary key, and candidate key, Integrity Constraints- Referential Integrity. Update operations, basic relational algebra operations, additional relational operations. SQL: data definition and update statements, basic queries in SQL, views, functions, constraints, joins and nested queries, co-related queries, Indexing, and PL/SQL."
+        },
+        {
+          "no": 3,
+          "text": "Functional dependencies and normalization: Features of good relational designs, database design approaches, anomalies, functional dependencies - Definition and rules of axioms, 1NF, 2NF, 3NF and BCNF. Dependency preservation, properties, loss less join decomposition, decomposition using multi valued dependency, more normal forms."
+        },
+        {
+          "no": 4,
+          "text": "Record storage and file organization: secondary storage devices, file of ordered records and file of unordered records, Hashing Techniques: Internal Hashing, External Hashing for Disk Files, RAID. Index structure for files: single level ordered indexes, multi level indexes, dynamic multilevel indexes using B-Tree and B+ Tree. Query Processing and Optimization: steps of query optimization."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to transaction processing: transaction and system concepts, desirable properties of transactions, schedules and recoverability, serializability of schedules, types of serializability and test for serializability, locking techniques for concurrency control, concurrency control based on timestamp ordering. Multiversion schemes. Recovery: Basic concepts, techniques based on deferred update and immediate update, Shadow paging, check points."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf",
+      "unit_note": "The table prints L-T-P as 3-1-2 with 3 theory and 1 practical credit."
+    },
+    {
+      "code": "IT38504",
+      "name": "Web Engineering",
+      "semester": 6,
+      "page": "7",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic understanding of PYTHON, Computer Networks.",
+      "units": [
+        {
+          "no": 1,
+          "text": "History of internet protocols, the concept of www, Internet: working concepts and architecture models, basic tools and methods of internet access, ISPs, types of servers, client-server architecture. HTTP: request and response message, the statelessness of HTTP, URLs, Browsers: working, types, architecture examples, helper application, plugin."
+        },
+        {
+          "no": 2,
+          "text": "Technologies for Web Applications: Types of web documents: static, dynamic and active, Language for creation of each type of documents, an overview of a web page development language, HTML, DHTML, HTML5 Basic Concepts, Elements, Linking in HTML, Introduction to CGI, the life cycle of CGI, Introduction to Python, Writing CGI programs in python."
+        },
+        {
+          "no": 3,
+          "text": "CGI v/s Servlets, the life cycle of servlets, servlet creation in JAVA, doGet, and doPost method implementation, parameters handling, Setting path and classpath variables, tomcat architecture, WAR file creation. Introduction to Java Server Pages technology, JSP tags, Session Management: methods of session management, Creating Active Pages: Java Applets basics, applet life cycle, simple hello world applet."
+        },
+        {
+          "no": 4,
+          "text": "Introduction to XML, XML Parser, XML DTD, XML with XSLT. Web Services, advantages of web service over web application, web service architecture. Introduction to the semantic web. Search Engines: architecture, crawler, robot’s exclusion protocol, search engines types, working, examples."
+        },
+        {
+          "no": 5,
+          "text": "Web site planning, designing and management issues, Web security issues, Introduction to Web Server, deploy website on Web Server, Firewalls: types of firewall, Introduction to MVC architecture using tools like J2EE framework, Struts, etc., Digital signature: public key, private key and session key, NAT, VPN."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf"
+    },
+    {
+      "code": "IT38506",
+      "name": "Compiler Design",
+      "semester": 6,
+      "page": "10",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Theory of computation, Data Structures",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to compiling & Lexical Analysis: Introduction of Compiler, Major data Structure in compiler, BOOT Strapping & Porting, Compiler structure: analysis-synthesis model of compilation, various phases of a compiler, Lexical analysis: Input buffering, Specification & Recognition of Tokens, LEX."
+        },
+        {
+          "no": 2,
+          "text": "Syntax Analysis &Syntax Directed Translation, Syntax analysis: CFGs, Top-down parsing, Brute force approach, recursive descent, parsing, transformation on the grammars, predictive parsing, bottom-up parsing, operator, precedence parsing, LR parsers (SLR, LALR, LR), Parser generation. Syntax directed, definitions: Construction of Syntax trees, Bottom-up evaluation of S-attributed definition, L-attribute definition, Top-down translation, Bottom-Up evaluation of inherited attributes, Recursive Evaluation, Analysis of Syntax directed definition."
+        },
+        {
+          "no": 3,
+          "text": "Type Checking & Run Time Environment: Type checking: type system, specification of simple type checker, equivalence of expression, types, type conversion, overloading of functions and operations, polymorphic functions. Run time Environment: storage organization, Storage allocation strategies, parameter passing, dynamic storage allocation, Symbol table."
+        },
+        {
+          "no": 4,
+          "text": "Code Generation: Intermediate code generation: Declarations, Assignment statements, Boolean expressions, Case statements, Back patching, Procedure calls Code Generation: Issues in the design of code generator, Basic block and flow graphs, register allocation and assignment, DAG representation of basic blocks, peephole optimization, generating code from DAG."
+        },
+        {
+          "no": 5,
+          "text": "Code Optimization: Introduction to Code optimization: sources of optimization of basic blocks, loops in flow graphs, dead code elimination, loop optimization, Introduction to global data flow analysis, Code Improving transformations, Data flow analysis of structure flow graph Symbolic debugging of optimized code."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf"
+    },
+    {
+      "code": "IT38509",
+      "name": "Advanced Computer Networks",
+      "semester": 6,
+      "page": "13",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic understanding of Computer Networks.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: review of computer networks, TCP/IP protocol stack, addressing, routing. Network Programming: review of socket programming, programming various TCP/IP protocols. Introduction to IPv6."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to optical networks, Advanced network layer concepts: intra: AS routing in the Internet, RIP, OSPF, Inter-autonomous system routing: BGP, broadcast and multicast routing, Content Addressable Networks, DHT, Pastry, IPV6 Addressing, Network Simulation."
+        },
+        {
+          "no": 3,
+          "text": "Advanced concepts in transport layer protocols, Review of TCP and UDP Basics,Connection management, TCP state transition diagram, delayed acknowledgement, Nagel’s algorithm, window size advertisement, sliding windows, TCP timeout and retransmission, flow control, congestion control, multipath TCP,TCP Pacing and TCP low priority."
+        },
+        {
+          "no": 4,
+          "text": "Network management: general structure of network management, infrastructure for network management,Internet standard network management framework: SNMP protocol, Structure of Management Information, Management Information Base, SNMP protocol operations and transport mappings, Software Defined Networking (SDN) and Openflow."
+        },
+        {
+          "no": 5,
+          "text": "Protocols for real-time interactive applications: RTP, RTP packet header fields, RTP control protocol, Session Initiation Protocol, Scheduling mechanisms: FIFO, RR and Weighted Fair Queuing, Policing: the leaky bucket, IntServ model, DiffServ model, MPLS, Reservation Protocol (RSVP): operation, reservation style and message format."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf"
+    },
+    {
+      "code": "IT38951",
+      "name": "SSL IV",
+      "semester": 6,
+      "page": "16",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "C, C++, Java.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Android OS concepts: Introduction of android, dalvik virtual machine &.apk file extension fundamentals, android development environment setup, development tools, creating & setting up custom android emulator, android project framework and its applications."
+        },
+        {
+          "no": 2,
+          "text": "Android Architecture: architecture framework, Linux kernel, libraries, android run time application framework, android startup and zygite, debug bridge, permission model, android manifest file, android API levels (version &version names)."
+        },
+        {
+          "no": 3,
+          "text": "Activities and UI Design: Ui layout, android application components intent, activity, activity life cycle, broadcast receivers services and manifest, expressions and flow control, android menifest, simple UI layouts and layout properties."
+        },
+        {
+          "no": 4,
+          "text": "Advanced UI Programming: event driven programming (text edit, button clicked etc.), creating a splash screen, introduction to threads in android, android themes, toast in android."
+        },
+        {
+          "no": 5,
+          "text": "Working with database: Sq Lite programming, Sq Lite open helper and create database, open and close a database, cursor, Reading and updating contacts, reading bookmarks, develop an app to demonstrate database usage, CRUD operations, Grid View& List View."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/III_Year_Sem_B_1792655169696.pdf",
+      "unit_note": "Laboratory course (the name is printed only as 'SSL IV'; its units cover Android programming); the PDF prints these five units for it."
+    },
+    {
+      "code": "IT28001",
+      "name": "Object Oriented Programming",
+      "semester": 3,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "None",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review of object oriented concepts: comparison between procedural and object oriented language, features of object oriented language. Benefits of object oriented programming. Java language basics: variables, data types, operations, expressions, control structures and loops, methods, arrays and strings, static, final."
+        },
+        {
+          "no": 2,
+          "text": "Basics of object orientation, Objects and Classes: defining classes for objects, identifying candidates for classes and objects, attributes and methods, achieving encapsulation, data hiding and abstraction, constructor and destructors, method overloading, visibility modifiers, Relationships: association, aggregation, composition, generalization and specialization."
+        },
+        {
+          "no": 3,
+          "text": "Object oriented analysis, Inheritance: hierarchical abstractions, base class object, subclass, member access rules, super uses, using final with inheritance, method overriding, abstract classes, multiple and multi-level inheritance. Concepts of interface, abstract class Vs interface, code reusability, Polymorphism: run time and compile time polymorphism. Modelling techniques, modelling polymorphism and inheritance by UML."
+        },
+        {
+          "no": 4,
+          "text": "Object Oriented Programming: components (packages), defining, creating and accessing a package, understanding CLASSPATH, importing packages, extensibility, robustness (exception handling), benefits of exception handling, exception hierarchy, usage of try, catch, throw, throws and finally, built in exceptions, creating own exception sub classes. Thread life cycle, creating threads, thread priorities, synchronizing threads, daemon threads, interthread communication, thread groups."
+        },
+        {
+          "no": 5,
+          "text": "I/O package: stream classes, byte stream and character stream, file operations, random access files, Applets: concepts of applets, differences between applets and applications, life cycle of an applet, types of applets, creating applets, passing parameters to applets. Object programming in windowed environments: AWT, working with collections and maps."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_A_1792654985824.pdf"
+    },
+    {
+      "code": "IT28007",
+      "name": "Digital System",
+      "semester": 3,
+      "page": "5",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of digital circuits.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction and type of Number system- Binary, Octal, Decimal and Hexadecimal Number System, Conversion between number system, Arithmetic operations on number system, Signed and unsigned number system. Digital signal, logic gates: AND, OR, NOT, NAND, NOR, EX-OR, EX-NOR, Boolean algebra, Binary codes: BCD, Excess-3, Gray, EBCDIC, ASCII, Error detection and correction codes."
+        },
+        {
+          "no": 2,
+          "text": "Boolean postulates and laws, De-Morgans Theorem, Principle of Duality, Boolean expression, Minterm, Maxterm, Sum of Products (SOP), Product of Sums (POS), and K-map Minimization: Don’t care conditions, Quine-McCluskey method of minimization. Variable Entered Maps, Realizing Logic Function with Gates."
+        },
+        {
+          "no": 3,
+          "text": "Design procedure Half adder, Full Adder, half subtractor, Full subtractor, Parallel binary adder &amp; Subtractor, Fast Adder, Carry Look Ahead adder, Serial Adder/Subtractor, BCD adder; Binary Multiplier, Binary Divider, Multiplexer/ Demultiplexer, decoder, encoder, parity checker, parity generators - code converters - Magnitude Comparator."
+        },
+        {
+          "no": 4,
+          "text": "Latches, Flip-flops - Characteristic table and equation, Application table, Edge triggering, Level Triggering, Realization of one flip flop using other flip flops; Asynchronous counters, Synchronous counters, Programmable counters, Design of Synchronous counters: statediagram State table, State minimization, State assignment, Excitation table and maps; Circuit implementation, Modulo n counter, Registers shift registers - Universal shift registers, Shift register counters, Ring counter, Shift counters, Sequence generators."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Programmable Logic Devices, Read-Only Memory, Programmable Logic Arrays (PLA), Programmable Array Logic (PAL), Combinational PLD-Based State Machines, State Machines on a Chip."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_A_1792654985824.pdf"
+    },
+    {
+      "code": "IT28008",
+      "name": "Data Structures",
+      "semester": 3,
+      "page": "8",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of programming and C language.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Data Structures: Data types, abstract data types, Arrays: definition, single dimensional and multidimensional arrays, strings, Linked List: definition and application, singly linked lists, doubly linked lists, and circular list, sparse matrices, application of linked lists. Algorithms efficiency and big-O notation."
+        },
+        {
+          "no": 2,
+          "text": "Stacks: definition, stack implementation and operations, infix, postfix and prefix expressions, stack application, recursion, recursive definition and processes, recursive examples(Tower of Hanoi, Fibonacci Series etc),Recursion Types(Head Recursion,Tail Recursion, Excessive Recursion, Direct Recursion, Indirect Recursion), Queues: definition, queues implementation, sequential representation, circular queue, dequeue, and queue application."
+        },
+        {
+          "no": 3,
+          "text": "Tree: binary tree, Binary Tree representations: node and implicit array representation, internal and external nodes, binary tree traversals, threaded binary trees, Representing list as binary trees, Huffman algorithm, heterogeneous binary trees, Tree Searching: insertion into and deletion from binary search tree, efficiency of binary search tree operations, AVL tree, red-black tree and tree applications."
+        },
+        {
+          "no": 4,
+          "text": "Graph: Graphs, representation of graphs using adjacency matrix and adjacency linked lists, Spanning Trees, Graph Traversals: depth first search and breadth first search, Dijkstra's Shortest path algorithm. General search trees : multiway search trees, searching, implementing and traversing a multiway search tree, B-tree, binomial heap, Fibonacci heap, B+ Tree, Digital search trees."
+        },
+        {
+          "no": 5,
+          "text": "Searching & Sorting: Dictionary as ADT, efficiency of sequential searching, searching an ordered table, indexed sequential search, Binary search: general background, efficiency consideration, Exchange sorts: bubble sort, quick sort, selection and tree sorts, straight selection sort, binary tree sort, heap sort, insertion sorts: simple insertion, shell sort, merge and radix sorts. Hashing: open hashing; close hashing, rehashing, dynamic and extendible hashing."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_A_1792654985824.pdf"
+    },
+    {
+      "code": "IT28498",
+      "name": "System Software Laboratory-I",
+      "semester": 3,
+      "page": "11",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "None",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introducing to UNIX / Linux: The Operating System, UNIX Operating System, knowing Your Machine, A Hands-On Session: System Information with date and who, Viewing Processes with ps, Handling Files, common UNIX / Linux Commands, Handling Directories, UNIX Architecture."
+        },
+        {
+          "no": 2,
+          "text": "The File System: File concepts, File types File system structure, file metadata - Inodes, File System hierarchy, creating, removing and changing Directories-mkdir, rmdir, chdir, obtaining current working directory-getcwd, directory contents, scanning directories- opendir, readdir, rewin functions."
+        },
+        {
+          "no": 3,
+          "text": "The Editors: vi Basics, Input Mode—Entering and Replacing Text, Saving Text and Quitting, Navigation, Editing Text with Operators, Copying and Moving Text from One File to Another, Undoing Last Editing Instructions, Searching for a Pattern,Repeating the Last Pattern Search, Repeating the Last Command."
+        },
+        {
+          "no": 4,
+          "text": "The Shells: Bourne Shell, C Shell, Shell Variables, Scripts, Meta Characters and Environment, if and case Statements, for, while and until loops. Awk Pattern Scanning and Processing, begin and end Patterns, Awk Arithmetic and Variables, builtin functions and Operators, Arrays, Strings."
+        },
+        {
+          "no": 5,
+          "text": "Filters Using Regular Expressions: Simple Filters: Pr, cmp, comm, diff, head, tail, cut, paste, sort, uniq, tr, The Sample Database: grep: Searching for a Pattern, Quoting in grep, When grep Fails, grep Options, Basic Regular Expressions (BRE)—An Introduction, Character Class."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_A_1792654985824.pdf",
+      "unit_note": "Laboratory course; the PDF prints these five units for it."
+    },
+    {
+      "code": "IT28501",
+      "name": "Discrete Structures",
+      "semester": 4,
+      "page": "1",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction, sets, finite and infinite sets, uncountable infinite sets, mathematical induction, principles of inclusion and exclusion and multi sets. Relations and Functions: A relational model for data bases, properties of binary relations, equivalence relations and partitions, partial ordering relations and lattices, chains and anti-chains, job scheduling problem, functions and pigeonhole principle."
+        },
+        {
+          "no": 2,
+          "text": "Logic-Propositional calculus, conjunction, disjunctions and negation, validity and consistency, computability and formal language: Russell’s paradox and non-computability, ordered sets, languages, phrase structure grammars, types of grammars and languages."
+        },
+        {
+          "no": 3,
+          "text": "Graphs: Introduction and basic terminology of graphs, weighted graphs and multigraphs, introduction to paths and circuits, shortest path in weighted graph: Dijkstra algorithm, warshall’s algorithm, and pruning algorithm."
+        },
+        {
+          "no": 4,
+          "text": "Euler’s path, Hamiltonian paths and circuits, traveling salesperson problem, planar graphs,. Introduction to trees, rooted trees, path length in rooted trees, prefix codes, introduction to binary search tree, spanning trees and cut-sets, minimal spanning tree, Kruskal's algorithm, prim's algorithm."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to recurrence relations and recursive algorithms: Linear recurrence relations with constant coefficients, homogeneous solutions, particular solutions, total solutions, solutions by the method of generating functions. Introduction to groups rings integral domains and fields."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf"
+    },
+    {
+      "code": "IT28506",
+      "name": "Computer Organization & Architecture",
+      "semester": 4,
+      "page": "3",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Digital Logic Design.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Basics of Computer, Generation of Computers, Classification of Computers, Basic operational concepts, Von Neumann Architecture, Bus structures, Hardware and Software Interfaces. General register organization, Memory and Computer registers, Stack organization, Instruction formats, Addressing modes, Data transfer and manipulation, Register Transfer Language, Register transfer Bus and Memory transfer, Micro-operations."
+        },
+        {
+          "no": 2,
+          "text": "Instruction codes, computer instructions, Instruction Execution, Timing and Control, Instruction cycle, Memory-Reference Instructions, and I/O and Interrupt cycle, Machine Language, Assembly Language, Assembler, Program loops, Programming Arithmetic and logic operations, subroutines"
+        },
+        {
+          "no": 3,
+          "text": "Input output interface, Asynchronous data transfer, Modes of transfer, Priority interrupt, Input-output and interrupt Direct Memory access(DMA), Control unit, Design of Control unit, Control Memory, Address sequencing, Binary Arithmetic, Add, Subtract, Multiply Divide Algorithms."
+        },
+        {
+          "no": 4,
+          "text": "Memory Hierarchy, Memory Classification, Modern Memory Technologies. Associative Memory, Cache Memory: Cache Memory Principles, Elements of Cache Design. Mapping Functions: Direct Mapping, Associative Mapping, Set-Associative Mapping. Virtual Memory, Address Space and Memory Space, Address Mapping Using Pages, Page Replacement Algorithm."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Pipelining, Basic Performance Issue in Pipelining, The Major Hurdle of Pipelining, Pipelining Hazards: Structural Hazard, Data Hazard, Control Hazard. Concepts of Risc And Cisc, Instruction Execution Characteristics, Reduced Instruction Set Architecture, Risc Pipelining, Risc v/s Cisc Controversy. Parallel Organization: Multiprocessing, Cache Coherence, Vector Computation, Parallel Processors."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf"
+    },
+    {
+      "code": "IT28503",
+      "name": "Software Engineering",
+      "semester": 4,
+      "page": "6",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "None",
+      "units": [
+        {
+          "no": 1,
+          "text": "Software characteristics, components, applications. The software process, various software process models, SDLC. Project management concepts, software process and project metrics: software measurements. COCOMO model. Risk management, Scheduling: time charts, tracking the schedule."
+        },
+        {
+          "no": 2,
+          "text": "System engineering, Information engineering, Product engineering systems analysis. Requirements analysis, analysis principles, Analysis specification. Elements of Analysis modelling: data modelling, behavioural modelling. Creating an ERD, DFD, and control flow Model, data dictionary."
+        },
+        {
+          "no": 3,
+          "text": "Design principles, Design concepts: functional independence, cohesion, and coupling. Design documentation, principles of design specification. Transform Mapping, Transaction Mapping, Software Modelling and UML Project planning."
+        },
+        {
+          "no": 4,
+          "text": "Software testing fundamentals: objectives, principles, testability, test case design. White box testing: basis path testing. Black box testing, Testing documentation. Software verification and validation: unit testing, integration testing, regression testing, alpha and beta testing. Case studies, Study of Testing tools (QTP, Rational Robot, Winrunner, Loadrunner)"
+        },
+        {
+          "no": 5,
+          "text": "Software quality assurance: software quality, SQA activities, formal approaches to SQA, software reliability. Software configuration management: SCM process. Metrics for analysis, design and source code testing. Introduction to formal methods, software reuse, software re-engineering, CASE tools"
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf"
+    },
+    {
+      "code": "IT28841",
+      "name": "System Programming",
+      "semester": 4,
+      "page": "9",
+      "ltp": "0-2-2",
+      "credits_total": 3,
+      "prerequisites": "Fundamentals knowledge of programming and C language.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Need of System Program, Distinction with Application Programming, Language Processing Activities, Fundamentals of Language Processing, Fundamental of Language Specifications, Languages Processor Development Tools, Review of ‘C’ Language, Data Structures for Language Processing."
+        },
+        {
+          "no": 2,
+          "text": "Assemblers and Macro Processors: Overview of Assembly Language Program, Elements of Assembly Language Programming, A Simple Assembly Scheme, Pass Structure of Assemblers, Design of a Two Pass Assembler. Macro Definition and Macro Call, Macro Expansion, Nested Macro Calls, Advanced Macro Facilities, Design of A Macro Processor."
+        },
+        {
+          "no": 3,
+          "text": "Scanning and Parsing: Parsing, Pars Tree and Abstract Syntax Tree, Top Down Parsing, Bottom Up Parsing, LEX, YACC. Compilers and Interpreters: Aspects of Compilation, Phases of Compilation, Memory Allocation, Compilation of Expression, Compilation of Control Structure, Code Optimization. Compiling Using GCC, Interpreters: Benefits of Interpreter, Overview of Interpretation, JVM."
+        },
+        {
+          "no": 4,
+          "text": "Linkers and Loader: Reallocation and Linking Concepts, Linking Methods : Static Linking, Dynamic Linking, Library Linking, Object Linking and Embedding (OLE), Module Linking. Design of Linker, Self Reallocating Program, Linking for Overlays, Linkers v/s Loaders, Loader: Types of Loaders, Sequential and Direct Loader, Compiler and Go Loader, General Loading Scheme."
+        },
+        {
+          "no": 5,
+          "text": "Operating Systems: Fundamental Principles of OS Operations, OS Interaction with Computer and User Programs, Structure of Operating Systems. Classes of Operating Systems, Virtual Machine Operating Systems and Modern Operating Systems. Editors and Debuggers: Overview of Editing Process, User Interface, Editor Structure, Debugging Functions and Capabilities, Relationship With Other Parts of The System, User Interface Criteria. Debugging Using GDB."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf",
+      "unit_note": "The table leaves L blank and prints T 2, P 2, practical credit 3, total credit 3, sessional 40 and end-sem 60."
+    },
+    {
+      "code": "IT28998",
+      "name": "System Software Laboratory-II",
+      "semester": 4,
+      "page": "12",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "Data Structure",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: History of Python, Need of Python Programming, Applications. Basics of Python Programming, Variables, Assignment, Keywords, Input-Output, Indentation. Types - Integers, Strings, Booleans."
+        },
+        {
+          "no": 2,
+          "text": "Operators and Expressions: Operators- Arithmetic Operators, Comparison (Relational) Operators, Assignment Operators, Logical Operators, Bitwise Operators, Membership Operators, Identity Operators, Expressions and order of evaluations."
+        },
+        {
+          "no": 3,
+          "text": "Data Structures: Lists - Operations: Traversing a List, list operations, list slices, list methods, Slicing, Methods; Tuples: Tuple assignment, tuple as return value, Sets, Dictionaries, Sequences."
+        },
+        {
+          "no": 4,
+          "text": "Control Flow Statements: The if Decision Control Flow Statement, The if…else Decision Control Flow Statement, The if…elif…else Decision Control Statement, Nested if Statement, The while Loop, The for Loop, The continue and break Statements, Catching Exceptions Using try and except Statement, Functions, Built-In Functions, Commonly Used Modules, Function Definition and Calling the Function, The return Statement and void Function, Passing Arguments, Keyword Arguments, Default Arguments, Variable-length arguments, Anonymous Functions, Scope and Lifetime of Variables in a function - Global and Local Variables."
+        },
+        {
+          "no": 5,
+          "text": "FILES, MODULES, PACKAGES: Files and exception: text files, reading and writing files, format operator; command line arguments, errors and exceptions, handling exceptions, modules, Brief introduction of these packages: PANDAS, NUMPY, SCIKIT-LEARN."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf",
+      "unit_note": "Laboratory course (its units cover Python programming); the PDF prints these five units for it."
+    },
+    {
+      "code": "IT28999",
+      "name": "Scientific Computing",
+      "semester": 4,
+      "page": "17",
+      "ltp": "0-0-2",
+      "credits_total": 1,
+      "prerequisites": "Basic Knowledge of Programming.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Overview of R, Installation of R, R studio, R Basics, Vectors, sequences and Integers, logical vectors, character vectors."
+        },
+        {
+          "no": 2,
+          "text": "Objects & Attributes, Arrays, Matrices List, Data Frame."
+        },
+        {
+          "no": 3,
+          "text": "Loops & Functions: for() loop, the apply() function,the if() statement,the while() loop, the repeat{} and break statement and Functions."
+        },
+        {
+          "no": 4,
+          "text": "File Input Outputs,Plots, Low level Graphic Functions and High Level Graphic Functions."
+        },
+        {
+          "no": 5,
+          "text": "Sampling: Univariate Distribution, Multivariate Distribution,R object oriented system [S3],[S4]and R[5], Packages."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/II_Year_Sem_B_1792655045669.pdf",
+      "unit_note": "Laboratory course (R programming); the PDF prints these five units for it."
+    },
+    {
+      "code": "IT48052",
+      "name": "Information Security",
+      "semester": 7,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Computer Networks",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Information Security: security needs, security trends, security attacks, security services, security mechanisms. Security technologies, Firewalls: types of firewalls, configuration of firewalls, Virtual Private Network."
+        },
+        {
+          "no": 2,
+          "text": "Symmetric ciphers: classical encryption techniques, substitution techniques, transposition techniques, steganography, block ciphers, Feistel cipher, Data Encryption Standard, strength of DES, triple DES, AES, block cipher modes of operation."
+        },
+        {
+          "no": 3,
+          "text": "Public key encryption and hash functions: public key cryptography, RSA algorithm, key management, Diffie-Hellman key exchange, message authentication and hash functions, digital signatures and authentication protocols, Kerberos, Digital envelope and Digital Certificates."
+        },
+        {
+          "no": 4,
+          "text": "Trends in Internet crime: historical hacking techniques, denial of service attacks, flood attacks, distributed DOS, spoofing, spoofing tools, sniffers, sniffer programs, detection and protection against sniffer. Virus: types and phases, worms, Trojan horses, infamous Trojans, detection and prevention of Trojans."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to IP security: architecture, authentication header and ESP. Web security: Secure Socket Layer and Transport Layer Security. Email security: PGP, Vulnerabilities: vulnerability detection, language vulnerabilities, window vulnerabilities, Linux vulnerabilities"
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf"
+    },
+    {
+      "code": "IT48001",
+      "name": "Artificial Intelligence",
+      "semester": 7,
+      "page": "4",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Artificial Intelligence (AI): The AI Problems, The Underlying Assumption, What is An AI Techniques, Characteristics of AI applications, Problem Solving, state space Search and Control Strategies, General problem solving, production systems, forward and backward chaining, exhausive searches: depth first search, breadth first search, Depth limited search, uniform cost search."
+        },
+        {
+          "no": 2,
+          "text": "Heuristic Search Techniques, Generate and Test, Hill climbing, branch and bound technique, best first search & A* algorithm, AND-OR graphs, problem reduction & AO* algorithm, constraint satisfaction problems, Means-ends analysis."
+        },
+        {
+          "no": 3,
+          "text": "Knowledge Representation: Representations and Mappings, Approaches To Knowledge Representation, issues, First Order Predicate logic, conversion to clause form, resolution, unification algorithm, forward and backward reasoning, Semantic Nets, Conceptual Dependency, frames and scripts."
+        },
+        {
+          "no": 4,
+          "text": "Game Playing: Overview, MiniMax, Alpha-Beta Cut-off, Refinements, Iterative deepening, The Blocks World, Components Of A Planning System, Goal Stack Planning, Nonlinear Planning Using Constraint Posting, Hierarchical Planning, Reactive Systems, Other Planning Techniques."
+        },
+        {
+          "no": 5,
+          "text": "Fuzzy Sets: fuzzy sets operations and properties, MF formulation and parameterization, fuzzy rules and fuzzy reasoning, fuzzy inference systems, fuzzy models. Introduction to genetic algorithm."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf"
+    },
+    {
+      "code": "IT48051",
+      "name": "Data Mining and Warehousing",
+      "semester": 7,
+      "page": "6",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of programming and mathematics.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Data Mining Concepts :Introduction, Data mining and knowledge discovery, Types of Databases for data mining, Basic data mining functionalities, Data mining primitives, Data Mining Query Language(DMQL), Major issues in data mining, Data Preprocessing: Data cleaning, Data integration and Transformation, Data Reduction, Discretization and Concept Hierarchy Generation."
+        },
+        {
+          "no": 2,
+          "text": "Data Warehousing: Basic concepts, A Multidimensional Data Model, Data Warehouse Architecture, Data Warehouse Design and Implementation, Online Analytical Processing (OLAP) Systems: Basic concepts, OLAP queries, Types of OLAP Servers, OLAP Operations, etc."
+        },
+        {
+          "no": 3,
+          "text": "Association Analysis: Association rule mining, Apriori Algorithm, Generating Association Rules from Frequent Itemsets, Improving the efficiency of Apriori, FP Growth algorithm. Classification: By Decision Tree Induction, Bayesian Classification, By Backpropagation, Prediction."
+        },
+        {
+          "no": 4,
+          "text": "Cluster analysis: Types of Data in Cluster Analysis, A Categorization of Major Clustering Methods, Partitioning Methods: K-Means and K-Medoids, Partitioning Methods in Large Databases: K-Medoids to CLARANS, Outlier analysis, Mining the World Wide Web."
+        },
+        {
+          "no": 5,
+          "text": "Decision Support System: Definition, Application, Characteristics, Capabilities, Components & Classification. Applications and Trends in Data mining, Discoveries along time, Study of existing Data mining, Warehousing and OLAP products."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf"
+    },
+    {
+      "code": "IT48201",
+      "name": "Advanced Computer Architecture",
+      "semester": 7,
+      "page": "9",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Principles of digital electronics, Microprocessor & Microcontroller",
+      "units": [
+        {
+          "no": 1,
+          "text": "Overview and history of Computer Architecture, issues in performance metrics and evaluating computer designs, Instruction set design, Memory System Design, RISC, CISC, SISD, SIMD, and MIMD architectures, Multi-core architecture."
+        },
+        {
+          "no": 2,
+          "text": "Implementation issues of the data/control path: Building a Data path, An overview of pipelining, Pipelined data path and control, Performance: I/O performance reliability measures and benchmarks, cost analysis, I/O systems."
+        },
+        {
+          "no": 3,
+          "text": "Shared-Memory Multiprocessors, Cache Coherence, Memory Consistency, memory technology, memory hierarchy, L1, L2, L3 memories, virtual memory management, Snooping Protocols, Protocol Design Tradeoffs, Synchronization, and Implications on Software."
+        },
+        {
+          "no": 4,
+          "text": "Parallel Architectures, convergence of parallel architectures and fundamental design issues, Instruction level parallelism, Limits on instruction level parallelism, Multiprocessor and thread level parallelism, detailed analysis of high-performance, fault-tolerant computer systems."
+        },
+        {
+          "no": 5,
+          "text": "Trends in designing next generation systems, Multiprocessors and clusters, Multi-core Architecture, Clusters and other message passing multiprocessors, Hardware multi-threading, parallelisms and advanced instruction parallelisms."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-I"
+    },
+    {
+      "code": "IT48225",
+      "name": "Advanced Computer Networks",
+      "semester": 7,
+      "page": "11",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic understanding of Computer Networks.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: review of computer networks, TCP/IP protocol stack, addressing, routing. Network Programming: review of socket programming, programming various TCP/IP protocols. Introduction to IPv6."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to optical networks, Advanced network layer concepts: intra: AS routing in the Internet, RIP, OSPF, Inter-autonomous system routing: BGP, broadcast and multicast routing, Content Addressable Networks, DHT, Pastry, IPV6 Addressing, Network Simulation."
+        },
+        {
+          "no": 3,
+          "text": "Advanced concepts in transport layer protocols, Review of TCP and UDP Basics, Connection management, TCP state transition diagram, delayed acknowledgement, Nagel’s algorithm, window size advertisement, sliding windows, TCP timeout and retransmission, flow control, congestion control, multipath TCP,TCP Pacing and TCP low priority."
+        },
+        {
+          "no": 4,
+          "text": "Network management: general structure of network management, infrastructure for network management,Internet standard network management framework: SNMP protocol, Structure of Management Information, Management Information Base, SNMP protocol operations and transport mappings, Software Defined Networking (SDN) and Openflow."
+        },
+        {
+          "no": 5,
+          "text": "Protocols for real-time interactive applications: RTP, RTP packet header fields, RTP control protocol, Session Initiation Protocol, Scheduling mechanisms: FIFO, RR and Weighted Fair Queuing, Policing: the leaky bucket, IntServ model, DiffServ model, MPLS, Reservation Protocol (RSVP): operation, reservation style and message format."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-I"
+    },
+    {
+      "code": "IT48226",
+      "name": "Computer Graphics & Multimedia",
+      "semester": 7,
+      "page": "14",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "C/C++ Programming Language",
+      "units": [
+        {
+          "no": 1,
+          "text": "Computer Graphics Application: Introduction to Computer Graphics, Application of Computer Graphics. Computer Display for Graphics Output: Flat-Panel Displays, Raster Scan Systems, Random Scan Systems, Storage tube displays, refreshing, flickering, interlacing, color monitors, display processors resolution. Graphics Input Devices: Keyboards, Mouse, Trackball and Spaceball, Joysticks, Data Glove, Digitizers, Image Scanners, Touch Panels, Light Pens. Scan conversion techniques, image representation,"
+        },
+        {
+          "no": 2,
+          "text": "Points & lines, Line drawing algorithms, Digital Differential Analyzer algorithm, Bresenham’s line algorithm, Circle generation algorithm, Bresenham’s circle generation algorithm, Ellipse generating algorithm; scan line polygon, fill algorithm, boundary fill algorithm, flood fill algorithm."
+        },
+        {
+          "no": 3,
+          "text": "2D & 3D Co-ordinate system, Translation, Rotation, Scaling, Reflection Inverse transformation, Composite transformation, world coordinate system, Viewing pipeline, Window to viewport co-ordinate, parallel and perspective projection, Representation of 3D object on 2D screen. Point Clipping. Line Clipping Algorithms, Polygon Clipping algorithms, Introduction to Hidden Surface elimination, Basic illumination model, diffuse reflection, specular reflection, phong shading, Gourand shading ray tracing, color models like RGB, YIQ, CMY, HSV etc."
+        },
+        {
+          "no": 4,
+          "text": "An Introduction – Multimedia applications – Multimedia System Architecture – Evolving technologies for Multimedia – Defining objects for Multimedia systems – Multimedia Data interface standards – Multimedia Databases, Multimedia components, Multimedia Hardware, SCSI, IDE, MCI, Multimedia -Tools, presentation tools, Authoring tools."
+        },
+        {
+          "no": 5,
+          "text": "Compression & Decompression – Multimedia Data & File Format standards :- TIFF, MIDI, JPEG, DIB, MPEG,RTF, – Multimedia I/O technologies - Digital voice and audio – Video image and animation–Full motion video – Storage and retrieval technologies."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-I"
+    },
+    {
+      "code": "IT48202",
+      "name": "Parallel Distributed Algorithms",
+      "semester": 7,
+      "page": "17",
+      "ltp": "3-0-0",
+      "credits_total": 4,
+      "prerequisites": "Java, Data Structures, Operating System",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: The power and potential of parallelism: The power and potential of parallelism, purpose of using parallelism, different parallel architecture, Reasoning about performance of parallel programs."
+        },
+        {
+          "no": 2,
+          "text": "Data, Task Parallelism and Java Multithreading Introduction of data and task parallelism, Independent parallelism, Introduction to Java multithreading, Fork-join parallelism, Analyze fork and join parallelism, parallel prefix, parallel pack."
+        },
+        {
+          "no": 3,
+          "text": "Mutual exclusion, Deadlocks and Parallel Computational Models Concurrency, STM, Mutual exclusion, locks, Deadlocks, race condition, Read/write locks, condition variables, Flynn’s Taxonomy, PRAM, EREW, CREW, ERCW, CRCW, Simulating CRCW, CREW and EREW, PRAM algorithms. Parallel Programming Models, PVM, MPI Paradigms"
+        },
+        {
+          "no": 4,
+          "text": "Parallel Algorithms and Programming Languages Parallel Programming Language, Brent’s Theorem, Simple parallel programs in MPI environments, Parallel algorithms on network, Addition of Matrices, Multiplication of Matrices., Parallel quick sort, Synchronizing shared data structure, Shared memory"
+        },
+        {
+          "no": 5,
+          "text": "Distributed System Model and Cases Distributed system models, Inter process communication, Message passing, Message passing algorithm, Distributed synchronization, Consistency, replication, Cluster computing, MapReduce, Distributed storage, Wide area computing, Distributed hash table, Peer-to-peer systems."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-I",
+      "unit_note": "The table prints P 0 and practical credit 0 but also practical marks (40/60) and total credit 4."
+    },
+    {
+      "code": "IT48330",
+      "name": "Cloud Computing",
+      "semester": 7,
+      "page": "19",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Basic knowledge of Computer Network, Operating System.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Historical Development, Vision of Cloud Computing, Characteristics of cloud computing as per NIST, Cloud services requirements, Cloud and dynamic infrastructure, Components, SAAS, PAAS, IAAS and Others, Organizational scenarios of clouds, Administering & Monitoring cloud services, benefits and limitations, Deploy application over cloud."
+        },
+        {
+          "no": 2,
+          "text": "Cloud Computing Architecture: Cloud Reference Model, Types of Clouds, Cloud Interoperability & Standards, Scalability and Fault Tolerance, Cloud Solutions: Cloud Ecosystem, Cloud Business Process Management, Cloud Service Management. Cloud Offerings: Cloud Analytics, Testing Under Control, Virtual Desktop Infrastructure."
+        },
+        {
+          "no": 3,
+          "text": "Cloud Management & Virtualization Technology: Resiliency, Provisioning, Asset management, Concepts of Map reduce, Cloud Governance, High Availability and Disaster Recovery. Virtualization: Fundamental concepts of compute, Storage, Networking, desktop and application virtualization. Virtualization benefits, server virtualization, Block and file level storage virtualization, Hypervisor management software, Infrastructure Requirements, Virtual LAN (VLAN) and Virtual SAN (VSAN) and their benefits."
+        },
+        {
+          "no": 4,
+          "text": "Cloud Security: Cloud Information security fundamentals, Cloud security services, Design principles, Secure Cloud Software Requirements, Policy Implementation, Cloud Computing Security Challenges, Virtualization Security Management, and Cloud Computing Security Architecture."
+        },
+        {
+          "no": 5,
+          "text": "Market Based Management of Clouds, Federated Clouds/Inter Cloud: Characterization & Definition, Cloud Federation Stack, Third Party Cloud Services. Case study: Google App Engine, Microsoft Azure, Hadoop, Amazon, Aneka."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-II"
+    },
+    {
+      "code": "IT48301",
+      "name": "Soft Computing",
+      "semester": 7,
+      "page": "22",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Neural Network: Concept, biological neural network, evolution of artificial neural network, McCulloch-Pitts neuron models, Learning (Supervise & Unsupervised) and activation function, Models of ANN-Feed forward network and feedback network, Learning Rules Hebbian, Delta, Perceptron Learning and Windrow-Hoff, winner take all."
+        },
+        {
+          "no": 2,
+          "text": "Supervised Learning: Perceptron learning,- Single layer/multilayer, linear Separability, Adaline, Madaline, Back propagation network, RBFN. Application of Neural network in forecasting, data compression and image compression."
+        },
+        {
+          "no": 3,
+          "text": "Unsupervised learning: Kohonen SOM (Theory, Architecture, Flow Chart, Training Algorithm) Counter Propagation (Theory, Full Counter Propagation NET and Forward only counter propagation net), ART (Theory, ART1, ART2). Application of Neural networks in pattern and face recognition, intrusion detection, robotic vision."
+        },
+        {
+          "no": 4,
+          "text": "Fuzzy Set: Basic Definition and Terminology, Set-theoretic Operations, Member Function, Formulation and Parameterization, Fuzzy rules and fuzzy Reasoning, Extension Principal and Fuzzy Relations, Fuzzy if-then Rules, Fuzzy Inference Systems. Hybrid system including neuro fuzzy hybrid, neuro genetic hybrid and fuzzy genetic hybrid, fuzzy logic controlled GA. Application of Fuzzy logic in solving engineering problems."
+        },
+        {
+          "no": 5,
+          "text": "Genetic Algorithm: Introduction to GA, Simple Genetic Algorithm, terminology and operators of GA (individual, gene, fitness, population, data structure, encoding, selection, crossover, mutation, convergence criteria). Reasons for working of GA and Schema theorem, GA optimization problems including JSPP (Job shop scheduling problem), TSP (Travelling salesman problem), Network design routing, timetabling problem. GA implementation using MATLAB."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-II"
+    },
+    {
+      "code": "IT48302",
+      "name": "Internet of Things (IoT)",
+      "semester": 7,
+      "page": "25",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "C/C++ Programming, Digital Electronics",
+      "units": [
+        {
+          "no": 1,
+          "text": "IoT definition, Characteristics, IoT conceptual and architectural framework, Components of IoT ecosystems, Physical and logical design of IoT, IoT enablers, Modern day IoT applications, M2M communications, IoT vs M2M, IoT vs WoT, IoT reference architecture, IoT Network configurations, IoT LAN, IoT WAN, IoT Node, IoT Gateway, IoT Proxy, Review of Basic Microcontrollers and interfacing."
+        },
+        {
+          "no": 2,
+          "text": "Define Sensor, Basic components and challenges of a sensor node, Sensor features, Sensor resolution; Sensor classes: Analog, Digital, Scalar, Vector Sensors; Sensor Types, bias, drift, Hysteresis error, quantization error; Actuator; Actuator types: Hydraulic, Pneumatic, electrical, thermal/magnetic, mechanical actuators, soft actuators"
+        },
+        {
+          "no": 3,
+          "text": "Basics of IoT Networking, IoT Components, Functional components of IoT, IoT service oriented architecture, IoT challenges, 6LowPAN, IEEE 802.15.4, ZigBee and its types, RFID Features, RFID working principle and applications, NFC (Near Field communication), Bluetooth, Wireless Sensor Networks and its Applications"
+        },
+        {
+          "no": 4,
+          "text": "MQTT, MQTT methods and components, MQTT communication, topics and applications, SMQTT, CoAP, CoAP message types, CoAP Request-Response model, XMPP, AMQP features and components, AMQP frame types"
+        },
+        {
+          "no": 5,
+          "text": "IoT Platforms, Arduino, Raspberry Pi Board, Other IoT Platforms; Data Analytics for IoT, Cloud for IoT, Cloud storage models & communication APIs, Attacks in IoT system, vulnerability analysis in IoT, IoT case studies: Smart Home, Smart framing etc."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-II"
+    },
+    {
+      "code": "IT48303",
+      "name": "Advanced Operating System",
+      "semester": 7,
+      "page": "28",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Operating System",
+      "units": [
+        {
+          "no": 1,
+          "text": "Architectures of Distributed Systems: System Architecture Types, Distributed Operating Systems, Issues in Distributed Operating Systems, Communication Primitives. Theoretical Foundations: Inherent Limitations of a Distributed System, Lamport’s Logical Clocks, Vector Clocks, Causal Ordering of Messages, Termination Detection."
+        },
+        {
+          "no": 2,
+          "text": "Distributed Mutual Exclusion: The Classification of Mutual Exclusion Algorithms, Non-Token – Based Algorithms: Lamport’s Algorithm, The Ricart-Agrawala Algorithm, Maekawa’s Algorithm, Token-Based Algorithms: Suzuki-Kasami’s Broadcast Algorithm, Singhal’s Heurisric Algorithm, Raymond’s Heuristic Algorithm."
+        },
+        {
+          "no": 3,
+          "text": "Distributed Deadlock Detection: Preliminaries, Deadlock Handling Strategies in Distributed Systems, Issues in Deadlock Detection and Resolution, Control Organizations for Distributed Deadlock Detection, Centralized- Deadlock – Detection Algorithms, Distributed Deadlock Detection Algorithms, Hierarchical Deadlock Detection Algorithms"
+        },
+        {
+          "no": 4,
+          "text": "Multiprocessor System Architectures: Introduction, Motivation for multiprocessor Systems, Basic Multiprocessor System Architectures Multi Processor Operating Systems: Introduction, Structures of Multiprocessor Operating Systems, Operating Design Issues, Threads, Process Synchronization, Processor Scheduling, Distributed File Systems: Architecture, Mechanisms for Building Distributed File Systems, Design Issues"
+        },
+        {
+          "no": 5,
+          "text": "Distributed Scheduling: Issues in Load Distributing, Components of a Load Distributed Algorithm, Stability, Load Distributing Algorithms, Requirements for Load Distributing, Task Migration, Issues in task Migration, Distributed Shared Memory: Architecture and Motivation, Algorithms for Implementing DSM, Memory Coherence, Coherence Protocols, Design Issues."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_A_1792655195238.pdf",
+      "elective": "Elective-II"
+    },
+    {
+      "code": "IT48601",
+      "name": "Big Data Analytics",
+      "semester": 8,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of programming and Java language.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Big data, Big data characteristics, Types of big data, Traditional versus Big data, Evolution of Big data, challenges with Big Data, Technologies available for Big Data, Infrastructure for Big data, Use of Data Analytics, Desired properties of Big Data system."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to Hadoop, Core Hadoop components, Hadoop Eco system, Hive Physical Architecture, Hadoop limitations, RDBMS Versus Hadoop, Hadoop Distributed File system, Processing Data with Hadoop, Managing Resources and Application with Hadoop YARN."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to Hive Hive Architecture, Hive Data types, Hive Hive Query Language, Introduction to Pig, Anatomy of Pig, Pig on Hadoop, Use Case for Pig, ETL Processing, Data types in Pig running Pig, Execution model of Pig, Operators, Eval function,Data types of Pig."
+        },
+        {
+          "no": 4,
+          "text": "Introduction to NoSQL, NoSQL Business Drivers, NoSQL Data architectural patterns, Variations of NOSQL architectural patterns using NoSQL to Manage Big Data."
+        },
+        {
+          "no": 5,
+          "text": "Mining social Network Graphs: Introduction Applications of social Network mining, Social Networks as a Graph, Types of social Networks, Clustering of social Graphs Direct Discovery of communities in a social graph."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective III"
+    },
+    {
+      "code": "IT48603",
+      "name": "Image Processing",
+      "semester": 8,
+      "page": "4",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Python Programming",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Image processing: Fundamental steps in image processing; Components of image processing system; Pixels; coordinate conventions; Imaging Geometry; Spatial Domain; Frequency Domain; sampling and quantization; Basic relationship between pixels; Applications of Image Processing."
+        },
+        {
+          "no": 2,
+          "text": "Image transforms and its properties – Unitary transform; Discrete Fourier Transform; Discrete Cosine Transform; Walsh Transform; Hadamard Transform."
+        },
+        {
+          "no": 3,
+          "text": "Image Enhancement in spatial domain Basic Gray Level Transformation functions – Image Negatives; Log Transformations; Power-Law Transformations. Piecewise-Linear Transformation Functions: Contrast Stretching; Gray Level Slicing; Bit Plane Slicing; Histogram Processing– Equalization; Specification. Basics of Spatial Filtering – Smoothing: Smoothing Linear Filters; Ordered Statistic Filters; Sharpening: Laplacian; Unsharp Masking and High Boost Filtering."
+        },
+        {
+          "no": 4,
+          "text": "Image Enhancement in Frequency Domain Basics of Filtering in Frequency Domain, Filters - Smoothing Frequency Domain Filters : Ideal Low Pass Filter; Gaussian Low Pass Filter; Butterworth Low Pass Filter; Sharpening Frequency Domain Filters: Ideal High Pass Filter; Gaussian High Pass Filter; Butterworth High Pass Filter; Homomorphic Filtering."
+        },
+        {
+          "no": 5,
+          "text": "Image Segmentation: Pixel-Based Approach- Multi-Level Thresholding, Local Thresholding, Threshold Detection Method; Region-Based Approach- Region Growing Based Segmentation, Region Splitting, Region Merging, Split and Merge, Edge Detection - Edge Operators; Line Detection, Corner Detection."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective III"
+    },
+    {
+      "code": "IT48602",
+      "name": "Cyber Security & IT Laws",
+      "semester": 8,
+      "page": "7",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Cyber Security, Intellectual Property Rights (IPR).",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to cybercrime, definition, cybercrime and information security, classification of cybercrimes, cybercrime: the legal perspectives, an Indian perspective, cybercrime and the Indian ITA 2000, a global perspective on cybercrime, Cyber offences: How criminals plan them, Tools and methods used in cybercrime, Need of cyber law, The Indian IT act, challenges to Indian law and cybercrime scenario in India, digital signature and Indian IT act, Amendments in the Indian IT act, cybercrime and punishment"
+        },
+        {
+          "no": 2,
+          "text": "Law and framework for information security, law for intellectual property rights (IPR), patent law, copy right law, Indian copyright act, privacy issue and law in Hong Kong, Japan, and Australia, data protection act in Europe, health insurance portability and accountability act of 1996(HIPAA), Gramm-leach-Bliley act of 1999(GLAB),Sarbanes-Oxley(SOX), legal issue in data mining, building security into software/system development life cycle."
+        },
+        {
+          "no": 3,
+          "text": "Digital forensics Science, The need for computer forensics, Understanding computer forensics,computer forensics versus other related disciplines, A brief History of computer Forensics, Cyber forensics and digital evidence, Digital forensics lifecycle, chain of custody concept, Network forensics, Approaching a computer forensics investigation, setting up a computer forensics laboratory, Forensics and social networking sites, computer forensics from compliance perspective, challenges in computer forensics, forensics auditing, ant forensics."
+        },
+        {
+          "no": 4,
+          "text": "Current Computer Forensics Tools, Evaluating Computer Forensics Tool Needs, Types of Computer Forensics Tools, Tasks Performed by Computer Forensics Tools, Tool Comparisons, Other Considerations for Tools, Computer Forensics Software Tools, Command-Line Forensics Tools, UNIX/Linux Forensics Tools, Other GUI Forensics Tools, Computer Forensics Hardware Tools, Forensic Workstations"
+        },
+        {
+          "no": 5,
+          "text": "Forensics of hand held devices, Investigating Network Intrusions and Cyber Crime, Network Forensics and investigating logs, investigating network Traffic, Investigating Web attacks, Router Forensics. Cyber forensics tools and case studies."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective III"
+    },
+    {
+      "code": "IT48604",
+      "name": "Wireless Network Systems",
+      "semester": 8,
+      "page": "9",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "Communication Engineering, Computer networks",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Overview of Wireless Technologies, Applications, Mobility and Location Based Services, Multiplexing, Cellular System: Cell Concept, Cell Structure, Cell Types, Frequency Management and Channel assignment Strategies, Interference and System Capacity, Co-Channel Interference, Adjacent Channel Interference, Improving Coverage and Capacity in Cellular System, Cell Splitting, Types of Hand-off and their characteristics."
+        },
+        {
+          "no": 2,
+          "text": "Motivation : SDMA, FDMA, TDMA, CDMA. Introduction to upcoming and Recent Mobile Communication Technologies: 2G, 2.5G (GPRS), 3G, Introduction to 4G. GSM: Mobile Services, System Architecture, Radio Interface, Protocols, Handover, Security."
+        },
+        {
+          "no": 3,
+          "text": "Wireless LAN & MAC Layer: Infrared vs. Radio Transmission, IEEE 802.11: System Architecture, Protocol Architecture, Physical Layer, MAC Layer, MAC Management, Future Development; Hidden & Exposed Terminals problem, Near and Far Terminal Problem. Introduction to Wi-Fi and Bluetooth Architecture."
+        },
+        {
+          "no": 4,
+          "text": "Network & Transport Layer: Impact of mobility on algorithms, Mobile TCP, Mobile IP: Goals, Assumptions & Requirements, Entities & Terminology, IP Packet Delivery, Agent Advertisement & Discovery, Registration, Tunneling & Encapsulation, Optimizations, ReverseTunneling, IPv6."
+        },
+        {
+          "no": 5,
+          "text": "Wireless MAN and PAN: Wireless MANs: Physical and MAC layer details, Wireless PANs: Architecture of Bluetooth Systems, Physical and MAC layer details, Standards."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective III"
+    },
+    {
+      "code": "IT48605",
+      "name": "Information Retrieval",
+      "semester": 8,
+      "page": "11",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Database Management System, Minimal knowledge of Natural language such as thesaurus, synonyms etc.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction: Retrieval strategies: vector space model, Probabilistic retrieval strategies: Simple term weights, Non binary independence model, Language models."
+        },
+        {
+          "no": 2,
+          "text": "Retrieval Utilities: Relevance feedback, clustering, N-grams, Regression analysis, Thesauri."
+        },
+        {
+          "no": 3,
+          "text": "Retrieval utilities: Semantic networks, parsing Cross –Language: Information Retrieval: Introduction, Crossing the Language barrier"
+        },
+        {
+          "no": 4,
+          "text": "Efficiency: Inverted Index, Query processing, Signature files, Duplicate document detection."
+        },
+        {
+          "no": 5,
+          "text": "Integrating structured data and text. A historical progression, Information retrieval as relational application, Semi Structured search using a relational schema. Distributed Information Retrieval: A theoretical Model of Distributed retrieval, web search"
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective III"
+    },
+    {
+      "code": "IT48702",
+      "name": "Management Information System",
+      "semester": 8,
+      "page": "13",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "DBMS",
+      "units": [
+        {
+          "no": 1,
+          "text": "Management information system in a digital firm: MIS concept - Definition –Role of the MIS - Impact of the MIS-MIS and the user - Management as a control system - MIS a support to management - Development process of the MIS."
+        },
+        {
+          "no": 2,
+          "text": "System analysis and design: System - Need for system analysis - System analysis of the existing system - System analysis of a new requirements - System Development Model - Structured System Analysis and Design - Object Oriented Analysis"
+        },
+        {
+          "no": 3,
+          "text": "Information system applications: MIS applications, DSS – GDSS - DSS applications in E enterprise - Knowledge Management System and Knowledge Based Expert System - Enterprise Model System and E-Business, E-Commerce, E-communication, Business Process Reengineering."
+        },
+        {
+          "no": 4,
+          "text": "Technology of information system: Data process- Transaction and application process Information system process; Unified communication and network; Security challenges in E-enterprises; Security threats and vulnerability-Controlling security threat and vulnerability"
+        },
+        {
+          "no": 5,
+          "text": "Data base management system: Objectives of data base approach- Characters of database Management systems- Data processing system- Components of DBMS packages - Data base administration- Data models - Data warehouse."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective IV"
+    },
+    {
+      "code": "IT48776",
+      "name": "Software Project Management",
+      "semester": 8,
+      "page": "16",
+      "ltp": "4-0-0",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of Software Engineering.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Computers and legal issues: intellectual property (copyright, patients and trademarks), computer contracts. Project management: need, responsibilities, project scope."
+        },
+        {
+          "no": 2,
+          "text": "Software development organization and roles, project time management, Project integration management: project plan development, execution and control. Project risk management, project procurement management."
+        },
+        {
+          "no": 3,
+          "text": "Human resource management, project communication management, risk engineering and metrics, managing software life cycle support, continuous process improvement. Project communication management."
+        },
+        {
+          "no": 4,
+          "text": "Software quality management: software quality factors, quality life cycle, quality management systems, capability maturity model, quality control, quality plans, software reviews."
+        },
+        {
+          "no": 5,
+          "text": "Estimation techniques in project management: estimation techniques, size estimations, effort estimates, estimates improvement techniques, function points, algorithmic cost models, project organizational structures."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective IV"
+    },
+    {
+      "code": "IT48703",
+      "name": "Simulation Modelling",
+      "semester": 8,
+      "page": "18",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Software Reliability, Review of Probability, Statistics, Description of Specific Models, Principles used in Modeling, System models and role of simulation. Entities, Attributes, States and Activities, Types of systems - Deterministic, Stochastic, Continuous and Discrete systems, Steps in simulation studies, Advantages and disadvantages of simulation, Areas of Application."
+        },
+        {
+          "no": 2,
+          "text": "Random Variables: Discrete Random variable, Probability mass function, Cumulative Distribution function,Continuous Random variable, Probability Density function, Exponential Distribution, Statistical tools and techniques- generation of pseudo random numbers, Random variant generation for uniform, Poisson and normal distributions."
+        },
+        {
+          "no": 3,
+          "text": "Stochastic processes: Introduction, Classification of Stochastic processes, Renewal process, independent process, Poisson process, Stationary process,Markov Process: Introduction to Discrete Parameter Markov Chains and Continuous Parameter Markov Chains, Birth-death process. Markov models. Introductory ideas of Simulation of inventory and queuing systems - single and multi-server queues."
+        },
+        {
+          "no": 4,
+          "text": "Simulation Languages: Continuous system simulation languages, discrete event simulation languages, merits of simulation languages, Exponential Growth and decay models, System dynamics diagrams, Verification and validation of simulation models - input /output validation using a Turing test, Face validity, Sensitivity Analysis."
+        },
+        {
+          "no": 5,
+          "text": "Introductory ideas of the following: Sampling, Estimation, Parameter Estimation, Maximum likelihood estimation, Confidence intervals, Hypothesis testing, Performance measures and their estimation: run length of a static and dynamic stochastic simulation."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective IV"
+    },
+    {
+      "code": "IT48704",
+      "name": "Information Theory & Coding",
+      "semester": 8,
+      "page": "20",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": null,
+      "units": [
+        {
+          "no": 1,
+          "text": "Uncertainty, Information, Measure of information, Entropy, Rate of Information, Joint Entropy and Conditional Entropy, Relation Ship between entropy and mutual Information, Mutual Information, Noise Free Channel, Channel With Independent Input and Output, Channel Capacity: Noise Free Channel, Symmetric Channel Binary Symmetric Channel, Binary Erasure Channel, Repetition of Signals, Binary Channel, Shannon’s Theorems, Continuous channel, Capacity of a Gaussian Channel: Shannon-Hartley Theorem. Bandwidth S/N trade-off."
+        },
+        {
+          "no": 2,
+          "text": "Introduction to coding Coding Efficiency Shannon-Fano Coding, Huffman coding, Error Control Coding, Block Codes, Linear Block Codes, Hamming Codes. Groups, Fields and Vector Spaces, Construction of Galois Fields of Prime Order, Syndrome Error Detection, Standard Array and Syndrome Decoding,"
+        },
+        {
+          "no": 3,
+          "text": "Cyclic Codes, Polynomial Representation of Codewords, Generator Polynomial, Systematic Codes, Generator Matrix, Syndrome Calculation and Error Detection, Decoding of Cyclic Codes, RS codes, Golay codes, Shortened cyclic codes, Burst error correcting codes. Burst and Random Error correcting codes."
+        },
+        {
+          "no": 4,
+          "text": "Structure and Properties of Convolutional Codes, Convolutional Encoder Representation, Tree, Trellis, and State Diagrams, Distance Properties of Convolutional Codes, Punctured Convolutional Codes and Rate Compatible Schemes"
+        },
+        {
+          "no": 5,
+          "text": "Decoding of Convolutional Codes, Maximum Likelihood Detection, The Viterbi Algorithm, Automatic Repeat Request Strategies, Basic Techniques, Hybrid ARQ, Introduction to Cryptography, History. Overview of cryptography, Simple classical cryptosystems, Cryptanalysis, Perfect Secrecy, Information theoretic security,One time pad, Secret and Public Key Encryption"
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective IV"
+    },
+    {
+      "code": "IT48701",
+      "name": "Machine Learning",
+      "semester": 8,
+      "page": "23",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fuzzy Logic, Image Processing",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to machine learning, scope and limitations, regression, probability, statistics and linear algebra for machine learning, convex optimization, data visualization, hypothesis function and testing, data distributions, data preprocessing, data augmentation, normalizing data sets,machine learning models, supervised and unsupervised learning"
+        },
+        {
+          "no": 2,
+          "text": "Linearity vs non linearity, activation functions like sigmoid, ReLU, etc., weights and bias, loss function, gradient descent, multilayer network, backpropagation, weight initialization, training, testing, unstable gradient problem, auto encoders, batch normalization, dropout, L1 and L2 regularization, momentum, tuning hyper parameters"
+        },
+        {
+          "no": 3,
+          "text": "Convolutional neural network, flattening, subsampling, padding, stride, convolution layer, pooling layer, loss layer, dance layer 1x1 convolution, inception network, input channels, transfer learning, one shot learning, dimension reductions, implementation of CNN like tensor flow, keras etc."
+        },
+        {
+          "no": 4,
+          "text": "Recurrent neural network, Long short-term memory, gated recurrent unit, translation, beam search and width, Bleu score, attention model, Reinforcement Learning, RL-framework, MDP, Bellman equations, Value Iteration and Policy Iteration,, Actor-critic model, Q-learning, SARSA"
+        },
+        {
+          "no": 5,
+          "text": "Support Vector Machines, Bayesian learning, application of machine learning in computer vision, speech processing, natural language processing etc, Case Study: ImageNet Competition"
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/IV_Year_Sem_B_1792655219933.pdf",
+      "elective": "Elective IV"
+    }
+  ]
+}

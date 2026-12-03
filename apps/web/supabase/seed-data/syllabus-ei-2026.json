@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "college_slug": "sgsits",
+    "branch": "EI",
+    "scheme_year": "2026-27",
+    "source_title": "SGSITS Department of Electronics & Instrumentation Engineering, B.Tech. II, III and IV Year Sem-A syllabus, July-Dec 2026",
+    "source_url": "https://www.sgsits.ac.in/api/v1/downloads?department_slug=electronics-instrumentation-engineering&pageSize=200",
+    "source_note": "Official scanned PDFs listed by the college downloads API (academic_year 2026-27). No text layer: read from page images and typed; unit wording is the PDF's, spacing and obvious typos tidied. Subjects whose code the PDF masks (MA******, EI xxx, EI-47xxx, EI47XXX) are left out."
+  },
+  "subjects": [
+    {
+      "code": "EI27011",
+      "name": "Circuit Analysis and Synthesis",
+      "semester": 3,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals of basic Electrical engineering and Mathematics.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Basics of electrical Networks\nControlled Sources: Ideal and practical Voltage and Current Source and their characteristics, source transformations, Power and energy relations, Current and voltage division, super node and mesh analysis. Fundamental of AC circuits."
+        },
+        {
+          "no": 2,
+          "text": "Network Theorems & poly-phase circuit\nSuperposition, Reciprocity, Thevenin's, Norton's and Maximum power transfer theorem, Compensation, Tellegen's, Miller's theorem, Poly-phase analysis, Power relation in AC Circuits, Bartlett's Bisection Theorem, Millman's Theorem, Power triangle, Sinusoidal steady state analysis of RLC circuits."
+        },
+        {
+          "no": 3,
+          "text": "Analysis of Coupled circuits & Resonance\nMagnetic coupling, Dot convention and electrical equivalent of magnetically coupled circuits, Resonance: Series and parallel resonance, bandwidth & selectivity, Q-factor, Effect of resistance of frequency response curve, Parallel resonance of RLC circuit."
+        },
+        {
+          "no": 4,
+          "text": "Two port network analysis & Network synthesis\nVarious network parameters: Z, Y, Hybrid, ABCD & their relationships, condition of reciprocity and symmetry, Input and output impedances, Equivalent T and Π sections representation in parameter form, Network Functions, Interpretation of poles and zeros, effect of their location in complex plane. Network Synthesis: Pole & zeros for ZLC, ZRL, ZRC, Hurwitz polynomial, Positive Real (PR) function, Properties of LC, RC, RL admittances, Foster realization of LC circuits, Ladder development and Cauer forms, Significance of elements in Foster & Cauer forms, Determination of end elements, Applicability of Foster and Cauer forms."
+        },
+        {
+          "no": 5,
+          "text": "Time Domain Analysis and Frequency domain analysis\nTransient and steady state response of electrical circuits, Initial conditions & final condition in circuit elements, step and impulse response, solution to differential equation using Laplace transforms, Transform of various singularity functions, Convolutions, initial and final value theorem. Application of Laplace transformation to solve electrical circuits, Integrator and Differentiator circuits. Fundamentals of filters, Impulse & step response of RC, RL & RLC circuits, knowledge of state-space equations."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IInd_Year_Sem-A_Syllabus_July-Dec_2026_1795674145621.pdf",
+      "lab_code": "EI27401"
+    },
+    {
+      "code": "EI27012",
+      "name": "Fundamentals of Measurement",
+      "semester": 3,
+      "page": "4",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Knowledge of basic electronics engineering",
+      "units": [
+        {
+          "no": 1,
+          "text": "Fundamentals of measuring instruments: Fundamental methods of measurement, Classification of measuring instruments, Static and Dynamic characteristics, Functional Elements of an instrumentation system, Errors its Classification and analysis, Ammeters and Voltmeters, DC Voltmeter types (Successive Approximation Type DVM, Ramp and Dual Slope integrating type DVM). Introduction to Analog indicating type instruments (PMMC)."
+        },
+        {
+          "no": 2,
+          "text": "Oscilloscopes:\nCathode Ray Oscilloscope: Block Schematic of CRO, CRT (Cathode Ray tube) Its Construction and operation, Time Base Circuits, Measurement of amplitude, phase and frequency with CRO, Lissajous Figures (Measurement of phase & frequency ratio), CRO probes.\nSpecial Purpose Oscilloscopes: Multi input Oscilloscopes (Dual Trace & Dual Beam), Sampling Oscilloscopes, Storage Oscilloscopes (Analog storage Oscilloscope and Digital Storage Oscilloscope), Programmable Oscilloscopes and other special purpose oscilloscopes."
+        },
+        {
+          "no": 3,
+          "text": "Advanced measuring Instruments:\nSignal Analysers: Introduction of Wave Analysers and its types (Frequency selective wave analysers, Heterodyne wave analysers), Distortion and its types, Harmonic Distortion Analysers, Intermodulation Distortion, Fundamentals of EMI, RF measurements techniques, Network analyzers, Spectrum Analyzer, Noise reduction techniques. Function Generator (Construction and working principle)."
+        },
+        {
+          "no": 4,
+          "text": "Measurements Techniques 1: Measurement of Low resistance (voltmeter-ammeter, Potentiometer, Kelvin's double bridge), Power factor meter (single phase electrodynamometer power factor meter), Measurement of Power in A.C and D.C circuits (electrodynamometer watt meter), Two wattmeter method (star & Delta connection) & energy (single phase induction type watt-hour meter), frequency meter and its types."
+        },
+        {
+          "no": 5,
+          "text": "Measurements Techniques 2:\nA.C bridges: Measurement of self-Inductance (Maxwell's Inductance Bridge, Maxwell's Inductance capacitance Bridge, Hay's Bridge, Anderson Bridge, Owens Bridge) Q factor and loss angle, Dissipation factor, Universal impedance bridge. Measurement of Capacitance (De Sauty's Bridge, Schering Bridge), Measurement of Frequency (Wien's Bridge)."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IInd_Year_Sem-A_Syllabus_July-Dec_2026_1795674145621.pdf",
+      "lab_code": "EI27402"
+    },
+    {
+      "code": "EI27013",
+      "name": "Electronic Devices and Circuits",
+      "semester": 3,
+      "page": "8",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals of Basic Physics and Mathematics.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Basics of semiconductor devices\nIntrinsic & Extrinsic semiconductors, Mobility and Conductivity, Hall effect, E-K diagram, Current Densities, Diffusion, Generation & Recombination of electron-hole pair, Continuity equation, Conductivity Modulation, Mass-action Law, Injected Minority Carrier Charge, p-n junction diode, V-I characteristics & their temperature dependence, Diode resistances, and capacitance, Breakdown diodes, Photodiodes, LEDs, Varactor Diode, Schottky Diode, Tunnel Diode."
+        },
+        {
+          "no": 2,
+          "text": "Diode and Transistor circuits\nClippers, Clampers, Clamping theorem, Rectifiers & Model of diode, bipolar junction transistor (BJT), Potential profile in PNP & NPN structures, Current components, Configurations, Early Effect, Ebers-Moll Model. Transistor as an amplifier, Biasing & Thermal Stabilization, The Q-point stability, Stabilization against variation of ICO, VBE & β, Bias compensation, Miller's theorem and its dual, Thermal runaway, Schottky and Photo-transistors."
+        },
+        {
+          "no": 3,
+          "text": "BJT Modelling and Introduction to FET\nHybrid model, Simplified model, Common emitter with emitter resistor, high i/p impedance circuits, Emitter follower, comparison of CB, CE, CC configuration, Darlington pair, Bootstrapping, Cascode Amplifier, Field effect transistors (FET), JFET, pinch off, V-I Characteristics, Small signal model, MOSFET, Derivation for drain current ID for E-MOSFET, Threshold voltage and body effect, CS & CD amplifiers, Biasing techniques, FET as VDR."
+        },
+        {
+          "no": 4,
+          "text": "MOS Structure and Short channel effect theory\nBand diagram for a MOS junction under accumulation, Depletion & inversion, MOS capacitor, C-V of an ideal & non-ideal capacitors, Characterization of MOS capacitors, MOS field effect transistor (MOSFET) V-I characteristics in three regions of operation & equivalent circuit. Short channel MOSFET: Effect of scaling of MOSFET, Short & narrow channel effects on V-I characteristics, Hot electron effect in MOSFET. Modelling of MOS transistor level-I, BSIM3."
+        },
+        {
+          "no": 5,
+          "text": "Silicon Processing and Introduction to Power electronic devices\nSilicon Planar technology, Oxidation, Diffusion, Metallization, Ion-Implantation & chemical vapour deposition, Lithographic process, Typical Bipolar & MOS IC process sequence, Silicon controlled Rectifier, Holding and Latching current, di/dt triggering and other triggering methods & Uni junction Transistor (UJT) and UJT relaxation oscillator."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IInd_Year_Sem-A_Syllabus_July-Dec_2026_1795674145621.pdf",
+      "lab_code": "EI27403"
+    },
+    {
+      "code": "EI27514",
+      "name": "Digital Design with HDLs",
+      "semester": 3,
+      "page": "11",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Understanding of digital circuit logic and implementation methods.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Combinational logic circuits: Review of Logic gates and K-map, Half adder, Full Adder, Half subtractor, Full subtractor, Parallel binary adder, parallel binary Subtractor, Carry Look Ahead adder, Serial Adder/Subtractor, BCD adder, Binary Multiplier, Binary Divider, Multiplexer/De-multiplexer, decoder, Encoder, parity checker, parity generators, Code converters, Magnitude Comparator."
+        },
+        {
+          "no": 2,
+          "text": "Sequential logic circuits: Latches, Flip-flops - SR, JK, D, T, and Master-Slave, Edge triggering, Level Triggering, Realization of one flip flop using other flip flops, Asynchronous Up/Down counter, Synchronous Up/Down counters, Ripple counter, Programmable counters – Design of Synchronous counters: state diagram – State table – State minimization – State assignment – Excitation table and maps – Circuit Implementation, Modulo-n counter, Registers. Shift registers – Universal shift registers. Shift register counters – Ring counter, Shift counters."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to Verilog: Design flow using Verilog in digital design, Syntax and semantics of Verilog, variable types, arrays and tables, operator expressions and signal assignment, Modules, nets and registers, a few examples of combinational and sequential circuits."
+        },
+        {
+          "no": 4,
+          "text": "Verilog Modeling: Gate-Level Modeling: primitive gates, structural connectivity, delay annotations, switch-level modeling. Dataflow Modeling: Continuous assignments (assign) Operators and expressions, bitwise, logical, reduction, arithmetic operators, and synthesis considerations. Behavioral Modeling: Procedural blocks (initial, always), blocking vs. non-blocking assignments. Timing control: delay, event, level-sensitive, Conditional statements (if, case), Loops and procedural tasks/functions, state machines (FSM) in Verilog."
+        },
+        {
+          "no": 5,
+          "text": "Designing with programmable logic devices/CPLD/FPGA: ROM, PROM, EPROM, EEPROM, RAM, Static RAM, Dynamic RAM and Programmable Logic Array (PLA) - Programmable Array Logic (PAL). CPLD and FPGA Architecture, Xilinx Vivado Design Flow, Introduction to FPGA Development Board: Artix-7, ZYBO – Zynq – 7000 Development Board, BASYS3, XILINX SPARTAN 3E FPGA, XILINX VIRTEX-2 FPGA."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IInd_Year_Sem-A_Syllabus_July-Dec_2026_1795674145621.pdf",
+      "lab_code": "EI27803"
+    },
+    {
+      "code": "IT37005",
+      "name": "Data Structures",
+      "semester": 5,
+      "page": "1",
+      "ltp": "4-0-2",
+      "credits_total": 4,
+      "prerequisites": "Fundamentals knowledge of programming and C language.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Data Structures: Data types, abstract data types, Arrays: definition, single dimensional and multidimensional arrays, strings, Linked List: definition and application, singly linked lists, doubly linked lists, and circular list, sparse matrices, application of linked lists. Algorithms efficiency and big-O notation."
+        },
+        {
+          "no": 2,
+          "text": "Stacks: definition, stack implementation and operations, infix, postfix and prefix expressions, stack application, recursion, recursive definition and processes, recursive examples (Tower of Hanoi, Fibonacci Series etc), Recursion Types (Head Recursion, Tail Recursion, Excessive Recursion, Direct Recursion, Indirect Recursion), Queues: definition, queues implementation, sequential representation, circular queue, de-queue, and queue application."
+        },
+        {
+          "no": 3,
+          "text": "Tree: binary tree, Binary Tree representations: node and implicit array representation, internal and external nodes, binary tree traversals, threaded binary trees, Representing list as binary trees, Huffman algorithm, heterogeneous binary trees, Tree Searching: insertion into and deletion from binary search tree, efficiency of binary search tree operations, AVL tree, red-black tree and tree applications."
+        },
+        {
+          "no": 4,
+          "text": "Graph: Graphs, representation of graphs using adjacency matrix and adjacency linked lists, Spanning Trees, Graph Traversals: depth first search and breadth first search, Dijkstra's shortest path algorithm. General search trees: multiway search trees, searching, implementing and traversing a multiway search tree, B-tree, binomial heap, Fibonacci heap, B+ Tree, Digital search trees."
+        },
+        {
+          "no": 5,
+          "text": "Searching & Sorting: Dictionary as ADT, efficiency of sequential searching, searching an ordered table, indexed sequential search, Binary search: general background, efficiency consideration, Exchange sorts: bubble sort, quick sort, selection and tree sorts, straight selection sort, binary tree sort, heap sort, insertion sorts: simple insertion, shell sort, merge and radix sorts. Hashing: open hashing; close hashing, rehashing, dynamic and extendible hashing."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf",
+      "unit_note": "Hours per week printed as 4 theory and 2 practical, credits as 3 theory and 1 practical."
+    },
+    {
+      "code": "EI37017",
+      "name": "CMOS VLSI Design",
+      "semester": 5,
+      "page": "7",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Knowledge of Digital Circuit and Basics of Semiconductors is required.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review of MOS, PMOS, NMOS, MOS device design equations, Short Channel and Narrow Channel Width Effects. MOS small signal and large signal model, MOS capacitances, Technology Scaling, Modeling of short/velocity Saturated Devices, Sizing of MOS circuits."
+        },
+        {
+          "no": 2,
+          "text": "Basics of CMOS: Analysis of different types of inverter circuit, CMOS inverter, transfer characteristic, calculation of propagation delay, rise time, fall time, noise margin and power dissipation for CMOS Inverter. Effect of threshold voltage and supply voltage on Delay and power dissipation."
+        },
+        {
+          "no": 3,
+          "text": "CMOS logic structures: Domino logic, NP Zipper Logic, CVSL, DVSL. Basics of VLSI Design, implementation of Logic functions, rise time/ fall time/ delay time considerations. Fan-in, fan-out, standard cell design, cell libraries."
+        },
+        {
+          "no": 4,
+          "text": "CMOS Sequential Circuits: Introduction to sequential logic; fundamentals of bistable elements and clocking; design and operation of SR latches, D flip-flops, clocked latches, and flip-flops; overview of BiCMOS logic."
+        },
+        {
+          "no": 5,
+          "text": "Memory based subsystem design, Static RAM, Dynamic RAM, Clocking strategies, Clocked system, Latch and Resistors, System timing, two phase clocking, four phase clocking."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf"
+    },
+    {
+      "code": "EI37481",
+      "name": "Test & Calibration Lab",
+      "semester": 5,
+      "page": "11",
+      "ltp": "0-0-4",
+      "credits_total": 2,
+      "prerequisites": "Basic Measurement system and fundamentals of instrumentation.",
+      "units": [],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf",
+      "unit_note": "Laboratory course: the PDF prints 3 laboratory content items and a list of 10 experiments, no theory units."
+    },
+    {
+      "code": "EC37014",
+      "name": "Analog and Digital Communication",
+      "semester": 5,
+      "page": "13",
+      "ltp": "4-0-0",
+      "credits_total": 3,
+      "prerequisites": "Basic knowledge of signals & systems.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Signals and Random Variables: Types of signals: deterministic & random, periodic & non-periodic, analog & discrete, energy & power signals. Fourier series, Fourier transform and its properties, Gaussian and Rayleigh probability density function, mean, variance and standard deviation, central limit theorem, Voltage & Power decibel Scales."
+        },
+        {
+          "no": 2,
+          "text": "Amplitude Modulation: Need of modulation in a communication system, block schematic of a typical communication system. AM of modulation system, modulation index, generation & detection of AM wave, side transmitter block diagram."
+        },
+        {
+          "no": 3,
+          "text": "Frequency Modulation: Relationships between phase & frequency modulation, FM wave & its spectrum, phasor diagram of narrowband FM signal, wideband FM, methods of generation & detection of FM, discriminators, pre-emphasis & de-emphasis."
+        },
+        {
+          "no": 4,
+          "text": "Receivers and Noise: TRF receiver & its limitations, necessity of heterodyning, Super heterodyne radio receivers, IF amplifiers & selection of intermediate frequency, RF amplifiers. Detectors. Sources of noise, noise figure, noise bandwidth, effective noise temperature."
+        },
+        {
+          "no": 5,
+          "text": "Introduction to Digital Communication: Nyquist sampling theorem, time division multiplexing, pulse modulations and PCM, quantization error, introduction to BPSK & BFSK, Shannon's theorem for channel capacity."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf",
+      "unit_note": "The page title prints the code as 'EC 37XXX'; EC37014 is the code printed on the same course's CO-PO matrix (page 14). Hours per week printed as 4 theory, credits as 3."
+    },
+    {
+      "code": "EI37255",
+      "name": "Smart Sensors",
+      "semester": 5,
+      "page": "15",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "Sensors & Transducers",
+      "units": [
+        {
+          "no": 1,
+          "text": "Sensor Fundamentals\nIntroduction to smart sensors, Principles of operation, design approach, interface design, configuration supports, Sensors Fundamental: Sensor classification, Thermal sensors, Humidity sensors, Capacitive sensors, Electromagnetic sensors, Light sensing technology, Moisture sensing technology, Carbon dioxide (CO2) sensing technology, Sensors parameters, Selection of sensors."
+        },
+        {
+          "no": 2,
+          "text": "Electro-analytical Sensors\nIntroduction, Electro-chemical Cell, Cell potential, Std. Hydrogen Electrode (SHE), Liquid Junction and Other potentials, Polarization, Reference Electrodes, Sensor Electrodes, Electro-Ceramics in Gas Media. Analyzers for different gas and laboratory testing of chemicals."
+        },
+        {
+          "no": 3,
+          "text": "Sensor Communication and MEMS:\nWireless Sensing Techniques: Wireless Sensor, principle and working, wireless sensing network, protocols used, Application of wireless sensor for weather monitoring. Communications for smart sensors – sources and standards and building automation, home automation, protocols in silicon, other aspects of network communications. Sensor technologies: MEMS sensor, Comparison between MEMS and Macro sensor, Fabrication and packaging issue in sensor design, Thick film and thin film technique, Physical sensors. Bio sensor, Silicon sensor, RF Sensor, sensors for robotics."
+        },
+        {
+          "no": 4,
+          "text": "Intelligent Sensors\nGeneral Structure of smart sensors & its components, Characteristic of smart sensors: Self calibration, Self-testing & self-communicating, Application of smart sensors: Automatic robot control & automobile engine control."
+        },
+        {
+          "no": 5,
+          "text": "Design and modelling issue in advanced sensing technique. Introduction of different mathematical tools used in sensor design. Optimization techniques used in sensor design. The role of PCA, LDA, Neural network in designing sensor array."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf"
+    },
+    {
+      "code": "CO37253",
+      "name": "Artificial Intelligence",
+      "semester": 5,
+      "page": "17",
+      "ltp": "3-0-0",
+      "credits_total": null,
+      "prerequisites": "Basic Mathematics, Data structure and algorithm",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to Artificial Intelligence (AI) and problem-Solving agent:\nAI Fundamentals: Definition, Comparison between Human Intelligence and Artificial Intelligence, Types of AI techniques, Characteristics of AI applications, Intelligent Agents, agents & Environment, Nature of Environment, Structure of Agents, Goal-Based Agents, Utility-Based agents, Problem-solving, State Space Search and Heuristic Search Techniques."
+        },
+        {
+          "no": 2,
+          "text": "Knowledge and Reasoning:\nRepresentations and Mappings, Approaches to Knowledge Representation, issues, First Order predicate logic, conversion to clause form, resolution, algorithm, forward and backward reasoning, Semantic Net, Conceptual Dependency, frames and scripts, Statistical reasoning, Bayes Theorem and Rule based system."
+        },
+        {
+          "no": 3,
+          "text": "Machine Learning (ML)\nIntroduction to Machine Learning: Importance of Machine learning, Types of Machine Learning. Training, validation and testing of machine learning model, Performance Measures: Confusion Matrix, Precision and Recall, Precision / Recall Tradeoff, The ROC Curve, R squared."
+        },
+        {
+          "no": 4,
+          "text": "Supervised learning (Regression and classification):\nLinear Regression, Cost function, Gradient Descent, Problem of over fitting, Bias-Variance trade-off, and Logistic Regression. Support Vector Machines: Linear SVM Classification, Case Study 1- Predicting Atrial Fibrillation using the ECG data."
+        },
+        {
+          "no": 5,
+          "text": "Decision Trees & Dimensionality Reduction\nDecision Trees: Decision Tree model, Measuring Purity and information gain, Learning process, Computational Complexity, Regularization, Regression tree, Random Forests and XGBoost. Dimensionality Reduction and Unsupervised learning: Principal component analysis, Clustering algorithms, Partition based, Hierarchical based, Divisive clustering, Optimization objective, Expectation-maximization algorithm - Case Study 2 – Defect detection in manufacturing with unsupervised learning."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IIIrd_Year_Sem-A_Syllabus_July-Dec_2026_1795674011823.pdf",
+      "unit_note": "Credits are printed as '-' (not stated). The page heading reads 'III Year IV Sem, Sem-A' and its footer says 2025-26; the semester is taken from the file (III Year Sem-A)."
+    },
+    {
+      "code": "EI47063",
+      "name": "Process Instrumentation",
+      "semester": 7,
+      "page": "1",
+      "ltp": "3-0-2",
+      "credits_total": 4,
+      "prerequisites": "Knowledge of Sensors and Transducers, Control Systems",
+      "units": [
+        {
+          "no": 1,
+          "text": "Introduction to process control. Control system Evaluation, Objective. ON-OFF control. Time proportional control, proportional control, Integral control, Derivative control, Typical PID controller characteristics and related terminology."
+        },
+        {
+          "no": 2,
+          "text": "Pneumatic controller: P, PD, PI, PID controllers. Hydraulic controller: P, PI, PD, PID controller, electronic controller. Complex control schemes: ratio control systems, split range controls, cascade controls, feed forward control. Tuning of controllers: Ziegler-Nichols methods and other methods."
+        },
+        {
+          "no": 3,
+          "text": "Introduction to programmable logic controllers: Evolution, basic block diagram, characteristics, advantages, types, PLC Vs PC. Ladder diagram, Ladder design, development of Ladder diagrams for various logic gates, logics. PLC timers and counters, Application of PLCs: Industrial applications."
+        },
+        {
+          "no": 4,
+          "text": "Final control elements: Mechanical, Electrical, Fluid valves: control valve principles, valve port and plug and characteristics, control valve types, Valve sizing and selection. Type of actuators: Pneumatic actuators, Hydraulic actuators."
+        },
+        {
+          "no": 5,
+          "text": "Feedback and connecting elements in the loop flow, pressure level and temperature control loop, Pneumatic transmission, electric transmission, Thermal element lag, pressure element lag. Modeling of Continuous stirred tank reactor (CSTR) and Heat exchanger, interactive and non interactive type of system."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IVth_Year_Sem-A_Syllabus_July-Dec_2026_1795673936926.pdf"
+    },
+    {
+      "code": "BM47613",
+      "name": "Medical Instrumentation",
+      "semester": 7,
+      "page": "5",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "Knowledge of Basic aspects of Op-Amp and measuring devices.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Review: general human physiology, generation and transmission of action potential, Depolarization and repolarisation, Evoked potentials. Physiology of heart, heart as pump, various types of electrodes and their construction, performance and application, bioelectrical signals and their recording & Physiological transducers."
+        },
+        {
+          "no": 2,
+          "text": "Measurement and recording of physiology signals: Signal condition and processing circuits for medical recording system. Bedside monitor, ECG machine and cardio scope, Blood flow meters, Blood pressure and cardiac output measurement, Measurement of heart sounds, Plethysmography, Patient care and monitoring, central monitoring systems. Electrical safety of medical equipments."
+        },
+        {
+          "no": 3,
+          "text": "Therapeutic equipments: pacemakers – Theory and design aspects, Defibrillators, Laser applications in biomedical field. Artificial kidney and dialyzers, X-ray machines and computed tomography, Magnetic resonance and Ultrasonic imaging systems, Ultrasound in medicines, Introduction to Thermography."
+        },
+        {
+          "no": 4,
+          "text": "Advanced Microprocessor and PC based biomedical instruments. Biomedical Telemetry. Introduction about Body area network."
+        },
+        {
+          "no": 5,
+          "text": "Analytical Techniques: Electromagnetic radiation and its interaction with matter. Various components of optical spectroscopic instruments. Laws of spectroscopy. Absorption spectroscopy for UV, Visible and IR region. Various sources and detectors and instrument designs. FTIR and its distinct applications. NMR spectroscopy and X-ray analysis, Ion sensitive electrodes and their measurement, Chemistry analyzers. Introduction to Chromatography: Gas & Liquid."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IVth_Year_Sem-A_Syllabus_July-Dec_2026_1795673936926.pdf",
+      "unit_note": "Code printed as 'BM-47613/BM47613'. The page heading reads 'IV Year SEM-B' but the file is IV Year Sem-A and the page is dated July-Dec 2026, so semester 7 is used."
+    },
+    {
+      "code": "EI47322",
+      "name": "VLSI Technology",
+      "semester": 7,
+      "page": "9",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "Basic Knowledge of Electronic Devices, Semiconductor materials.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Crystal Growth and Wafer preparation: Wafer terminology, Different crystalline orientations, CZ method, CMOS IC Design flow, Crystal Defects. Fabrication processes of FETs, MOSFETs, and BiMOS etc."
+        },
+        {
+          "no": 2,
+          "text": "Layering: Epitaxial growth methods, Liquid phase epitaxy, Vapor phase epitaxy, Molecular beam epitaxy, Oxidation, Types of oxidations, Horizontal and vertical tube furnace for oxidation, Kinetics of oxidation, Thin film fabrication, Metallization; Physical Vapor Deposition, Sputtering."
+        },
+        {
+          "no": 3,
+          "text": "Patterning: Lithography; Optical Lithography, Electron Lithography, X-ray Lithography, Ion Lithography. Photo masking steps, Resists. Doping: Diffusion; Diffusion Models, Ion Implantation; Implantation Equipment, Channelling."
+        },
+        {
+          "no": 4,
+          "text": "VLSI process techniques and Integration: Floor planning, layout, Design rules, stick diagrams, Test generation, Logic simulation, Introduction to EDA tools. Contamination Control; Clean rooms, HEPA, ULPA Filters and Class numbers."
+        },
+        {
+          "no": 5,
+          "text": "Memory; NVRWM, Flash memories, 6-Transistor RAMs, Dynamic RAM, Read Write Cycle, Brief review of subsystem design using memory and processors and their fabrication aspects, Latch up in CMOS Circuits."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IVth_Year_Sem-A_Syllabus_July-Dec_2026_1795673936926.pdf",
+      "elective": "Program Elective-IV"
+    },
+    {
+      "code": "EE47002",
+      "name": "Power Electronics",
+      "semester": 7,
+      "page": "11",
+      "ltp": "3-0-0",
+      "credits_total": 3,
+      "prerequisites": "Basic knowledge of Electronics and semiconductor devices.",
+      "units": [
+        {
+          "no": 1,
+          "text": "Static power devices: Thyristor family, two transistor analogy of SCR, construction, characteristics, parameters, turn on and turn off methods, firing circuits, isolation and amplifier circuits, synchronization circuits."
+        },
+        {
+          "no": 2,
+          "text": "Static power devices: Thyristor family, two transistor analogy of SCR, construction, characteristics, parameters, turn on and turn off methods, firing circuits, isolation and amplifier circuits, synchronization circuits."
+        },
+        {
+          "no": 3,
+          "text": "DC to DC converter: Basic principle of chopper circuits, various chopper circuits and their working, step up chopper, performance analysis."
+        },
+        {
+          "no": 4,
+          "text": "Inverters: CSI and VSI inverters, single phase inverters, principle of operation, voltage and frequency control techniques."
+        },
+        {
+          "no": 5,
+          "text": "Industrial Application of Power Electronics, SMPS, UPS, AC and DC drives, Power Supplies."
+        }
+      ],
+      "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IVth_Year_Sem-A_Syllabus_July-Dec_2026_1795673936926.pdf",
+      "elective": "Program Elective (handwritten on the page)",
+      "unit_note": "The PDF prints the same text for Unit I and Unit II; both are kept as printed."
+    }
+  ]
+}
