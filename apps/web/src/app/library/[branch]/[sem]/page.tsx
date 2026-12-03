@@ -74,7 +74,8 @@ export default async function SemesterPage({ params }: { params: Promise<{ branc
             <Link key={s.subject_id} href={`/library/s/${s.subject_id}`} className="rounded-2xl border border-white/10 bg-card p-4 hover:border-white/30">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="font-bold">{s.name}</h2>
-                {s.code && <span className="text-xs text-faint">{s.code}</span>}
+                {s.code && s.code !== s.name && <span className="text-xs text-faint">{s.code}</span>}
+                {s.code === s.name && <span className="text-xs text-faint">name not added yet</span>}
               </div>
               <p className="mt-1 text-xs text-dim">{total} {total === 1 ? "file" : "files"} from all colleges</p>
               {total > 0 && (

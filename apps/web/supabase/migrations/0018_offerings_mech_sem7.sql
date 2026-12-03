@@ -1,7 +1,7 @@
 -- Subject pages for three Mech semester-7 subjects that had a syllabus (0016) or a study pack but no subject row,
 -- so they never showed in the library. Semester 7 is not in the 2023-24 PDF (it has no semester table); it comes from
--- the 2026 papers and timetable of the current Mech sem-7 batch: ME46327 end-sem 8 Dec 2026, ME46051 end-sem
--- 3 Dec 2026, ME46220 MST-1 2 Sep 2026 and MST-2 15 Oct 2026. Names follow the official PDF where it has the subject.
+-- the 2026 papers and timetable of the current Mech sem-7 batch: ME46327 end-sem 3 Dec 2026, ME46051 end-sem
+-- 12 Dec 2026, ME46220 MST-1 2 Sep 2026 and MST-2 15 Oct 2026. Names follow the official PDF where it has the subject.
 -- The other 0016 pilot codes stay without a semester until a source gives one.
 do $seed$
 declare c bigint := (select id from public.colleges where slug = 'sgsits'); s bigint;
