@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { BRANCH_OPTIONS, currentSemester } from "@/lib/catalog";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
 import { getCollege } from "@/lib/college";
 import NotConfigured from "@/components/library/NotConfigured";
+import CollegeNotices from "@/components/library/CollegeNotices";
 
 export const metadata = { title: "Library · GS27" };
 
@@ -52,6 +54,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
         maps it to its own branch, semester and code. Thermodynamics notes uploaded anywhere show up for everyone who studies it.
       </p>
       {!hasSupabase && <NotConfigured />}
+      <Suspense fallback={null}><CollegeNotices /></Suspense>
 
       <div className="mt-8 flex flex-wrap gap-2">
         {branches.map((b) => (
