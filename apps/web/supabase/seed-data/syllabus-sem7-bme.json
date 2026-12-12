@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "college_slug": "sgsits",
+  "branch": "BME",
+  "scheme_year": "2023-24",
+  "source_title": "Bachelor of Technology, Biomedical Engineering, Syllabus, Session 23-24 (SGSITS Biomedical Engineering Department)",
+  "source_url": "https://web.archive.org/web/20250913/https://www.sgsits.ac.in/files/downloads/Updated_B.Tech_Syllabus_Session_23-24_compressed.pdf",
+  "source_note": "Internet Archive copy of the official PDF, read from its text layer (72 pages, no scanned pages). Semester A and B syllabus pages are both used. Unit wording is the PDF's, spacing and obvious OCR breaks fixed; unit headings are kept as the first line of each unit. BM-49003 and BM-49305 share one page and one syllabus block in the PDF, so both carry the same units."
+ },
+ "subjects": [
+  {
+   "code": "BM49003",
+   "name": "Medical Imaging Systems",
+   "semester": 7,
+   "page": "51",
+   "ltp": "4-1-0",
+   "credits_total": 4,
+   "prerequisites": "PH 10006, MA 10001, MA 10501, MA-29024, MA-29501",
+   "units": [
+    {
+     "no": 1,
+     "text": "X-Ray Computed Tomography\nPrinciples of sectional imaging, scanner configuration, data acquisition system, image formation principles, conversion of X-ray data into scan image, 2D image reconstruction techniques - iteration and Fourier transform methods."
+    },
+    {
+     "no": 2,
+     "text": "Magnetic Resonance Imaging (MRI)\nPrinciples of MRI, pulse sequence, image acquisition and reconstruction techniques, MRI instrumentation: magnets, gradient system, RF coils, receiver system, functional MRI, applications of MRI."
+    },
+    {
+     "no": 3,
+     "text": "Ultrasound in Medicine\nIntroduction, production of ultrasonic - properties - principles of image formation, capture and display, principles of A-mode, B-mode and M-mode display, principles of scan conversion, Doppler ultra sound and colour flow mapping, application of diagnostic ultrasound."
+    },
+    {
+     "no": 4,
+     "text": "Radio Isotope Imaging\nRectilinear and scanners, SPECT, PET, gamma camera, radionuclide for imaging, emission computed tomography, Biomarkers."
+    },
+    {
+     "no": 5,
+     "text": "Infra-Red Imaging\nPhysics of thermography, imaging systems, pyro-electric vidicon camera, clinical thermograph, liquid crystal thermography."
+    }
+   ]
+  },
+  {
+   "code": "BM49305",
+   "name": "Medical Imaging Systems",
+   "semester": 7,
+   "page": "51",
+   "ltp": "4-1-0",
+   "credits_total": 4,
+   "prerequisites": "PH 10006, MA 10001, MA 10501, MA-29024, MA-29501",
+   "units": [
+    {
+     "no": 1,
+     "text": "X-Ray Computed Tomography\nPrinciples of sectional imaging, scanner configuration, data acquisition system, image formation principles, conversion of X-ray data into scan image, 2D image reconstruction techniques - iteration and Fourier transform methods."
+    },
+    {
+     "no": 2,
+     "text": "Magnetic Resonance Imaging (MRI)\nPrinciples of MRI, pulse sequence, image acquisition and reconstruction techniques, MRI instrumentation: magnets, gradient system, RF coils, receiver system, functional MRI, applications of MRI."
+    },
+    {
+     "no": 3,
+     "text": "Ultrasound in Medicine\nIntroduction, production of ultrasonic - properties - principles of image formation, capture and display, principles of A-mode, B-mode and M-mode display, principles of scan conversion, Doppler ultra sound and colour flow mapping, application of diagnostic ultrasound."
+    },
+    {
+     "no": 4,
+     "text": "Radio Isotope Imaging\nRectilinear and scanners, SPECT, PET, gamma camera, radionuclide for imaging, emission computed tomography, Biomarkers."
+    },
+    {
+     "no": 5,
+     "text": "Infra-Red Imaging\nPhysics of thermography, imaging systems, pyro-electric vidicon camera, clinical thermograph, liquid crystal thermography."
+    }
+   ]
+  },
+  {
+   "code": "BM49004",
+   "name": "Biomechanics",
+   "semester": 7,
+   "page": "50",
+   "ltp": "3-1-2",
+   "credits_total": 4,
+   "prerequisites": "PH 10006, CE 10003, MA 10001, MA 10501",
+   "units": [
+    {
+     "no": 1,
+     "text": "Biomechanics of Joints: Skeletal joints, forces and stresses in human joints, Analysis of rigid bodies in equilibrium, free body diagrams, types of joint, biomechanical analysis of elbow, shoulder, spinal column, hip knee and ankle."
+    },
+    {
+     "no": 2,
+     "text": "Hard Tissue Mechanics\nHard Tissues: Bone structure & composition mechanical properties of bone, cortical and cancellous bones, viscoelastic properties, and Maxwell & Voight models - anisotropy."
+    },
+    {
+     "no": 3,
+     "text": "Soft Tissue Mechanics\nStructure and functions of Soft Tissues: Cartilage, Tendon, Ligament, and Muscle; Material Properties: Cartilage, Tendon, Ligament, and Muscle; Modelling of soft tissues: Cartilage, Tendon, Ligament, and Muscle, Hills's muscle model."
+    },
+    {
+     "no": 4,
+     "text": "Bio-fluid Mechanics\nIntroduction, viscosity and capillary viscometer, Rheological properties of blood, laminar flow, Couette flow and Hagen-Poiseuille equation, turbulent flow."
+    },
+    {
+     "no": 5,
+     "text": "Gait Analysis\nGait analysis, measurement of gait parameters, techniques for recording and measuring movements and forces - force platforms and motion analysis system, Applications of these equipment in biomechanics, performance improvement and injury prevention. Centre of gravity."
+    }
+   ]
+  },
+  {
+   "code": "BM49005",
+   "name": "Biological Control Systems",
+   "semester": 7,
+   "page": "52",
+   "ltp": "4-0-2",
+   "credits_total": 4,
+   "prerequisites": "EE -39508, BM-29003, BM 39254",
+   "units": [
+    {
+     "no": 1,
+     "text": "Control Systems Perspective for Biological Systems\nIntroduction to physiological control systems, examples of a physiological control system, differences between engineering and physiological control systems, art of modelling physiological systems, distributed parameters versus lumped parameter models, simple models of muscle stretch reflex action, across and through variables, generalized system properties (viz., impedance, compliance and inertance)."
+    },
+    {
+     "no": 2,
+     "text": "Human Respiratory Modeling\nRespiratory mechanism, linear model of respiratory mechanics, gas exchange and ventilation-perfusion relationships in the lung, chemical regulation of ventilation."
+    },
+    {
+     "no": 3,
+     "text": "Cardiovascular System Modeling\nTheoretical basis- cardiac cycle & pressures-volume loops, cardiac pressure versus time graph, the cardiac output curve, the venous return curve, closed-loop analysis: heart and systemic circulation combined."
+    },
+    {
+     "no": 4,
+     "text": "Various Physiological Models\nThe Hodgkin-Huxley model. Westheimer's Saccadic eye model, compartmental models, integrated cardiopulmonary model."
+    },
+    {
+     "no": 5,
+     "text": "Art of Modeling the Biological Control System\nBasic problems in physiological system analysis, nonparametric and parametric identification: numerical deconvolution, least square estimation, estimation using correlation functions, estimation in the frequency domain, optimization techniques. Problems in parameter estimation."
+    }
+   ]
+  },
+  {
+   "code": "BM49261",
+   "name": "Hospital Management and Information Systems",
+   "semester": 7,
+   "page": "57",
+   "ltp": "3-0-2",
+   "credits_total": 3,
+   "prerequisites": "Nil",
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction to Data Structures, Linear Data Structures\nConcepts of data and information, Classification of data structures. Introduction to linear data structures- Array, Linked List. Representation of linked list. Implementation of linked list, circular linked list. Stacks and Queues. Implementation and different types of Stacks and Queues."
+    },
+    {
+     "no": 2,
+     "text": "Non-Linear Data Structures\nTree: Definitions - Height, depth order, degree etc. Binary Search Tree - Operations. Graphs: Introduction, classification of graph: Directed and Undirected graph. Application of Trees and Graphs."
+    },
+    {
+     "no": 3,
+     "text": "Introduction to Database Models\nBasic concepts of data and information. Introduction to DBMS-characteristics of DBMS, DBMS architecture, components of DBMS. Relational data model: domains, tuples, attributes, relation keys and type of keys."
+    },
+    {
+     "no": 4,
+     "text": "Relational Database Design- Normalization\nNormalization theory and database methodologies- Relational schemas, functional dependency. 1NF, 2NF and 3NF indexing and hashing. Query Language: SQL-Basic SQL queries, functions, constraints, joins."
+    },
+    {
+     "no": 5,
+     "text": "Hospital Information System\nRole of database in HIS. Need of networking in HIS, overview of networking, topologies and its configuration. Detailed study of picture archiving and communication systems (PACS)."
+    }
+   ]
+  },
+  {
+   "code": "BM49612",
+   "name": "Rehabilitation Engineering",
+   "semester": 7,
+   "page": "61",
+   "ltp": "4-0-0",
+   "credits_total": 3,
+   "prerequisites": "BM-29003",
+   "units": [
+    {
+     "no": 1,
+     "text": "Engineering Concepts in Rehabilitation Engineering\nAnthropometry: methods for static and dynamic measurements. Area measurements- measurement of characteristics and movement, measurement of muscular strength and capabilities. Measurement tools and processes in rehabilitation engineering: fundamental principles, structure, function. Measurement systems for performance and behaviour."
+    },
+    {
+     "no": 2,
+     "text": "Sensory Rehabilitation Engineering\nSensory augmentation and substitution, visual system, visual augmentation, tactual vision substitution, and auditory vision substitution. Auditory system: auditory augmentation, audiometer, hearing aids, cochlear implantation, visual auditory substitution, tactual auditory substitution. Tactual system: tactual augmentation, tactual substitution."
+    },
+    {
+     "no": 3,
+     "text": "Universal Design and Accessibility\nDesign Considerations, Total Quality Management in Rehabilitation Engineering, Steel as a Structural Material, Aluminium for Assistive Technology Design, Use of Composites for Assistive Technology Design, Design with Engineering Materials, Fabrication, Basic Electric Circuits. Barrier-Free Design, Elemental Resource Model, Factors Affecting Barrier-Free Design, Interior Space Design, Design for People with Disabilities, Accessible Transportation"
+    },
+    {
+     "no": 4,
+     "text": "Orthopaedic Prosthetics and Orthotics\nUpper-Extremity Prostheses, Upper-Extremity Orthoses, Lower-Extremity Prostheses, Lower-Extremity Orthoses, Functional Neuromuscular Stimulation, Ambulation Aids, Aids to Daily Living."
+    },
+    {
+     "no": 5,
+     "text": "Wheelchair Safety Standards and Testing\nStandard Tests, Normative Values, Static Stability, A Geometric Approach to Static Stability, Stability with Road Crown and Inclination, Impact Strength Tests, Fatigue Strength Tests, Finite-Element Modelling Applied to Wheelchair, Design/ Testing, Test Dummies, Power Wheelchair Range Testing, Power Wheelchair Controller Performance, Designing for Safe Operation. Design of manual and powered wheelchairs."
+    }
+   ]
+  },
+  {
+   "code": "BM49702",
+   "name": "Telemedicine",
+   "semester": 7,
+   "page": "70",
+   "ltp": "4-1-0",
+   "credits_total": 4,
+   "prerequisites": "BM39013",
+   "units": [
+    {
+     "no": 1,
+     "text": "History, Definitions and Current Applications\nHistory of Telemedicine, Definition of telemedicine, Telehealth, Tele care, origins and Development of Telemedicine, Block diagram of telemedicine system, Scope, Benefits and limitations of Telemedicine."
+    },
+    {
+     "no": 2,
+     "text": "Technology of Telemedicine Systems\nNetwork technologies: topologies, LAN, WAN, MAN, OSI model, physical layer, data link layer, network layer, transport layer, TCP/IP model, and comparison of OSI & TCP/IP model. Types of information: Audio, Video, still Images, text and data, Fax. Types of Communication and Network: PSTN, POTS, ATM, ISDN, wireless transmission, wireless technologies, 802.11, 802.16, satellite communication."
+    },
+    {
+     "no": 3,
+     "text": "Clinical Applications\nClinical parameters, Tele-cardiology Tools and Devices, Tele-dermatology, Tele-radiology, homecare, neurology, Tele-oncology, Tele-ophthalmology, Tele-rehabilitation, Tele-pathology & Tele-surgery."
+    },
+    {
+     "no": 4,
+     "text": "Telemedicine Equipments\nData Exchanges: Network Configuration, Circuit and packet switching, H.320 series (Video phone based ISBN) T.120, h.324 (Video phone based PSTN), Video Conferencing Network equipments - Telemedicine workstations, DSL, ADSL, SDSL, cable modems, VoIP modem, Fast switched ethernet, routers, switches, hubs, multi point conferencing units. Monitoring devices - electronic stethoscope, vital sign monitoring devices. Respiratory monitoring devices, neurological monitoring devices, video scopes, robotics and virtual reality devices."
+    },
+    {
+     "no": 5,
+     "text": "Legal and Ethical Issues\nConfidentiality, Patient Rights and Consent. Data Protection and Security. Ethical and Legal Aspects of the Internet. International and National protocols- HL7, HIPAA, DICOM, and Indian IT act."
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "code": "BM49001",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49001, with and without BM prefix or spaces)."
+  },
+  {
+   "code": "BM49002",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49002, with and without BM prefix or spaces)."
+  },
+  {
+   "code": "BM49015",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49015, with and without BM prefix or spaces)."
+  },
+  {
+   "code": "BM49213",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49213, with and without BM prefix or spaces)."
+  },
+  {
+   "code": "BM49603",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49603, with and without BM prefix or spaces)."
+  },
+  {
+   "code": "BM49613",
+   "reason": "Code not printed anywhere in the source (all 72 pages checked for 49613, with and without BM prefix or spaces)."
+  }
+ ]
+}

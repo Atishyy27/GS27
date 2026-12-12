@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "college_slug": "sgsits",
+  "branch": "Civil",
+  "scheme_year": "2021-22",
+  "source_title": "B.E./B.Tech Syllabus 2021-2022",
+  "source_url": "https://web.archive.org/web/2024/https://www.sgsits.ac.in/files/Departments/CEAMD/B.Tech_CE_Syllabus_2021-22_dated_10_April_2022.pdf",
+  "source_note": "Text layer of the 2021-22 Civil syllabus (s1), which prints every letter on its own line; units were re-joined into words for copying and checking, OCR breaks fixed, PDF spelling kept. The 2025-26 IV year scheme (s2, scanned) was used only to confirm which codes exist in semester VII. Only CE41006 and CE41711 have their exact code printed in s1; the other 12 targets are in not_found."
+ },
+ "subjects": [
+  {
+   "code": "CE41006",
+   "name": "Design of Hydraulic Structures",
+   "semester": 7,
+   "page": "81",
+   "ltp": "4-0-2",
+   "credits_total": 4,
+   "prerequisites": "The candidate must know about different types of irrigation schemes & should know about the different types of hydraulic structure required to conceive an irrigation scheme starting from source to the agricultural fields.",
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction : Introduction to different types of Structures used in Irrigation Schemes, their functions and necesity, viz. Gravity Dam, Earthen Dams, Arch Dams, Buttress Dams, Weirs, Barrages, Spillways, Head & Cros Regulators, Falls, C.D. Works, Outlets, Canals, etc. Gravity Dams : Forces Acting and their determination, I.S. Load Combinations Modes of failure, Stability Analysis, Elementary Profile, Practical Profile, Design of High Gravity Dams."
+    },
+    {
+     "no": 2,
+     "text": "Earthen Dams: Suitability Of Foundation, Selection of Construction Materials, Design Criteria, Sepage Control and Foundation Treatment."
+    },
+    {
+     "no": 3,
+     "text": "Spillways: Types And their Suitability, Detailed Design of Oge Spillway and Syphon Spillway, Design Considerations of Side Chanels, Shafts and Chute Spillways. Energy Disipation Devices: Hydraulic Jump as Energy Disipator, Design of Stilling Basins, Introduction to Bucket Type Disipators."
+    },
+    {
+     "no": 4,
+     "text": "Structures on Pervious Foundations: Blig Weighted Creep Theory, Khosla's Theory of Independ Variables, Jump Profiles, Determination of Uplift Pressures under Surface and Sub-surface Flows. Weirs and Barrages: Detailed Design of Vertical Drop Weir and Barrage including Design of Flor for Surface and Sub-surface Flows."
+    },
+    {
+     "no": 5,
+     "text": "Canal Regulation Structures: Detailed Design of Falls, C.D. Works, Head and Cros Regulators, Chanel Transitions."
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "code": "CE41001",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41007",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41011",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41016",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41017",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41272",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41282",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41301",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41311",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41315",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41674",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41684",
+   "reason": "in 2025-26 scheme, no syllabus in the 2021-22 source"
+  },
+  {
+   "code": "CE41711",
+   "reason": "2021-22 source prints CE41711 as Municipal Solid Waste Management, but the 2025-26 scheme lists that name under CE41701: codes changed between schemes, cannot confirm"
+  }
+ ]
+}

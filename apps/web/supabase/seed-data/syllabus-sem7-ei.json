@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "college_slug": "sgsits",
+    "branch": "EI",
+    "scheme_year": "2026-27",
+    "source_title": "DEPARTMENT OF ELECTRONICS AND INSTRUMENTATION ENGINEERING, B. TECH. IV YEAR VII SEM, SEM-A",
+    "source_url": "https://www.sgsits.ac.in/uploads/downloads/EI_IVth_Year_Sem-A_Syllabus_July-Dec_2026_1795673936926.pdf",
+    "source_note": "Scanned PDF with no text layer; read from 15 page images (s1-p001 to s1-p015). Units not copied because none of the 14 target codes is printed exactly in the source. The source prints EI47063, EI-47xxx (Fiber Optics), EI47322, EI47XXX (IoT), BM-47613/BM47613, EE47002. Near-misses to verify by hand: EI47063 vs target EI47073, EI47322 vs target EI47302, BM47613 vs target BM47013."
+  },
+  "subjects": [],
+  "not_found": [
+    {"code": "BM47003", "reason": "Exact code not printed in the source. The source prints BM-47613/BM47613 (Medical Instrumentation), which is a different code."},
+    {"code": "BM47013", "reason": "Exact code not printed in the source. The source prints BM-47613/BM47613 (Medical Instrumentation), which is a different code."},
+    {"code": "EE47259", "reason": "Exact code not printed in the source. The source prints EE47002 (Power Electronics), which is a different code."},
+    {"code": "EI47004", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47014", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47053", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47055", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47073", "reason": "Exact code not printed in the source; the source prints EI47063 (Process Instrumentation), which is a different code."},
+    {"code": "EI47257", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47258", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47302", "reason": "Exact code not printed in the source; the source prints EI47322 (VLSI Technology), which is a different code."},
+    {"code": "EI47303", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47655", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."},
+    {"code": "EI47776", "reason": "Exact code not printed in the source; the source's EI codes are EI47063, EI-47xxx (Fiber Optics), EI47322 and EI47XXX (IoT)."}
+  ]
+}

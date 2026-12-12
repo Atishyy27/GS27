@@ -1,0 +1,294 @@
+{
+ "meta": {
+  "college_slug": "sgsits",
+  "branch": "ECE",
+  "scheme_year": "2022-23",
+  "source_title": "B.E. II YEAR MA 25014 : MATHEMATICS – III",
+  "source_url": "https://web.archive.org/web/20240716/https://www.sgsits.ac.in/files/Departments/B.Tech._Elex_and_Tc_Syllabus_2022-23.pdf",
+  "source_note": "Text layer (73 pages, not scanned). Scheme year taken from the file name; page 1 is a subject page with no cover, so the title is page 1's first line. Units are the PDF wording with the 'Unit N:' label removed, broken lines joined, one OCR break fixed (Tee. Tensor); subject names in title case. Only 8 of the 16 target codes are printed in this source."
+ },
+ "subjects": [
+  {
+   "code": "EC45009",
+   "name": "Wireless and Mobile Networks",
+   "semester": 7,
+   "page": "51",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "3G & 4G Mobile Networks\nThird Generation mobile Technology 3G –UMTS, UTRAN- Architecture, WCDMA, HSDPA, Spreading and De-Spreading, Scrambling, User Equipment (UE), CS and PS Domain Protocol Architectures, SGSN and GGSN in UMTS, 4G- LTE and LTE-Advance."
+    },
+    {
+     "no": 2,
+     "text": "Emerging Mobile Networks\nMillimeter-wave Communications (5G) – Beam-forming, physical layer techniques, Interference and mobility management, Massive MIMO - propagation channel models, Channel Estimation, Imperfect CSI. Pilot Contamination, Spatial Modulation (SM), Device to Device (D2D) Communication."
+    },
+    {
+     "no": 3,
+     "text": "Wireless Sensor Networks: Basic and MAC Protocols\nWireless sensor Network- Architecture, Applications, Technology for sensor nodes & networks, operating environment, Medium Access Control Protocols - Low duty cycle protocols and wakeup concepts -Contention-based and contention-free protocols, Schedule-based hybrid protocols."
+    },
+    {
+     "no": 4,
+     "text": "Wireless Sensor Networks: Routing Protocols\nRouting And Data Gathering Protocols. Routing Challenges and Design Issues in Wireless Sensor Networks. Data centric Routing, Energy aware routing, Gradient-based routing, Rumor Routing, Hierarchical Routing, Location Based Routing."
+    },
+    {
+     "no": 5,
+     "text": "Short Range wireless networks\nMobile IP, Bluetooth- Protocol stack, RFID and ZigBee technologies and their practical usage. IEEE 802.11 standards and its variants. 6LoWPAN, LoRa."
+    }
+   ]
+  },
+  {
+   "code": "EC45207",
+   "name": "Microwave Devices & Circuits",
+   "semester": 7,
+   "page": "53",
+   "ltp": "3-0-2",
+   "credits_total": 4,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "Features and applications of microwaves, Wave propagation in striplines and microstrip lines, and Slot lines, Limitations of conventional vacuum tubes, Microwave tubes like Two cavity klystron and Reflex klystron, Magnetron, TWT, Backward wave oscillator etc."
+    },
+    {
+     "no": 2,
+     "text": "Solid state microwave sources, transferred electron devices, Tunnel diode Gunn diode and oscillators, IMPATT diode, TRAPATT diode, Pin diode, Varactor diode, Schottky diode, Parametric amplifiers, Crystal diode, Frequency multipliers, Microwave BJT & FET."
+    },
+    {
+     "no": 3,
+     "text": "Scattering matrix, S-parameters & its applications in Network analysis, Matching Network, Detector diodes, detector mounts, detector output indicator, slotted line, measurement of power, impedance & S-parameter, measurement of frequency & VSWR."
+    },
+    {
+     "no": 4,
+     "text": "Impedance transformer, Microwave filters, Power dividers and Diodirectional couplers, E-plane Tee, H-plane tee, Matched hybrid Tee. Tensor permeability, Wave propagation in ferrite medium, Isolators, Circulators, YIG resonators, Simulation Techniques for design of Microwave Components and devices."
+    },
+    {
+     "no": 5,
+     "text": "Analysis and design of Dielectric resonators; Design of RF and microwave low noise and power amplifiers & oscillators using S- parameter techniques, Mixer and converter design, diode phase shifters, attenuators, Design of hybrid and monolithic, microwave and millimeter wave integrated circuits."
+    }
+   ]
+  },
+  {
+   "code": "EC45208",
+   "name": "Optical Communications",
+   "semester": 7,
+   "page": "57",
+   "ltp": "3-0-2",
+   "credits_total": 4,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "Overview of optical fiber communications system: elements of an optical fibre transmission link, Wave propagation in optical fiber, analysis of optical waveguide using ray theory, wave model, Optical fibers : Structure & wave guiding fundamentals, basic optical laws, optical fibre modes & configuration mode, different types of optical fibers, Physical and electrical characteristics of fiber."
+    },
+    {
+     "no": 2,
+     "text": "Signal degradation in Optical Fiber due to dispersion and attenuation: signal distortion in optical wave guides, pulse broadening in graded index and step index wave guides, mode coupling, Fabrication of fibers, overview of fibre materials and measurement techniques like OTDR."
+    },
+    {
+     "no": 3,
+     "text": "Optical sources and detectors: LEDs, LASER diodes, basic principle, various structures- semiconductor lasers, distributed feedback lasers Photo-detectors - pin-diodes, APDs, Physical principles of photo diodes, photo detector noise-NEP, detector response time, Avalanche multiplication noise, photo diode materials."
+    },
+    {
+     "no": 4,
+     "text": "Optical receivers Direct detection and coherent receivers, noise in detection process, System design, power budgeting, rise time budgeting; fibre to fibre joints, and splicing techniques, Optical fibre connectors, Introduction to optical amplifiers (EDFA, SOA), optical switches"
+    },
+    {
+     "no": 5,
+     "text": "Optical networks: Basic networks- SONET/ SDH, WDM network : Broadcast – and –select Networks, wavelength routed networks, DWDM, Passive Optical Access Networks, Introduction to elastic optical network and LiFi."
+    }
+   ]
+  },
+  {
+   "code": "CO45251",
+   "name": "Data Science",
+   "semester": 7,
+   "page": "59",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": "NIL",
+   "units": [
+    {
+     "no": 1,
+     "text": "Understanding Data: Data Wrangling and Exploratory Analysis, Data Transformation & Cleaning, Feature Extraction, Data Visualization. Introduction to contemporary tools and programming languages like R, Python etc. for data analysis."
+    },
+    {
+     "no": 2,
+     "text": "Statistical & Probabilistic analysis of Data: Multiple hypothesis testing, Parameter Estimation methods, Confidence intervals, Bayesian statistics and Data Distributions."
+    },
+    {
+     "no": 3,
+     "text": "Introduction to machine learning: Supervised & unsupervised learning: Classification & Clustering Algorithms like Decision Tree based classification and KMeans clustering, Dimensionality reduction: PCA & SVD, Correlation & Regression analysis, Training & Testing data: Overfitting & Under fitting."
+    },
+    {
+     "no": 4,
+     "text": "Introduction to Information Retrieval: Boolean Model, Vector model, Probabilistic Model , Text based search: Tokenization , Tf-IDF, stop words and ngrams , synonyms and parts of speech tagging"
+    },
+    {
+     "no": 5,
+     "text": "Introduction to Web Search & Big Data: Crawling and Indexes, Search Engine architectures, Link Analysis and ranking algorithms such as HITS and Page Rank Hadoop File system & Map Reduce Paradigm."
+    }
+   ]
+  },
+  {
+   "code": "EI45252",
+   "name": "VLSI Technology",
+   "semester": 7,
+   "page": "61",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "Crystal Growth and wafer preparation: Wafer terminology, different crystalline orientations, CZ method, CMOS IC Design flow, Crystal Defects, Fabrication process of FETs, MOSFETs, and BIMOS etc."
+    },
+    {
+     "no": 2,
+     "text": "Layering: Epitaxial growth methods, oxidation, Kinetics of oxidation, thin film fabrication, Metallization, Physical Vapor Deposition and Sputtering."
+    },
+    {
+     "no": 3,
+     "text": "Patterning: Lithography, Optical Lithography, Electron Lithography, X- Ray Lithography, Ion Lithography. Photo masking steps, Resists. Doping: Diffusion; Diffusion models, Ion Implantation; Implantation Equipment, Channeling."
+    },
+    {
+     "no": 4,
+     "text": "VLSI process techniques and Integration: Floor planning, layout, Design rules, stick diagrams, Test generation, Logic Simulation, Introduction to EDA tools. Contamination control: Clean rooms, HEPA, ULPA Filters and Class numbers."
+    },
+    {
+     "no": 5,
+     "text": "Subsystem Design: Data-paths; adder, Shift resisters, ALU, Memory; NVRWM, Flash memories, 6-Transistor RAMs. Latch up in CMOS circuits."
+    }
+   ]
+  },
+  {
+   "code": "EC45301",
+   "name": "Internet of Things (IoT)",
+   "semester": 7,
+   "page": "62",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction: Definition, Characteristics of IoT, IoT Conceptual framework, IoT Architectural view, Physical design of IoT, Logical design of IoT, Application of IoT."
+    },
+    {
+     "no": 2,
+     "text": "Machine-to-machine (M2M), SDN (software defined networking) and NFV (network function virtualization) for IoT, data storage in IoT, IoT Cloud Based Services."
+    },
+    {
+     "no": 3,
+     "text": "Design Principles for Web Connectivity: Web Communication Protocols for connected devices, Message Communication Protocols for connected devices, SOAP, REST, HTTP Restful and Web Sockets. Internet Connectivity Principles: Internet Connectivity, Internet based communication, IP addressing in IoT, Media Access control."
+    },
+    {
+     "no": 4,
+     "text": "Sensor Technology, Participatory Sensing, Industrial IoT and Automotive IoT, Actuator, Sensor data Communication Protocols, Radio Frequency Identification Technology, Wireless Sensor Network Technology."
+    },
+    {
+     "no": 5,
+     "text": "IoT Design methodology: Specification -Requirement, process, model, service, functional & Operational view. IoT Privacy and security solutions, Raspberry Pi & arduino devices. IoT Case studies: smart city streetlights control & monitoring."
+    }
+   ]
+  },
+  {
+   "code": "EC45602",
+   "name": "Optical Networks",
+   "semester": 7,
+   "page": "69",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": "Computer networks, Optical Communication.",
+   "units": [
+    {
+     "no": 1,
+     "text": "SONET/SDH: Review of SONET/SDH, Frame structure, Functional Components, SONET Problem Detection."
+    },
+    {
+     "no": 2,
+     "text": "Optical Transport Network: Architecture, Current Digital Transport Hierarchy, New Optical transport and Digital Transport Hierarchy, The OTN Layered Model, Generic Framing Procedure (GFP)"
+    },
+    {
+     "no": 3,
+     "text": "WDM networks: Operation, Dense Wave Division Multiplexing (DWDM), Elements of WDM networks, Amplifiers, WADM Input and Output Ports, WDM Cross-connects"
+    },
+    {
+     "no": 4,
+     "text": "Optical Routers: Switching in Optical Internets, Optical Switching Technologies, An Optical Router, Micro Electro Mechanical Systems (MEMS), Optical cross connects"
+    },
+    {
+     "no": 5,
+     "text": "Optical access networks: Architecture, Hybrid fiber coax (HFC), Enhanced HFC, Passive optical networks; Optical burst switching, Optical CDMA: Basic concept and applications."
+    }
+   ]
+  },
+  {
+   "code": "EC45759",
+   "name": "Satellite and Radar Communication Systems",
+   "semester": 7,
+   "page": "70",
+   "ltp": "3-0-0",
+   "credits_total": 3,
+   "prerequisites": null,
+   "units": [
+    {
+     "no": 1,
+     "text": "Basics of Satellite Subsystems: Geo-stationary and other Satellite orbits and its location from earth, Satellite Communication Subsystems, Transponders."
+    },
+    {
+     "no": 2,
+     "text": "Satellite Channel and link design: Major Frequency allocation, Design of Downlink & Uplink, Earth Station, Multiple access Techniques including DAMA, SCPC."
+    },
+    {
+     "no": 3,
+     "text": "Satellite Navigation & Global Positioning Systems: Introduction to GPS Positioning principles, GPS receivers and codes, Satellite Signal Acquisition, GPS Signal Level & timing accuracy, differential GPS, VSAT."
+    },
+    {
+     "no": 4,
+     "text": "Design of small satellites: Small satellite power budget, applications of small satellites, small satellite bus, power subsystems, structural subsystems, satellite launch vehicle."
+    },
+    {
+     "no": 5,
+     "text": "Radar Systems: Historical review of Radar, Range equation and its analysis, Different Display Systems like PPI, E- Scope etc. CW & FM Radar: MTI and Pulse-Doppler radar, Radar Scanning & tracking, Application of Radar such as Navigation Systems etc, and their applications."
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "code": "EC45002",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EC45011",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EC45304",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EC45603",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EC45760",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EI45223",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "EI45773",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  },
+  {
+   "code": "IP45010",
+   "reason": "Code not printed anywhere in the source (searched all 73 text pages for the code with and without spaces)."
+  }
+ ]
+}

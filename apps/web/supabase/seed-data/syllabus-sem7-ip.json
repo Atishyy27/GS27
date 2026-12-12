@@ -1,0 +1,270 @@
+{
+ "meta": {
+  "college_slug": "sgsits",
+  "branch": "IP",
+  "scheme_year": "undated",
+  "source_title": "B.TECH IPE IV Year (4YDC), Department of Industrial and Production Engineering, SGSITS (4th Year B.Tech. IPE Curriculum, Detailed Syllabus and Course Credentials)",
+  "source_url": "https://web.archive.org/web/20241005/https://www.sgsits.ac.in/files/Departments/IPE/Syllabus/4th_Year_B.Tech._IPE_Curriculum_Detailed_Syllabus_and_Course_Credentials_SGSITS.pdf",
+  "source_note": "Archived copy of the college PDF (Internet Archive, 2024-10-05), 28 pages, read from the PDF text layer (no scan). The scheme year is not printed on the pages. Unit wording is the PDF's; double spaces and line breaks joined, 'UNIT n.' prefixes removed (the number is kept in 'no'), and 'Facility  Planning  :' style spacing tidied. Names drop the '(ELECTIVE ...)' suffix and fix the printed typo 'PROJECT MANANAGEMENT'. Prerequisites are copied as printed; prerequisites 'NA' is kept as printed."
+ },
+ "subjects": [
+  {
+   "code": "IP43013",
+   "name": "Operations Management",
+   "semester": 7,
+   "page": "1",
+   "ltp": "4-0-0",
+   "credits_total": 4,
+   "prerequisites": "Industrial Engineering and Ergonomics, Mathematics II",
+   "units": [
+    {
+     "no": 1,
+     "text": "Production Management: Introduction, Systems Concept, Difference between Production & Operations management, Decisions, Organization, Objectives, and Historical review, Types of production system"
+    },
+    {
+     "no": 2,
+     "text": "Facility Planning: Plant location, plant layout and Material Handling and facility design Procedures such as CORELAP, CRAFT etc. PPC, Functions, Make-Buy decision, Demand Forecasting Models – Single and Double Exponential Smoothing Models, Forecast Measures (MAD, MAPE, etc.)"
+    },
+    {
+     "no": 3,
+     "text": "Aggregate Planning: Introduction, Strategies of aggregate planning, Graphic and Charting methods, Transportation and HMMS method master scheduling. Scheduling and Sequencing: Factors, Affecting scheduling and its approaches, Gantt Chart, Algorithms for job shop and flow shop, line balancing, LOB."
+    },
+    {
+     "no": 4,
+     "text": "Materials Management: Purchasing, Stores, Inventory models and selective inventory control and Just-In-Time Inventory System, Material requirement, Planning and capacity requirements planning, Introduction to MRP II."
+    },
+    {
+     "no": 5,
+     "text": "Maintenance Management: Types of maintenance strategies, Breakdown and Preventive Maintenance, Predictive and Total Productive Maintenance, Overall Equipment Efficiency (OEE), Condition Monitoring, Individual and Group Replacement Policies"
+    }
+   ]
+  },
+  {
+   "code": "IP43058",
+   "name": "Tool Engineering and Design of Cutting Tool",
+   "semester": 7,
+   "page": "3",
+   "ltp": "4-2-0",
+   "credits_total": 4,
+   "prerequisites": "NA",
+   "units": [
+    {
+     "no": 1,
+     "text": "Tooling classification, material, properties and application, General design considerations. Design of single point cutting tool for strength & rigidity, Design for optimum geometry, Design strategies for H.S.S. Carbide and Ceramic, Chip Breakers, Design of form tool. Design of drill, and milling cutters"
+    },
+    {
+     "no": 2,
+     "text": "Design of Metal Working Tools: Design of elements of press working tool dies and die set, concept of center of pressure, compound dies, progressive dies, Combination dies, bending, forming dies, press tonnage and its calculations."
+    },
+    {
+     "no": 3,
+     "text": "Tooling for forging and rolling – Design principles for forging dies, drop forging, upset forging, Design principles and practice for rolling, roll pass design."
+    },
+    {
+     "no": 4,
+     "text": "Design of Jig and Fixtures: Economics of jigs and fixture, principle of location and clamping, Drilling Bushes, Design of various jigs and fixtures, such as Drilling jig, milling fixture, Assembly fixture, Welding fixtures."
+    },
+    {
+     "no": 5,
+     "text": "Dies and Mould Design for Plastics and rubber Parts: Compression moulding, transfer molding, blow molding."
+    }
+   ]
+  },
+  {
+   "code": "IP43065",
+   "name": "Ergonomics",
+   "semester": 7,
+   "page": "6",
+   "ltp": "4-2-0",
+   "credits_total": 4,
+   "prerequisites": "Industrial Engineering",
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction: Definition, History of Development, Characteristics of Man Machine Systems, Relative capabilities of Human beings and Machines"
+    },
+    {
+     "no": 2,
+     "text": "Information Input and Processing: Introduction to information theory, Factors affecting information reception and processing. Coding and Selection of sensory inputs. Human Sensory Process: Vision, Hearing, Cutaneous, Kinesthitics, and orientation senses."
+    },
+    {
+     "no": 3,
+     "text": "Display: Visual Display: Quantitative and qualitative types of visual display, Visual indicators and warning signals, pictorial and Graphic displays, Alphanumeric Characteristics, Symbolic Codes, Auditory and Textual Display: General Principles, Characteristics and Selection of Auditory and Textual display"
+    },
+    {
+     "no": 4,
+     "text": "Human Motor Activities: Bio-mechanisms of motion, Measurement of Physiological Functions, Energy Expenditure in Physical Activities. Human Control of Systems: Human input and output channels. Compatibility, Tracking Operations, Design of Control Anthropometry: Anthropometrics Data and their uses, Work Space Dimensions. Design of seats and seating Arrangement, Location of components, Design of work place."
+    },
+    {
+     "no": 5,
+     "text": "Environment and Safety: Introduction to Environmental stresses and their impacts on human work. Industrial Safety: Analysis of cost of accidents, Hazards in various fields like Fire, Electrical shocks"
+    }
+   ]
+  },
+  {
+   "code": "IP43203",
+   "name": "Business Analytics",
+   "semester": 7,
+   "page": "9",
+   "ltp": "4-0-0",
+   "credits_total": 3,
+   "prerequisites": "Mathematics - I, Mathematics - II, Mathematics - III, Operations Research, Quality Control and Reliability Engineering",
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction, Scope, and Application: Introduction, Evolution, Trends, and Scope of Data Analytics (Descriptive, Diagnostic, Predictive and Prescriptive), Role and Scope of Data Science in Industry and Business Applications, Big Data Analytics – Conceptualization and Overview, Data Classification, Variable Types, Scale Classification, Application Areas of Data Analytics (Operations Analytics, Marketing Analytics, Healthcare Analytics, Product Analytics, Supply Chain Analytics, and HR Analytics)"
+    },
+    {
+     "no": 2,
+     "text": "Data Mining and Data Reduction Techniques: Introduction to Data Mining Process, Multidimensional Data Analysis – Online Analytical Processing (OLAP), Association Analysis, Cluster Analysis, Data Mining Tools – XL Miner, Market Basket Analysis, Performance Matrix, Data Organization (Sources), Data Reduction Techniques, Dealing with Missing/Incomplete Dataset, Outliers, Data Partitioning, Factor Analysis, Principal Component Analysis (PCA), Confusion Matrix, K-Means Clustering, k-Nearest Neighbors (k-NN) Algorithm, Naïve Bias"
+    },
+    {
+     "no": 3,
+     "text": "Descriptive and Inferential Analytics: Data Visualization Tools/Techniques – Data Charts and Graphs, Scatter Plots, Box Plots, and Heat Maps, Multidimensional Visualization, Measures of Location, Dispersion, and Shape, Descriptive Statistics for Grouped and Categorical Data, Statistical Inference, Review of z-, t-, and Chi-Square (χ2) Tests, ANOVA, Sampling, Hypothesis Testing, Confidence Intervals for Mean and Variance, Goodness of Fit"
+    },
+    {
+     "no": 4,
+     "text": "Predictive Analytics: Time-series Models, Holt Walter Time-series Model with Seasonality, Types of Regression Models, Multicollinearity, Heteroscedasticity, Autocorrelation, Multiple Regression Analysis, Multiple Regression Modeling with Dummy Variable and Categorical Variable, Autoregressive Modeling, Logistic Regression, Curve Fitting"
+    },
+    {
+     "no": 5,
+     "text": "Prescriptive Analytics and Introduction to Machine Learning (ML): Optimality Testing, Model-building Tools (Modelling Characteristics, Excel Functions, Excel’s ‘Analysis ToolPak’, etc.), Exploring Data and Spreadsheet Modelling, Monte-Carlo Simulation, Simulation Models for Risk Analysis, Network Optimization (Flow) Models, Decision Trees, Introductory Concepts to Machine Learning (ML), Classification and Regression Trees, Over Fitting, Pruning, Basic Concepts about Artificial Neural Networks (ANN), ANN Software(s), Artificial Intelligence (AI) – Evolution and Overview, Role of AI in Data Sciences"
+    }
+   ]
+  },
+  {
+   "code": "IP43282",
+   "name": "Project Management",
+   "semester": 7,
+   "page": "11",
+   "ltp": "4-0-0",
+   "credits_total": 3,
+   "prerequisites": "Mathematics - III, Engineering Economics and Financial Accounting",
+   "units": [
+    {
+     "no": 1,
+     "text": "Project management and feasibility: Introduction to projects. Characteristics and types of projects, Gaining importance, Project selection, technical feasibility and technology selection, project life cycle, market feasibility, Social Cost Benefit Analysis, project manager’s skills and functions, learning curves"
+    },
+    {
+     "no": 2,
+     "text": "Project Monitoring and Control: Network analysis, construction of networks, CPM, various types of floats and their application, PERT and its applications. Time cost relationship, crashing for optimum cost and optimum time. Resource leveling. Earned Value Analysis."
+    },
+    {
+     "no": 3,
+     "text": "Feasibility and Risk Analysis: Time value of money, DCF and Non DCF Methods for Evaluating Projects. Types of risk, techniques of risk evaluation and its mitigation. Sensitivity analysis, Hiller’s model, scenario analysis, simulation with numerical aspects"
+    },
+    {
+     "no": 4,
+     "text": "Financial Management and Analysis: Concept, Nature, Scope, and Objective of Financial Management, Finance Functions, Sources of Finance. Liquidity, Activity, Profitability and Leverage Ratios. Interpretation of ratios."
+    },
+    {
+     "no": 5,
+     "text": "Capital structuring and Working capital management: Cost of Capital, Cost of Debt, Preference shares, Equity Shares, Weighted Average Cost of Capital. Working Capital: Concept, Need and Determinants. Computing working capital."
+    }
+   ]
+  },
+  {
+   "code": "IP43377",
+   "name": "Total Quality Management",
+   "semester": 7,
+   "page": "13",
+   "ltp": "4-0-0",
+   "credits_total": 3,
+   "prerequisites": "Industrial Engineering, Metrology and Industrial Inspection, and Quality Control and Reliability Engineering (QCRE)",
+   "units": [
+    {
+     "no": 1,
+     "text": "Evolution of Total Quality Management, Historical perspective. People involvement, Teamwork, Discipline, Supplier involvement, defining the immediate customer, Quality at Source, Various Quality Awards"
+    },
+    {
+     "no": 2,
+     "text": "Elements of TQM: Total employee involvement, Elimination of Waste and problem exposure, Total Quality Control (TQC) Systems, SPC and ISO 9000, Demings wheel, Deming 14 points-Pros and Cons in Industrial Engineering context. Philip Crosby Philosophy, Ishikawa Diagram. Just-in-time philosophy, Design and Development strategy in TQM, Quality Function Development (QFD)"
+    },
+    {
+     "no": 3,
+     "text": "Lean/World Class Manufacturing (LM/WCM) – Waste Elimination, Eight (8) Types of Wastes, Tools/Techniques in LM (Kaizen and Continuous Improvement, 5S, Visual Control, Kanban, VSM, Poka-Yoke, Andon, etc.), Toyota Production System (TPS), Total Productive maintenance (TPM)"
+    },
+    {
+     "no": 4,
+     "text": "Just-in-time Management: Problems of queues, Tenets of JIT. Load smoothing, Push vs pull method of production, Set-up time reduction/Single Minute Exchange of Die (SMED)"
+    },
+    {
+     "no": 5,
+     "text": "Applications of TQM to Service Type Organizations, Dimensions of Service Quality, SERVQUAL Model, Service Guarantee and Recovery, Case Studies on Application of TQM Principles to Service Type Organizations, Cost Benefit Analysis, Life Cycle Costing"
+    }
+   ]
+  },
+  {
+   "code": "IP43614",
+   "name": "Product Management",
+   "semester": 7,
+   "page": "15",
+   "ltp": "4-0-0",
+   "credits_total": 3,
+   "prerequisites": "Industrial Engineering, Design of Machine Elements",
+   "units": [
+    {
+     "no": 1,
+     "text": "Product Design: Product specifications, concept development, configuration design involving synthesis, analysis and optimization, Detailed design, Presentation of design Oral and Visual presentations, various types of models used in product design, Design through creative routes, Adaptive and variant design, Concurrent Engineering."
+    },
+    {
+     "no": 2,
+     "text": "Design for manufacturing and Design for assembly, Role of Aesthetics and Ergonomics in design. Design for Environment. Robust Design using Taguchi methods, Reliability based design. Modular versus integral design."
+    },
+    {
+     "no": 3,
+     "text": "Value analysis-scope techniques and job plan, Standardization, Renard series, Simplification vis-a-vis Variety in products. Patents, copyright and Intellectual Property Rights."
+    },
+    {
+     "no": 4,
+     "text": "Marketing Management: Philosophies of Marketing, Market and Product strategies, BCG matrix, Portfolio management, Product Life Cycle, New Product development strategy."
+    },
+    {
+     "no": 5,
+     "text": "Marketing channels, Pricing strategies and Promotional strategies, Consumer behavior, Sales Management, Planning of sales, Sales skills, evaluation and promotion, Advertising methods, preparation of advertising briefs"
+    }
+   ]
+  },
+  {
+   "code": "IP43616",
+   "name": "Supply Chain Management",
+   "semester": 7,
+   "page": "21",
+   "ltp": "4-2-0",
+   "credits_total": 4,
+   "prerequisites": "Operations Research, Production Management",
+   "units": [
+    {
+     "no": 1,
+     "text": "Introduction to SCM: Definition, elements of supply chain, building blocks of supply chain network, drivers of supply chain, Decision making in supply chain, Decision making models, supply chain performance measurement."
+    },
+    {
+     "no": 2,
+     "text": "Demand management in supply chain: Demand planning and forecasting, types of demand, Forecasting methods, aggregate planning, Economic Order Quantity models and Reorder Point models, Inventory optimization in supply chain."
+    },
+    {
+     "no": 3,
+     "text": "Mathematical foundations of Supply chain Solutions: Stochastic models and Optimization techniques in Supply Chain Planning, Facility layout, capacity planning, routing and scheduling in supply chain, determining optimal levels of product availability."
+    },
+    {
+     "no": 4,
+     "text": "Logistic Management: Definition, Elements of logistics management, Organization for logistics function, Logistics function integration, logistic function performance measurement, distribution and distribution strategies, integrated logistics and business logistics, customer orientation and relationship management."
+    },
+    {
+     "no": 5,
+     "text": "Transportation, Network design and Information Technology: Transportation fundamentals, Decisions in transportation, Network design in supply chain, Information Technology for supply chain management, Coordination, E-business, E-procurement, E-logistics, E-markets, Internet auctions, E-business process optimization."
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "code": "IP43003",
+   "reason": "The code IP43003 is not printed anywhere in the 28 text pages (searched for 43003 with and without spaces/hyphen). It has no page in INDEX code_pages."
+  },
+  {
+   "code": "IP43304",
+   "reason": "The code IP43304 is not printed anywhere in the 28 text pages (searched for 43304 with and without spaces/hyphen). It has no page in INDEX code_pages."
+  }
+ ]
+}

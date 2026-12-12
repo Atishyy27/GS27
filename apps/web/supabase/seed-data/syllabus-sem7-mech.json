@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "college_slug": "sgsits",
+  "branch": "Mech",
+  "scheme_year": "2023-24",
+  "source_title": "Department of Mechanical Engineering, Shri G.S. Institute of Technology and Science, Indore",
+  "source_url": "https://web.archive.org/web/20250913202115/https://www.sgsits.ac.in/files/Syllabus_2023-24_BTech_Mechanical_Engg.pdf",
+  "source_note": "Scanned PDF. ME 46020 (s1-p048) read from the page image. The text layer of s1-p063..p078 is a shifted font; those blocks (ME 46667, ME 46704, ME 46707) were decoded for reading and checked against the decoded text. Running header prints 2022-23 while the file is named 2023-24; scheme_year follows the file name. Glyph read as k-epsilon in ME 46707 unit 5 is written k-ε. Typo 'Trasnportiveness' kept as printed. All 4 matches were dropped on review: codes are reused between schemes."
+ },
+ "subjects": [],
+ "not_found": [
+  {
+   "code": "ME46001",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46008",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46010",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46028",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46061",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46071",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46207",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match. (s2 is an older file and prints no ME46207.)"
+  },
+  {
+   "code": "ME46220",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match. ME 46219 and ME 4620A/4620B are printed, but not this code."
+  },
+  {
+   "code": "ME46314",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match. ME 46315 is printed, but not this code."
+  },
+  {
+   "code": "ME46317",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46318",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match."
+  },
+  {
+   "code": "ME46325",
+   "reason": "Not printed in s1 (2023-24 scheme) scheme list pages p004-p005 or the syllabus pages p030-p078; no exact match. ME 46327 (Data Sciences) is printed, but not this code."
+  },
+  {
+   "code": "ME46020",
+   "reason": "2023-24 source prints ME46020 as 'Computer Aided Design', but SGSITS reuses codes between schemes (ME46020 is Finite Element Analysis in 2026, CFD is ME46220), so this cannot be confirmed for 2026"
+  },
+  {
+   "code": "ME46704",
+   "reason": "2023-24 source prints ME46704 as 'Design of Thermal Systems', but SGSITS reuses codes between schemes (ME46020 is Finite Element Analysis in 2026, CFD is ME46220), so this cannot be confirmed for 2026"
+  },
+  {
+   "code": "ME46707",
+   "reason": "2023-24 source prints ME46707 as 'Computational Fluid Dynamics', but SGSITS reuses codes between schemes (ME46020 is Finite Element Analysis in 2026, CFD is ME46220), so this cannot be confirmed for 2026"
+  },
+  {
+   "code": "ME46667",
+   "reason": "2023-24 source prints ME46667 as 'Composite Materials', but SGSITS reuses codes between schemes (ME46020 is Finite Element Analysis in 2026, CFD is ME46220), so this cannot be confirmed for 2026"
+  }
+ ]
+}
