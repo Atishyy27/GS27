@@ -1,0 +1,598 @@
+ME46220 CFD study site, plain-text copy of #/quick/u4 (math in LaTeX between $ signs)
+
+Revise: quick, rapid and one-shot in one page
+Unit 
+All units
+U1: Governing equations and boundary conditions
+U2: Finite difference method
+U3: FVM for diffusion
+U4: FVM for convection-diffusion
+U5: Flow field by FVM
+Must-draw diagrams
+Every question type, highest weightage first
+(2 numerical, 2 theory). Every unit is 14 marks: (a) theory 7 + (b) numerical 7, so theory is HALF the paper.
+U4: 14 marks = theory 7 + numerical 7
+
+Theory (7 marks)
+
+U4 Theory: Assessment of CDS
+asked 1x in end-sem/MST
+2025 Q4(a)
+
+Spot it: 'assessment of central differencing ... properties of discretisation schemes'.
+
+Conservativeness: consistent face fluxes, so yes.
+Boundedness: needs positive coefficients and Scarborough; $a_E=D-F/2<0$ if $Pe>2$ , so bounded only for $Pe\le2$ .
+Transportiveness: weights both neighbours $\tfrac12$ , does not see flow direction, so no at high $Pe$ .
+Accuracy: second order ( $O(\Delta x^2)$ ).
+Verdict: use only for $Pe\le2$ .
+U4 Theory: Convection-diffusion FVM: F, D, Pe and CDS/UDS derivation (backup)
+backup, not asked yet
+
+Spot it: 'Develop the discretised equation ... central / upwind ... Peclet'.
+
+$F_e\phi_e - F_w\phi_w = D_e(\phi_E - \phi_P) - D_w(\phi_P - \phi_W)$ ; $F = \rho u$ , $D = \Gamma/\delta x$ , $Pe = F/D$ .
+CDS: $a_W = D + F/2$ , $a_E = D - F/2$ , needs $Pe \le 2$ .
+UDS ( $F > 0$ ): $a_W = D + F$ , $a_E = D$ ; bounded at any $Pe$ , first order, false diffusion.
+
+Key: Practised in Mock 2 Q4(a) and Mock 3 Q4(a).
+
+Numerical (7 marks)
+
+U4 Numerical: Convection-diffusion with CDS
+asked 2x in end-sem/MST + 1 assignment
+2025 Q4(b)
+2026 MST-2 Q2(a)
+2026 A3 Q1
+
+Spot it: 'central differencing scheme' with $\rho$ , $u$ , $\Gamma$ , source or insulated end.
+
+$F=\rho u$ , $D=\Gamma/\Delta x$ , $Pe=F/D$ ; state $Pe\le2$ so CDS is admissible.
+Interior: $a_W=D+F/2$ , $a_E=D-F/2$ , $a_P=a_W+a_E$ , $S_u=S\Delta x$ .
+Fixed end: $T$ given. Insulated end (half CV): $-(D+F/2)T_{N-1}+(D+F/2)T_N=S\Delta x/2$ .
+Gauss.
+
+Key: Uniform grid: $a_P=2D$ .
+
+U4 Numerical: Convection-diffusion with UDS
+asked 2x in end-sem/MST + 1 assignment
+2025 Q4(c) (OR)
+2026 MST-2 Q2(b) (OR)
+2026 A3 Q2
+
+Spot it: 'upwind differencing scheme', often a heat flux at the inlet.
+
+$F=\rho u$ , $D=\Gamma/\Delta x$ .
+Flow in $+x$ : $a_W=D+F$ , $a_E=D$ , $a_P=a_W+a_E$ .
+Heat-flux inlet node: $D(T_1-T_2)=q$ . Fixed outlet: $T_N$ given.
+Gauss.
+
+Key: UDS is bounded at any $Pe$ but first order.
+
+U4: FVM for convection-diffusion 8 questions to know
+Unit map: what comes, how often, what to write
+★★★ CDS and UDS numericals with 5 CVs: every paper and assignment
+April 2025 Q4(b) CDS, Q4(c) UDS; MST-2 Q2(a) CDS with source, Q2(b) UDS with flux inlet; A3 Q1, Q2
+F = 2, D = 2: 1, 0.9917, 0.9669, 0.8926, 0.6694, 0 (CDS); 1, 0.9677, 0.9032, 0.7742, 0.5161, 0 (UDS)
+★★ Theory: assessment of CDS (conservativeness, boundedness, transportiveness)
+April 2025 Q4(a); write Scarborough criterion and Pe > 2
+★ QUICK (extension, not in sir's notes)
+A3 Q3 only; coefficients 44.25, -18.25, -6.25, 19.75; result not physical (cell Pe 100)
+Questions with quick steps (8)
+2026 MST-2 Q2(a)
+10m
+open
+
+Air stream flows over a thin-film electronic plate of length 0.5 m at a uniform velocity of 0.4 m/s as shown in figure. The leading edge (x = 0) is subjected to a fixed inlet temperature of 200 C while the trailing edge (x = 0.5 m) is kept at an insulated (dT/dx = 0 at x = 0.5 m). An electric current passing through the plate creates a constant internal volumetric heat generation of 40 W/m^3. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.08 kg/m.s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the Central differencing scheme (CDS) considering 5 equally spaced control volume.
+
+Given: $L=0.5\ \mathrm{m},\ u=0.4\ \mathrm{m/s}$ · $T(0)=200\ ^{\circ}\mathrm{C},\ dT/dx|_{L}=0$ · $S=40\ \mathrm{W/m^3}$ · $\rho=1.0,\ \Gamma=0.08\ \mathrm{kg/ms}$
+To find: T at 6 nodes (5 control volumes)
+$C_{AW}=D_w+\frac{F_w}{2},\ C_{AE}=D_e-\frac{F_e}{2},\ C_{AP}=C_{AW}+C_{AE},\ S_u=S\Delta x$
+$-\left(D+\frac{F}{2}\right)T_{N-1}+\left(D+\frac{F}{2}\right)T_N=\frac{S\Delta x}{2}$
+Step I: Governing equation (steady 1-D convection-diffusion with a uniform heat source S).
+$\frac{d}{dx}\left(\rho uT\right)=\frac{d}{dx}\left(\Gamma\frac{dT}{dx}\right)+S$
+Step II: Boundary conditions.
+$T\big|_{x=0}=200\ ^{\circ}\mathrm{C},\qquad \frac{dT}{dx}\Big|_{x=0.5\,\mathrm{m}}=0,\qquad S=40\ \mathrm{W/m^3}$
+Step III: Discretise the domain. 5 equal control volumes give N = 6 nodes with dx = 0.5/5 = 0.1 m. Node 1 and node 6 sit on the boundaries (half control volumes).
+$\Delta x=\frac{0.5}{5}=0.1\ \mathrm{m}$
+Convection and diffusion strengths and the Peclet check.
+$F=\rho u=1.0\times0.4=0.4,\qquad D=\frac{\Gamma}{\Delta x}=\frac{0.08}{0.1}=0.8,\qquad Pe=\frac{F}{D}=0.5<2$
+Discretised equation with CDS for the interior nodes i = 2 to 5.
+$[C_{AP}]T_i=[C_{AE}]T_{i+1}+[C_{AW}]T_{i-1}+S_u$
+Table: calculation of coefficients.
+$\begin{array}{c|c|c|c}C_{AW}=D_w+\frac{F_w}{2}&C_{AE}=D_e-\frac{F_e}{2}&C_{AP}=C_{AW}+C_{AE}&S_u=S\Delta x\\\hline 0.8+0.2=1.0&0.8-0.2=0.6&1.6&40\times0.1=4\end{array}$
+Algebraic equation for the interior nodes.
+$-T_{i-1}+1.6T_i-0.6T_{i+1}=4$
+Step IV: Discretise the boundary conditions. Node 1 is fixed. Node 6 is insulated: apply the balance on the half control volume (convective flux through the west face is F times the mean of T5 and T6, diffusive flux through the insulated end is 0).
+$T_1=200$
+Node 6 balance over dx/2: F T6 - F (T5+T6)/2 = -D (T6 - T5) + S dx/2.
+$-\left(D+\frac{F}{2}\right)T_5+\left(D+\frac{F}{2}\right)T_6=\frac{S\Delta x}{2}\ \Rightarrow\ -T_5+T_6=2$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].
+$\begin{bmatrix}1&0&0&0&0&0\\-1&1.6&-0.6&0&0&0\\0&-1&1.6&-0.6&0&0\\0&0&-1&1.6&-0.6&0\\0&0&0&-1&1.6&-0.6\\0&0&0&0&-1&1\end{bmatrix}\begin{bmatrix}T_{1}\\T_{2}\\T_{3}\\T_{4}\\T_{5}\\T_{6}\end{bmatrix}=\begin{bmatrix}200\\4\\4\\4\\4\\2\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&200\\-1&1.6&-0.6&0&0&0&4\\0&-1&1.6&-0.6&0&0&4\\0&0&-1&1.6&-0.6&0&4\\0&0&0&-1&1.6&-0.6&4\\0&0&0&0&-1&1&2\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 1. This removes the sub-diagonal entry.
+$R_2\rightarrow R_2+R_1:\quad 1.6T_{2} - 0.6T_{3}=204$
+Forward elimination, row 3: multiply row 3 by the pivot above (1.6), add row 2 times 1. This removes the sub-diagonal entry.
+$R_3\rightarrow 1.6R_3+R_2:\quad 1.96T_{3} - 0.96T_{4}=210.4$
+Forward elimination, row 4: multiply row 4 by the pivot above (1.96), add row 3 times 1. This removes the sub-diagonal entry.
+$R_4\rightarrow 1.96R_4+R_3:\quad 2.176T_{4} - 1.176T_{5}=218.24$
+Forward elimination, row 5: multiply row 5 by the pivot above (2.176), add row 4 times 1. This removes the sub-diagonal entry.
+$R_5\rightarrow 2.176R_5+R_4:\quad 2.3056T_{5} - 1.3056T_{6}=226.944$
+Forward elimination, row 6: multiply row 6 by the pivot above (2.3056), add row 5 times 1. This removes the sub-diagonal entry.
+$R_6\rightarrow 2.3056R_6+R_5:\quad T_{6}=231.5552$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&200\\0&1.6&-0.6&0&0&0&204\\0&0&1.96&-0.96&0&0&210.4\\0&0&0&2.176&-1.176&0&218.24\\0&0&0&0&2.3056&-1.3056&226.944\\0&0&0&0&0&1&231.5552\end{array}\right]$
+Backward substitution, node 6.
+$T_{6}=231.56$
+Backward substitution, node 5.
+$2.3056T_{5}-1.3056T_{6}=226.944\ \Rightarrow\ T_{5}=\frac{226.944+1.3056\times 231.56}{2.3056}=229.56$
+Backward substitution, node 4.
+$2.176T_{4}-1.176T_{5}=218.24\ \Rightarrow\ T_{4}=\frac{218.24+1.176\times 229.56}{2.176}=224.36$
+Backward substitution, node 3.
+$1.96T_{3}-0.96T_{4}=210.4\ \Rightarrow\ T_{3}=\frac{210.4+0.96\times 224.36}{1.96}=217.24$
+Backward substitution, node 2.
+$1.6T_{2}-0.6T_{3}=204\ \Rightarrow\ T_{2}=\frac{204+0.6\times 217.24}{1.6}=208.96$
+Backward substitution, node 1.
+$T_{1}=200.00$
+Table of results (exact solution of the printed equations).
+$\begin{array}{c|c|c}\text{node}&x\ (\mathrm{m})&T\ (^{\circ}\mathrm{C})\\\hline 1&0&200.00\\2&0.1&208.96\\3&0.2&217.24\\4&0.3&224.36\\5&0.4&229.56\\6&0.5&231.56\end{array}$
+Answer: $T_1,\dots,T_6=200,\ 208.96,\ 217.24,\ 224.36,\ 229.56,\ 231.56\ ^{\circ}\mathrm{C}$ (exact; sir's slide prints 224.55 for $T_4$ , a typo, the exact value is 224.355).
+Assumptions: 5 control volumes are read as 5 divisions, 6 nodes, dx = 0.1 m (sir's slides). Sir's slide 64 prints T4 = 224.55; the exact solution of his own equations is 224.355 (his slide 103 also uses 224.3552 for the T3 line). All other nodes agree to 0.01. Source S is constant and the half-cell at node 6 gets S dx/2.
+2026 MST-2 Q2(b) (OR)
+10m
+open
+
+Air stream flows over a flat plate of length 0.5 m at a uniform velocity of 0.1 m/s as shown in figure. The leading edge (x = 0) is subjected to a constant heating of 200 W/m^2, while the trailing edge (x = 0.5 m) is cooled at a fixed temperature of 30 C. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.02 kg/m.s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the upwind differencing scheme (UDS) considering 5 equally spaced control volume.
+
+Given: $L=0.5\ \mathrm{m},\ u=0.1\ \mathrm{m/s}$ · $q=200\ \mathrm{W/m^2}$ at $x=0$ , $T(0.5)=30\ ^{\circ}\mathrm{C}$ · $\rho=1.0,\ \Gamma=0.02$
+To find: T at 6 nodes (UDS, 5 CVs)
+$C_{AW}=D_w+F_w,\ C_{AE}=D_e,\ C_{AP}=D_e+F_e+D_w$
+$D\,T_1-D\,T_2=q$
+Step I: Governing equation (no source).
+$\frac{d}{dx}\left(\rho uT\right)=\frac{d}{dx}\left(\Gamma\frac{dT}{dx}\right)$
+Step II: Boundary conditions. A heat flux of 200 W/m^2 enters at x = 0 and the far end is fixed at 30 C.
+$-\Gamma\frac{dT}{dx}\Big|_{x=0}=q=200\ \mathrm{W/m^2},\qquad T\big|_{x=0.5}=30\ ^{\circ}\mathrm{C}$
+Step III: Discretise the domain. 5 equal control volumes give 6 nodes, dx = 0.5/5 = 0.1 m.
+$\Delta x=0.1\ \mathrm{m}$
+Convection and diffusion strengths. Flow is in +x, so the UDS table for F > 0 is used.
+$F=\rho u=1\times0.1=0.1,\qquad D=\frac{\Gamma}{\Delta x}=\frac{0.02}{0.1}=0.2,\qquad Pe=\frac{F}{D}=0.5$
+Table: calculation of coefficients for interior nodes (UDS, F > 0).
+$\begin{array}{c|c|c|c}C_{AW}=D_w+F_w&C_{AE}=D_e&C_{AP}=D_e+F_e+D_w&S_u\\\hline 0.2+0.1=0.3&0.2&0.2+0.1+0.2=0.5&0\end{array}$
+Algebraic equation for i = 2 to 5.
+$-0.3T_{i-1}+0.5T_i-0.2T_{i+1}=0$
+Step IV: Discretise the boundary conditions. Node 1 (inlet half CV, flux in): with UDS the convective terms cancel (phi_e = phi_w = T1), leaving only the diffusive flux plus the supplied heat flux.
+$D\,(T_1-T_2)=q\ \Rightarrow\ 0.2T_1-0.2T_2=200$
+Node 6 is a fixed value.
+$T_6=30$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].
+$\begin{bmatrix}0.2&-0.2&0&0&0&0\\-0.3&0.5&-0.2&0&0&0\\0&-0.3&0.5&-0.2&0&0\\0&0&-0.3&0.5&-0.2&0\\0&0&0&-0.3&0.5&-0.2\\0&0&0&0&0&1\end{bmatrix}\begin{bmatrix}T_{1}\\T_{2}\\T_{3}\\T_{4}\\T_{5}\\T_{6}\end{bmatrix}=\begin{bmatrix}200\\0\\0\\0\\0\\30\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{cccccc|c}0.2&-0.2&0&0&0&0&200\\-0.3&0.5&-0.2&0&0&0&0\\0&-0.3&0.5&-0.2&0&0&0\\0&0&-0.3&0.5&-0.2&0&0\\0&0&0&-0.3&0.5&-0.2&0\\0&0&0&0&0&1&30\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (0.2), add row 1 times 0.3. This removes the sub-diagonal entry.
+$R_2\rightarrow 0.2R_2+0.3R_1:\quad 0.04T_{2} - 0.04T_{3}=60$
+Forward elimination, row 3: multiply row 3 by the pivot above (0.04), add row 2 times 0.3. This removes the sub-diagonal entry.
+$R_3\rightarrow 0.04R_3+0.3R_2:\quad 0.008T_{3} - 0.008T_{4}=18$
+Forward elimination, row 4: multiply row 4 by the pivot above (0.008), add row 3 times 0.3. This removes the sub-diagonal entry.
+$R_4\rightarrow 0.008R_4+0.3R_3:\quad 0.0016T_{4} - 0.0016T_{5}=5.4$
+Forward elimination, row 5: multiply row 5 by the pivot above (0.0016), add row 4 times 0.3. This removes the sub-diagonal entry.
+$R_5\rightarrow 0.0016R_5+0.3R_4:\quad 0.00032T_{5} - 0.00032T_{6}=1.62$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{cccccc|c}0.2&-0.2&0&0&0&0&200\\0&0.04&-0.04&0&0&0&60\\0&0&0.008&-0.008&0&0&18\\0&0&0&0.0016&-0.0016&0&5.4\\0&0&0&0&0.00032&-0.00032&1.62\\0&0&0&0&0&1&30\end{array}\right]$
+Backward substitution, node 6.
+$T_{6}=30.0$
+Backward substitution, node 5.
+$0.00032T_{5}-0.00032T_{6}=1.62\ \Rightarrow\ T_{5}=\frac{1.62+0.00032\times 30.0}{0.00032}=5092.5$
+Backward substitution, node 4.
+$0.0016T_{4}-0.0016T_{5}=5.4\ \Rightarrow\ T_{4}=\frac{5.4+0.0016\times 5092.5}{0.0016}=8467.5$
+Backward substitution, node 3.
+$0.008T_{3}-0.008T_{4}=18\ \Rightarrow\ T_{3}=\frac{18+0.008\times 8467.5}{0.008}=10717.5$
+Backward substitution, node 2.
+$0.04T_{2}-0.04T_{3}=60\ \Rightarrow\ T_{2}=\frac{60+0.04\times 10717.5}{0.04}=12217.5$
+Backward substitution, node 1.
+$0.2T_{1}-0.2T_{2}=200\ \Rightarrow\ T_{1}=\frac{200+0.2\times 12217.5}{0.2}=13217.5$
+Table of results.
+$\begin{array}{c|c|c}\text{node}&x\ (\mathrm{m})&T\ (^{\circ}\mathrm{C})\\\hline 1&0&13217.5\\2&0.1&12217.5\\3&0.2&10717.5\\4&0.3&8467.5\\5&0.4&5092.5\\6&0.5&30.0\end{array}$
+Answer: $T_1,\dots,T_6=13217.5,\ 12217.5,\ 10717.5,\ 8467.5,\ 5092.5,\ 30\ ^{\circ}\mathrm{C}$ (the same as sir's printed values).
+Assumptions: The very large temperatures are the paper's data (heat flux 200 W/m^2 against Gamma = 0.02); sir's printed answer is the same, so do not 'correct' them. 5 control volumes are read as 5 divisions, 6 nodes (sir's slides); the inlet flux acts on the half cell at node 1. Sir's text prints the fixed temperature as 300 C in one place and 30 C in the figure; 30 C is used (as in the question).
+2025 Q4(a)
+7m
+open
+
+Explain the assessment of the central differencing scheme for convection-diffusion problem on the basis of the different properties of discretization scheme: (i) Conservativeness (ii) Boundedness and (iii) Transportiveness.
+
+$C_{AW}=D_w+\frac{F_w}{2},\quad C_{AE}=D_e-\frac{F_e}{2},\quad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)$
+$\frac{\sum |a_{nb}|}{|a_P|}\begin{cases}\le 1 & \text{at all nodes}\\ <1 & \text{at at least one node}\end{cases}$
+Introduction: the CDS takes the face value as the average of the two nodes, phi_e = (phi_P + phi_E)/2. A discretisation scheme is judged on three properties: (i) conservativeness, (ii) boundedness, (iii) transportiveness.
+(i) Conservativeness: to ensure conservation of phi for the whole solution domain, the flux of phi leaving a control volume across a certain face must be equal to the flux of phi entering the adjacent control volume through the same face. Write it as the shared-face condition phi_w (of one CV) = phi_e (of the neighbour). Draw the W, P, E control volumes with the same face value drawn on both sides (fig: consistent flux of the diffusive term).
+Flux consistency ensures conservation of phi over the entire domain for the central difference formulation of the diffusive flux. Inconsistent flux interpolation formulae (different face values for the two neighbours, phi_w not equal to phi_e) give rise to unsuitable schemes that do not satisfy overall conservation. CDS uses one face value for both neighbours, so CDS is conservative.
+(ii) Boundedness: according to the Scarborough criterion, the sufficient condition for a convergent iterative method is sum|a_nb| / |a_P| <= 1 at all nodes and < 1 at at least one node.
+$\frac{\sum |a_{nb}|}{|a_P|}\begin{cases}\le 1 & \text{at all nodes}\\ <1 & \text{at at least one node}\end{cases}$
+The sufficient condition to satisfy boundedness is that the coefficient matrix should be diagonally dominant. For CDS the coefficients are:
+$C_{AW}=D_w+\frac{F_w}{2},\qquad C_{AE}=D_e-\frac{F_e}{2},\qquad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)\ \ (F_e-F_w=0)$
+Diagonal dominance is a desirable feature for satisfying the bounded criterion. It says that, in the absence of sources, the internal nodal values of the property phi should be bounded by its boundary values. If the scheme does not satisfy the boundedness criterion, the solution may not converge at all. The coefficients produced by CDS satisfy the condition of boundedness while Pe < 2: C_AE = D - F/2 is positive and sum|a_nb| / a_P = 1. For Pe > 2, C_AE turns negative and sum|a_nb| / a_P = Pe/2 > 1, so boundedness is lost (wiggles).
+(iii) Transportiveness: it can be illustrated by the effect of a constant source of phi at a point P. Define the Peclet number Pe = F / D = rho u / (Gamma / dx). Draw W, P, E with the flow u from left to right and two contour shapes around P.
+$Pe=\frac{F}{D}=\frac{\rho u}{\Gamma/\Delta x}$
+(a) Pure diffusion, Pe tends to 0: the influence of the source at P spreads equally in all directions (a circle around P). (b) Pure convection, Pe tends to infinity: the influence of P is felt only downstream (a thin contour towards E); in between the contour is an egg shape shifted downstream. A transportive scheme must show the same behaviour.
+CDS does not recognise the direction of the flow or the strength of convection relative to diffusion (phi_e depends equally on phi_P and phi_E). Thus it does not possess the transportiveness property at high Peclet number (Pe > 2).
+Conclusion: CDS is conservative; bounded only for Pe < 2; transportive only for Pe < 2. It is second-order accurate but unsuitable at Pe > 2, where the upwind scheme (UDS) is used instead.
+Answer: CDS is conservative (one shared face value), bounded only when Pe < 2 (Scarborough criterion; C_AE = D - F/2 stays positive) and not transportive for Pe > 2 (it ignores the flow direction). So use CDS only for Pe < 2.
+Assumptions: Sir's page states 'the coefficients that produced by the CDS satisfy the condition of boundedness' without the Pe condition; the Pe < 2 restriction is added here because C_AE = D - F/2 is negative for Pe > 2 (from sir's slide 67: C_AE >= 0, Pe <= 2). The sentence 'CDS is conservative' is the conclusion of his flux-consistency paragraph, written out in full. Strict inequality Pe < 2 is used (the slides print Pe <= 2 for C_AE >= 0; at Pe = 2 exactly C_AE = 0).
+2025 Q4(b)
+7m
+open
+
+Consider one-dimensional steady-state convection-diffusion transport of a property phi as shown in figure, which is governed by the following differential equation: d/dx(rho u phi) = d/dx(tau dphi/dx), 0 m <= x <= 2 m; subjected to boundary conditions: phi(x=0 m) = 1 and phi(x=2 m) = 0. The density is 1 kg/m^3, velocity is 2 m/s and viscosity is 0.8 kg/ms. If the finite volume based discretized equation with the central differencing scheme for convective and diffusive terms is of the form: [C_AP] phi_P = [C_AE] phi_E + [C_AW] phi_W + S_u, then determine the property variation in the domain using Gauss-Elimination method. Take dx = 0.4 m.
+
+Given: $\rho=1\ \mathrm{kg/m^3}$ · $u=2\ \mathrm{m/s}$ · $\tau=0.8\ \mathrm{kg/ms}$ · $L=2\ \mathrm{m},\ \Delta x=0.4\ \mathrm{m}$ · $\phi(0)=1,\ \phi(2)=0$
+To find: $\phi$ at the 6 nodes
+$C_{AW}=D_w+\frac{F_w}{2},\ \ C_{AE}=D_e-\frac{F_e}{2},\ \ C_{AP}=D_e+\frac{F_e}{2}+D_w-\frac{F_w}{2},\ \ S_u=S\Delta x$
+$Pe=\frac{F}{D}$
+Step I: Develop the governing differential equation (steady 1-D convection-diffusion, no source).
+$\frac{d}{dx}\left(\rho u\phi\right)=\frac{d}{dx}\left(\tau\frac{d\phi}{dx}\right)$
+Step II: Identify the boundary conditions.
+$\phi\big|_{x=0\,\mathrm{m}}=1,\qquad \phi\big|_{x=2\,\mathrm{m}}=0$
+Step III: Discretise the domain. dx = 0.4 m gives 5 control volumes, so N = 6 nodes (node 1 at x = 0 and node 6 at x = 2 m).
+$\Delta x=\frac{L}{N-1}\ \Rightarrow\ N-1=\frac{2}{0.4}=5,\ \ N=6$
+Strength of convection and diffusion, and the Peclet check (CDS needs Pe < 2).
+$F=\rho u=1\times2=2,\qquad D=\frac{\tau}{\Delta x}=\frac{0.8}{0.4}=2,\qquad Pe=\frac{F}{D}=\frac{2}{2}=1<2$
+Discretised equation with CDS: face values phi_e = (phi_P + phi_E)/2 and phi_w = (phi_W + phi_P)/2.
+$[C_{AP}]\phi_P=[C_{AE}]\phi_E+[C_{AW}]\phi_W+S_u$
+Table: calculation of coefficients (uniform grid and constant F, D, so F_e = F_w = 2 and D_e = D_w = 2).
+$\begin{array}{c|c|c|c}C_{AW}=D_w+\frac{F_w}{2}&C_{AE}=D_e-\frac{F_e}{2}&C_{AP}=D_e+\frac{F_e}{2}+D_w-\frac{F_w}{2}&S_u\\\hline 2+1=3&2-1=1&2+1+2-1=4&0\end{array}$
+Algebraic equation for the interior nodes i = 2 to N-1 = 5.
+$4\phi_i=\phi_{i+1}+3\phi_{i-1}\ \Rightarrow\ -3\phi_{i-1}+4\phi_i-\phi_{i+1}=0$
+Step IV: Discretise the boundary conditions. Both ends are fixed values, so the end rows are just the values.
+$i=1:\ \phi_1=1,\qquad i=6:\ \phi_6=0$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][\phi] = [S_u].
+$\begin{bmatrix}1&0&0&0&0&0\\-3&4&-1&0&0&0\\0&-3&4&-1&0&0\\0&0&-3&4&-1&0\\0&0&0&-3&4&-1\\0&0&0&0&0&1\end{bmatrix}\begin{bmatrix}\phi_{1}\\\phi_{2}\\\phi_{3}\\\phi_{4}\\\phi_{5}\\\phi_{6}\end{bmatrix}=\begin{bmatrix}1\\0\\0\\0\\0\\0\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&1\\-3&4&-1&0&0&0&0\\0&-3&4&-1&0&0&0\\0&0&-3&4&-1&0&0\\0&0&0&-3&4&-1&0\\0&0&0&0&0&1&0\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 3. This removes the sub-diagonal entry.
+$R_2\rightarrow R_2+3R_1:\quad 4\phi_{2} - \phi_{3}=3$
+Forward elimination, row 3: multiply row 3 by the pivot above (4), add row 2 times 3. This removes the sub-diagonal entry.
+$R_3\rightarrow 4R_3+3R_2:\quad 13\phi_{3} - 4\phi_{4}=9$
+Forward elimination, row 4: multiply row 4 by the pivot above (13), add row 3 times 3. This removes the sub-diagonal entry.
+$R_4\rightarrow 13R_4+3R_3:\quad 40\phi_{4} - 13\phi_{5}=27$
+Forward elimination, row 5: multiply row 5 by the pivot above (40), add row 4 times 3. This removes the sub-diagonal entry.
+$R_5\rightarrow 40R_5+3R_4:\quad 121\phi_{5} - 40\phi_{6}=81$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&1\\0&4&-1&0&0&0&3\\0&0&13&-4&0&0&9\\0&0&0&40&-13&0&27\\0&0&0&0&121&-40&81\\0&0&0&0&0&1&0\end{array}\right]$
+Backward substitution, node 6.
+$\phi_{6}=0$
+Backward substitution, node 5.
+$121\phi_{5}-40\phi_{6}=81\ \Rightarrow\ \phi_{5}=\frac{81+40\times 0}{121}=0.6694$
+Backward substitution, node 4.
+$40\phi_{4}-13\phi_{5}=27\ \Rightarrow\ \phi_{4}=\frac{27+13\times 0.6694}{40}=0.8926$
+Backward substitution, node 3.
+$13\phi_{3}-4\phi_{4}=9\ \Rightarrow\ \phi_{3}=\frac{9+4\times 0.8926}{13}=0.9669$
+Backward substitution, node 2.
+$4\phi_{2}-\phi_{3}=3\ \Rightarrow\ \phi_{2}=\frac{3+1\times 0.9669}{4}=0.9917$
+Backward substitution, node 1.
+$\phi_{1}=1$
+Table of results (exact arithmetic; sir carries 3 decimals so his values differ in the last digit only).
+$\begin{array}{c|c|c}\text{node}&x\ (\mathrm{m})&\phi\ (-)\\\hline 1&0&1\\2&0.4&0.9917\\3&0.8&0.9669\\4&1.2&0.8926\\5&1.6&0.6694\\6&2&0\end{array}$
+Answer: $\phi_1,\dots,\phi_6=1,\ 0.9917,\ 0.9669,\ 0.8926,\ 0.6694,\ 0$ (sir's 3-decimal values: 1, 0.992, 0.966, 0.892, 0.669, 0).
+Assumptions: The 6-node, 5-CV reading follows from dx = 0.4 m over 2 m, as in sir's solution (N = 6). Viscosity tau is used as the diffusion coefficient Gamma, as in the question. Values are quoted to 4 decimals from exact arithmetic; sir rounds each substitution to 3 or 4 decimals, so the 4th decimal can differ by 1.
+2025 Q4(c) (OR)
+7m
+open
+
+Consider one-dimensional steady-state convection-diffusion transport of a property phi as shown in figure, which is governed by the following differential equation: d/dx(rho u phi) = d/dx(tau dphi/dx), 0 m <= x <= 2 m; subjected to boundary conditions: phi(x=0 m) = 1 and phi(x=2 m) = 0. The density is 1 kg/m^3, velocity is 2 m/s and viscosity is 0.8 kg/ms. If the finite volume based discretized equation with the upwind differencing scheme for convective and diffusive terms is of the form: [C_AP] phi_P = [C_AE] phi_E + [C_AW] phi_W + S_u, then determine the property variation in the domain using Gauss-Elimination method. Take dx = 0.4 m.
+
+Given: $\rho=1,\ u=2\ \mathrm{m/s},\ \tau=0.8$ · $L=2\ \mathrm{m},\ \Delta x=0.4\ \mathrm{m}$ · $\phi(0)=1,\ \phi(2)=0$
+To find: $\phi$ at the 6 nodes (UDS)
+$C_{AW}=D_w+F_w,\quad C_{AE}=D_e,\quad C_{AP}=D_e+F_e+D_w,\quad S_u=S\Delta x$
+Step I: Develop the governing differential equation.
+$\frac{d}{dx}\left(\rho u\phi\right)=\frac{d}{dx}\left(\tau\frac{d\phi}{dx}\right)$
+Step II: Identify the boundary conditions.
+$\phi\big|_{x=0\,\mathrm{m}}=1,\qquad \phi\big|_{x=2\,\mathrm{m}}=0$
+Step III: Discretise the domain. dx = 0.4 m gives 5 control volumes, N = 1 + 5 = 6 nodes. The flow is in the +x direction (F > 0), so upwind means phi_e = phi_P and phi_w = phi_W.
+$\Delta x=\frac{L}{N-1}\ \Rightarrow\ N=1+5=6$
+Convection and diffusion strengths.
+$F=\rho u=2,\qquad D=\frac{\tau}{\Delta x}=\frac{0.8}{0.4}=2,\qquad Pe=\frac{F}{D}=1<2$
+Discretised equation with UDS.
+$[C_{AP}]\phi_i=[C_{AE}]\phi_{i+1}+[C_{AW}]\phi_{i-1}+S_{u}$
+Table: calculation of coefficients (UDS, flow in +x).
+$\begin{array}{c|c|c|c}C_{AW}=D_w+F_w&C_{AE}=D_e&C_{AP}=D_e+F_e+D_w&S_u\\\hline 2+2=4&2&2+2+2=6&0\end{array}$
+Algebraic equation for i = 2 to N-1 = 5, divided by 2 as in sir's solution.
+$6\phi_i=2\phi_{i+1}+4\phi_{i-1}\ \Rightarrow\ -2\phi_{i-1}+3\phi_i-\phi_{i+1}=0$
+Step IV: Discretise the boundary conditions.
+$\phi_1=1.0,\qquad \phi_6=0.0$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][\phi] = [S_u].
+$\begin{bmatrix}1&0&0&0&0&0\\-2&3&-1&0&0&0\\0&-2&3&-1&0&0\\0&0&-2&3&-1&0\\0&0&0&-2&3&-1\\0&0&0&0&0&1\end{bmatrix}\begin{bmatrix}\phi_{1}\\\phi_{2}\\\phi_{3}\\\phi_{4}\\\phi_{5}\\\phi_{6}\end{bmatrix}=\begin{bmatrix}1\\0\\0\\0\\0\\0\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&1\\-2&3&-1&0&0&0&0\\0&-2&3&-1&0&0&0\\0&0&-2&3&-1&0&0\\0&0&0&-2&3&-1&0\\0&0&0&0&0&1&0\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 2. This removes the sub-diagonal entry.
+$R_2\rightarrow R_2+2R_1:\quad 3\phi_{2} - \phi_{3}=2$
+Forward elimination, row 3: multiply row 3 by the pivot above (3), add row 2 times 2. This removes the sub-diagonal entry.
+$R_3\rightarrow 3R_3+2R_2:\quad 7\phi_{3} - 3\phi_{4}=4$
+Forward elimination, row 4: multiply row 4 by the pivot above (7), add row 3 times 2. This removes the sub-diagonal entry.
+$R_4\rightarrow 7R_4+2R_3:\quad 15\phi_{4} - 7\phi_{5}=8$
+Forward elimination, row 5: multiply row 5 by the pivot above (15), add row 4 times 2. This removes the sub-diagonal entry.
+$R_5\rightarrow 15R_5+2R_4:\quad 31\phi_{5} - 15\phi_{6}=16$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&1\\0&3&-1&0&0&0&2\\0&0&7&-3&0&0&4\\0&0&0&15&-7&0&8\\0&0&0&0&31&-15&16\\0&0&0&0&0&1&0\end{array}\right]$
+Backward substitution, node 6.
+$\phi_{6}=0$
+Backward substitution, node 5.
+$31\phi_{5}-15\phi_{6}=16\ \Rightarrow\ \phi_{5}=\frac{16+15\times 0}{31}=0.5161$
+Backward substitution, node 4.
+$15\phi_{4}-7\phi_{5}=8\ \Rightarrow\ \phi_{4}=\frac{8+7\times 0.5161}{15}=0.7742$
+Backward substitution, node 3.
+$7\phi_{3}-3\phi_{4}=4\ \Rightarrow\ \phi_{3}=\frac{4+3\times 0.7742}{7}=0.9032$
+Backward substitution, node 2.
+$3\phi_{2}-\phi_{3}=2\ \Rightarrow\ \phi_{2}=\frac{2+1\times 0.9032}{3}=0.9677$
+Backward substitution, node 1.
+$\phi_{1}=1$
+Table of results (sir's 3-decimal values in the answer line).
+$\begin{array}{c|c|c}\text{node}&x\ (\mathrm{m})&\phi\ (-)\\\hline 1&0&1\\2&0.4&0.9677\\3&0.8&0.9032\\4&1.2&0.7742\\5&1.6&0.5161\\6&2&0\end{array}$
+Answer: $\phi_1,\dots,\phi_6=1,\ 0.9677,\ 0.9032,\ 0.7742,\ 0.5161,\ 0$ (sir's 3-decimal values: 1, 0.967, 0.903, 0.775, 0.516, 0).
+Assumptions: Flow in +x (u = 2 m/s positive), so the F > 0 table is used. The 3 phi_i row is the CAP = 6 equation divided by 2 (sir does the same); this does not change the solution.
+2026 A3 Q1
+?
+open
+
+Air stream flows over a thin-film electronic plate of length 0.6 m at a uniform velocity of 0.4 m/s as shown in figure. The leading edge (x = 0) is subjected to a fixed inlet temperature of 200 C while the trailing edge (x = 0.6 m) is kept at insulated. An electric current passing through the plate creates a constant internal volumetric heat generation of 40 W/m^3. Take thermophysical properties of air: rho = 1.1 kg/m^3 and Gamma = 0.08 kg/m s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the Central differencing scheme (CDS) considering 4 equally spaced control volume. Also compare the numerical solution with the analytical solution: T(x) = T0 + (q_G/(rho u)) x + (q_G Gamma/(rho u)^2) [exp(-rho u L/Gamma) - exp(rho u (x - L)/Gamma)]. Table-1: nodes 1 to 5 (the printed table lists x = 0.0, 0.5, 1.0, 1.5, 2.0).
+
+Given: $L=0.6\ \mathrm{m},\ u=0.4\ \mathrm{m/s}$ · $T(0)=200\ ^{\circ}\mathrm{C}$ , insulated at $x=0.6$ · $S=40\ \mathrm{W/m^3}$ · $\rho=1.1,\ \Gamma=0.08$ · 4 equal control volumes
+To find: T at 5 nodes and the comparison with the analytical T(x)
+$C_{AW}=D+\frac{F}{2},\ C_{AE}=D-\frac{F}{2},\ C_{AP}=C_{AW}+C_{AE},\ S_u=S\Delta x$
+$-\left(D+\frac{F}{2}\right)T_{N-1}+\left(D+\frac{F}{2}\right)T_N=\frac{S\Delta x}{2}$
+Step I: Governing equation (steady 1-D convection-diffusion with a heat source).
+$\frac{d}{dx}\left(\rho uT\right)=\frac{d}{dx}\left(\Gamma\frac{dT}{dx}\right)+S$
+Step II: Boundary conditions.
+$T\big|_{x=0}=200\ ^{\circ}\mathrm{C},\qquad \frac{dT}{dx}\Big|_{x=0.6}=0,\qquad S=40\ \mathrm{W/m^3}$
+Step III: Discretise the domain. 4 equal control volumes give N = 5 nodes, dx = 0.6/4 = 0.15 m.
+$\Delta x=\frac{0.6}{4}=0.15\ \mathrm{m}$
+Strengths and the Peclet check (here rho = 1.1).
+$F=\rho u=1.1\times0.4=0.44,\quad D=\frac{\Gamma}{\Delta x}=\frac{0.08}{0.15}=0.5333,\quad Pe=\frac{F}{D}=0.825<2$
+Table of coefficients (CDS).
+$\begin{array}{c|c|c|c}C_{AW}=D+\frac{F}{2}&C_{AE}=D-\frac{F}{2}&C_{AP}=C_{AW}+C_{AE}&S_u=S\Delta x\\\hline 0.7533&0.3133&1.0667&40\times0.15=6\end{array}$
+Interior equation (i = 2 to 4).
+$-0.7533\,T_{i-1}+1.0667\,T_i-0.3133\,T_{i+1}=6$
+Step IV: Discretise the boundary conditions. Node 1 fixed; node 5 is insulated, half cell: -(D+F/2) T4 + (D+F/2) T5 = S dx/2.
+$T_1=200,\qquad -0.7533\,T_4+0.7533\,T_5=\frac{40\times0.15}{2}=3$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].
+$\begin{bmatrix}1&0&0&0&0\\-0.7533&1.0667&-0.3133&0&0\\0&-0.7533&1.0667&-0.3133&0\\0&0&-0.7533&1.0667&-0.3133\\0&0&0&-0.7533&0.7533\end{bmatrix}\begin{bmatrix}T_{1}\\T_{2}\\T_{3}\\T_{4}\\T_{5}\end{bmatrix}=\begin{bmatrix}200\\6\\6\\6\\3\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{ccccc|c}1&0&0&0&0&200\\-0.7533&1.0667&-0.3133&0&0&6\\0&-0.7533&1.0667&-0.3133&0&6\\0&0&-0.7533&1.0667&-0.3133&6\\0&0&0&-0.7533&0.7533&3\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 0.7533. This removes the sub-diagonal entry.
+$R_2\rightarrow R_2+0.7533R_1:\quad 1.0667T_{2} - 0.3133T_{3}=156.6667$
+Forward elimination, row 3: multiply row 3 by the pivot above (1.0667), add row 2 times 0.7533. This removes the sub-diagonal entry.
+$R_3\rightarrow 1.0667R_3+0.7533R_2:\quad 0.9017T_{3} - 0.3342T_{4}=124.4222$
+Forward elimination, row 4: multiply row 4 by the pivot above (0.9017), add row 3 times 0.7533. This removes the sub-diagonal entry.
+$R_4\rightarrow 0.9017R_4+0.7533R_3:\quad 0.7101T_{4} - 0.2825T_{5}=99.1418$
+Forward elimination, row 5: multiply row 5 by the pivot above (0.7101), add row 4 times 0.7533. This removes the sub-diagonal entry.
+$R_5\rightarrow 0.7101R_5+0.7533R_4:\quad 0.3221T_{5}=76.8170$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{ccccc|c}1&0&0&0&0&200\\0&1.0667&-0.3133&0&0&156.6667\\0&0&0.9017&-0.3342&0&124.4222\\0&0&0&0.7101&-0.2825&99.1418\\0&0&0&0&0.3221&76.8170\end{array}\right]$
+Backward substitution, node 5.
+$0.3221T_{5}=76.8170\ \Rightarrow\ T_{5}=\frac{76.8170}{0.3221}=238.51$
+Backward substitution, node 4.
+$0.7101T_{4}-0.2825T_{5}=99.1418\ \Rightarrow\ T_{4}=\frac{99.1418+0.2825\times 238.51}{0.7101}=234.53$
+Backward substitution, node 3.
+$0.9017T_{3}-0.3342T_{4}=124.4222\ \Rightarrow\ T_{3}=\frac{124.4222+0.3342\times 234.53}{0.9017}=224.91$
+Backward substitution, node 2.
+$1.0667T_{2}-0.3133T_{3}=156.6667\ \Rightarrow\ T_{2}=\frac{156.6667+0.3133\times 224.91}{1.0667}=212.94$
+Backward substitution, node 1.
+$T_{1}=200.00$
+Compare with the analytical solution T(x) = T0 + (q_G/(rho u)) x + (q_G Gamma/(rho u)^2)[exp(-rho u L/Gamma) - exp(rho u (x-L)/Gamma)].
+$\begin{array}{c|c|c|c}\text{node}&x\ (\mathrm m)&T_{analytical}&T_{FVM}\\\hline 1&0&200.00&200.00\\2&0.15&212.85&212.94\\3&0.3&224.71&224.91\\4&0.45&234.28&234.53\\5&0.6&238.63&238.51\end{array}$
+Answer: $T_1,\dots,T_5=200,\ 212.94,\ 224.91,\ 234.53,\ 238.51\ ^{\circ}\mathrm{C}$ ; analytical 200, 212.86, 224.71, 234.28, 238.63 (FVM within 0.25 C of it).
+Assumptions: The printed Table-1 lists x = 0.0, 0.5, 1.0, 1.5, 2.0, which does not fit L = 0.6 m (copy-paste from another problem). The 5 nodes at x = 0, 0.15, 0.30, 0.45, 0.60 m are used instead. Coefficients are shown to 4 decimals; the elimination uses the exact fractions (D = 8/15, F = 11/25).
+2026 A3 Q2
+?
+open
+
+Air flows over a flat plate of length 0.5 m at a uniform velocity of 0.1 m/s as shown in figure. The leading edge (x = 0) is subjected to a constant heating of 200 W/m^2, while the trailing edge (x = 0.5 m) is cooled at a fixed temperature of 30 C. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.02 kg/m s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the upwind differencing scheme (UDS) considering 4 equally spaced control volume. Also compare the numerical solution with the analytical solution: T(x) = T_L + (q0/(rho u)) [exp(rho u L/Gamma) - exp(rho u x/Gamma)].
+
+Given: $L=0.5\ \mathrm{m},\ u=0.1\ \mathrm{m/s}$ · $q=200\ \mathrm{W/m^2}$ at $x=0$ , $T(0.5)=30\ ^{\circ}\mathrm{C}$ · $\rho=1.0,\ \Gamma=0.02$ · 4 equal control volumes
+To find: T at 5 nodes and the comparison with the analytical T(x)
+$C_{AW}=D+F,\ C_{AE}=D,\ C_{AP}=2D+F$
+$D\,(T_1-T_2)=q$
+Step I: Governing equation (no source).
+$\frac{d}{dx}\left(\rho uT\right)=\frac{d}{dx}\left(\Gamma\frac{dT}{dx}\right)$
+Step II: Boundary conditions.
+$-\Gamma\frac{dT}{dx}\Big|_{x=0}=q=200\ \mathrm{W/m^2},\qquad T\big|_{x=0.5}=30\ ^{\circ}\mathrm{C}$
+Step III: Discretise the domain. 4 equal control volumes give N = 5 nodes, dx = 0.5/4 = 0.125 m.
+$\Delta x=0.125\ \mathrm{m}$
+Strengths (flow in +x, UDS).
+$F=\rho u=0.1,\qquad D=\frac{\Gamma}{\Delta x}=\frac{0.02}{0.125}=0.16,\qquad Pe=\frac{F}{D}=0.625$
+Table of coefficients (UDS, F > 0).
+$\begin{array}{c|c|c|c}C_{AW}=D+F&C_{AE}=D&C_{AP}=2D+F&S_u\\\hline 0.26&0.16&0.42&0\end{array}$
+Interior equation (i = 2 to 4).
+$-0.26\,T_{i-1}+0.42\,T_i-0.16\,T_{i+1}=0$
+Step IV: Discretise the boundary conditions. Node 1 (inlet flux, convective terms cancel); node 5 fixed.
+$D\,(T_1-T_2)=q\ \Rightarrow\ 0.16T_1-0.16T_2=200,\qquad T_5=30$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].
+$\begin{bmatrix}0.16&-0.16&0&0&0\\-0.26&0.42&-0.16&0&0\\0&-0.26&0.42&-0.16&0\\0&0&-0.26&0.42&-0.16\\0&0&0&0&1\end{bmatrix}\begin{bmatrix}T_{1}\\T_{2}\\T_{3}\\T_{4}\\T_{5}\end{bmatrix}=\begin{bmatrix}200\\0\\0\\0\\30\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{ccccc|c}0.16&-0.16&0&0&0&200\\-0.26&0.42&-0.16&0&0&0\\0&-0.26&0.42&-0.16&0&0\\0&0&-0.26&0.42&-0.16&0\\0&0&0&0&1&30\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (0.16), add row 1 times 0.26. This removes the sub-diagonal entry.
+$R_2\rightarrow 0.16R_2+0.26R_1:\quad 0.0256T_{2} - 0.0256T_{3}=52$
+Forward elimination, row 3: multiply row 3 by the pivot above (0.0256), add row 2 times 0.26. This removes the sub-diagonal entry.
+$R_3\rightarrow 0.0256R_3+0.26R_2:\quad 0.004096T_{3} - 0.004096T_{4}=13.52$
+Forward elimination, row 4: multiply row 4 by the pivot above (0.004096), add row 3 times 0.26. This removes the sub-diagonal entry.
+$R_4\rightarrow 0.004096R_4+0.26R_3:\quad 0.00065536T_{4} - 0.00065536T_{5}=3.5152$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{ccccc|c}0.16&-0.16&0&0&0&200\\0&0.0256&-0.0256&0&0&52\\0&0&0.004096&-0.004096&0&13.52\\0&0&0&0.00065536&-0.00065536&3.5152\\0&0&0&0&1&30\end{array}\right]$
+Backward substitution, node 5.
+$T_{5}=30.0$
+Backward substitution, node 4.
+$0.00065536T_{4}-0.00065536T_{5}=3.5152\ \Rightarrow\ T_{4}=\frac{3.5152+0.00065536\times 30.0}{0.00065536}=5393.8$
+Backward substitution, node 3.
+$0.004096T_{3}-0.004096T_{4}=13.52\ \Rightarrow\ T_{3}=\frac{13.52+0.004096\times 5393.8}{0.004096}=8694.6$
+Backward substitution, node 2.
+$0.0256T_{2}-0.0256T_{3}=52\ \Rightarrow\ T_{2}=\frac{52+0.0256\times 8694.6}{0.0256}=10725.8$
+Backward substitution, node 1.
+$0.16T_{1}-0.16T_{2}=200\ \Rightarrow\ T_{1}=\frac{200+0.16\times 10725.8}{0.16}=11975.8$
+Compare with the analytical solution T(x) = T_L + (q0/(rho u))[exp(rho u L/Gamma) - exp(rho u x/Gamma)].
+$\begin{array}{c|c|c|c}\text{node}&x\ (\mathrm m)&T_{analytical}&T_{UDS}\\\hline 1&0&22395.0&11975.8\\2&0.125&20658.5&10725.8\\3&0.25&17414.3&8694.6\\4&0.375&11353.4&5393.8\\5&0.5&30.0&30.0\end{array}$
+Comment: at x = 0 the numerical value is about 46.5 per cent below the analytical one. UDS is first order (false diffusion), the flux boundary row is first order, and the grid is only 4 cells.
+Answer: $T_1,\dots,T_5=11975.8,\ 10725.8,\ 8694.6,\ 5393.8,\ 30\ ^{\circ}\mathrm{C}$ ; analytical 22395.0, 20658.5, 17414.3, 11353.4, 30. The numerical value at $x=0$ is about 46.5 per cent below the analytical one.
+Assumptions: UDS with F > 0 is used (flow in +x). The large gap is a property of first-order UDS and the first-order flux boundary on a 4-cell grid; the numbers are correct and are not 'fixed'. Sir's own 5-CV MST answer (13217.5 against 22395) shows the same gap.
+2026 A3 Q3
+?
+open
+
+Air enters a micro-channel test section on a flat plate of length 0.2 m at a uniform velocity of 0.05 m/s as shown in figure. The leading edge (x = 0) is subjected to a constant heating of 500 W/m^2, while the trailing edge (x = 0.2 m) is kept at a fixed temperature of 320 K. Take thermophysical properties of air: rho = 1.0 kg/m^3, Cp = 1000 J/kg K and k = 0.025 W/m K. Calculate the steady-state temperature distribution in the domain using the finite volume method with the QUICK differencing scheme considering 4 equally spaced control volume. Also compare the numerical solution with the analytical solution: T(x) = T_L + (q0/(rho u)) [exp(rho u L/Gamma) - exp(rho u x/Gamma)].
+
+Given: $L=0.2\ \mathrm{m},\ u=0.05\ \mathrm{m/s}$ · $q=500\ \mathrm{W/m^2}$ at $x=0$ , $T(0.2)=320\ \mathrm{K}$ · $\rho=1.0,\ c_p=1000,\ k=0.025$ · 4 equal control volumes, dx = 0.05 m
+To find: QUICK face formulas and coefficient table; assess the result
+$\phi_e=\tfrac68\phi_P+\tfrac38\phi_E-\tfrac18\phi_W,\qquad \phi_w=\tfrac68\phi_W+\tfrac38\phi_P-\tfrac18\phi_{WW}$
+$a_W=D_w+\tfrac68F_w+\tfrac18F_e,\quad a_E=D_e-\tfrac38F_e,\quad a_{WW}=-\tfrac18F_w,\quad a_P=a_W+a_E+a_{WW}+(F_e-F_w)$
+Step I: Governing equation, energy form (multiply the temperature equation by cp).
+$\frac{d}{dx}\left(\rho u c_pT\right)=\frac{d}{dx}\left(k\frac{dT}{dx}\right)$
+Step II: Boundary conditions.
+$-k\frac{dT}{dx}\Big|_{x=0}=500\ \mathrm{W/m^2},\qquad T\big|_{x=0.2}=320\ \mathrm{K}$
+Step III: Discretise the domain: 4 CVs give 5 nodes, dx = 0.2/4 = 0.05 m. Strengths:
+$F=\rho uc_p=1.0\times0.05\times1000=50,\qquad D=\frac{k}{\Delta x}=\frac{0.025}{0.05}=0.5,\qquad Pe_{cell}=\frac{F}{D}=100$
+QUICK face values for flow in +x (extension, textbook formulas):
+$\phi_e=\tfrac68\phi_P+\tfrac38\phi_E-\tfrac18\phi_W,\qquad \phi_w=\tfrac68\phi_W+\tfrac38\phi_P-\tfrac18\phi_{WW}$
+Substitute in F_e phi_e - F_w phi_w = D_e (phi_E - phi_P) - D_w (phi_P - phi_W) and collect. With F_e = F_w = F and D_e = D_w = D:
+$a_W=D+\tfrac68F+\tfrac18F,\ \ a_E=D-\tfrac38F,\ \ a_{WW}=-\tfrac18F,\ \ a_P=a_W+a_E+a_{WW}$
+Table of coefficients with the numbers.
+$\begin{array}{c|c|c|c}a_W&a_E&a_{WW}&a_P\\\hline 0.5+37.5+6.25=44.25&0.5-18.75=-18.25&-6.25&44.25-18.25-6.25=19.75\end{array}$
+Equation for the nodes with two upstream neighbours (i = 3, 4):
+$19.75\,T_i=44.25\,T_{i-1}-18.25\,T_{i+1}-6.25\,T_{i-2}$
+Boundary treatment (assumption): next to the inlet there is no node WW, so take phi_WW = 2 phi_W - phi_P, which turns that face into central differencing; node 1 uses the flux row D(T1 - T2) = q; node 5 is T5 = 320.
+Assessment: a_E = -18.25 is negative, so the Scarborough sum |a_nb| / a_P is far above 1.
+$\frac{\sum|a_{nb}|}{a_P}=\frac{44.25+18.25+6.25}{19.75}=3.48>1$
+Conclusion: the cell Peclet number is 100, so the QUICK coefficients are unbounded and the temperature table from this set-up would oscillate and not be physical. The analytical solution contains exp(rho u L/Gamma), about exp(400) for this data, so the comparison is not meaningful either. Report the face formulas, the coefficient table and this remark, as asked.
+Answer: QUICK coefficients: a_W = 44.25, a_E = -18.25, a_WW = -6.25, a_P = 19.75 (F = 50, D = 0.5, cell Pe = 100). The coefficients are negative or unbounded (sum |a_nb| / a_P = 3.48), so the full temperature solution is not physical and no table of temperatures is given.
+Assumptions: QUICK is not in sir's notes or the April 2025 paper; the formulas are from the textbook (Versteeg and Malalasekera, section 5.9). The problem is degenerate: with cell Pe = 100 the analytical solution has exp(400). Only the set-up and coefficients are given. Node next to the inlet: phi_WW = 2 phi_W - phi_P (central differencing for that face) is one common choice; the paper does not say. The inlet flux row is taken as D(T1 - T2) = q (first-order treatment).
+All formulas (10)
+CDS coefficients
+$C_{AW}=D_w+\frac{F_w}{2},\quad C_{AE}=D_e-\frac{F_e}{2},\quad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)$
+Scarborough criterion
+$\frac{\sum |a_{nb}|}{|a_P|}\begin{cases}\le 1 & \text{at all nodes}\\ <1 & \text{at at least one node}\end{cases}$
+Peclet number
+$Pe=\frac{F}{D}=\frac{\rho u}{\Gamma/\Delta x}$
+UDS coefficients, F > 0
+$C_{AW}=D_w+F_w,\quad C_{AE}=D_e,\quad C_{AP}=D_e+F_e+D_w,\quad S_u=S\Delta x$
+CDS coefficients with source
+$C_{AW}=D_w+\frac{F_w}{2},\ C_{AE}=D_e-\frac{F_e}{2},\ C_{AP}=C_{AW}+C_{AE},\ S_u=S\Delta x$
+Insulated end node
+$-\left(D+\frac{F}{2}\right)T_{N-1}+\left(D+\frac{F}{2}\right)T_N=\frac{S\Delta x}{2}$
+UDS flux row at the inlet node
+$D\,T_1-D\,T_2=q$
+Inlet flux row
+$D\,(T_1-T_2)=q$
+QUICK face values (flow in +x)
+$\phi_e=\tfrac68\phi_P+\tfrac38\phi_E-\tfrac18\phi_W,\qquad \phi_w=\tfrac68\phi_W+\tfrac38\phi_P-\tfrac18\phi_{WW}$
+QUICK coefficients
+$a_W=D_w+\tfrac68F_w+\tfrac18F_e,\quad a_E=D_e-\tfrac38F_e,\quad a_{WW}=-\tfrac18F_w,\quad a_P=a_W+a_E+a_{WW}+(F_e-F_w)$
+Numerical recipes
+Type	Formula	Recipe
+CDS convection-diffusion (with or without source)	$C_{AW}=D+\frac F2,\ C_{AE}=D-\frac F2,\ C_{AP}=C_{AW}+C_{AE}$	
+UDS convection-diffusion (with or without flux inlet)	$C_{AW}=D+F,\ C_{AE}=D,\ C_{AP}=2D+F$	
+QUICK set-up (extension)	$a_W=D+\tfrac68F+\tfrac18F,\ a_E=D-\tfrac38F,\ a_{WW}=-\tfrac18F$	
+Definitions (20)
+Conservativeness
+Flux of phi leaving one control volume through a face equals the flux entering the next control volume through the same face.
+Boundedness
+Without sources, inside values of phi stay between its boundary values; no wiggles.
+Transportiveness
+The scheme respects the flow direction, depending on the Peclet number Pe = F/D.
+Scarborough criterion
+Sufficient condition for an iterative method to converge: sum of |neighbour coefficients| over |a_P| is at most 1 at all nodes and below 1 at one node at least.
+F = rho u
+Convection strength: how fast the flow carries phi across a face.
+D = tau/dx
+Diffusion strength: how fast phi spreads by itself across one cell.
+Pe = F/D
+Cell Peclet number; CDS is acceptable only for Pe < 2.
+CDS
+Central differencing: the face value is the mean of the two neighbouring nodes.
+UDS
+Upwind differencing: the face value is taken from the node on the side the flow comes from.
+F > 0
+Flow goes in the +x direction, so the upstream node of a face is its west neighbour.
+Insulated end
+dT/dx = 0, so no diffusive flux crosses that boundary.
+Half control volume
+A boundary node has only half a cell (dx/2) inside the domain.
+S_u = S dx
+The heat generated inside one full control volume.
+Flux boundary at the inlet
+A given heat flux enters the half control volume at node 1; the convective terms cancel with UDS.
+False diffusion
+Extra smearing that first-order upwind adds to the solution.
+Analytical solution
+Closed-form T(x) used to judge the numerical result.
+Flux boundary
+Given heat flux at x = 0; written as D(T1 - T2) = q.
+QUICK
+Quadratic Upstream Interpolation for Convective Kinematics: the face value uses a parabola through two upstream nodes and one downstream node.
+Cell Peclet number
+F/D with F = rho u cp and D = k/dx.
+Not in sir's notes
+The 119-slide deck covers only CDS and UDS; the QUICK formulas below are from the textbook (Versteeg and Malalasekera, section 5.9).
+Rapid sheet: formulas, definitions, diagrams to draw, 2- and 7-mark answers, patterns, checklist
+Unit 4: FVM for convection-diffusion: rapid revision
+
+F, D and the Peclet number, CDS and UDS coefficient tables, Gauss elimination for 5-CV problems, and the three properties of a scheme.
+
+Formula sheet
+F, D, Pe
+$F=\rho u,\ D=\frac{\Gamma}{\Delta x},\ Pe=\frac FD$
+rho density; u velocity; Gamma diffusion coefficient; dx cell width
+CDS coefficients
+$C_{AW}=D_w+\frac{F_w}{2},\ C_{AE}=D_e-\frac{F_e}{2},\ C_{AP}=C_{AW}+C_{AE}$
+valid for Pe < 2
+UDS coefficients (F > 0)
+$C_{AW}=D_w+F_w,\ C_{AE}=D_e,\ C_{AP}=D_e+F_e+D_w$
+any Pe, flow in +x
+Scarborough criterion
+$\frac{\sum|a_{nb}|}{|a_P|}\le1\ \text{at all nodes},\ <1\ \text{at one}$
+a_nb neighbour coefficients; a_P central coefficient
+Definitions
+Peclet number
+Pe = F/D = rho u dx / Gamma, the ratio of convection to diffusion in a cell.
+Conservativeness
+The flux leaving a CV through a face equals the flux entering the neighbour through the same face.
+Boundedness
+Interior values stay between the boundary values without sources; Scarborough criterion.
+Transportiveness
+The scheme respects the flow direction according to the Peclet number.
+Diagrams you must be able to draw
+Control volume with W, P, E and faces w, e
+show dx, face values for CDS and UDS
+Figure not available yet
+Influence contours of a source at P for Pe tends to 0 and infinity
+circle and long oval, flow u to the right
+Figure not available yet
+Two-mark answers
+Define the Peclet number.
+Pe = F/D = rho u / (Gamma/dx).
+Up to what Pe is CDS used?
+Pe < 2, so that C_AE = D - F/2 stays positive.
+Write the Scarborough criterion.
+sum|a_nb|/|a_P| <= 1 at all nodes and < 1 at at least one node.
+Seven-mark answers: structure and keywords
+1-D convection-diffusion numerical (CDS or UDS)
+Step I governing equation
+Step II boundary conditions
+Step III N, dx, F, D, Pe, coefficient table, interior equation
+Step IV boundary equations (half cells)
+Step V matrix, forward elimination, back-substitution, final table
+Pe
+coefficient table
+forward elimination
+backward substitution
+Assessment of CDS
+conservativeness: flux consistency
+boundedness: Scarborough criterion, diagonal dominance
+transportiveness: Pe = F/D, pure diffusion and pure convection
+verdict: only for Pe < 2
+conservativeness
+Scarborough
+transportiveness
+Pe > 2
+Last-minute checklist
+Compute F, D and Pe first and state Pe < 2 for CDS
+N divisions give N + 1 nodes; dx = L/(N-1) with N nodes
+Boundary nodes are half cells; source at a boundary is S dx/2
+Elimination: lower row times the pivot above plus the upper row times the size of the entry under the pivot (3 for -3)
+Do not round the coefficients before the elimination

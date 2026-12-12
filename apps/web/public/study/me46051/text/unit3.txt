@@ -1,0 +1,467 @@
+ME46051 Vibration & Noise Control (SGSITS). Math is LaTeX between $ signs.
+
+UNIT 3: Two-DOF systems and modal analysis  (14 marks in the paper: short parts 2+2+3 and one 7-mark part with OR)
+
+WHAT THIS UNIT IS: Two masses, two equations, two frequencies: write the equations of motion, solve a quadratic in omega squared, get the mode shapes. Then add an absorber to cancel a vibration, and learn the modal words (orthogonality, FRF, sensors).
+
+A. DEFINITIONS (write these word for word)
+- Degree of freedom (DOF): Number of independent coordinates needed to fix the position of every mass.
+- Normal mode: A motion in which all masses move harmonically at one frequency with a fixed amplitude ratio.
+- Semi-definite system: An unrestrained (free) system that can move as a rigid body; one natural frequency is zero and |K| = 0.
+- Dynamic vibration absorber: An auxiliary spring-mass tuned to the forcing frequency so that the main mass stays at rest.
+- Frequency response function: Response over force in the frequency domain, H = X/F; point FRF i = j, cross FRF i not equal j.
+- Modal analysis: Finding natural frequencies, damping ratios and mode shapes, analytically or from measured FRFs.
+
+B. FORMULAS (symbols and SI units after the colon)
+- Frequency equation (2-DOF): $m_1m_2\lambda^2-(m_1k_{22}+m_2k_{11})\lambda+(k_{11}k_{22}-k_{12}^2)=0$   [lambda = omega squared; k_ij stiffness matrix entries]
+- Mode shape: $\dfrac{X_2}{X_1}=-\dfrac{k_{11}-m_1\omega^2}{k_{12}}$   [use either row]
+- Torsional stiffness: $k_t=\dfrac{G\pi d^4}{32L}$   [G Pa, d m, L m]
+- Double pendulum frequencies: $\omega_1^2=\dfrac gL,\ \omega_2^2=\dfrac gL+\dfrac{2ka^2}{mL^2}$   [k spring, a spring distance, L length]
+- Pitch-bounce coupling: $k_rl_2-k_fl_1$   [J = m k_g^2]
+- Absorber tuning and roots: $k_2=m_2\Omega^2,\ r^4-(2+\mu)r^2+1=0$   [mu = m_2/m_1; roots multiply to 1]
+- Orthogonality: $\phi_i^T[M]\phi_j=0,\ \phi_i^T[K]\phi_j=0\ (i\ne j)$   [modal mass M_i, stiffness K_i, omega_i^2 = K_i/M_i]
+
+C. NUMERICAL PATTERNS (how each type is solved)
+- N1 Two-DOF mass-spring chain (free vibration): $m_1m_2\lambda^2-(m_1k_{22}+m_2k_{11})\lambda+(k_{11}k_{22}-k_{12}^2)=0,\ \lambda=\omega^2$  -> method: Free body diagrams, two equations, matrix, determinant to a quadratic in omega squared, two roots, mode shapes with sign, CHECK (sum of roots = trace). A rigid link (25-3c) makes it 1 DOF.
+- N2 Torsional two-rotor system: $k_t=\dfrac{G\pi d^4}{32L},\ J_1\ddot\theta_1+(k_{t1}+k_{t2})\theta_1-k_{t2}\theta_2=0$  -> method: Compute each shaft segment stiffness first, then the same 2 x 2 method with J instead of m. A free shaft has a zero root.
+- N3 Double pendulum with a coupling spring: $\omega_1^2=\dfrac gL,\ \omega_2^2=\dfrac gL+\dfrac{2ka^2}{mL^2},\ \Theta_2/\Theta_1=\pm1$  -> method: Small-angle moment equations, matrix, determinant, two frequencies, ratios +1 and -1; for 19-3a also show phi_1^T M phi_2 = 0 and phi_1^T K phi_2 = 0.
+- N4 Pitch and bounce of a vehicle: $m\ddot x+(k_f+k_r)x+(k_rl_2-k_fl_1)\theta=0,\ J=mk_g^2$  -> method: J = m k_g^2, coupling term k_r l_2 - k_f l_1, 2 x 2 determinant, quadratic, two frequencies and node positions.
+- N5 Design of an undamped absorber: $r_1^2+r_2^2=2+\mu,\ r_1^2r_2^2=1,\ k_2=m_2\Omega^2$  -> method: Trial data gives mu and then m_1. Choose r_1 at the limit of the running range, get mu, then m_2 = mu m_1 and k_2 = m_2 Omega^2.
+
+D. THEORY ANSWER FRAMES (7-mark and short answers: points in writing order)
+- Two-DOF numerical (chain, torsional, pendulum): free body diagrams | equations of motion | matrix form | determinant to a quadratic in omega^2 | two frequencies in rad/s and Hz | mode shapes with sign | CHECK line
+    keywords: free body diagram, [M], [K], omega^2, mode shape, sign change
+- Undamped dynamic vibration absorber: definition and principle | equations of motion | X_1 and X_2 | X_1 = 0 at tuned frequency | plot of both amplitudes | r^4 - (2+mu) r^2 + 1 = 0 | effect of mass ratio | limitation
+    keywords: tuned, two resonances, mass ratio, force balance
+- Experimental modal analysis and FRF: define FRF | point and cross FRF | sensors | FFT analyser | curve fit | modal parameters
+    keywords: hammer, accelerometer, FRF, mode shape
+
+E. DIAGRAMS TO DRAW
+- Two-DOF chain with free body diagrams: wall, k1, m1, k2, m2, k3, wall; arrows x1, x2; forces on each mass
+- Amplitude vs frequency ratio for the absorber: main mass zero at r = 1, two peaks, absorber curve above; label r_1 and r_2
+- Point and cross FRF set-ups: structure with hammer and accelerometer at the same point and at two points
+
+F. LAST-MINUTE CHECKLIST
+- Draw the free body diagram before the equations of motion
+- Write the matrix form [M] x'' + [K] x = 0
+- Show the determinant and the quadratic in omega squared
+- Give omega in rad/s and f in Hz
+- Write the mode shapes with sign and one CHECK line
+- For the absorber draw both curves and label r = 1
+- Write units of sensitivities: mV/(m/s^2) and mV/N
+
+
+===== PAST PAPER MAP (Unit 3: Two-DOF systems and modal analysis) =====
+Source: real ME46051 papers, SGSITS Indore. End-sem = 3 h, 70 marks, 5 questions (one per unit, usually 2+2+3+7 style parts, OR options). MST = mid-sem test.
+Total past parts in this unit: 21 (14 end-sem, 7 MST).
+
+Marks from this unit in each end-sem (OR options counted):
+- End-sem Nov-Dec 2025: 21 marks over 5 parts
+- End-sem Nov 2024: 16 marks over 3 parts
+- End-sem Dec 2023: 24 marks over 3 parts
+- End-sem Nov 2019: 28 marks over 2 parts
+- End-sem Nov 2018: 7 marks over 1 parts
+
+How often each numerical type was asked (ids = year-question+part, m = MST):
+- N1 Two-DOF mass-spring chain (free vibration): asked 4 times -> End-sem Nov 2024 Q3(d) [7m], MST-2 Oct 2025 Q1 [10m], MST-2 Oct 2024 Q1 [10m], End-sem Nov-Dec 2025 Q3(c) [3m]
+- N2 Torsional two-rotor system: asked 1 times -> End-sem Nov-Dec 2025 Q3(d) [7m]
+- N3 Double pendulum with a coupling spring: asked 2 times -> End-sem Dec 2023 Q3(d) [14m], End-sem Nov 2019 Q3 [14m]
+- N4 Pitch and bounce of a vehicle: asked 1 times -> MST-2 Sep 2019 Q2 [10m]
+- N5 Design of an undamped absorber: asked 2 times -> End-sem Nov 2019 Q3 OR [14m], MST-2 Sep 2019 Q3 [10m]
+
+Every past question in this unit with its full worked answer, newest first. The answers and numbers were computed and checked in Python; explain them, do not change them.
+
+### End-sem Nov-Dec 2025 | Q3(a) | 2 marks | type theory/other | id 25-3a
+QUESTION: If M, and K are the mass and stiffness matrices of a multi degree of freedom system, write the orthogonality conditions.
+WHY THIS METHOD: The natural modes of an undamped system do not exchange energy. This is written as zero cross products, and it lets the equations of motion be split into independent one-DOF equations.
+  Let $\{\phi_i\}$ and $\{\phi_j\}$ be the mode shapes of two different natural frequencies $\omega_i\neq\omega_j$ of $[M]\{\ddot x\}+[K]\{x\}=0$. WHY: each mode satisfies $[K]\{\phi_i\}=\omega_i^2[M]\{\phi_i\}$.
+  Orthogonality with respect to the mass matrix: WHY: kinetic energy of mode $i$ does not flow into mode $j$. $$\{\phi_i\}^T[M]\{\phi_j\}=0\qquad (i\neq j)$$
+  Orthogonality with respect to the stiffness matrix: WHY: no strain energy exchange between different modes. $$\{\phi_i\}^T[K]\{\phi_j\}=0\qquad (i\neq j)$$
+  For $i=j$ the products are non-zero and define the modal mass $M_i$ and modal stiffness $K_i$; their ratio is the squared natural frequency. $$\{\phi_i\}^T[M]\{\phi_i\}=M_i,\quad \{\phi_i\}^T[K]\{\phi_i\}=K_i,\quad \omega_i^2=\frac{K_i}{M_i}$$
+  Proof in one line: premultiply $[K]\phi_i=\omega_i^2[M]\phi_i$ by $\phi_j^T$, and $[K]\phi_j=\omega_j^2[M]\phi_j$ by $\phi_i^T$, subtract (using symmetry of $[M]$, $[K]$) to get $(\omega_i^2-\omega_j^2)\,\phi_j^T[M]\phi_i=0$.
+  CHECK: for the 2-DOF chain with $m_1=m_2$, $\phi_1=\{1,1\}^T$, $\phi_2=\{1,-1\}^T$: $\phi_1^T[M]\phi_2=m(1-1)=0$.
+ANSWER: $\phi_{i}$^T [M] $\phi_{j}$ = 0 and $\phi_{i}$^T [K] $\phi_{j}$ = 0 for i not equal to j; for i = j they give $M_{i}$ and $K_{i}$, with $\omega_{i}^2$ = $K_{i}$ / $M_{i}$.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+EXAM TIP: Write both equations with the words 'for i not equal to j'. Two marks: one per matrix.
+
+### End-sem Nov-Dec 2025 | Q3(b) | 2 marks | type theory/other | id 25-3b
+QUESTION: Diffentiate between point FRF and cross FRF.
+WHY THIS METHOD: A frequency response function links output to input. Whether input and output are at the same point or at two points decides its shape.
+  Point (driving-point) FRF: the response is measured at the same point and in the same direction as the force is applied, so $i=j$, $H_{ii}$.
+  Cross (transfer) FRF: the response is measured at a different point from the force, so $i\neq j$, $H_{ij}$.
+  Shape: the point FRF $H_{ii}$ shows alternating resonance peaks and anti-resonance dips; the cross FRF $H_{ij}$ need not have a dip between every pair of peaks. WHY: modal terms add with the same sign in $H_{ii}$ but with the sign of $\phi_i\phi_j$ in $H_{ij}$.
+  CHECK: point FRF: hammer and accelerometer at the same point; cross FRF: at different points; $H_{ij}=H_{ji}$.
+ANSWER: Point FRF: input and output at the same point ($H_{ii}$), peaks alternate with anti-resonances. Cross FRF: input and output at different points ($H_{ij}$), no necessary anti-resonance; $H_{ij}$ = $H_{ji}$.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+SKETCH: Beam with points 1, 2, 3: hammer at 1 and accelerometer at 1 (point FRF), hammer at 1 and accelerometer at 2 (cross FRF).
+EXAM TIP: Two lines each with the indices i = j and i not equal j. A small diagram of hammer and sensor positions earns the second mark.
+
+### End-sem Nov-Dec 2025 | Q3(c) | 3 marks | type N1 | id 25-3c
+QUESTION: Find out natural frequency of the system. [Figure: Wall - spring k1 = 20 N/m - mass m1 = 6kg - Rigid Link - mass m2 = 4kg - spring k2 = 20 N/m - wall]
+FIGURE IN PAPER: Wall - spring k1 = 20 N/m - mass m1 = 6kg - Rigid Link - mass m2 = 4kg - spring k2 = 20 N/m - wall
+GIVEN: $k_1=20\ \mathrm{N/m},\ k_2=20\ \mathrm{N/m}$; $m_1=6\ \mathrm{kg},\ m_2=4\ \mathrm{kg}$
+TO FIND: natural frequency $\omega_n$ (rad/s) and $f_n$ (Hz)
+FORMULA (SDOF natural frequency): $$\omega_n=\sqrt{\dfrac{k_{eq}}{m_{eq}}}$$  where k_eq equivalent stiffness (N/m); m_eq equivalent mass (kg)
+FORMULA (Springs in parallel): $$k_{eq}=k_1+k_2$$  where k_1, k_2 spring stiffness (N/m)
+WHY THIS METHOD: The link forces x1 = x2 = x. One coordinate is enough, so the system is a single mass on springs. Both springs are attached to the same moving body and stretch together, so they act in parallel and their stiffnesses add.
+  Step I: Rigid link, so $x_1=x_2=x$. Only one coordinate is needed. WHY: a rigid bar cannot change length, so both masses move equally; the system has 1 DOF.
+  Step II: Equivalent mass = sum of the two masses. WHY: both masses accelerate together, so the inertia force is $(m_1+m_2)\ddot x$. $$m_{eq}=m_1+m_2=6+4=10\ \mathrm{kg}$$
+  Step III: Equivalent stiffness. WHY: the left spring pulls on $m_1$ and the right spring on $m_2$, both with displacement $x$, so the restoring force is $(k_1+k_2)x$ (parallel). $$k_{eq}=k_1+k_2=20+20=40\ \mathrm{N/m}$$
+  Step IV: Equation of motion. WHY: Newton's second law on the combined body. $$10\ddot x+40x=0$$
+  Step V: Natural frequency. $$\omega_n=\sqrt{\frac{40}{10}}=2\ \mathrm{rad/s},\qquad f_n=\frac{\omega_n}{2\pi}=0.3183\ \mathrm{Hz}$$
+  CHECK: units are N/m divided by kg = (1/s)^2, so $\omega_n$ is in rad/s. Springs side by side must give a stiffer system than one spring: $k_{eq}=40>20$. Recompute $\sqrt{40/10}=2$.
+ANSWER: $\omega_{n}$ = 2 rad/s, $f_{n}$ = 0.3183 Hz (one DOF system, m = 10 kg, k = 40 N/m)
+ASSUMPTIONS: Both springs are attached to the combined mass, one on each outer side, and the surface is frictionless (as drawn).
+SKETCH: Wall, spring k1, mass m1, rigid link, mass m2, spring k2, wall; then the equivalent figure: mass 10 kg between two springs 20 N/m.
+EXAM TIP: Say 'rigid link, so 1 DOF' in the first line. Do not set up a 2x2 matrix: that wastes time and gives a wrong zero-frequency root.
+
+### End-sem Nov-Dec 2025 | Q3(d) | 7 marks | type N2 | id 25-3d
+QUESTION: A steel shaft is rigidly fixed at both ends and carries two rotors (Discs 1 and 2) mounted along its length (Figure 4). The shaft consists of three segments of different diameters as shown in the figure (L denotes length, d denotes diameter) Disc 1 and Disc 2 have mass moment of inertia 0.15 kg-m2 and 0.1 kg-m2 respectively. The shaft material has a modulus of rigidity G=80 GPa. Find out the two natural frequencies of the system. [Figure: Figure 4: fixed-fixed shaft, Disc 1 and Disc 2 on it; segments L1=0.8 m d1=30 mm, L2=0.5 m d2=25 mm, L3=0.4 m d3=20 mm]
+FIGURE IN PAPER: Figure 4: fixed-fixed shaft, Disc 1 and Disc 2 on it; segments L1=0.8 m d1=30 mm, L2=0.5 m d2=25 mm, L3=0.4 m d3=20 mm
+GIVEN: $J_1=0.15,\ J_2=0.1\ \mathrm{kg\,m^2}$; $G=80\ \mathrm{GPa}$; $L_1=0.8,\ L_2=0.5,\ L_3=0.4\ \mathrm{m}$; $d_1=30,\ d_2=25,\ d_3=20\ \mathrm{mm}$
+TO FIND: natural frequencies $\omega_1$, $\omega_2$ (rad/s) and $f_1$, $f_2$ (Hz)
+FORMULA (Torsional stiffness of a segment): $$k_t=\dfrac{GJ}{L}=\dfrac{G\pi d^4}{32L}$$  where G modulus of rigidity (Pa); d shaft diameter (m); L segment length (m)
+FORMULA (Torsional equations of motion): $$J_1\ddot\theta_1+(k_{t1}+k_{t2})\theta_1-k_{t2}\theta_2=0,\quad J_2\ddot\theta_2-k_{t2}\theta_1+(k_{t2}+k_{t3})\theta_2=0$$  where J_i disc inertia (kg m^2); theta_i disc rotation (rad); k_ti segment stiffness (N m/rad)
+FORMULA (Frequency equation): $$J_1J_2\lambda^2-\left(J_1k_{22}+J_2k_{11}\right)\lambda+\left(k_{11}k_{22}-k_{12}^2\right)=0,\ \lambda=\omega^2$$  where k_11 = k_t1 + k_t2; k_22 = k_t2 + k_t3; k_12 = -k_t2
+WHY THIS METHOD: A shaft segment between two discs twists like a spring. Disc 1 is held by segment 1 on the left and segment 2 on the right. Disc 2 is held by segment 2 and segment 3. Because both shaft ends are fixed there is no rigid-body rotation, so both frequencies are non-zero.
+  Step I: Polar moment is not needed separately: use $k_t=G\pi d^4/(32L)$ for each segment. WHY: twist angle $=TL/GJ$, so torque per radian is $GJ/L$ and $J=\pi d^4/32$. $$k_{t1}=\frac{80\times10^9\,\pi(0.03)^4}{32(0.8)}=7952,\quad k_{t2}=\frac{80\times10^9\,\pi(0.025)^4}{32(0.5)}=6136,\quad k_{t3}=\frac{80\times10^9\,\pi(0.02)^4}{32(0.4)}=3142\ \mathrm{N\,m/rad}$$
+  Step II: Free body of each disc (torque = inertia x angular acceleration). WHY: segment 1 resists $\theta_1$; segment 2 twists by $\theta_1-\theta_2$; segment 3 resists $\theta_2$. $$J_1\ddot\theta_1=-k_{t1}\theta_1-k_{t2}(\theta_1-\theta_2),\qquad J_2\ddot\theta_2=-k_{t2}(\theta_2-\theta_1)-k_{t3}\theta_2$$
+  Step III: Matrix form. WHY: collect terms; the stiffness matrix is symmetric. $$\begin{bmatrix}0.15&0\\0&0.1\end{bmatrix}\begin{Bmatrix}\ddot\theta_1\\\ddot\theta_2\end{Bmatrix}+\begin{bmatrix}14090&-6136\\-6136&9278\end{bmatrix}\begin{Bmatrix}\theta_1\\\theta_2\end{Bmatrix}=\{0\}$$
+  Step 4: Assume harmonic motion in both coordinates, $x_i=X_i\sin(\omega t+\phi)$, so every acceleration is $-\omega^2$ times the displacement. WHY: in a natural (free) mode both masses move together at one frequency, so the equations of motion become algebraic. $$\left([K]-\omega^2[M]\right)\{X\}=\{0\}\ \Rightarrow\ \begin{bmatrix}14090-0.15\omega^2 & -6136\\ -6136 & 9278-0.1\omega^2\end{bmatrix}\begin{Bmatrix}X_1\\X_2\end{Bmatrix}=\begin{Bmatrix}0\\0\end{Bmatrix}$$
+  Step 5: Frequency (characteristic) equation. WHY: the equations are homogeneous, so a non-zero $X$ exists only when the determinant is zero. $$(14090-0.15\lambda)(9278-0.1\lambda)-(-6136)^2=0,\quad \lambda=\omega^2$$
+  Step 6: Expand to a quadratic in $\lambda=\omega^2$. WHY: a 2-DOF system has two natural frequencies, so the equation has two roots. $$0.015\lambda^2-2800\lambda+93050000=0$$
+  Step 7: Solve the quadratic, $\lambda=\dfrac{B\mp\sqrt{B^2-4AC}}{2A}$. WHY: standard quadratic formula, smaller root first. $$\lambda_1=43245,\qquad \lambda_2=143450\ \ (\mathrm{rad/s})^2$$
+  Step 8: Natural frequencies, $\omega=\sqrt{\lambda}$ in rad/s and $f=\omega/2\pi$ in Hz. WHY: $\lambda$ is the square of the angular frequency. $$\omega_1=208\ \mathrm{rad/s}\ (f_1=33.1\ \mathrm{Hz}),\qquad \omega_2=378.7\ \mathrm{rad/s}\ (f_2=60.28\ \mathrm{Hz})$$
+  Step 9: Mode shapes from the first row, $\theta_2/\theta_1=-(k_{11}-m_1\omega^2)/k_{12}$. WHY: only the ratio of amplitudes is fixed, not their size, so put $X_1=1$. $$\text{Mode 1: } \theta_2/\theta_1=1.239,\qquad \text{Mode 2: } \theta_2/\theta_1=-1.211$$
+  CHECK: $\omega=\sqrt{\lambda}$ in rad/s; the two mode shapes must have opposite sign in mode 2 (discs twist against each other): ratios 1.239 and -1.211. Put mode 1 ratio back in row 2 to get 0.
+ANSWER: $\omega_{1}$ = 208 rad/s ($f_{1}$ = 33.1 Hz); $\omega_{2}$ = 378.7 rad/s ($f_{2}$ = 60.28 Hz). Mode shapes $\theta_{2}$/$\theta_{1}$ = 1.239 and -1.211.
+ASSUMPTIONS: The unclear diameter d2 is read as 25 mm (as printed in the paper), not 95 mm. | Disc 1 sits at the joint of segments 1 and 2, disc 2 at the joint of segments 2 and 3 (as in the figure: three segments in series). | Shaft mass is neglected, discs are rigid.
+SKETCH: Fixed wall, shaft segment 1 (L1, d1), disc J1, segment 2 (L2, d2), disc J2, segment 3 (L3, d3), fixed wall; arrows for theta1 and theta2.
+EXAM TIP: Write the three $k_t$ values first, each with its formula. Keep full digits until the roots; round only the final omega and f.
+
+### End-sem Nov-Dec 2025 | Q3(d) OR (OR) | 7 marks | type theory/other | id 25-3e
+QUESTION: Write a note on undamped dynamic vibration absorber. Plot the amplitudes of main and auxiliary mass versus frequency ratio. Also discuss the effect of mass ratio on the two natural frequencies of the system using suitable plot.
+WHY THIS METHOD: The DVA is the standard cure for one troublesome forcing frequency. The note must show why it works (force balance), what the plots look like and what price is paid (two new resonances).
+  Definition: a dynamic vibration absorber (DVA) is an auxiliary spring-mass system $(m_2,k_2)$ attached to a vibrating main system $(m_1,k_1)$ so that the main mass has zero (or very small) vibration at one chosen forcing frequency. The undamped DVA is effective only at that frequency.
+  Model and equations of motion for a force $F_0\sin\omega t$ on the main mass. WHY: Newton's law on each mass; the absorber spring is stretched by $x_2-x_1$. $$m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2=F_0\sin\omega t,\qquad m_2\ddot x_2+k_2(x_2-x_1)=0$$
+  Steady-state amplitudes with $x_i=X_i\sin\omega t$. WHY: after the transient dies out the masses move at the forcing frequency. $$X_1=\frac{(k_2-m_2\omega^2)F_0}{\Delta},\quad X_2=\frac{k_2F_0}{\Delta},\quad \Delta=(k_1+k_2-m_1\omega^2)(k_2-m_2\omega^2)-k_2^2$$
+  Absorber action: if $\omega^2=k_2/m_2$ then $X_1=0$ and $X_2=-F_0/k_2$. The absorber spring force $k_2X_2=-F_0$ exactly cancels the applied force. WHY: this is the whole principle: the absorber pushes back on the main mass with an equal and opposite force.
+  Non-dimensional form for a tuned absorber ($\omega_a=\sqrt{k_2/m_2}=\omega_1=\sqrt{k_1/m_1}$), $\mu=m_2/m_1$, $r=\omega/\omega_1$, $\delta_{st}=F_0/k_1$. WHY: one set of curves covers every size of system. $$\frac{X_1}{\delta_{st}}=\frac{1-r^2}{(1+\mu-r^2)(1-r^2)-\mu},\qquad \frac{X_2}{\delta_{st}}=\frac{1}{(1+\mu-r^2)(1-r^2)-\mu}$$
+  Plot of $X_1/\delta_{st}$ and $X_2/\delta_{st}$ against $r$: the main-mass curve starts at 1 at $r=0$, rises to a resonance peak at $r_1<1$, falls to ZERO at $r=1$ (the anti-resonance, the working point), rises to a second peak at $r_2>1$, and then decays. The absorber-mass curve has the same two peaks, no zero, and at $r=1$ its amplitude is $\delta_{st}/\mu$ in opposite phase. WHY: two peaks appear because the absorber turns the 1-DOF system into a 2-DOF system with two resonances.
+  Natural frequencies of the combined system: the denominator zero gives the frequency equation. WHY: these are the new resonances the absorber creates. $$r^4-(2+\mu)r^2+1=0\ \Rightarrow\ r_{1,2}^2=\left(1+\frac\mu2\right)\mp\sqrt{\mu+\frac{\mu^2}{4}}$$
+  Effect of mass ratio $\mu$ on the two natural frequencies (computed): as $\mu$ grows, $\omega_1$ moves down and $\omega_2$ moves up, the gap between them widens. WHY: a heavier absorber couples more strongly to the main mass. At $\mu=0$ both frequencies coincide at $\omega_a$. $$\begin{array}{c|ccc}\mu & \omega_1/\omega_a & \omega_2/\omega_a & \text{band width}\\\hline 0.05 & 0.8944 & 1.118 & 0.2236\\ 0.1 & 0.8543 & 1.171 & 0.3162\\ 0.2 & 0.8011 & 1.248 & 0.4472\\ 0.5 & 0.7071 & 1.414 & 0.7071\\ 1 & 0.618 & 1.618 & 1\end{array}$$
+  Plot: $\omega_1/\omega_a$ and $\omega_2/\omega_a$ against $\mu$: two curves starting together at 1 for $\mu=0$ and diverging, the lower falling and the upper rising; the product of the squares always equals 1.
+  Limitations: effective only in a narrow band around the tuned frequency; if the machine speed varies, it can hit one of the two new resonances, and an undamped absorber then gives infinite amplitude. Remedy: a damped absorber, a larger $\mu$ (typically 0.05 to 0.25) and operation between $r_1$ and $r_2$.
+  CHECK: at $r=1$ the numerator $1-r^2$ is zero so $X_1=0$; the roots multiply to 1 and add to $2+\mu$ (for $\mu=0.2$: $r_1^2=0.6417$, $r_2^2=1.558$).
+ANSWER: Undamped DVA: main mass amplitude is zero at $\omega$ = sqrt($k_{2}$/$m_{2}$) because the absorber force cancels $F_{0}$; two new resonances $r_{1}$ < 1 < $r_{2}$ appear from $r^4$ - (2+$\mu$) $r^2$ + 1 = 0; increasing $\mu$ widens the gap between them.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/absorber.png): Undamped dynamic vibration absorber: main mass is zero at r = 1; two new resonance peaks appear on either side; they spread apart as the mass ratio grows. Points: Draw two axes: amplitude ratio vs r = omega/omega_22. | Main mass curve X1/Xst touches zero at r = 1 (the tuned point). | Both curves shoot up at the two new natural frequencies r1 < 1 < r2 (for mu = 0.2: r1 = 0.801, r2 = 1.248; r1 r2 = 1). | Second plot: larger mu pushes r1 down and r2 up, widening the safe band. | Absorber mass amplitude at r = 1 is X2 = -F0/k2 (it cancels the force).
+SKETCH: Left: sketch of the two-mass model (m_1, k_1 with m_2, k_2 hanging on it, force F_0 sin(omega t)). Right: amplitude ratio vs r with two peaks on either side of r = 1 and a zero for the main mass at r = 1; absorber curve above it. A second small graph of omega_1/omega_a and omega_2/omega_a against mu.
+EXAM TIP: Draw the response graph first and label the zero at r = 1 and the two peaks. Then the mass-ratio plot. These two figures carry most of the 7 marks.
+
+### End-sem Nov 2024 | Q3(b) | 2 marks | type theory/other | id 24-3b
+QUESTION: What do you understand by semi-definite/un-restrained/degenerate vibration systems?
+WHY THIS METHOD: A system with no fixed support can move as a whole without any spring being stretched; this motion has zero frequency.
+  Definition: a system that is not tied to a fixed support, so it can move as a rigid body, is called semi-definite (unrestrained or degenerate).
+  One of its natural frequencies is zero (the rigid-body mode), so the stiffness matrix is singular, $|[K]|=0$. WHY: moving the whole system stretches no spring, so there is no restoring force. $$\omega_1=0,\qquad |[K]|=0$$
+  Examples: two rotors on a free shaft (a turbine and generator), two railway coaches joined by a coupling, an aircraft in flight, a ship. For an $n$-DOF system the other $n-1$ frequencies are non-zero.
+  CHECK: 2-DOF free system $\omega^2\{0,\ (1/J_1+1/J_2)k\}$: one zero root, and the rigid-body mode has equal amplitudes.
+ANSWER: A semi-definite system is unrestrained: it can move as a rigid body, one natural frequency is zero and the stiffness matrix is singular. Example: two rotors on a free shaft.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+EXAM TIP: Mention 'zero natural frequency' and 'rigid-body motion': those two phrases carry the marks.
+
+### End-sem Nov 2024 | Q3(d) | 7 marks | type N1 | id 24-3d
+QUESTION: Write the equations of motion of the two dof system shown in Figure 4 and find the natural frequencies of the system. m1 = m2 = 1kg; k1 = 3000 N/m; k2 = 6000 N/m. [Figure: Figure 4: base at top, spring k1 down to mass m1, spring k2 down to mass m2 (vertical series; right part of figure cut off in scan)]
+FIGURE IN PAPER: Figure 4: base at top, spring k1 down to mass m1, spring k2 down to mass m2 (vertical series; right part of figure cut off in scan)
+GIVEN: $m_1=m_2=1\ \mathrm{kg}$; $k_1=3000\ \mathrm{N/m},\ k_2=6000\ \mathrm{N/m}$
+TO FIND: equations of motion; natural frequencies $\omega_1$, $\omega_2$
+FORMULA (Equations of motion (chain)): $$m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2=0,\quad m_2\ddot x_2-k_2x_1+k_2x_2=0$$  where x_i displacement of mass i from static equilibrium (m); m_i mass (kg); k_i spring stiffness (N/m)
+FORMULA (Frequency equation): $$m_1m_2\lambda^2-(m_1k_{22}+m_2k_{11})\lambda+(k_{11}k_{22}-k_{12}^2)=0$$  where lambda = omega^2; k_11 = k_1 + k_2; k_22 = k_2; k_12 = -k_2
+WHY THIS METHOD: Spring 1 is stretched by $x_1$. Spring 2 is stretched by the relative motion $x_2-x_1$. Newton's law on each mass gives two coupled equations. Gravity only shifts the equilibrium position, so measuring from static equilibrium removes it.
+  Step I: Free body diagram. Spring 1 pulls $m_1$ with $k_1x_1$ and spring 2 with $k_2(x_2-x_1)$. Spring 2 pulls $m_2$ with $k_2(x_2-x_1)$. WHY: a spring force depends on its stretch, which for spring 2 is the difference of the two displacements.
+  Step II: Newton's second law for each mass. WHY: mass x acceleration = net spring force. $$m_1\ddot x_1=-k_1x_1+k_2(x_2-x_1),\qquad m_2\ddot x_2=-k_2(x_2-x_1)$$
+  Step III: Equations of motion with numbers. WHY: collect terms in $x_1$, $x_2$ to get the standard $[M]\ddot x+[K]x=0$. $$\ddot x_1+9000x_1-6000x_2=0,\qquad \ddot x_2-6000x_1+6000x_2=0$$
+  Step IV: Matrix form. WHY: the matrices make the next steps mechanical. $$\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{Bmatrix}\ddot x_1\\\ddot x_2\end{Bmatrix}+\begin{bmatrix}9000&-6000\\-6000&6000\end{bmatrix}\begin{Bmatrix}x_1\\x_2\end{Bmatrix}=\{0\}$$
+  Step 5: Assume harmonic motion in both coordinates, $x_i=X_i\sin(\omega t+\phi)$, so every acceleration is $-\omega^2$ times the displacement. WHY: in a natural (free) mode both masses move together at one frequency, so the equations of motion become algebraic. $$\left([K]-\omega^2[M]\right)\{X\}=\{0\}\ \Rightarrow\ \begin{bmatrix}9000-1\omega^2 & -6000\\ -6000 & 6000-1\omega^2\end{bmatrix}\begin{Bmatrix}X_1\\X_2\end{Bmatrix}=\begin{Bmatrix}0\\0\end{Bmatrix}$$
+  Step 6: Frequency (characteristic) equation. WHY: the equations are homogeneous, so a non-zero $X$ exists only when the determinant is zero. $$(9000-1\lambda)(6000-1\lambda)-(-6000)^2=0,\quad \lambda=\omega^2$$
+  Step 7: Expand to a quadratic in $\lambda=\omega^2$. WHY: a 2-DOF system has two natural frequencies, so the equation has two roots. $$1\lambda^2-15000\lambda+18000000=0$$
+  Step 8: Solve the quadratic, $\lambda=\dfrac{B\mp\sqrt{B^2-4AC}}{2A}$. WHY: standard quadratic formula, smaller root first. $$\lambda_1=1315.3,\qquad \lambda_2=13685\ \ (\mathrm{rad/s})^2$$
+  Step 9: Natural frequencies, $\omega=\sqrt{\lambda}$ in rad/s and $f=\omega/2\pi$ in Hz. WHY: $\lambda$ is the square of the angular frequency. $$\omega_1=36.27\ \mathrm{rad/s}\ (f_1=5.772\ \mathrm{Hz}),\qquad \omega_2=117\ \mathrm{rad/s}\ (f_2=18.62\ \mathrm{Hz})$$
+  Step 10: Mode shapes from the first row, $X_2/X_1=-(k_{11}-m_1\omega^2)/k_{12}$. WHY: only the ratio of amplitudes is fixed, not their size, so put $X_1=1$. $$\text{Mode 1: } X_2/X_1=1.281,\qquad \text{Mode 2: } X_2/X_1=-0.7808$$
+  CHECK: the lower frequency has both masses in phase (ratio positive), the higher has them in opposition (ratio negative). Sum of the roots = trace of $[K]/m$ = 9000+6000 = 15000: 1315.34 + 13684.7 = 15000.
+ANSWER: $\omega_{1}$ = 36.27 rad/s (5.772 Hz), $\omega_{2}$ = 117 rad/s (18.62 Hz); X2/X1 = 1.281 and -0.7808.
+ASSUMPTIONS: The figure is cut off at the right edge; it is read as base - k1 - m1 - k2 - m2 with m2 free, as described. | Displacements are measured from static equilibrium, so gravity drops out.
+SKETCH: Ceiling/base, spring k1, mass m1 (x1), spring k2, mass m2 (x2), with free body diagrams of both masses.
+EXAM TIP: Write the free body diagram and the two equations before any matrix. The marks are in the equations of motion.
+
+### End-sem Nov 2024 | Q3(d) OR (OR) | 7 marks | type theory/other | id 24-3e
+QUESTION: Plot the response of main mass and the auxiliary mass of an undamped dynamic vibration absorber against the frequency ratio and explain them.
+WHY THIS METHOD: The two curves tell the whole story: zero motion of the main mass at the tuned frequency and two resonance peaks.
+  Definition: a dynamic vibration absorber (DVA) is an auxiliary spring-mass system $(m_2,k_2)$ attached to a vibrating main system $(m_1,k_1)$ so that the main mass has zero (or very small) vibration at one chosen forcing frequency. The undamped DVA is effective only at that frequency.
+  Non-dimensional form for a tuned absorber ($\omega_a=\sqrt{k_2/m_2}=\omega_1=\sqrt{k_1/m_1}$), $\mu=m_2/m_1$, $r=\omega/\omega_1$, $\delta_{st}=F_0/k_1$. WHY: one set of curves covers every size of system. $$\frac{X_1}{\delta_{st}}=\frac{1-r^2}{(1+\mu-r^2)(1-r^2)-\mu},\qquad \frac{X_2}{\delta_{st}}=\frac{1}{(1+\mu-r^2)(1-r^2)-\mu}$$
+  Plot of $X_1/\delta_{st}$ and $X_2/\delta_{st}$ against $r$: the main-mass curve starts at 1 at $r=0$, rises to a resonance peak at $r_1<1$, falls to ZERO at $r=1$ (the anti-resonance, the working point), rises to a second peak at $r_2>1$, and then decays. The absorber-mass curve has the same two peaks, no zero, and at $r=1$ its amplitude is $\delta_{st}/\mu$ in opposite phase. WHY: two peaks appear because the absorber turns the 1-DOF system into a 2-DOF system with two resonances.
+  Absorber action: if $\omega^2=k_2/m_2$ then $X_1=0$ and $X_2=-F_0/k_2$. The absorber spring force $k_2X_2=-F_0$ exactly cancels the applied force. WHY: this is the whole principle: the absorber pushes back on the main mass with an equal and opposite force.
+  Natural frequencies of the combined system: the denominator zero gives the frequency equation. WHY: these are the new resonances the absorber creates. $$r^4-(2+\mu)r^2+1=0\ \Rightarrow\ r_{1,2}^2=\left(1+\frac\mu2\right)\mp\sqrt{\mu+\frac{\mu^2}{4}}$$
+  Limitations: effective only in a narrow band around the tuned frequency; if the machine speed varies, it can hit one of the two new resonances, and an undamped absorber then gives infinite amplitude. Remedy: a damped absorber, a larger $\mu$ (typically 0.05 to 0.25) and operation between $r_1$ and $r_2$.
+  CHECK: the main-mass curve crosses zero at $r=1$ and the absorber curve at $r=1$ equals $\delta_{st}/\mu$; roots multiply to 1.
+ANSWER: Main mass: zero at r = 1, peaks at $r_{1}$ < 1 and $r_{2}$ > 1. Absorber mass: same peaks, amplitude $\delta_{st}$/$\mu$ at r = 1 in opposite phase.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/absorber.png): Undamped dynamic vibration absorber: main mass is zero at r = 1; two new resonance peaks appear on either side; they spread apart as the mass ratio grows. Points: Draw two axes: amplitude ratio vs r = omega/omega_22. | Main mass curve X1/Xst touches zero at r = 1 (the tuned point). | Both curves shoot up at the two new natural frequencies r1 < 1 < r2 (for mu = 0.2: r1 = 0.801, r2 = 1.248; r1 r2 = 1). | Second plot: larger mu pushes r1 down and r2 up, widening the safe band. | Absorber mass amplitude at r = 1 is X2 = -F0/k2 (it cancels the force).
+SKETCH: Left: sketch of the two-mass model (m_1, k_1 with m_2, k_2 hanging on it, force F_0 sin(omega t)). Right: amplitude ratio vs r with two peaks on either side of r = 1 and a zero for the main mass at r = 1; absorber curve above it. A second small graph of omega_1/omega_a and omega_2/omega_a against mu.
+EXAM TIP: Plot both curves on one axis, mark the zero, the two peaks and r = 1 on the x-axis.
+
+### End-sem Dec 2023 | Q3(b) | 5 marks | type theory/other | id 23-3b
+QUESTION: Define Frequency Response Functions (FRF) and differentiate between pint and cross FRF using suitable diagrams.
+WHY THIS METHOD: The FRF is the basic measurement of experimental modal analysis; the two types differ by where the force and the sensor are placed.
+  Frequency Response Function (FRF) $H(\omega)$: the ratio of the response (displacement, velocity or acceleration) to the applied harmonic force, as a function of frequency; a complex number with magnitude and phase. $$H_{ij}(\omega)=\frac{X_i(\omega)}{F_j(\omega)}$$
+  Point (driving-point) FRF: the response is measured at the same point and in the same direction as the force is applied, so $i=j$, $H_{ii}$.
+  Cross (transfer) FRF: the response is measured at a different point from the force, so $i\neq j$, $H_{ij}$.
+  Point FRF has a peak (resonance) followed by an anti-resonance (dip) between every pair of neighbouring modes. A cross FRF need not show the dips, and its peaks carry the signs of the mode shape. WHY: in a point FRF all modal contributions have the same sign; in a cross FRF they can differ.
+  By reciprocity (Maxwell) $H_{ij}=H_{ji}$ for a linear system, so one row or column of the FRF matrix is enough to get the mode shapes.
+  Diagram 1 (point FRF): a structure with a hammer and an accelerometer at point 1. Diagram 2 (cross FRF): hammer at point 1, accelerometer at point 2. WHY: the diagrams show the difference in one look.
+  Table: point FRF: same location; peak then dip; imaginary part keeps one sign. Cross FRF: different location; no dip needed; sign follows the mode shape, which is how the mode shape is extracted.
+  CHECK: $H_{11}$ is a point FRF, $H_{21}=H_{12}$ is a cross FRF; for $n$ points the FRF matrix is $n\times n$ and symmetric.
+ANSWER: FRF = response/force vs frequency. Point FRF $H_{ii}$ (force and response at the same point, alternating peaks and dips); cross FRF $H_{ij}$ (different points, $H_{ij}$ = $H_{ji}$).
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/frf.png): Point and cross frequency response functions of a 2-DOF system: both peak at the natural frequencies; only the point FRF has an anti-resonance between the peaks. Points: FRF H(omega) = response / force at each frequency (receptance = displacement/force). | Point FRF H_ii: force and response at the same point; peaks and anti-resonances alternate. | Cross FRF H_ij: different points; peaks at the same frequencies, a minimum instead of a sharp anti-resonance; H_ij = H_ji (reciprocity). | Peaks give natural frequencies, the peak width gives damping, the signs across points give mode shapes.
+SKETCH: Two sketches of a beam: hammer and accelerometer at one point; hammer at one point and accelerometer at another.
+EXAM TIP: Draw the two diagrams side by side and mark the hammer with an arrow and the accelerometer with a small box.
+
+### End-sem Dec 2023 | Q3(c) | 5 marks | type theory/other | id 23-3c
+QUESTION: Plot the curves of amplitude ratios of main mass and auxiliary mass against the frequency ratio and explain them.
+WHY THIS METHOD: The same two curves as the 7-mark note, with fewer points for 5 marks.
+  Definition: a dynamic vibration absorber (DVA) is an auxiliary spring-mass system $(m_2,k_2)$ attached to a vibrating main system $(m_1,k_1)$ so that the main mass has zero (or very small) vibration at one chosen forcing frequency. The undamped DVA is effective only at that frequency.
+  Non-dimensional form for a tuned absorber ($\omega_a=\sqrt{k_2/m_2}=\omega_1=\sqrt{k_1/m_1}$), $\mu=m_2/m_1$, $r=\omega/\omega_1$, $\delta_{st}=F_0/k_1$. WHY: one set of curves covers every size of system. $$\frac{X_1}{\delta_{st}}=\frac{1-r^2}{(1+\mu-r^2)(1-r^2)-\mu},\qquad \frac{X_2}{\delta_{st}}=\frac{1}{(1+\mu-r^2)(1-r^2)-\mu}$$
+  Plot of $X_1/\delta_{st}$ and $X_2/\delta_{st}$ against $r$: the main-mass curve starts at 1 at $r=0$, rises to a resonance peak at $r_1<1$, falls to ZERO at $r=1$ (the anti-resonance, the working point), rises to a second peak at $r_2>1$, and then decays. The absorber-mass curve has the same two peaks, no zero, and at $r=1$ its amplitude is $\delta_{st}/\mu$ in opposite phase. WHY: two peaks appear because the absorber turns the 1-DOF system into a 2-DOF system with two resonances.
+  Absorber action: if $\omega^2=k_2/m_2$ then $X_1=0$ and $X_2=-F_0/k_2$. The absorber spring force $k_2X_2=-F_0$ exactly cancels the applied force. WHY: this is the whole principle: the absorber pushes back on the main mass with an equal and opposite force.
+  CHECK: $X_1=0$ at $r=1$ and $X_2=-\delta_{st}/\mu$ there.
+ANSWER: Main mass curve falls to zero at r = 1 between two peaks; absorber curve has the same peaks and equals $\delta_{st}$/$\mu$ at r = 1.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/absorber.png): Undamped dynamic vibration absorber: main mass is zero at r = 1; two new resonance peaks appear on either side; they spread apart as the mass ratio grows. Points: Draw two axes: amplitude ratio vs r = omega/omega_22. | Main mass curve X1/Xst touches zero at r = 1 (the tuned point). | Both curves shoot up at the two new natural frequencies r1 < 1 < r2 (for mu = 0.2: r1 = 0.801, r2 = 1.248; r1 r2 = 1). | Second plot: larger mu pushes r1 down and r2 up, widening the safe band. | Absorber mass amplitude at r = 1 is X2 = -F0/k2 (it cancels the force).
+SKETCH: Left: sketch of the two-mass model (m_1, k_1 with m_2, k_2 hanging on it, force F_0 sin(omega t)). Right: amplitude ratio vs r with two peaks on either side of r = 1 and a zero for the main mass at r = 1; absorber curve above it. A second small graph of omega_1/omega_a and omega_2/omega_a against mu.
+EXAM TIP: Draw the graph with r on the x-axis and amplitude ratio on the y-axis, both curves, labelled.
+
+### End-sem Dec 2023 | Q3(d) (OR) | 14 marks | type N3 | id 23-3d
+QUESTION: For the double pendulum shown in Fig. 2, derive the equations of motion and find out the expression of two natural frequencies and the ratio of amplitudes in the two modes of vibrations. [Figure: Fig. 2: two pendulums hung from fixed supports, each with mass m on rod of length L, angles theta1 and theta2 from vertical, connected by a spring k at distance a from the support; g arrow downward]
+FIGURE IN PAPER: Fig. 2: two pendulums hung from fixed supports, each with mass m on rod of length L, angles theta1 and theta2 from vertical, connected by a spring k at distance a from the support; g arrow downward
+GIVEN: two equal pendulums: mass $m$, length $L$; spring $k$ at distance $a$ from the supports; angles $\theta_1$, $\theta_2$ from the vertical, gravity $g$
+TO FIND: equations of motion; natural frequencies $\omega_1$, $\omega_2$; amplitude ratios
+FORMULA (Moment equation): $$mL^2\ddot\theta_1+(mgL+ka^2)\theta_1-ka^2\theta_2=0$$  where m mass (kg); L rod length (m); a spring position (m); k spring stiffness (N/m); g gravity (m/s^2)
+FORMULA (Natural frequencies): $$\omega_1^2=\frac gL,\quad \omega_2^2=\frac gL+\frac{2ka^2}{mL^2}$$  where same symbols
+FORMULA (Orthogonality): $$\{\phi_i\}^T[M]\{\phi_j\}=0,\ \ \{\phi_i\}^T[K]\{\phi_j\}=0\ (i\ne j)$$  where phi_i mode vector of mode i
+WHY THIS METHOD: Gravity gives each pendulum its own restoring moment. The spring couples them: it only acts when the two angles differ. Swinging together does not stretch the spring (so the frequency is $\sqrt{g/L}$); swinging opposite stretches it by $2a\theta$ (so the frequency is higher).
+  Step I: Coordinates and assumptions. Two equal pendulums (mass $m$ on a light rod of length $L$), joined by a spring $k$ at distance $a$ from the supports. Small angles, so $\sin\theta\approx\theta$ and the spring stretch is $a(\theta_1-\theta_2)$. WHY: small angles make the equations linear.
+  Step II: Moment equation about the support of pendulum 1. Forces: weight $mg$ (restoring moment $mgL\theta_1$), spring force $ka(\theta_1-\theta_2)$ at distance $a$. WHY: rotation about the support, torque = $J\ddot\theta$ with $J=mL^2$. $$mL^2\ddot\theta_1=-mgL\theta_1-ka^2(\theta_1-\theta_2)$$
+  Step III: Same for pendulum 2. WHY: the spring pulls it with the equal and opposite force. $$mL^2\ddot\theta_2=-mgL\theta_2+ka^2(\theta_1-\theta_2)$$
+  Step IV: Equations of motion in matrix form. WHY: standard $[M]\ddot\theta+[K]\theta=0$. $$\begin{bmatrix}mL^2&0\\0&mL^2\end{bmatrix}\begin{Bmatrix}\ddot\theta_1\\\ddot\theta_2\end{Bmatrix}+\begin{bmatrix}mgL+ka^2&-ka^2\\-ka^2&mgL+ka^2\end{bmatrix}\begin{Bmatrix}\theta_1\\\theta_2\end{Bmatrix}=\{0\}$$
+  Step V: Frequency equation with $\theta_i=\Theta_i\sin\omega t$. WHY: non-zero amplitudes need a zero determinant. $$(mgL+ka^2-mL^2\omega^2)^2-(ka^2)^2=0\ \Rightarrow\ mgL+ka^2-mL^2\omega^2=\pm ka^2$$
+  Step VI: Natural frequencies. WHY: take the minus sign for the lower root, plus for the higher. $$\omega_1^2=\frac{g}{L},\qquad \omega_2^2=\frac{g}{L}+\frac{2ka^2}{mL^2}$$
+  Step VII: Amplitude ratios from row 1, $\Theta_2/\Theta_1=(mgL+ka^2-mL^2\omega^2)/ka^2$. WHY: ratio of amplitudes in each mode. $$\text{Mode 1 }(\omega_1):\ \frac{\Theta_2}{\Theta_1}=\frac{ka^2}{ka^2}=+1,\qquad \text{Mode 2 }(\omega_2):\ \frac{\Theta_2}{\Theta_1}=\frac{-ka^2}{ka^2}=-1$$
+  Step VIII: Meaning. Mode 1: the pendulums swing together, the spring stays unstretched, so the frequency is that of a single pendulum $\sqrt{g/L}$. Mode 2: they swing in opposition and the spring adds stiffness. WHY: physical reading of the ratios.
+  CHECK: when $k=0$ the second frequency falls to $\omega_1=\sqrt{g/L}$ (two free pendulums). $\omega_2>\omega_1$ always. With sample numbers $m=1$, $L=1$ m, $a=0.5$ m, $k=100$ N/m, $g=9.81$: $\omega_1^2=9.81$, $\omega_2^2=59.81\ (\mathrm{rad/s})^2$.
+ANSWER: $\omega_{1}$ = sqrt(g/L) with amplitude ratio Theta2/Theta1 = +1; $\omega_{2}$ = sqrt(g/L + 2 k $a^2$/(m $L^2$)) with ratio -1.
+ASSUMPTIONS: Small oscillations, rods massless, spring horizontal at rest and unstretched when both angles are zero. | No numerical data in the paper; the check line uses sample values (m=1 kg, L=1 m, a=0.5 m, k=100 N/m, g=9.81) only to test the formulas.
+SKETCH: Two pendulums of length L and mass m, angles theta_1 and theta_2, spring k at distance a from each support, with the free-body diagram of pendulum 1 showing mg, spring force and the moment arm a.
+EXAM TIP: State small-angle assumption, draw the free body diagram with the spring force $ka(\theta_1-\theta_2)$, then write both equations before the matrix.
+
+### End-sem Nov 2019 | Q3 | 14 marks | type N3 | id 19-3a
+QUESTION: For the double pendulum shown in Figure 5, derive the equations of motion and find out the expression of two natural frequencies and the ratio of amplitudes in the two modes of vibrations. Show that the two mode shapes are orthogonal by satisfying the orthogonality conditions. [Figure: Figure 5: two pendulums of mass m and length L hung from supports, angles theta1 and theta2, joined by spring k at distance a from the support, g arrow downward]
+FIGURE IN PAPER: Figure 5: two pendulums of mass m and length L hung from supports, angles theta1 and theta2, joined by spring k at distance a from the support, g arrow downward
+GIVEN: two equal pendulums: mass $m$, length $L$; spring $k$ at distance $a$ from the supports; angles $\theta_1$, $\theta_2$ from the vertical, gravity $g$
+TO FIND: equations of motion; natural frequencies $\omega_1$, $\omega_2$; amplitude ratios, orthogonality
+FORMULA (Moment equation): $$mL^2\ddot\theta_1+(mgL+ka^2)\theta_1-ka^2\theta_2=0$$  where m mass (kg); L rod length (m); a spring position (m); k spring stiffness (N/m); g gravity (m/s^2)
+FORMULA (Natural frequencies): $$\omega_1^2=\frac gL,\quad \omega_2^2=\frac gL+\frac{2ka^2}{mL^2}$$  where same symbols
+FORMULA (Orthogonality): $$\{\phi_i\}^T[M]\{\phi_j\}=0,\ \ \{\phi_i\}^T[K]\{\phi_j\}=0\ (i\ne j)$$  where phi_i mode vector of mode i
+WHY THIS METHOD: Gravity gives each pendulum its own restoring moment. The spring couples them: it only acts when the two angles differ. Swinging together does not stretch the spring (so the frequency is $\sqrt{g/L}$); swinging opposite stretches it by $2a\theta$ (so the frequency is higher).
+  Step I: Coordinates and assumptions. Two equal pendulums (mass $m$ on a light rod of length $L$), joined by a spring $k$ at distance $a$ from the supports. Small angles, so $\sin\theta\approx\theta$ and the spring stretch is $a(\theta_1-\theta_2)$. WHY: small angles make the equations linear.
+  Step II: Moment equation about the support of pendulum 1. Forces: weight $mg$ (restoring moment $mgL\theta_1$), spring force $ka(\theta_1-\theta_2)$ at distance $a$. WHY: rotation about the support, torque = $J\ddot\theta$ with $J=mL^2$. $$mL^2\ddot\theta_1=-mgL\theta_1-ka^2(\theta_1-\theta_2)$$
+  Step III: Same for pendulum 2. WHY: the spring pulls it with the equal and opposite force. $$mL^2\ddot\theta_2=-mgL\theta_2+ka^2(\theta_1-\theta_2)$$
+  Step IV: Equations of motion in matrix form. WHY: standard $[M]\ddot\theta+[K]\theta=0$. $$\begin{bmatrix}mL^2&0\\0&mL^2\end{bmatrix}\begin{Bmatrix}\ddot\theta_1\\\ddot\theta_2\end{Bmatrix}+\begin{bmatrix}mgL+ka^2&-ka^2\\-ka^2&mgL+ka^2\end{bmatrix}\begin{Bmatrix}\theta_1\\\theta_2\end{Bmatrix}=\{0\}$$
+  Step V: Frequency equation with $\theta_i=\Theta_i\sin\omega t$. WHY: non-zero amplitudes need a zero determinant. $$(mgL+ka^2-mL^2\omega^2)^2-(ka^2)^2=0\ \Rightarrow\ mgL+ka^2-mL^2\omega^2=\pm ka^2$$
+  Step VI: Natural frequencies. WHY: take the minus sign for the lower root, plus for the higher. $$\omega_1^2=\frac{g}{L},\qquad \omega_2^2=\frac{g}{L}+\frac{2ka^2}{mL^2}$$
+  Step VII: Amplitude ratios from row 1, $\Theta_2/\Theta_1=(mgL+ka^2-mL^2\omega^2)/ka^2$. WHY: ratio of amplitudes in each mode. $$\text{Mode 1 }(\omega_1):\ \frac{\Theta_2}{\Theta_1}=\frac{ka^2}{ka^2}=+1,\qquad \text{Mode 2 }(\omega_2):\ \frac{\Theta_2}{\Theta_1}=\frac{-ka^2}{ka^2}=-1$$
+  Step VIII: Meaning. Mode 1: the pendulums swing together, the spring stays unstretched, so the frequency is that of a single pendulum $\sqrt{g/L}$. Mode 2: they swing in opposition and the spring adds stiffness. WHY: physical reading of the ratios.
+  Step IX: Orthogonality. Mode vectors $\{\phi_1\}=\{1,1\}^T$, $\{\phi_2\}=\{1,-1\}^T$. Mass condition: WHY: for $i\neq j$ the products $\{\phi_i\}^T[M]\{\phi_j\}$ and $\{\phi_i\}^T[K]\{\phi_j\}$ must vanish. $$\{\phi_1\}^T[M]\{\phi_2\}=mL^2(1)(1)+mL^2(1)(-1)=0$$
+  Step X: Stiffness condition. First $[K]\{\phi_2\}$, then the product with $\{\phi_1\}^T$. $$[K]\{\phi_2\}=\begin{Bmatrix}(mgL+ka^2)+ka^2\\-ka^2-(mgL+ka^2)\end{Bmatrix}=(mgL+2ka^2)\begin{Bmatrix}1\\-1\end{Bmatrix},\quad \{\phi_1\}^T[K]\{\phi_2\}=(mgL+2ka^2)(1-1)=0$$
+  Step XI: Both conditions hold, so the two mode shapes are orthogonal with respect to $[M]$ and $[K]$. WHY: this is what allows modal decoupling.
+  CHECK: when $k=0$ the second frequency falls to $\omega_1=\sqrt{g/L}$ (two free pendulums). $\omega_2>\omega_1$ always. With sample numbers $m=1$, $L=1$ m, $a=0.5$ m, $k=100$ N/m, $g=9.81$: $\omega_1^2=9.81$, $\omega_2^2=59.81\ (\mathrm{rad/s})^2$.
+ANSWER: $\omega_{1}$ = sqrt(g/L) with amplitude ratio Theta2/Theta1 = +1; $\omega_{2}$ = sqrt(g/L + 2 k $a^2$/(m $L^2$)) with ratio -1; mode shapes are orthogonal.
+ASSUMPTIONS: Small oscillations, rods massless, spring horizontal at rest and unstretched when both angles are zero. | No numerical data in the paper; the check line uses sample values (m=1 kg, L=1 m, a=0.5 m, k=100 N/m, g=9.81) only to test the formulas.
+SKETCH: Two pendulums of length L and mass m, angles theta_1 and theta_2, spring k at distance a from each support, with the free-body diagram of pendulum 1 showing mg, spring force and the moment arm a.
+EXAM TIP: State small-angle assumption, draw the free body diagram with the spring force $ka(\theta_1-\theta_2)$, then write both equations before the matrix.
+
+### End-sem Nov 2019 | Q3 OR (OR) | 14 marks | type N5 | id 19-3b
+QUESTION: What are the applications of dynamic vibration absorbers? A motor-generator set, shown in the Figure, is designed to operate in the speed range of 2000 to 4000 rpm. However, the set is found to vibrate violently at a speed of 3000 rpm due to a slight unbalance in the rotor. It is proposed to attach a cantilever mounted lumped-mass absorber system to eliminate the problem. When a cantilever carrying a trial mass of 2 kg tuned to 3000 rpm is attached to the set, the resulting natural frequencies of the system are found to be 2500 rpm and 3500 rpm. Design the absorber to be attached (by specifying its mass and stiffness) so that the natural frequencies of the total system fall outside the operating-speed range of the motor-generator set. [Figure: Figure 6: Motor and Generator blocks on a base with a small cantilever 'Vibration absorber' attached below the motor]
+FIGURE IN PAPER: Figure 6: Motor and Generator blocks on a base with a small cantilever 'Vibration absorber' attached below the motor
+GIVEN: operating range 2000 to 4000 rpm, problem speed $\Omega=3000$ rpm; trial absorber $m_2=2$ kg tuned to 3000 rpm; resulting natural speeds 2500 rpm and 3500 rpm
+TO FIND: mass $m_2$ and stiffness $k_2$ of the new absorber; machine mass $m_1$
+FORMULA (Frequency equation, tuned absorber): $$r^4-(2+\mu)r^2+1=0,\quad r=\frac{\omega}{\omega_a}$$  where omega natural frequency of the combined system (rad/s); omega_a = sqrt(k_2/m_2) absorber frequency (rad/s); mu = m_2/m_1
+FORMULA (Sum and product of roots): $$r_1^2+r_2^2=2+\mu,\qquad r_1^2r_2^2=1$$  where r_1, r_2 the two frequency ratios
+FORMULA (Tuning): $$k_2=m_2\Omega^2$$  where Omega forcing (problem) frequency (rad/s); m_2 absorber mass (kg); k_2 absorber stiffness (N/m)
+WHY THIS METHOD: Tuning makes the main mass motion zero at 3000 rpm, but it replaces one resonance by two, one below and one above 3000 rpm. A heavier absorber spreads the two resonances further apart, so the mass ratio is chosen to push them outside the running range.
+  Applications of dynamic vibration absorbers (DVA): (i) reciprocating and rotating machines that run at one fixed speed, such as motors, pumps, compressors and generators; (ii) power transmission lines and cables (Stockbridge damper) and tall chimneys or towers against wind; (iii) engine crankshafts (torsional absorber, pendulum absorber) and helicopter rotors; (iv) building floors, bridges and tall buildings (tuned mass damper); (v) machine tools, gear boxes and ships. WHY: a DVA removes vibration at one troublesome forcing frequency without changing the main structure.
+  Step I: Convert speeds to rad/s. WHY: all frequency formulas use rad/s, and the machine problem speed is the forcing frequency. $$\Omega=\frac{2\pi(3000)}{60}=314.2\ \mathrm{rad/s}$$
+  Step II: The trial absorber is tuned, $\omega_a=\sqrt{k_2/m_2}=\Omega$. So $k_2=m_2\Omega^2$ for the trial mass. WHY: tuning to the forcing frequency makes the main mass stand still at that speed. $$k_{2,trial}=2(314.2)^2=197400\ \mathrm{N/m}$$
+  Step III: For a tuned absorber, $(\omega/\omega_a)^4-(2+\mu)(\omega/\omega_a)^2+1=0$, $\mu=m_2/m_1$. The two roots add to $2+\mu$ and multiply to 1. WHY: this is the frequency equation of the 2-DOF system machine + absorber with $k_1/m_1=k_2/m_2$. $$\left(\frac{\omega_1}{\omega_a}\right)^2+\left(\frac{\omega_2}{\omega_a}\right)^2=2+\mu$$
+  Step IV: Use the trial data (2500 and 3500 rpm) to find the machine's equivalent mass. WHY: the sum relation involves only ratios of speeds, so rpm can be used directly. $$\left(\tfrac{2500}{3000}\right)^2+\left(\tfrac{3500}{3000}\right)^2=2.0556\ \Rightarrow\ \mu=0.055556,\qquad m_1=\frac{m_2}{\mu}=\frac{2}{0.055556}=36\ \mathrm{kg}$$
+  Step V: Requirement: both natural speeds must lie outside 2000 to 4000 rpm. For a tuned absorber the roots multiply to 1, so $r_1^2r_2^2=1$. Choose the lower speed at the boundary, 2000 rpm. WHY: the smallest mass ratio that just clears the band is the cheapest absorber. $$r_1^2=\left(\frac{2000}{3000}\right)^2=0.4444,\qquad r_2^2=\frac{1}{r_1^2}=2.25\ \Rightarrow\ \omega_2=3000\sqrt{2.25}=4500\ \mathrm{rpm}>4000$$
+  Step VI: Required mass ratio from the sum relation. $$\mu=r_1^2+r_2^2-2=0.4444+2.25-2=0.6944$$
+  Step VII: Absorber mass and stiffness. WHY: $m_2=\mu m_1$ and tuning $k_2=m_2\Omega^2$. $$m_2=\mu m_1=0.69444(36)=25\ \mathrm{kg},\qquad k_2=m_2\Omega^2=25(314.2)^2=2467000\ \mathrm{N/m}$$
+  CHECK: with $\mu=0.69444$ the quadratic $r^4-2.6944\,r^2+1=0$ gives $r^2=0.44444$ and $2.25$, i.e. 2000 rpm and 4500 rpm: the lower one sits exactly on the 2000 rpm edge and the upper one is above 4000 rpm. For a safety margin choose a slightly larger absorber (mass ratio a little above 0.6944), which pushes the lower speed below 2000 rpm.
+ANSWER: $m_{1}$ = 36 kg (machine); new absorber $m_{2}$ = 25 kg, $k_{2}$ = 2467000 N/m ($\mu$ = 0.6944); new natural speeds 2000 rpm and 4500 rpm.
+ASSUMPTIONS: The absorber stays tuned to 3000 rpm (k_2/m_2 = Omega^2). | The sum relation is used for the trial data (product of the trial speeds is 0.945, not exactly 1, because the quoted speeds are rounded); this is the standard textbook route. | The new natural speeds are placed at the edge of the range (2000 rpm and 4500 rpm), so any larger mass ratio also works. | m_1 is the effective mass of the vibrating machine.
+SKETCH: Machine mass m_1 on spring k_1 with absorber m_2 on spring k_2 attached; then the amplitude vs frequency sketch showing the two peaks either side of 3000 rpm and the shaded operating range 2000 to 4000.
+EXAM TIP: Do the trial part first (it gives the machine mass). Then state the design condition in one line: roots product 1, lower root at the range limit.
+
+### End-sem Nov 2018 | Q3(b) | 7 marks | type theory/other | id 18-3b
+QUESTION: Write a note on undamped dynamic vibration absorbers using suitable frequency response plots.
+WHY THIS METHOD: Same content as the 2025 note: principle, equations, plots, natural frequencies, limitations.
+  Definition: a dynamic vibration absorber (DVA) is an auxiliary spring-mass system $(m_2,k_2)$ attached to a vibrating main system $(m_1,k_1)$ so that the main mass has zero (or very small) vibration at one chosen forcing frequency. The undamped DVA is effective only at that frequency.
+  Model and equations of motion for a force $F_0\sin\omega t$ on the main mass. WHY: Newton's law on each mass; the absorber spring is stretched by $x_2-x_1$. $$m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2=F_0\sin\omega t,\qquad m_2\ddot x_2+k_2(x_2-x_1)=0$$
+  Steady-state amplitudes with $x_i=X_i\sin\omega t$. WHY: after the transient dies out the masses move at the forcing frequency. $$X_1=\frac{(k_2-m_2\omega^2)F_0}{\Delta},\quad X_2=\frac{k_2F_0}{\Delta},\quad \Delta=(k_1+k_2-m_1\omega^2)(k_2-m_2\omega^2)-k_2^2$$
+  Absorber action: if $\omega^2=k_2/m_2$ then $X_1=0$ and $X_2=-F_0/k_2$. The absorber spring force $k_2X_2=-F_0$ exactly cancels the applied force. WHY: this is the whole principle: the absorber pushes back on the main mass with an equal and opposite force.
+  Non-dimensional form for a tuned absorber ($\omega_a=\sqrt{k_2/m_2}=\omega_1=\sqrt{k_1/m_1}$), $\mu=m_2/m_1$, $r=\omega/\omega_1$, $\delta_{st}=F_0/k_1$. WHY: one set of curves covers every size of system. $$\frac{X_1}{\delta_{st}}=\frac{1-r^2}{(1+\mu-r^2)(1-r^2)-\mu},\qquad \frac{X_2}{\delta_{st}}=\frac{1}{(1+\mu-r^2)(1-r^2)-\mu}$$
+  Plot of $X_1/\delta_{st}$ and $X_2/\delta_{st}$ against $r$: the main-mass curve starts at 1 at $r=0$, rises to a resonance peak at $r_1<1$, falls to ZERO at $r=1$ (the anti-resonance, the working point), rises to a second peak at $r_2>1$, and then decays. The absorber-mass curve has the same two peaks, no zero, and at $r=1$ its amplitude is $\delta_{st}/\mu$ in opposite phase. WHY: two peaks appear because the absorber turns the 1-DOF system into a 2-DOF system with two resonances.
+  Natural frequencies of the combined system: the denominator zero gives the frequency equation. WHY: these are the new resonances the absorber creates. $$r^4-(2+\mu)r^2+1=0\ \Rightarrow\ r_{1,2}^2=\left(1+\frac\mu2\right)\mp\sqrt{\mu+\frac{\mu^2}{4}}$$
+  Limitations: effective only in a narrow band around the tuned frequency; if the machine speed varies, it can hit one of the two new resonances, and an undamped absorber then gives infinite amplitude. Remedy: a damped absorber, a larger $\mu$ (typically 0.05 to 0.25) and operation between $r_1$ and $r_2$.
+  CHECK: at $r=1$ the numerator $1-r^2$ is zero so $X_1=0$; the roots multiply to 1 and add to $2+\mu$ (for $\mu=0.2$: $r_1^2=0.6417$, $r_2^2=1.558$).
+ANSWER: Undamped DVA: $X_{1}$ = 0 at $\omega$ = sqrt($k_{2}$/$m_{2}$), two new resonances, effective only in a narrow band.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/absorber.png): Undamped dynamic vibration absorber: main mass is zero at r = 1; two new resonance peaks appear on either side; they spread apart as the mass ratio grows. Points: Draw two axes: amplitude ratio vs r = omega/omega_22. | Main mass curve X1/Xst touches zero at r = 1 (the tuned point). | Both curves shoot up at the two new natural frequencies r1 < 1 < r2 (for mu = 0.2: r1 = 0.801, r2 = 1.248; r1 r2 = 1). | Second plot: larger mu pushes r1 down and r2 up, widening the safe band. | Absorber mass amplitude at r = 1 is X2 = -F0/k2 (it cancels the force).
+SKETCH: Left: sketch of the two-mass model (m_1, k_1 with m_2, k_2 hanging on it, force F_0 sin(omega t)). Right: amplitude ratio vs r with two peaks on either side of r = 1 and a zero for the main mass at r = 1; absorber curve above it. A second small graph of omega_1/omega_a and omega_2/omega_a against mu.
+EXAM TIP: Open with the one-line definition, then the equations, then the plot. Keep the five formulas in order.
+
+### MST-2 Oct 2026 | Q3(a) | 5 marks | type theory/other | id m26b-3a
+QUESTION: Write about different response and excitation sensors used in experimental model testing of structure and machinery?
+WHY THIS METHOD: An FRF needs two measurements: the force that goes in (excitation) and the motion that comes out (response). Each has its own sensor.
+  Experimental modal testing: excite the structure (hammer or shaker), measure the force and the response, and compute the FRF with an FFT (Fast Fourier Transform) analyser. Two groups of sensors are used.
+  Response sensors: (i) accelerometer: piezoelectric (ICP/IEPE or charge type) or MEMS, the most common; output in mV per m/s$^2$; light, wide frequency range. (ii) Velocity transducer (moving coil) for low frequency. (iii) Displacement sensors: eddy-current proximity probe and LVDT (linear variable differential transformer) for low frequency and shafts. (iv) Non-contact laser Doppler vibrometer for light or rotating parts. (v) Strain gauges for strain.
+  Excitation (force) sensors: (i) force transducer (piezoelectric quartz) mounted between the shaker and the structure; (ii) impact hammer with a built-in force sensor and interchangeable tips (rubber, plastic, steel) that set the frequency range; (iii) impedance head: force sensor plus accelerometer at the driving point; (iv) load cell for low-frequency static or slow loads. Output mV per N.
+  Excitation devices: electro-dynamic shaker for sine, random or sweep excitation; impact hammer for quick tests.
+  Signal chain: sensor, charge amplifier or signal conditioner, anti-aliasing filter, ADC (analogue to digital converter), FFT analyser, modal software. WHY: the weak sensor signal needs conditioning before it is digitised.
+  CHECK: two groups named (response and excitation), each with named sensors and units (mV/(m/s$^2$), mV/N).
+ANSWER: Response sensors: accelerometer, velocity transducer, proximity probe and LVDT, laser vibrometer, strain gauge. Excitation sensors: force transducer, impact hammer with force sensor, impedance head, load cell (with shaker or hammer as exciters).
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+SKETCH: Block diagram: exciter (hammer or shaker) with force sensor, structure, accelerometer, signal conditioner, FFT analyser, computer.
+EXAM TIP: Make two headings, response and excitation, and put 3 named sensors under each.
+
+### MST-2 Oct 2026 | Q3(b) | 5 marks | type theory/other | id m26b-3b
+QUESTION: Differentiate between point and cross frequency response functions.
+WHY THIS METHOD: The two FRF types answer different questions: point FRF finds natural frequencies, cross FRF finds mode shapes.
+  Frequency Response Function (FRF) $H(\omega)$: the ratio of the response (displacement, velocity or acceleration) to the applied harmonic force, as a function of frequency; a complex number with magnitude and phase. $$H_{ij}(\omega)=\frac{X_i(\omega)}{F_j(\omega)}$$
+  Point (driving-point) FRF: the response is measured at the same point and in the same direction as the force is applied, so $i=j$, $H_{ii}$.
+  Cross (transfer) FRF: the response is measured at a different point from the force, so $i\neq j$, $H_{ij}$.
+  Point FRF has a peak (resonance) followed by an anti-resonance (dip) between every pair of neighbouring modes. A cross FRF need not show the dips, and its peaks carry the signs of the mode shape. WHY: in a point FRF all modal contributions have the same sign; in a cross FRF they can differ.
+  By reciprocity (Maxwell) $H_{ij}=H_{ji}$ for a linear system, so one row or column of the FRF matrix is enough to get the mode shapes.
+  Use: point FRF gives the natural frequencies and damping; cross FRFs give the mode-shape signs and relative amplitudes. WHY: the peak heights at different points compare the amplitudes of the mode.
+  CHECK: point FRF $i=j$, cross FRF $i\neq j$.
+ANSWER: Point FRF: same point for force and response ($H_{ii}$). Cross FRF: different points ($H_{ij}$). Point FRF has anti-resonances, cross FRF carries mode-shape sign; $H_{ij}$ = $H_{ji}$.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/frf.png): Point and cross frequency response functions of a 2-DOF system: both peak at the natural frequencies; only the point FRF has an anti-resonance between the peaks. Points: FRF H(omega) = response / force at each frequency (receptance = displacement/force). | Point FRF H_ii: force and response at the same point; peaks and anti-resonances alternate. | Cross FRF H_ij: different points; peaks at the same frequencies, a minimum instead of a sharp anti-resonance; H_ij = H_ji (reciprocity). | Peaks give natural frequencies, the peak width gives damping, the signs across points give mode shapes.
+EXAM TIP: Five marks: write definitions, two differences and one use.
+
+### MST-2 Oct 2025 | Q1 | 10 marks | type N1 | id m25b-1
+QUESTION: Find out the two natural frequencies of the system shown in Figure. [Figure: Two masses on rollers in a row: wall - spring k - mass m (displacement x1) - spring k - mass 3m (displacement x2) - spring k - wall.]
+FIGURE IN PAPER: Two masses on rollers in a row: wall - spring k - mass m (displacement x1) - spring k - mass 3m (displacement x2) - spring k - wall.
+GIVEN: $m_1=m,\ m_2=3m$; $k_1=k_2=k_3=k$
+TO FIND: $\omega_1$ and $\omega_2$ in terms of $k/m$
+FORMULA (Equations of motion): $$m\ddot x_1+2kx_1-kx_2=0,\quad 3m\ddot x_2-kx_1+2kx_2=0$$  where x_1, x_2 displacements (m); k spring stiffness (N/m); m mass (kg)
+FORMULA (Frequency equation): $$(2k-m\omega^2)(2k-3m\omega^2)-k^2=0$$  where omega natural frequency (rad/s)
+WHY THIS METHOD: Each mass has a spring on both sides, so its own stiffness is 2k, and the middle spring couples the two masses. With the springs and masses in the same unit family, the answer is a number times k/m.
+  Step I: Free body diagram. Mass 1: left spring pulls back with $kx_1$, middle spring with $k(x_1-x_2)$. Mass 2: middle spring with $k(x_2-x_1)$, right spring with $kx_2$. WHY: each spring force equals stiffness times its own stretch.
+  Step II: Equations of motion. WHY: Newton's law for each mass. $$m\ddot x_1=-kx_1-k(x_1-x_2),\qquad 3m\ddot x_2=-k(x_2-x_1)-kx_2$$
+  Step III: Matrix form. WHY: standard $[M]\ddot x+[K]x=0$. $$\begin{bmatrix}m&0\\0&3m\end{bmatrix}\ddot{\{x\}}+\begin{bmatrix}2k&-k\\-k&2k\end{bmatrix}\{x\}=\{0\}$$
+  Step IV: Assume $x_i=X_i\sin\omega t$ and set the determinant to zero. WHY: a non-zero vibration exists only if the determinant of $[K]-\omega^2[M]$ vanishes. $$\begin{vmatrix}2k-m\omega^2&-k\\-k&2k-3m\omega^2\end{vmatrix}=0$$
+  Step V: Expand, with $\lambda=m\omega^2/k$. WHY: dividing by $k^2$ makes the equation dimensionless. $$(2-\lambda)(2-3\lambda)-1=0\ \Rightarrow\ 3\lambda^2-8\lambda+3=0$$
+  Step VI: Solve the quadratic. WHY: two roots give the two natural frequencies. $$\lambda=\frac{8\mp\sqrt{64-36}}{6}=\frac{4\mp\sqrt7}{3}\ \Rightarrow\ \lambda_1=0.4514,\ \lambda_2=2.215$$
+  Step VII: Natural frequencies, $\omega=\sqrt{\lambda\,k/m}$. $$\omega_1=0.6719\sqrt{\frac{k}{m}},\qquad \omega_2=1.488\sqrt{\frac{k}{m}}$$
+  Step VIII: Mode shapes from row 1, $X_2/X_1=(2-\lambda)/1$. WHY: gives how the masses move relative to each other. $$\text{Mode 1: }\frac{X_2}{X_1}=1.549,\qquad \text{Mode 2: }\frac{X_2}{X_1}=-0.2153$$
+  CHECK: $\omega\propto\sqrt{k/m}$ has unit rad/s. The two roots add to 8/3 = 2.667 and multiply to 1 (3/3). Mode 1 same direction, mode 2 opposite.
+ANSWER: $\omega_{1}$ = 0.6719 sqrt(k/m), $\omega_{2}$ = 1.488 sqrt(k/m)
+ASSUMPTIONS: Masses slide on rollers without friction; the springs are unstretched at x = 0.
+SKETCH: Wall, k, m (x1), k, 3m (x2), k, wall, on rollers.
+EXAM TIP: Do not substitute numbers for k and m; no data are given, so leave the answer as a multiple of the square root of k/m.
+
+### MST-2 Oct 2025 | Q1 (OR) (OR) | 10 marks | type theory/other | id m25b-1or
+QUESTION: Define (i) Frequency Response Function (FRF), (ii) Cross FRF, (iii) Accelerometer Sensitivity and write its unit; (iv) Impact hammer sensitivity and write its unit, (v) Modal analysis.
+WHY THIS METHOD: These are the basic words used when a structure is tested with a hammer and an accelerometer.
+  (i) Frequency response function (FRF): ratio of the response (displacement, velocity or acceleration) to the applied force in the frequency domain, $H(\omega)=X(\omega)/F(\omega)$; complex, with magnitude and phase.
+  (ii) Cross FRF: FRF $H_{ij}$ with the response measured at point $i$ and the force applied at a different point $j$ ($i\neq j$); $H_{ij}=H_{ji}$.
+  (iii) Accelerometer sensitivity: electrical output per unit acceleration. Unit: mV per m/s$^2$ (or mV/g; for a charge type, pC per m/s$^2$). WHY: it converts the voltage on the analyser back to acceleration. $$S_a=\frac{\text{output voltage (mV)}}{\text{acceleration (m/s}^2)}\ \ \mathrm{mV/(m/s^2)}$$
+  (iv) Impact hammer sensitivity: electrical output of its force sensor per unit force. Unit: mV per N (mV/N, or mV/lbf). WHY: it converts the voltage into the force that excited the structure. $$S_h=\frac{\text{output voltage (mV)}}{\text{force (N)}}\ \ \mathrm{mV/N}$$
+  (v) Modal analysis: the process of determining the modal parameters of a structure (natural frequencies, damping ratios and mode shapes), either analytically from $[M]$ and $[K]$ or experimentally by measuring FRFs and curve fitting.
+  CHECK: five definitions, two units: mV/(m/s$^2$) for the accelerometer and mV/N for the hammer.
+ANSWER: FRF = X/F; cross FRF = response and force at different points; accelerometer sensitivity mV/($\mathrm{m/s}^2$) (or mV/g); hammer sensitivity mV/N; modal analysis = finding natural frequencies, damping and mode shapes.
+ASSUMPTIONS: Standard textbook treatment (Rao, Thomson, Grover); no faculty notes exist for this course on file.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/frf.png): Point and cross frequency response functions of a 2-DOF system: both peak at the natural frequencies; only the point FRF has an anti-resonance between the peaks. Points: FRF H(omega) = response / force at each frequency (receptance = displacement/force). | Point FRF H_ii: force and response at the same point; peaks and anti-resonances alternate. | Cross FRF H_ij: different points; peaks at the same frequencies, a minimum instead of a sharp anti-resonance; H_ij = H_ji (reciprocity). | Peaks give natural frequencies, the peak width gives damping, the signs across points give mode shapes.
+EXAM TIP: Two lines per part; write the unit in brackets at once. Accelerometer: per acceleration. Hammer: per force.
+
+### MST-2 Oct 2024 | Q1 | 10 marks | type N1 | id m24b-1
+QUESTION: Find out the first two natural frequencies and mode shapes of the two degree of freedom system shown in figure. m1 = m2 = m; k1 = k2 = k3 = k; [Figure: Vertical chain: ceiling - spring k1 - mass m1 (x1) - spring k2 - mass m2 (x2) - spring k3 - ground. Labels m1, m2, k1, k2, k3, x1, x2.]
+FIGURE IN PAPER: Vertical chain: ceiling - spring k1 - mass m1 (x1) - spring k2 - mass m2 (x2) - spring k3 - ground. Labels m1, m2, k1, k2, k3, x1, x2.
+GIVEN: $m_1=m_2=m$; $k_1=k_2=k_3=k$
+TO FIND: $\omega_1$, $\omega_2$ and the mode shapes
+FORMULA (Equations of motion): $$m\ddot x_1+2kx_1-kx_2=0,\quad m\ddot x_2-kx_1+2kx_2=0$$  where x_i displacement of mass i from equilibrium (m)
+FORMULA (Frequency equation): $$(2k-m\omega^2)^2-k^2=0$$  where omega natural frequency (rad/s)
+WHY THIS METHOD: The system is symmetric, so the two modes are the two obvious motions: both masses together (the middle spring is not stretched) and both against each other (the middle spring is stretched twice as much).
+  Step I: Free body diagrams. Mass 1 feels $k_1x_1$ (up spring) and $k_2(x_1-x_2)$; mass 2 feels $k_2(x_2-x_1)$ and $k_3x_2$. WHY: spring force = stiffness x stretch.
+  Step II: Equations of motion. WHY: Newton's law. $$m\ddot x_1=-kx_1-k(x_1-x_2),\qquad m\ddot x_2=-k(x_2-x_1)-kx_2$$
+  Step III: Matrix form. $$\begin{bmatrix}m&0\\0&m\end{bmatrix}\ddot{\{x\}}+\begin{bmatrix}2k&-k\\-k&2k\end{bmatrix}\{x\}=\{0\}$$
+  Step IV: Determinant. WHY: non-trivial solution needs the determinant to vanish. $$(2k-m\omega^2)^2-k^2=0\ \Rightarrow\ 2k-m\omega^2=\pm k$$
+  Step V: Roots. WHY: take plus and minus. $$\omega_1^2=\frac{k}{m},\qquad \omega_2^2=\frac{3k}{m}$$
+  Step VI: Frequencies. $$\omega_1=\sqrt{\frac{k}{m}},\qquad \omega_2=\sqrt{\frac{3k}{m}}=1.732\sqrt{\frac{k}{m}}$$
+  Step VII: Mode shapes from row 1, $X_2/X_1=(2k-m\omega^2)/k$. WHY: the amplitude ratio follows from either row. $$\text{Mode 1: }\frac{X_2}{X_1}=\frac{2k-k}{k}=+1,\qquad \text{Mode 2: }\frac{X_2}{X_1}=\frac{2k-3k}{k}=-1$$
+  Step VIII: Describe. Mode 1: both masses move together, the middle spring stays unstretched. Mode 2: masses move in opposite directions with a node at the middle of spring 2.
+  CHECK: sum of roots 1 + 3 = 4 = trace of $[K]/m$ = (2+2); product 3 = det = 4 - 1. Mode 2 has opposite signs.
+ANSWER: $\omega_{1}$ = sqrt(k/m) with mode (1, 1); $\omega_{2}$ = sqrt(3k/m) = 1.732 sqrt(k/m) with mode (1, -1).
+ASSUMPTIONS: Vertical chain: displacements measured from static equilibrium so gravity does not appear.
+SKETCH: Chain ceiling-k1-m1-k2-m2-k3-ground and two small sketches: mode 1 both masses up together, mode 2 one up one down.
+EXAM TIP: State modes as (1, 1) and (1, -1) and sketch them: the sketch earns the mode-shape mark.
+
+### MST-2 Sep 2019 | Q2 | 10 marks | type N4 | id m19b-2
+QUESTION: Determine the pitch (angular motion) and bounce (up-and-down linear motion) frequencies of the vehicle shown with the following data: Mass (m) = 1000 kg; Radius of gyration (k) = 0.9 m; Distance between front axle and C.G. (l1 = 1 m); Distance between rear axle and C.G. (l2 = 1.5 m) Front spring stiffness (kf) = 18 kN/m; Rear spring stiffness (kr) = 22 kN/m [Figure: Vehicle side view with bounce (vertical) and pitch (rotation) arrows at C.G.; front spring kf and rear spring kr; distances l1 (front axle to C.G.) and l2 (C.G. to rear axle).]
+FIGURE IN PAPER: Vehicle side view with bounce (vertical) and pitch (rotation) arrows at C.G.; front spring kf and rear spring kr; distances l1 (front axle to C.G.) and l2 (C.G. to rear axle).
+GIVEN: $m=1000\ \mathrm{kg},\ k_g=0.9\ \mathrm{m}$; $l_1=1\ \mathrm{m}$ (front axle to C.G.), $l_2=1.5\ \mathrm{m}$ (rear axle to C.G.); $k_f=18\ \mathrm{kN/m},\ k_r=22\ \mathrm{kN/m}$
+TO FIND: bounce and pitch natural frequencies (coupled) in rad/s and Hz; mode shapes
+FORMULA (Moment of inertia): $$J=mk_g^2$$  where m body mass (kg); k_g radius of gyration (m)
+FORMULA (Equations of motion): $$m\ddot x+(k_f+k_r)x+(k_rl_2-k_fl_1)\theta=0,\quad J\ddot\theta+(k_rl_2-k_fl_1)x+(k_fl_1^2+k_rl_2^2)\theta=0$$  where x bounce of C.G. (m); theta pitch (rad); l_1, l_2 axle distances (m); k_f, k_r spring stiffness (N/m)
+FORMULA (Frequency equation): $$mJ\lambda^2-(mk_{22}+Jk_{11})\lambda+(k_{11}k_{22}-k_{12}^2)=0$$  where k_11 = k_f + k_r; k_22 = k_f l_1^2 + k_r l_2^2; k_12 = k_r l_2 - k_f l_1; lambda = omega^2
+WHY THIS METHOD: Take the front axle displacement as $x-l_1\theta$ and the rear as $x+l_2\theta$ (small angles). The spring forces give a force on the body and a moment about the C.G. If $k_rl_2=k_fl_1$ the coupling term is zero and bounce and pitch would be separate; here it is not.
+  Step I: Moment of inertia about the C.G. WHY: pitch is rotation, so the body needs its rotational inertia. $$J=mk_g^2=1000(0.9)^2=810\ \mathrm{kg\,m^2}$$
+  Step II: Spring stretches (small angles). Front axle: $x-l_1\theta$; rear axle: $x+l_2\theta$. WHY: C.G. moves $x$ and a rotation $\theta$ moves a point at distance $l$ by $l\theta$.
+  Step III: Force balance and moment balance about the C.G. WHY: Newton's law for translation and for rotation. $$m\ddot x=-k_f(x-l_1\theta)-k_r(x+l_2\theta),\qquad J\ddot\theta=k_fl_1(x-l_1\theta)-k_rl_2(x+l_2\theta)$$
+  Step IV: Equations of motion with numbers. WHY: collect terms; the off-diagonal terms are the coupling. $$1000\ddot x+40000\,x+15000\,\theta=0,\qquad 810\ddot\theta+15000\,x+67500\,\theta=0$$
+  Step 5: Assume harmonic motion in both coordinates, $x_i=X_i\sin(\omega t+\phi)$, so every acceleration is $-\omega^2$ times the displacement. WHY: in a natural (free) mode both masses move together at one frequency, so the equations of motion become algebraic. $$\left([K]-\omega^2[M]\right)\{X\}=\{0\}\ \Rightarrow\ \begin{bmatrix}40000-1000\omega^2 & 15000\\ 15000 & 67500-810\omega^2\end{bmatrix}\begin{Bmatrix}X_1\\X_2\end{Bmatrix}=\begin{Bmatrix}0\\0\end{Bmatrix}$$
+  Step 6: Frequency (characteristic) equation. WHY: the equations are homogeneous, so a non-zero $X$ exists only when the determinant is zero. $$(40000-1000\lambda)(67500-810\lambda)-(15000)^2=0,\quad \lambda=\omega^2$$
+  Step 7: Expand to a quadratic in $\lambda=\omega^2$. WHY: a 2-DOF system has two natural frequencies, so the equation has two roots. $$810000\lambda^2-99900000\lambda+2475000000=0$$
+  Step 8: Solve the quadratic, $\lambda=\dfrac{B\mp\sqrt{B^2-4AC}}{2A}$. WHY: standard quadratic formula, smaller root first. $$\lambda_1=34.331,\qquad \lambda_2=89.002\ \ (\mathrm{rad/s})^2$$
+  Step 9: Natural frequencies, $\omega=\sqrt{\lambda}$ in rad/s and $f=\omega/2\pi$ in Hz. WHY: $\lambda$ is the square of the angular frequency. $$\omega_1=5.859\ \mathrm{rad/s}\ (f_1=0.9325\ \mathrm{Hz}),\qquad \omega_2=9.434\ \mathrm{rad/s}\ (f_2=1.501\ \mathrm{Hz})$$
+  Step 10: Mode shapes from the first row, $\theta/x=-(k_{11}-m_1\omega^2)/k_{12}$. WHY: only the ratio of amplitudes is fixed, not their size, so put $X_1=1$. $$\text{Mode 1: } \theta/x=-0.3779,\qquad \text{Mode 2: } \theta/x=3.267$$
+  Step XI: Position of the node (centre of oscillation) from the mode shape, $x/\theta=1/(\theta/x)$. WHY: shows which motion is mainly bounce and which mainly pitch. $$\text{Mode 1: node at }2.646\ \mathrm{m}\ \text{from C.G.},\quad \text{Mode 2: node at }0.3061\ \mathrm{m}$$
+  CHECK: units rad/s. The roots sit on each side of the uncoupled values $\sqrt{k_{11}/m}=6.325$ and $\sqrt{k_{22}/J}=9.129$ rad/s: the lower coupled value 5.859 is below both (the lower uncoupled is 6.325) and the upper coupled value 9.434 is above both. Coupling pushes the two frequencies apart as it must.
+ANSWER: Coupled frequencies: $\omega_{1}$ = 5.859 rad/s ($f_{1}$ = 0.9325 Hz, mainly bounce: node 2.646 m from C.G.), $\omega_{2}$ = 9.434 rad/s ($f_{2}$ = 1.501 Hz, mainly pitch: node 0.3061 m from C.G.). Uncoupled values (if coupling were ignored): bounce 6.325 rad/s, pitch 9.129 rad/s.
+ASSUMPTIONS: The smudged symbol is read as the radius of gyration k_g = 0.9 m, so J = m k_g^2 = 810 kg m^2. | Small angles; body rigid; tyre stiffness and damping ignored; l_2 = 1.5 m as given in the data.
+SKETCH: Vehicle side view: C.G., front spring k_f at distance l_1, rear spring k_r at l_2, arrows for bounce x and pitch theta.
+EXAM TIP: Sign convention first: say which way $x$ and $\theta$ are positive. Do both equations from the same convention.
+
+### MST-2 Sep 2019 | Q3 | 10 marks | type N5 | id m19b-3
+QUESTION: A motor-generator set, shown in the Figure, is designed to operate in the speed range of 2000 to 4000 rpm. However, the set is found to vibrate violently at a speed of 3000 rpm due to a slight unbalance in the rotor. It is proposed to attach a cantilever mounted lumped-mass absorber system to eliminate the problem. When a cantilever carrying a trial mass of 2 kg tuned to 3000 rpm is attached to the set, the resulting natural frequencies of the system are found to be 2500 rpm and 3500 rpm. Design the absorber to be attached (by specifying its mass and stiffness) so that the natural frequencies of the total system fall outside the operating-speed range of the motor-generator set. [Figure: Motor and Generator blocks coupled on a common base, with a cantilever vibration absorber attached below; labels Motor, Generator, Vibration absorber.]
+FIGURE IN PAPER: Motor and Generator blocks coupled on a common base, with a cantilever vibration absorber attached below; labels Motor, Generator, Vibration absorber.
+GIVEN: operating range 2000 to 4000 rpm, problem speed $\Omega=3000$ rpm; trial absorber $m_2=2$ kg tuned to 3000 rpm; resulting natural speeds 2500 rpm and 3500 rpm
+TO FIND: mass $m_2$ and stiffness $k_2$ of the new absorber; machine mass $m_1$
+FORMULA (Frequency equation, tuned absorber): $$r^4-(2+\mu)r^2+1=0,\quad r=\frac{\omega}{\omega_a}$$  where omega natural frequency of the combined system (rad/s); omega_a = sqrt(k_2/m_2) absorber frequency (rad/s); mu = m_2/m_1
+FORMULA (Sum and product of roots): $$r_1^2+r_2^2=2+\mu,\qquad r_1^2r_2^2=1$$  where r_1, r_2 the two frequency ratios
+FORMULA (Tuning): $$k_2=m_2\Omega^2$$  where Omega forcing (problem) frequency (rad/s); m_2 absorber mass (kg); k_2 absorber stiffness (N/m)
+WHY THIS METHOD: Tuning makes the main mass motion zero at 3000 rpm, but it replaces one resonance by two, one below and one above 3000 rpm. A heavier absorber spreads the two resonances further apart, so the mass ratio is chosen to push them outside the running range.
+  Step I: Convert speeds to rad/s. WHY: all frequency formulas use rad/s, and the machine problem speed is the forcing frequency. $$\Omega=\frac{2\pi(3000)}{60}=314.2\ \mathrm{rad/s}$$
+  Step II: The trial absorber is tuned, $\omega_a=\sqrt{k_2/m_2}=\Omega$. So $k_2=m_2\Omega^2$ for the trial mass. WHY: tuning to the forcing frequency makes the main mass stand still at that speed. $$k_{2,trial}=2(314.2)^2=197400\ \mathrm{N/m}$$
+  Step III: For a tuned absorber, $(\omega/\omega_a)^4-(2+\mu)(\omega/\omega_a)^2+1=0$, $\mu=m_2/m_1$. The two roots add to $2+\mu$ and multiply to 1. WHY: this is the frequency equation of the 2-DOF system machine + absorber with $k_1/m_1=k_2/m_2$. $$\left(\frac{\omega_1}{\omega_a}\right)^2+\left(\frac{\omega_2}{\omega_a}\right)^2=2+\mu$$
+  Step IV: Use the trial data (2500 and 3500 rpm) to find the machine's equivalent mass. WHY: the sum relation involves only ratios of speeds, so rpm can be used directly. $$\left(\tfrac{2500}{3000}\right)^2+\left(\tfrac{3500}{3000}\right)^2=2.0556\ \Rightarrow\ \mu=0.055556,\qquad m_1=\frac{m_2}{\mu}=\frac{2}{0.055556}=36\ \mathrm{kg}$$
+  Step V: Requirement: both natural speeds must lie outside 2000 to 4000 rpm. For a tuned absorber the roots multiply to 1, so $r_1^2r_2^2=1$. Choose the lower speed at the boundary, 2000 rpm. WHY: the smallest mass ratio that just clears the band is the cheapest absorber. $$r_1^2=\left(\frac{2000}{3000}\right)^2=0.4444,\qquad r_2^2=\frac{1}{r_1^2}=2.25\ \Rightarrow\ \omega_2=3000\sqrt{2.25}=4500\ \mathrm{rpm}>4000$$
+  Step VI: Required mass ratio from the sum relation. $$\mu=r_1^2+r_2^2-2=0.4444+2.25-2=0.6944$$
+  Step VII: Absorber mass and stiffness. WHY: $m_2=\mu m_1$ and tuning $k_2=m_2\Omega^2$. $$m_2=\mu m_1=0.69444(36)=25\ \mathrm{kg},\qquad k_2=m_2\Omega^2=25(314.2)^2=2467000\ \mathrm{N/m}$$
+  CHECK: with $\mu=0.69444$ the quadratic $r^4-2.6944\,r^2+1=0$ gives $r^2=0.44444$ and $2.25$, i.e. 2000 rpm and 4500 rpm: the lower one sits exactly on the 2000 rpm edge and the upper one is above 4000 rpm. For a safety margin choose a slightly larger absorber (mass ratio a little above 0.6944), which pushes the lower speed below 2000 rpm.
+ANSWER: $m_{1}$ = 36 kg (machine); new absorber $m_{2}$ = 25 kg, $k_{2}$ = 2467000 N/m ($\mu$ = 0.6944); new natural speeds 2000 rpm and 4500 rpm.
+ASSUMPTIONS: The absorber stays tuned to 3000 rpm (k_2/m_2 = Omega^2). | The sum relation is used for the trial data (product of the trial speeds is 0.945, not exactly 1, because the quoted speeds are rounded); this is the standard textbook route. | The new natural speeds are placed at the edge of the range (2000 rpm and 4500 rpm), so any larger mass ratio also works. | m_1 is the effective mass of the vibrating machine.
+SKETCH: Machine mass m_1 on spring k_1 with absorber m_2 on spring k_2 attached; then the amplitude vs frequency sketch showing the two peaks either side of 3000 rpm and the shaded operating range 2000 to 4000.
+EXAM TIP: Do the trial part first (it gives the machine mass). Then state the design condition in one line: roots product 1, lower root at the range limit.

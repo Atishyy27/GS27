@@ -1,0 +1,635 @@
+ME46220 CFD study site, plain-text copy of #/quick/u3 (math in LaTeX between $ signs)
+
+Revise: quick, rapid and one-shot in one page
+Unit 
+All units
+U1: Governing equations and boundary conditions
+U2: Finite difference method
+U3: FVM for diffusion
+U4: FVM for convection-diffusion
+U5: Flow field by FVM
+Must-draw diagrams
+Every question type, highest weightage first
+(4 numerical, 3 theory). Every unit is 14 marks: (a) theory 7 + (b) numerical 7, so theory is HALF the paper.
+U3: 14 marks = theory 7 + numerical 7
+
+Theory (7 marks)
+
+U3 Theory: General FVM procedure
+asked 2x in end-sem/MST
+2025 Q3(a)
+2026 MST-2 Q1(a)
+
+Spot it: 'general solution procedure of finite volume method for diffusion'.
+
+Step I grid (CVs, faces $w$ , $e$ , half CVs at boundaries).
+Step II integrate the GDE over the CV.
+Step III linear profile for face gradients; linearise $S=S_u+S_p\phi_P$ .
+Step IV $a_P\phi_P=a_W\phi_W+a_E\phi_E+S_u$ with the coefficient formulas.
+Step V assemble and solve (Gauss / TDMA).
+
+Key: Draw $W$ — $w$ — $P$ — $e$ — $E$ .
+
+U3 Theory: θ-scheme: explicit, Crank-Nicolson, implicit (backup)
+backup, not asked yet
+
+Spot it: 'Compare explicit, Crank-Nicolson and implicit schemes ... weighting factor'.
+
+General: flux $= \theta(\text{new}) + (1 - \theta)(\text{old})$ .
+$\theta = 0$ explicit (conditional: $\Delta t \le \rho c\Delta x^2/2k$ for an interior node; a convective boundary node is stricter); $\theta = 0.5$ Crank-Nicolson; $\theta = 1$ implicit (unconditional).
+
+Key: Practised in Mock 2 Q3(a).
+
+U3 Theory: FVM discretised equation with linearised source (backup)
+backup, not asked yet
+
+Spot it: 'Derive the discretised equation ... coefficients'.
+
+Integrate over the CV, linear profile at the faces, $\bar S\Delta V = S_c\Delta V + S_p\Delta V\phi_P$ .
+$a_W = k_wA_w/\delta x_{WP}$ , $a_E = k_eA_e/\delta x_{PE}$ , $a_P = a_W + a_E - S_p\Delta V$ , $S_u = S_c\Delta V$ ; keep $S_p \le 0$ .
+
+Key: Practised in Mock 3 Q3(a).
+
+Numerical (7 marks)
+
+U3 Numerical: Steady 1-D FVM with source
+asked 1x in end-sem/MST + 1 assignment
+2025 Q3(b)
+2026 A2 Q1
+
+Spot it: 'finite volume method ... control volumes ... heat generation'.
+
+Interior: $a_W=a_E=k/\Delta x$ , $a_P=a_W+a_E-S_p\Delta x$ , $S_u=S_c\Delta x$ .
+Fixed end: $T_1=T_0$ . Convective end (half CV): $a_W=k/\Delta x$ , $a_P=k/\Delta x+h$ , $S_u=hT_\infty+S\Delta x/2$ .
+Symmetric slab of width $2a$ : solve the half, mid-plane is insulated.
+Coefficient table, system, Gauss.
+U3 Numerical: Fin by FVM
+asked 1x in end-sem/MST + 1 assignment
+2026 MST-2 Q1(b)
+2026 A2 Q2
+
+Spot it: 'rectangular fin ... length, thickness, breadth ... attached to a wall'.
+
+$A_c=b\,t$ , perimeter $P=2b$ (sir ignores thickness).
+Interior: $a_W=a_E=kA_c/\Delta x$ , $a_P=2kA_c/\Delta x+hP\Delta x$ , $S_u=hP\Delta x\,T_\infty$ .
+Base node: $T_1=T_b$ . Insulated tip (half CV): $a_W=kA_c/\Delta x$ , $a_E=0$ , $a_P=kA_c/\Delta x+hP\Delta x/2$ , $S_u=hP\dfrac{\Delta x}{2}T_\infty$ .
+Gauss; heat loss $Q=\sum hP\,\Delta x_{cv}(T-T_\infty)$ with half widths at both end nodes.
+
+Key: Check: $T$ falls along the fin and flattens at the tip.
+
+U3 Numerical: Transient FVM, fully implicit
+asked 1x in end-sem/MST + 1 assignment
+2025 Q3(c) (OR)
+2026 A2 Q3
+
+Spot it: 'unsteady ... FTCS ... fully implicit ... control volumes'.
+
+$a_P^0=\rho c\Delta x/\Delta t$ .
+Interior: $(a_P^0+2k/\Delta x)T_P-\dfrac{k}{\Delta x}T_W-\dfrac{k}{\Delta x}T_E=a_P^0T_P^0$ .
+Mid-plane (half CV): $(a_P^0/2+k/\Delta x)T_1-\dfrac{k}{\Delta x}T_2=\dfrac{a_P^0}{2}T_1^0$ .
+Convective surface (half CV): $(a_P^0/2+k/\Delta x+h)T_N-\dfrac{k}{\Delta x}T_{N-1}=\dfrac{a_P^0}{2}T_N^0+hT_\infty$ .
+Gauss per time step.
+U3 Numerical: Transient FVM, fully explicit
+asked 1x in end-sem/MST + 1 assignment
+2026 MST-2 Q1(c) (OR)
+2026 A2 Q3
+
+Spot it: 'fully explicit' with convection, sometimes no $\Delta t$ given.
+
+$Fo=\alpha\Delta t/\Delta x^2$ , $Bi=h\Delta x/k$ .
+Mid-plane: $T_1^{new}=T_1+2Fo(T_2-T_1)$ .
+Interior: $T_i^{new}=Fo\,T_{i-1}+(1-2Fo)T_i+Fo\,T_{i+1}$ .
+Surface: $T_N^{new}=T_N+2Fo[(T_{N-1}-T_N)+Bi(T_\infty-T_N)]$ .
+If $\Delta t$ is not given: $\Delta t\le\dfrac{\Delta x^2}{2\alpha(1+Bi)}$ (surface node is strictest).
+
+Key: Check: cooling moves inward one node per step.
+
+U3: FVM for diffusion 9 questions to know
+Unit map: what comes, how often, what to write
+★★★ FVM procedure (theory, 7 marks): April Q3(a), MST-2 Q1(a)
+Steps I to VI with the CV figure
+4-mark version: one line per step
+★★★ Steady rod and slab: April Q3(b), A2 Q1
+25-3b answer: 100, 575, 800, 775, 500
+A2 Q1: 120, 157.5, 170, 157.5, 120, equals the analytical solution
+★★★ Fin: MST-2 Q1(b) = A2 Q2
+coefficients 3.6, 7.23, 0.75; tip 3.615, 0.375
+T: 225, 219.44, 215.51, 213.16, 212.38; Q = 23.00 W
+★★★ Transient: April Q3(c), MST-2 Q1(c) = A2 Q3
+implicit one step: 0, 146.41, 185.64, 196.15, 198.95, 199.65
+explicit dt <= 2.5 s, Fo = 0.4; implicit with half end storage
+Questions with quick steps (9)
+2025 Q3(a)
+7m
+open
+
+Explain the general solution procedure of finite volume method for diffusion problem.
+
+$\left(k\frac{d\phi}{dx}\right)_e-\left(k\frac{d\phi}{dx}\right)_w+\bar S\,\Delta x=0$
+$\left(k\frac{d\phi}{dx}\right)_e\approx k_e\frac{\phi_E-\phi_P}{\Delta x_e},\quad \left(k\frac{d\phi}{dx}\right)_w\approx k_w\frac{\phi_P-\phi_W}{\Delta x_w}$
+Step I (domain discretisation): divide the computational domain into a number of finite-sized sub-domains, the control volumes. Each control volume has a node P at its centre, neighbours W and E, and faces w and e. The grid spacings are $\Delta x_w$ (W to P), $\Delta x_e$ (P to E) and the control-volume width is $\Delta x$ . With N nodes on a uniform grid, $\Delta x = L/(N-1)$ .
+Step II (integration): integrate the governing differential equation over each control volume, from face w to face e, and over time from $t$ to $t+\Delta t$ if the problem is unsteady. For steady diffusion with a source: $\left(k\dfrac{d\phi}{dx}\right)_e-\left(k\dfrac{d\phi}{dx}\right)_w+\bar S\,\Delta x=0$ , with $\bar S = S_c + S_p\phi_P$ .
+Step II for unsteady diffusion: $\left[\rho c\phi^{t+\Delta t}-\rho c\phi^{t}\right]\Delta x=\int_t^{t+\Delta t}\left[k\dfrac{\partial\phi}{\partial x}\Big|_e-k\dfrac{\partial\phi}{\partial x}\Big|_w\right]dt+\int_t^{t+\Delta t}\bar S\,\Delta x\,dt$ .
+Step III (profile assumption): assume a piecewise linear profile of the dependent variable between neighbouring nodes so that the face gradients can be written with node values: $k\dfrac{d\phi}{dx}\Big|_e\approx k_e\dfrac{\phi_E-\phi_P}{\Delta x_e}$ and $k\dfrac{d\phi}{dx}\Big|_w\approx k_w\dfrac{\phi_P-\phi_W}{\Delta x_w}$ .
+Step IV (algebraic equation at every node): substituting gives $[C_{AP}]\phi_P=[C_{AE}]\phi_E+[C_{AW}]\phi_W+[C^0_{AP}]\phi^0_P+S_u$ , with $C_{AW}=k_w/\Delta x_w$ , $C_{AE}=k_e/\Delta x_e$ , $C_{AP}=C_{AW}+C_{AE}-S_p\Delta x\ (+\rho c\Delta x/\Delta t$ if unsteady), $S_u=S_c\Delta x$ . The $C^0_{AP}\phi^0_P$ term exists only for unsteady problems.
+Step V (boundary conditions): a boundary node carries a half control volume. A fixed temperature gives $T_1=T_0$ directly. A flux or an insulated end is written with the one-sided difference ( $T_N=T_{N-1}$ when insulated). A convective face adds $h$ to $C_{AP}$ and $hT_\infty$ to $S_u$ .
+Step VI (solve): collect the N equations in matrix form $[A]\{\phi\}=\{S_u\}$ , solve by Gauss elimination (forward elimination to an upper triangular matrix, then backward substitution), advancing in time step by step for unsteady problems.
+Check: the result is conservative because the flux leaving one control volume through a face equals the flux entering its neighbour through the same face.
+Answer: Steps: (I) divide the domain into control volumes, (II) integrate the equation from face w to face e, (III) assume a piecewise linear profile, (IV) get $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W(+C^0_{AP}\phi^0_P)+S_u$ , (V) apply the boundary conditions with half control volumes, (VI) solve $[A]\{\phi\}=\{S_u\}$ by Gauss elimination.
+Assumptions: Sir's handwritten April 2025 page 12 stops at the algebraic equation (steps I to III). Steps IV to VI are added from his 2026 slides 5 to 9 so the answer is complete at 7 marks.
+2025 Q3(b)
+7m
+open
+
+Consider one-dimensional steady-state heat conduction in an insulated rod with uniform internal heat generation of 20 x 10^3 W/m^3, which is governed by following differential equation: d/dx(k A dT/dx) + A q_G = 0, 0 m <= x <= 1.0 m; subjected to boundary conditions: T(x=0 m) = 100 C and T(x=1.0 m) = 500 C. The thermal conductivity is 5 W/mK. If finite volume based discretized equation for diffusion term is of the form: [C_AP] T_P = [C_AE] T_E + [C_AW] T_W + S_u, then determine the temperature distribution in a rod using Gauss-Elimination method. Take A = 0.01 m^2 and dx = 0.25 m.
+
+Given: $\dot q_G=20\times10^3$ W/m $^3$ · $k=5$ W/mK · $A=0.01$ m $^2$ · $L=1.0$ m · $\Delta x=0.25$ m · $T(0)=100^\circ$ C, $T(1)=500^\circ$ C
+To find: Temperature distribution $T_1\dots T_5$
+$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$
+Step I: Develop the governing differential equation (GDE): 1-D steady conduction with uniform heat source.
+$\frac{d}{dx}\left(kA\frac{dT}{dx}\right)+A\dot q_G=0\ \Rightarrow\ \frac{d}{dx}\left(k\frac{dT}{dx}\right)+\dot q_G=0$
+Step II: Identify the boundary conditions (BCs).
+$T\big|_{x=0\,\text{m}}=100^\circ\text{C},\qquad T\big|_{x=1\,\text{m}}=500^\circ\text{C}$
+Step III: Discretise the domain (FVM). Nodes sit on the boundaries, so with $\Delta x=L/(N-1)$ the number of nodes is $N=1+L/\Delta x$ .
+$N=1+\frac{1.0}{0.25}=5\ \text{nodes},\qquad \Delta x=0.25\ \text{m}$
+Discretised equation at an interior node (draw nodes 1 to 5 with node 1 at x = 0 and node 5 at x = 1 m):
+$[C_{AP}]T_P=[C_{AE}]T_E+[C_{AW}]T_W+S_u$
+Table: calculation of the coefficients. $A$ cancels from both sides of the equation, so it does not enter the numbers.
+$\begin{array}{c|c|c|c}C_{AE} & C_{AW} & C_{AP} & S_u \\ \hline \dfrac{k}{\Delta x} & \dfrac{k}{\Delta x} & \dfrac{k}{\Delta x}+\dfrac{k}{\Delta x} & \dot q_G\Delta x \\ \dfrac{5}{0.25} & \dfrac{5}{0.25} & \dfrac{5}{0.25}+\dfrac{5}{0.25} & 20\times10^3\times0.25 \\ 20 & 20 & 40 & 5000\end{array}$
+Equation at the interior nodes $i=2,\dots,N-1$ . Divide by 20.
+$40\,T_i=20\,T_{i-1}+20\,T_{i+1}+5000\ \Rightarrow\ -T_{i-1}+2T_i-T_{i+1}=250$
+Step IV: Discretise the boundary conditions. Both ends are fixed temperatures.
+$T_1=100^\circ\text{C},\qquad T_5=500^\circ\text{C}$
+Step V: Solve the algebraic equations by Gauss elimination. Equations for i = 1, i = 2 to 4 and i = 5:
+$T_1=100,\qquad -T_{i-1}+2T_i-T_{i+1}=250\ (i=2,3,4),\qquad T_5=500$
+Matrix form $[A]\{T\}=\{S_u\}$ :
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 2 & -1 & 0 & 0 \\ 0 & -1 & 2 & -1 & 0 \\ 0 & 0 & -1 & 2 & -1 \\ 0 & 0 & 0 & 0 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}100 \\ 250 \\ 250 \\ 250 \\ 500\end{bmatrix}$
+Apply Gauss elimination. Write the augmented matrix $A^*=[A:S_u]$ :
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ -1 & 2 & -1 & 0 & 0 & 250 \\ 0 & -1 & 2 & -1 & 0 & 250 \\ 0 & 0 & -1 & 2 & -1 & 250 \\ 0 & 0 & 0 & 0 & 1 & 500\end{array}\right]$
+Forward elimination: $R_{2}\to R_{2} + R_{1}$ removes the entry below pivot 1.
+$R_{2}\to R_{2} + R_{1}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 350 \\ 0 & -1 & 2 & -1 & 0 & 250 \\ 0 & 0 & -1 & 2 & -1 & 250 \\ 0 & 0 & 0 & 0 & 1 & 500\end{array}\right]$
+Forward elimination: $R_{3}\to 2R_{3} + R_{2}$ removes the entry below pivot 2.
+$R_{3}\to 2R_{3} + R_{2}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 350 \\ 0 & 0 & 3 & -2 & 0 & 850 \\ 0 & 0 & -1 & 2 & -1 & 250 \\ 0 & 0 & 0 & 0 & 1 & 500\end{array}\right]$
+Forward elimination: $R_{4}\to 3R_{4} + R_{3}$ removes the entry below pivot 3.
+$R_{4}\to 3R_{4} + R_{3}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 350 \\ 0 & 0 & 3 & -2 & 0 & 850 \\ 0 & 0 & 0 & 4 & -3 & 1600 \\ 0 & 0 & 0 & 0 & 1 & 500\end{array}\right]$
+Apply backward substitution (start from the last row):
+$\begin{aligned}T_5=\frac{500}{1}=500 \\ T_4=\frac{1600+3\times 500}{4}=775 \\ T_3=\frac{850+2\times 775}{3}=800 \\ T_2=\frac{350+1\times 800}{2}=575 \\ T_1=\frac{100}{1}=100\end{aligned}$
+Temperature distribution in the rod:
+$\begin{bmatrix}T_1\\T_2\\T_3\\T_4\\T_5\end{bmatrix}=\begin{bmatrix}100\\575\\800\\775\\500\end{bmatrix}^\circ\text{C}$
+Answer: $T_1=100$ , $T_2=575$ , $T_3=800$ , $T_4=775$ , $T_5=500\ ^\circ$ C (nodes at x = 0, 0.25, 0.5, 0.75, 1.0 m).
+Assumptions: The area A cancels between $kA/\Delta x$ and $A\dot q_G\Delta x$ ; sir's table also ignores it. Elimination follows sir's rule: multiply the lower row by the pivot above and add the upper row.
+2025 Q3(c) (OR)
+7m
+open
+
+Consider one-dimensional transient heat conduction through a thin plate, which is governed by the following differential equation: d/dt(rho c T) = d/dx(k dT/dx), 0 cm <= x <= 2 cm; subjected to initial condition T(x, t=0) = 200 C and boundary conditions: T(x=0, t) = 0 C and dT/dx at (x = 2 cm, t) = 0. The thermophysical properties of thin plate is: k = 10 W/mK, rho c = 10 x 10^6 J/m^3 K. If finite volume based discretized equation with fully implicit scheme is of the form: [C_AP] T_P = [C_AE] T_E + [C_AW] T_W + S_u, then determine the transient temperature distribution of the thin plate using Gauss-Elimination method. Take dx = 0.004 m and dt = 8 s.
+
+Given: $k=10$ W/mK · $\rho c=10\times10^6$ J/m $^3$ K · $T(x,0)=200^\circ$ C · $T(0,t)=0^\circ$ C · $\partial T/\partial x=0$ at $x=2$ cm · $\Delta x=0.004$ m · $\Delta t=8$ s
+To find: $T_1\dots T_6$ after the first time step ( $t=8$ s)
+$\left(\rho c\tfrac{\Delta x}{\Delta t}+\tfrac{2k}{\Delta x}\right)T_i=\tfrac{k}{\Delta x}(T_{i-1}+T_{i+1})+\rho c\tfrac{\Delta x}{\Delta t}T_i^0$
+Step I: Develop the GDE: 1-D transient conduction.
+$\frac{\partial}{\partial t}(\rho c T)=\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$
+Step II: Identify the initial condition (IC) and boundary conditions (BCs).
+$\text{IC: }T(x,t=0)=T_i=200^\circ\text{C};\qquad \text{BCs: }T\big|_{x=0}=0^\circ\text{C},\ \ \left.\frac{\partial T}{\partial x}\right|_{x=0.02\,\text{m}}=0$
+Step III: Discretise the domain (FVM). $\Delta x=L/(N-1)$ gives the number of nodes.
+$N=1+\frac{0.02}{0.004}=6\ \text{nodes},\qquad \Delta x=0.004\ \text{m},\ \Delta t=8\ \text{s}$
+Discretised equation with the fully implicit scheme (all T on the right of the flux terms are at the new time level; $T^0$ is the old level):
+$[C_{AP}]T_P=[C_{AE}]T_E+[C_{AW}]T_W+[C^0_{AP}]T^0_P+S_u$
+Table: calculation of the coefficients.
+$\begin{array}{c|c|c|c}C_{AE} & C_{AW} & C^0_{AP} & C_{AP} \\ \hline \dfrac{k}{\Delta x} & \dfrac{k}{\Delta x} & \rho c\dfrac{\Delta x}{\Delta t} & \rho c\dfrac{\Delta x}{\Delta t}+\dfrac{2k}{\Delta x} \\ \dfrac{10}{0.004} & \dfrac{10}{0.004} & \dfrac{10\times10^6\times0.004}{8} & 5000+2\times2500 \\ 2500 & 2500 & 5000 & 10000\end{array}$
+Interior nodes $i=2,\dots,N-1$ . Divide by 2500:
+$10000\,T_i=2500\,T_{i-1}+2500\,T_{i+1}+5000\,T^0_i\ \Rightarrow\ -T_{i-1}+4T_i-T_{i+1}=2T^0_i$
+Step IV: Discretise the IC and BCs. IC: $T_i^0=200$ . Node 1 is the fixed end.
+$T_i^0=200^\circ\text{C},\qquad T_1=0^\circ\text{C}$
+Node 6 (insulated end): integrate over the end control volume from face ee to node 6. The flux at node 6 is zero; the flux at ee uses the one-sided difference, so $k\,\partial T/\partial x|_{ee}\approx k(T_6-T_5)/\Delta x$ .
+$\left[\rho cT_6-\rho cT_6^0\right]\Delta x=\left[0-\frac{k(T_6-T_5)}{\Delta x}\right]\Delta t\ \Rightarrow\ \left[\frac{\rho c\Delta x}{\Delta t}+\frac{k}{\Delta x}\right]T_6=\frac{k}{\Delta x}T_5+\frac{\rho c\Delta x}{\Delta t}T_6^0$
+Put in the numbers and divide by 2500:
+$7500\,T_6=2500\,T_5+5000\,T_6^0\ \Rightarrow\ -T_5+3T_6=2T_6^0=400$
+Step V: Solve the algebraic equations by Gauss elimination at $t=8$ s. Equations: i = 1, i = 2 to 5, i = 6:
+$T_1=0,\qquad -T_{i-1}+4T_i-T_{i+1}=400,\qquad -T_5+3T_6=400$
+Matrix form:
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 & 0 \\ 0 & -1 & 4 & -1 & 0 & 0 \\ 0 & 0 & -1 & 4 & -1 & 0 \\ 0 & 0 & 0 & -1 & 4 & -1 \\ 0 & 0 & 0 & 0 & -1 & 3\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5 \\ T_6\end{bmatrix}=\begin{bmatrix}0 \\ 400 \\ 400 \\ 400 \\ 400 \\ 400\end{bmatrix}$
+Augmented matrix $A^*=[A:S_u]$ :
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & -1 & 4 & -1 & 0 & 0 & 400 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 3 & 400\end{array}\right]$
+Forward elimination: $R_{2}\to R_{2} + R_{1}$ removes the entry below pivot 1.
+$R_{2}\to R_{2} + R_{1}$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & -1 & 4 & -1 & 0 & 0 & 400 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 3 & 400\end{array}\right]$
+Forward elimination: $R_{3}\to 4R_{3} + R_{2}$ removes the entry below pivot 2.
+$R_{3}\to 4R_{3} + R_{2}$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 3 & 400\end{array}\right]$
+Forward elimination: $R_{4}\to 15R_{4} + R_{3}$ removes the entry below pivot 3.
+$R_{4}\to 15R_{4} + R_{3}$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 3 & 400\end{array}\right]$
+Forward elimination: $R_{5}\to 56R_{5} + R_{4}$ removes the entry below pivot 4.
+$R_{5}\to 56R_{5} + R_{4}$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & 0 & 209 & -56 & 30400 \\ 0 & 0 & 0 & 0 & -1 & 3 & 400\end{array}\right]$
+Forward elimination: $R_{6}\to 209R_{6} + R_{5}$ removes the entry below pivot 5.
+$R_{6}\to 209R_{6} + R_{5}$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & 0 & 209 & -56 & 30400 \\ 0 & 0 & 0 & 0 & 0 & 571 & 114000\end{array}\right]$
+Apply backward substitution:
+$\begin{aligned}T_6=\frac{114000}{571}=199.65 \\ T_5=\frac{30400+56\times 199.65}{209}=198.95 \\ T_4=\frac{8000+15\times 198.95}{56}=196.15 \\ T_3=\frac{2000+4\times 196.15}{15}=185.64 \\ T_2=\frac{400+1\times 185.64}{4}=146.41 \\ T_1=\frac{0}{1}=0\end{aligned}$
+The temperature distribution in the thin plate at $t=8$ s:
+$\begin{bmatrix}T_1\\T_2\\T_3\\T_4\\T_5\\T_6\end{bmatrix}=\begin{bmatrix}0\\146.41\\185.64\\196.15\\198.95\\199.65\end{bmatrix}^\circ\text{C}$
+Answer: At $t=8$ s: $T_1=0$ , $T_2=146.41$ , $T_3=185.64$ , $T_4=196.15$ , $T_5=198.95$ , $T_6=199.65\ ^\circ$ C.
+Assumptions: End node: sir's April 2025 solution (his pages 16 to 20) uses the FULL storage term $\rho c\Delta x/\Delta t$ at node 6, giving $-T_5+3T_6=2T_6^0$ . His 2026 slides use half the storage term at an end node (a half control volume), which gives $-T_5+2T_6=T_6^0$ and, for information, $T_1\ldots T_6$ = 0.00, 146.41, 185.64, 196.13, 198.90, 199.45. Follow the April method for this question. Only the first time step is asked (the question does not give a final time).
+2026 MST-2 Q1(b)
+6m
+open
+
+Consider a one-dimensional steady-state heat transfer in a rectangular fin of length 2 cm, thickness 2 mm, and breadth 20 cm is attached to a plane wall at a base temperature of 225 C. The fin is exposed to an ambient whose heat transfer coefficient is 15 W/m^2 C and is at a temperature of 25 C. Take k = 45 W/m C. Determine temperature distribution and heat loss from the surface of fin using finite volume method considering 4 equally spaced control volumes.
+
+Given: $L=2$ cm, $t=2$ mm, $b=20$ cm · $T_B=225^\circ$ C, $T_\infty=25^\circ$ C · $h=15$ W/m $^2$ C, $k=45$ W/mC · 4 equal control volumes
+To find: Temperature distribution $T_1\dots T_5$ · Heat loss $Q$ from the fin
+$\left(\tfrac{2kA_c}{\Delta x}+hP\Delta x\right)T_P=\tfrac{kA_c}{\Delta x}(T_E+T_W)+hPT_\infty\Delta x$
+$Q=\sum hP\,\Delta x\,(T_i-T_\infty)$
+Step I: Develop the GDE for the fin: conduction along the fin balanced by convection from its surface. $A_c=bt$ is the cross-section and $P$ the perimeter.
+$\frac{d}{dx}\left(kA_c\frac{dT}{dx}\right)-hP\,(T-T_\infty)=0$
+Data. As in sir's solution the perimeter is taken as $P=2b$ (the thin edges are ignored).
+$A_c=bt=0.2\times0.002=4\times10^{-4}\ \text{m}^2,\qquad P=2b=0.4\ \text{m}$
+Step II: Identify the BCs. Base at x = 0 is fixed; the tip at x = L is taken insulated.
+$T\big|_{x=0}=225^\circ\text{C},\qquad \left.\frac{dT}{dx}\right|_{x=0.02\,\text{m}}=0$
+Step III: Discretise the domain (FVM). 4 equally spaced control volumes give 5 nodes; node 1 is the base, node 5 is the tip.
+$\Delta x=\frac{L}{4}=\frac{0.02}{4}=0.005\ \text{m},\qquad N=5$
+Integrate over an interior control volume: the convection loss $-hP\Delta x\,(T_P-T_\infty)$ plays the role of a source with $S_p=-hP$ and $S_c=hPT_\infty$ .
+$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$
+Table: calculation of the coefficients. The tip node is a half control volume (width $\Delta x/2$ , insulated, so no east flux).
+$\begin{array}{c|c|c|c|c}\text{node} & C_{AW} & C_{AE} & C_{AP} & S_u \\ \hline \text{interior} & \dfrac{kA_c}{\Delta x} & \dfrac{kA_c}{\Delta x} & \dfrac{2kA_c}{\Delta x}+hP\Delta x & hPT_\infty\Delta x \\ \text{tip} & \dfrac{kA_c}{\Delta x} & 0 & \dfrac{kA_c}{\Delta x}+hP\dfrac{\Delta x}{2} & hPT_\infty\dfrac{\Delta x}{2}\end{array}$
+Numbers. $kA_c/\Delta x=45\times4\times10^{-4}/0.005=3.6$ and $hP\Delta x=15\times0.4\times0.005=0.03$ .
+$\text{interior: }C_{AP}=2(3.6)+0.03=7.23,\ S_u=0.03\times25=0.75;\qquad \text{tip: }C_{AP}=3.6+0.015=3.615,\ S_u=0.375$
+Step IV: Discretise the BCs. Base node: $T_1=225$ . Tip: $T_5$ equation above (the insulated end uses the half control volume).
+$T_1=225^\circ\text{C}$
+Step V: Solve by Gauss elimination. Matrix form $[A]\{T\}=\{S_u\}$ :
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -3.6 & 7.23 & -3.6 & 0 & 0 \\ 0 & -3.6 & 7.23 & -3.6 & 0 \\ 0 & 0 & -3.6 & 7.23 & -3.6 \\ 0 & 0 & 0 & -3.6 & 3.615\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}225 \\ 0.75 \\ 0.75 \\ 0.75 \\ 0.375\end{bmatrix}$
+Augmented matrix $A^*=[A:S_u]$ (numbers shown to 4 decimals):
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ -3.6 & 7.23 & -3.6 & 0 & 0 & 0.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{2}\to R_{2} + 3.6\,R_{1}$ removes the entry below pivot 1 (multiplier = entry / pivot, not rounded in the working).
+$R_{2}\to R_{2} + 3.6\,R_{1}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{3}\to R_{3} + 0.4979\,R_{2}$ removes the entry below pivot 2 (multiplier = entry / pivot, not rounded in the working).
+$R_{3}\to R_{3} + 0.4979\,R_{2}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{4}\to R_{4} + 0.6621\,R_{3}$ removes the entry below pivot 3 (multiplier = entry / pivot, not rounded in the working).
+$R_{4}\to R_{4} + 0.6621\,R_{3}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{5}\to R_{5} + 0.7428\,R_{4}$ removes the entry below pivot 4 (multiplier = entry / pivot, not rounded in the working).
+$R_{5}\to R_{5} + 0.7428\,R_{4}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & 0 & 0.9409 & 199.8317\end{array}\right]$
+Apply backward substitution (values to 3 decimals):
+$\begin{aligned}T_5=\frac{199.8317}{0.9409}=212.38 \\ T_4=\frac{268.5207+3.6\times 212.378}{4.8465}=213.16 \\ T_3=\frac{404.4429+3.6\times 213.158}{5.4375}=215.51 \\ T_2=\frac{810.75+3.6\times 215.507}{7.23}=219.44 \\ T_1=\frac{225}{1}=225\end{aligned}$
+Temperature distribution along the fin (the exact fin solution is added for comparison):
+$\begin{array}{c|c|c|c}\text{node} & x\ (\text{mm}) & T_{\text{FVM}}\ (^\circ\text{C}) & T_{\text{exact}}\ (^\circ\text{C}) \\ \hline 1 & 0 & 225.00 & 225.00 \\ 2 & 5 & 219.44 & 219.44 \\ 3 & 10 & 215.51 & 215.50 \\ 4 & 15 & 213.16 & 213.15 \\ 5 & 20 & 212.38 & 212.37\end{array}$
+Heat loss from the fin: every watt that leaves the fin surface is convected, so sum $hP\Delta x\,(T-T_\infty)$ over the control volumes (the two end control volumes are half size).
+$Q=hP\Delta x\left[\frac{T_1-T_\infty}{2}+(T_2-T_\infty)+(T_3-T_\infty)+(T_4-T_\infty)+\frac{T_5-T_\infty}{2}\right]=0.03\times766.8\ \approx 23.00\ \text{W}$
+Cross-check: heat entering at the base by conduction plus the half-CV convection at the base node gives the same value.
+$Q=\frac{kA_c}{\Delta x}(T_1-T_2)+hP\frac{\Delta x}{2}(T_1-T_\infty)=3.6(5.557)+0.015(200)=23.00\ \text{W}$
+Analytical check: $m=\sqrt{hP/(kA_c)}=18.257\ \text{m}^{-1}$ , $T=T_\infty+(T_B-T_\infty)\dfrac{\cosh m(L-x)}{\cosh mL}$ and $Q=\sqrt{hPkA_c}\,(T_B-T_\infty)\tanh mL=22.99$ W. FVM and exact agree to within 0.01 C and 0.02 W.
+$m=\sqrt{\frac{15\times0.4}{45\times4\times10^{-4}}}=18.257\ \text{m}^{-1}$
+Answer: $T=225.00,\ 219.44,\ 215.51,\ 213.16,\ 212.38\ ^\circ$ C at x = 0, 5, 10, 15, 20 mm; heat loss $Q=23.00$ W (exact fin formula 22.99 W).
+Assumptions: The question does not state the tip condition; sir's fin solution takes the tip as insulated (half control volume, no east flux). Perimeter $P=2b=0.4$ m as in sir's solution; the thickness edges $2t$ are ignored. Heat loss is not computed in sir's slides; the convection sum above (equal to the base conduction) is the standard way.
+2026 MST-2 Q1(c) (OR)
+6m
+open
+
+Consider one-dimensional unsteady-state heat conduction in a plane slab of width 2a is initially at temperature of 120 C. At certain time t > 0, both the sides of the plane slab are exposed to ambient at a temperature of 20 C and convective heat transfer coefficient of 20 W/m^2 C. Take a = 0.1 m. The thermophysical properties of plane slab is given by: k = 2 W/mK, rho = 1000 kg/m^3, c = 20 J/kg.K. Calculate the transient temperature distribution of plane slab using the finite volume method considering FTCS scheme with fully explicit scheme considering 4 equally spaced control volumes.
+
+Given: $2a$ slab, $a=0.1$ m · $T_i=120^\circ$ C · $T_\infty=20^\circ$ C, $h=20$ W/m $^2$ C · $k=2$ W/mK, $\rho=1000$ kg/m $^3$ , $c=20$ J/kgK · 4 equal control volumes
+To find: $T_1\dots T_5$ for the first time steps
+$T_i^{n+1}=Fo\,(T_{i-1}+T_{i+1})+(1-2Fo)\,T_i$
+$2Fo(1+Bi)\le1$
+Step I: Develop the GDE: 1-D unsteady conduction in the slab (both faces cooled, so the problem is symmetric about the centre).
+$\frac{\partial}{\partial t}(\rho cT)=\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$
+Step II: IC and BCs. Symmetry: the centre is insulated, so only the half slab $0\le x\le a$ is solved. At the face x = a the heat conducted to the face is lost by convection.
+$\text{IC: }T(x,0)=120^\circ\text{C};\quad \text{BCs: }\left.\frac{\partial T}{\partial x}\right|_{x=0}=0,\quad -k\left.\frac{\partial T}{\partial x}\right|_{x=a}=h\,(T-T_\infty)$
+Step III: Discretise the domain. 4 equal control volumes over the half slab give 5 nodes. Node 1 is the centre (half CV, insulated) and node 5 is the surface (half CV, convective).
+$\Delta x=\frac{a}{4}=\frac{0.1}{4}=0.025\ \text{m},\qquad N=5,\qquad \alpha=\frac{k}{\rho c}=\frac{2}{1000\times20}=10^{-4}\ \text{m}^2/\text{s}$
+Dimensionless numbers: Fourier number $Fo=\alpha\Delta t/\Delta x^2$ and cell Biot number $Bi=h\Delta x/k$ .
+$Bi=\frac{20\times0.025}{2}=0.25$
+No $\Delta t$ is printed, so choose it from stability. Interior nodes need $Fo\le0.5$ . The surface node (coefficient of $T_5^0$ is $1-2Fo(1+Bi)$ ) needs $2Fo(1+Bi)\le1$ , so $Fo\le0.4$ .
+$Fo\le\frac{1}{2(1+0.25)}=0.4\ \Rightarrow\ \Delta t\le\frac{0.4\,\Delta x^2}{\alpha}=\frac{0.4\times0.025^2}{10^{-4}}=2.5\ \text{s}$
+Take the largest stable step $\Delta t=2.5$ s, i.e. $Fo=0.4$ .
+$Fo=\frac{10^{-4}\times2.5}{0.025^2}=0.4$
+Step IV: Fully explicit scheme ( $\theta=0$ ). Every flux is at the old level, so $T^{n+1}$ comes directly from $T^n$ . Coefficient table (C = $\rho c\Delta x/\Delta t$ ):
+$\begin{array}{c|c|c|c|c}\text{node} & C_{AW}^0 & C_{AE}^0 & C_{AP}^0 & C_{AP} \\ \hline \text{interior} & \dfrac{k}{\Delta x} & \dfrac{k}{\Delta x} & C-\dfrac{2k}{\Delta x} & C \\ \text{interior} & 80 & 80 & 40 & 200\end{array}$
+Dividing by $C=200$ gives $Fo=0.4$ and the update formulas:
+$\begin{aligned}\text{interior: }&T_i^{n+1}=0.4(T_{i-1}+T_{i+1})+0.2\,T_i\\ \text{node 1: }&T_1^{n+1}=0.8\,T_2+0.2\,T_1\\ \text{node 5: }&T_5^{n+1}=0.8\,T_4+\big(1-0.8(1.25)\big)T_5+0.8(0.25)(20)=0.8\,T_4+0\cdot T_5+4\end{aligned}$
+Node 5 comes from the half control volume at the surface: $\dfrac{\rho c\Delta x}{2\Delta t}(T_5^{n+1}-T_5)=\dfrac{k}{\Delta x}(T_4-T_5)-h(T_5-T_\infty)$ .
+Step V: Time step 1 ( $t=2.5$ s), computed from $T^0=120$ at all nodes:
+$\begin{aligned}T_1^1&=0.8(120)+0.2(120)=120\\ T_2^1&=0.4(120+120)+0.2(120)=120\\ T_3^1&=0.4(120+120)+0.2(120)=120\\ T_4^1&=0.4(120+120)+0.2(120)=120\\ T_5^1&=0.8(120)+0+4=100\end{aligned}$
+Time step 2, for the one node that changes first (node 4 sees the cooled node 5):
+$T_4^2=0.4(T_3^1+T_5^1)+0.2\,T_4^1=0.4(120+100)+0.2(120)=112$
+Steps 2 to 4 by the same formulas (a table is enough in the exam). Temperatures in C:
+$\begin{array}{c|c|c|c|c|c|c}\text{step} & t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 0 & 120.00 & 120.00 & 120.00 & 120.00 & 120.00 \\ 1 & 2.5 & 120.00 & 120.00 & 120.00 & 120.00 & 100.00 \\ 2 & 5 & 120.00 & 120.00 & 120.00 & 112.00 & 100.00 \\ 3 & 7.5 & 120.00 & 120.00 & 116.80 & 110.40 & 93.60 \\ 4 & 10 & 120.00 & 118.72 & 115.52 & 106.24 & 92.32\end{array}$
+Answer: Explicit, $\Delta t=2.5$ s ( $Fo=0.4$ ). Step 1: 120, 120, 120, 120, 100; step 2: 120, 120, 120, 112, 100; step 3: 120, 120, 116.80, 110.40, 93.60; step 4 ( $t=10$ s): 120, 118.72, 115.52, 106.24, 92.32 C.
+Assumptions: The question prints no time step. Stability fixes the limit $\Delta t\le2.5$ s (surface node, $Fo\le0.4$ ); $\Delta t=2.5$ s is taken. A larger step makes the surface coefficient negative and the scheme blows up. Half slab $0\le x\le a$ by symmetry, 4 control volumes of 0.025 m, 5 nodes (node 1 centre, node 5 surface), as in sir's MST-2 key. Four time steps are tabulated (assignment Table 3); the MST question only needs the first steps.
+2026 MST-2 Q1(a)
+4m
+open
+
+State the general solution procedure of finite volume method for diffusion problem.
+
+$C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$
+Domain discretisation: divide the domain into finite-size control volumes, each represented by a node; $\Delta x=L/(N-1)$ for N nodes on a uniform grid.
+Integration: integrate the governing equation over a control volume from face w to face e: $\left(k\dfrac{d\phi}{dx}\right)_e-\left(k\dfrac{d\phi}{dx}\right)_w+\bar S\,\Delta x=0$ , with $\bar S=S_c+S_p\phi_P$ .
+Profile approximation: assume a piecewise linear profile between nodes, so $\left(k\dfrac{d\phi}{dx}\right)_e\approx k_e\dfrac{\phi_E-\phi_P}{\Delta x_e}$ and $\left(k\dfrac{d\phi}{dx}\right)_w\approx k_w\dfrac{\phi_P-\phi_W}{\Delta x_w}$ .
+Algebraic equations: $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$ at every node, with the coefficient formulas written. Apply the boundary conditions (a boundary node is a half control volume) and solve $[A]\{\phi\}=\{S_u\}$ by Gauss elimination.
+Answer: Discretise the domain, integrate over the control volume (w to e), assume a piecewise linear profile, write $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$ and solve the matrix by Gauss elimination.
+Assumptions: Based on sir's 2026 slides 5 to 9 (MST-2 answer key); the longer 7-mark version is 25-3a.
+2026 A2 Q1
+?
+open
+
+Consider 1D steady state heat conduction in a plane slab of width 2a with internal heat generation of 20,000 W/m^3. The plane slab on both the sides is exposed to ambient temperature of 20 C and convective heat transfer coefficient of 20 W/m^2 C. Take a = 0.1 m, k = 2 W/m C. Determine the steady-state temperature distribution in plane slab using finite volume method considering 4 equally spaced control volumes. Also compare the numerical solution obtained using finite volume method with the analytical solution for steady-state temperature distribution in plane slab given by: T(x) = 170 - 5000 x^2. Table-1: the heat generation in the plane slab is temperature independent; nodes 1 to 5 at x = 0.0, 0.05, 0.10, 0.15, 0.20 m.
+
+Given: $2a=0.2$ m ( $a=0.1$ m) · $\dot q_G=20000$ W/m $^3$ · $T_\infty=20^\circ$ C, $h=20$ W/m $^2$ C · $k=2$ W/mC · 4 equal CVs, $\Delta x=0.05$ m
+To find: $T_1\dots T_5$ and comparison with $T=170-5000x^2$
+$-\tfrac{k}{\Delta x}T_{i-1}+\tfrac{2k}{\Delta x}T_i-\tfrac{k}{\Delta x}T_{i+1}=\dot q_G\Delta x$
+$\left(\tfrac{k}{\Delta x}+h\right)T_1-\tfrac{k}{\Delta x}T_2=hT_\infty+\dot q_G\tfrac{\Delta x}{2}$
+Step I: Develop the GDE: 1-D steady conduction with uniform heat generation in the slab.
+$\frac{d}{dx}\left(k\frac{dT}{dx}\right)+\dot q_G=0$
+Step II: Identify the BCs. Both faces of the slab (width $2a=0.2$ m) lose heat to the ambient by convection, so the problem is symmetric.
+$-k\left.\frac{dT}{dx}\right|_{\text{face}}=h\,(T_{\text{face}}-T_\infty),\qquad T_\infty=20^\circ\text{C},\ h=20\ \text{W/m}^2\text{C}$
+Step III: Discretise the domain (FVM). 4 equal control volumes over the whole width $2a$ give 5 nodes, with nodes 1 and 5 on the two faces (half control volumes).
+$\Delta x=\frac{0.2}{4}=0.05\ \text{m},\qquad N=5,\qquad \frac{k}{\Delta x}=\frac{2}{0.05}=40$
+Interior nodes 2 to 4: $C_{AW}=C_{AE}=k/\Delta x=40$ , $C_{AP}=80$ , $S_u=\dot q_G\Delta x=20000\times0.05=1000$ .
+$80\,T_i=40\,T_{i-1}+40\,T_{i+1}+1000\ \Rightarrow\ -40\,T_{i-1}+80\,T_i-40\,T_{i+1}=1000$
+Step IV: Discretise the BCs. Boundary node 1 (half CV): heat generated in the half cell plus convection from the face balance the conduction into node 2. Node 5 is the same by symmetry.
+$\frac{k}{\Delta x}(T_2-T_1)-h(T_1-T_\infty)+\dot q_G\frac{\Delta x}{2}=0\ \Rightarrow\ \left(\frac{k}{\Delta x}+h\right)T_1-\frac{k}{\Delta x}T_2=hT_\infty+\dot q_G\frac{\Delta x}{2}$
+Numbers: $40+20=60$ and $20\times20+20000\times0.025=400+500=900$ .
+$60\,T_1-40\,T_2=900,\qquad -40\,T_4+60\,T_5=900$
+Step V: Solve by Gauss elimination. Matrix form:
+$\begin{bmatrix}60 & -40 & 0 & 0 & 0 \\ -40 & 80 & -40 & 0 & 0 \\ 0 & -40 & 80 & -40 & 0 \\ 0 & 0 & -40 & 80 & -40 \\ 0 & 0 & 0 & -40 & 60\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}900 \\ 1000 \\ 1000 \\ 1000 \\ 900\end{bmatrix}$
+Augmented matrix $A^*=[A:S_u]$ :
+$\left[\begin{array}{ccccc|c}60 & -40 & 0 & 0 & 0 & 900 \\ -40 & 80 & -40 & 0 & 0 & 1000 \\ 0 & -40 & 80 & -40 & 0 & 1000 \\ 0 & 0 & -40 & 80 & -40 & 1000 \\ 0 & 0 & 0 & -40 & 60 & 900\end{array}\right]$
+Forward elimination: $R_{2}\to 60R_{2} + 40R_{1}$ removes the entry below pivot 1.
+$R_{2}\to 60R_{2} + 40R_{1}\ \ (\text{divide the row by } 800)$
+$\left[\begin{array}{ccccc|c}60 & -40 & 0 & 0 & 0 & 900 \\ 0 & 4 & -3 & 0 & 0 & 120 \\ 0 & -40 & 80 & -40 & 0 & 1000 \\ 0 & 0 & -40 & 80 & -40 & 1000 \\ 0 & 0 & 0 & -40 & 60 & 900\end{array}\right]$
+Forward elimination: $R_{3}\to 4R_{3} + 40R_{2}$ removes the entry below pivot 2.
+$R_{3}\to 4R_{3} + 40R_{2}\ \ (\text{divide the row by } 40)$
+$\left[\begin{array}{ccccc|c}60 & -40 & 0 & 0 & 0 & 900 \\ 0 & 4 & -3 & 0 & 0 & 120 \\ 0 & 0 & 5 & -4 & 0 & 220 \\ 0 & 0 & -40 & 80 & -40 & 1000 \\ 0 & 0 & 0 & -40 & 60 & 900\end{array}\right]$
+Forward elimination: $R_{4}\to 5R_{4} + 40R_{3}$ removes the entry below pivot 3.
+$R_{4}\to 5R_{4} + 40R_{3}\ \ (\text{divide the row by } 40)$
+$\left[\begin{array}{ccccc|c}60 & -40 & 0 & 0 & 0 & 900 \\ 0 & 4 & -3 & 0 & 0 & 120 \\ 0 & 0 & 5 & -4 & 0 & 220 \\ 0 & 0 & 0 & 6 & -5 & 345 \\ 0 & 0 & 0 & -40 & 60 & 900\end{array}\right]$
+Forward elimination: $R_{5}\to 6R_{5} + 40R_{4}$ removes the entry below pivot 4.
+$R_{5}\to 6R_{5} + 40R_{4}\ \ (\text{divide the row by } 160)$
+$\left[\begin{array}{ccccc|c}60 & -40 & 0 & 0 & 0 & 900 \\ 0 & 4 & -3 & 0 & 0 & 120 \\ 0 & 0 & 5 & -4 & 0 & 220 \\ 0 & 0 & 0 & 6 & -5 & 345 \\ 0 & 0 & 0 & 0 & 1 & 120\end{array}\right]$
+Backward substitution:
+$\begin{aligned}T_5=\frac{120}{1}=120 \\ T_4=\frac{345+5\times 120}{6}=157.5 \\ T_3=\frac{220+4\times 157.5}{5}=170 \\ T_2=\frac{120+3\times 170}{4}=157.5 \\ T_1=\frac{900+40\times 157.5}{60}=120\end{aligned}$
+Comparison with the analytical solution $T=170-5000x^2$ . The analytical formula measures $x$ from the centre of the slab (at $x=0.2$ from the left face it would give $-30$ ), so $x_{\text{centre}}=x_{\text{left}}-0.1$ .
+$\begin{array}{c|c|c|c|c}\text{node} & x_{\text{left}}\,(\text{m}) & x_{\text{centre}}\,(\text{m}) & T_{\text{analytical}} & T_{\text{FVM}} \\ \hline 1 & 0.00 & -0.10 & 120.00 & 120.00 \\ 2 & 0.05 & -0.05 & 157.50 & 157.50 \\ 3 & 0.10 & 0.00 & 170.00 & 170.00 \\ 4 & 0.15 & 0.05 & 157.50 & 157.50 \\ 5 & 0.20 & 0.10 & 120.00 & 120.00\end{array}$
+The two columns agree exactly at the nodes: for a uniform source and a quadratic exact solution, the central-difference FVM equations are exact at the nodes (a parabola has constant second derivative, so no truncation error).
+Answer: $T=120,\ 157.5,\ 170,\ 157.5,\ 120\ ^\circ$ C at x = 0, 0.05, 0.10, 0.15, 0.20 m; identical to the analytical solution at every node.
+Assumptions: The assignment table lists $x=0$ to 0.20 m but the analytical formula $T=170-5000x^2$ needs $x$ from the slab centre; the table above shows both. Full slab solved with 4 CVs as the question says. Using symmetry (only $0\le x\le0.1$ with $\Delta x=0.025$ ) gives the same temperatures at the same positions. Heat generation is temperature independent (assignment note).
+2026 A2 Q2
+?
+open
+
+Consider a one-dimensional steady-state heat transfer in a rectangular fin of length 2 cm, thickness 2 mm, and breadth 20 cm is attached to a plane wall at a base temperature of 225 C. The fin is exposed to an ambient whose heat transfer coefficient is 15 W/m^2 C and is at a temperature of 25 C. Take k = 45 W/m C. Determine temperature distribution and heat loss from the surface of fin using finite volume method considering 4 equally spaced control volumes. Also compare the numerical solution with the analytical solution for temperature distribution in fin given by: (T(x) - T_inf)/(T_w - T_inf) = cos m(L - x)/cos mL, Q = sqrt(h P k A)(T_w - T_inf) tanh mL, where m = sqrt(hP/kA). Table-2: nodes 1 to 5 at x = 0, 0.005, 0.010, 0.015, 0.020 m.
+
+Given: Same data as MST-2 Q1(b): $L=2$ cm, $t=2$ mm, $b=20$ cm, $T_B=225^\circ$ C, $T_\infty=25^\circ$ C, $h=15$ , $k=45$
+To find: Temperature distribution · Heat loss · Comparison with the analytical solution
+$\frac{T-T_\infty}{T_B-T_\infty}=\frac{\cosh m(L-x)}{\cosh mL}$
+$Q=\sqrt{hPkA_c}\,(T_B-T_\infty)\tanh mL$
+The full FVM working is identical to MST-2 Q1(b) (question m26b-1b). Write Steps I to V exactly as there: GDE, BCs, grid, coefficient table, matrix and elimination. Key lines repeated here:
+Table: calculation of the coefficients. The tip node is a half control volume (width $\Delta x/2$ , insulated, so no east flux).
+$\begin{array}{c|c|c|c|c}\text{node} & C_{AW} & C_{AE} & C_{AP} & S_u \\ \hline \text{interior} & \dfrac{kA_c}{\Delta x} & \dfrac{kA_c}{\Delta x} & \dfrac{2kA_c}{\Delta x}+hP\Delta x & hPT_\infty\Delta x \\ \text{tip} & \dfrac{kA_c}{\Delta x} & 0 & \dfrac{kA_c}{\Delta x}+hP\dfrac{\Delta x}{2} & hPT_\infty\dfrac{\Delta x}{2}\end{array}$
+Numbers. $kA_c/\Delta x=45\times4\times10^{-4}/0.005=3.6$ and $hP\Delta x=15\times0.4\times0.005=0.03$ .
+$\text{interior: }C_{AP}=2(3.6)+0.03=7.23,\ S_u=0.03\times25=0.75;\qquad \text{tip: }C_{AP}=3.6+0.015=3.615,\ S_u=0.375$
+Step IV: Discretise the BCs. Base node: $T_1=225$ . Tip: $T_5$ equation above (the insulated end uses the half control volume).
+$T_1=225^\circ\text{C}$
+Step V: Solve by Gauss elimination. Matrix form $[A]\{T\}=\{S_u\}$ :
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -3.6 & 7.23 & -3.6 & 0 & 0 \\ 0 & -3.6 & 7.23 & -3.6 & 0 \\ 0 & 0 & -3.6 & 7.23 & -3.6 \\ 0 & 0 & 0 & -3.6 & 3.615\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}225 \\ 0.75 \\ 0.75 \\ 0.75 \\ 0.375\end{bmatrix}$
+Augmented matrix $A^*=[A:S_u]$ (numbers shown to 4 decimals):
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ -3.6 & 7.23 & -3.6 & 0 & 0 & 0.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{2}\to R_{2} + 3.6\,R_{1}$ removes the entry below pivot 1 (multiplier = entry / pivot, not rounded in the working).
+$R_{2}\to R_{2} + 3.6\,R_{1}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{3}\to R_{3} + 0.4979\,R_{2}$ removes the entry below pivot 2 (multiplier = entry / pivot, not rounded in the working).
+$R_{3}\to R_{3} + 0.4979\,R_{2}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{4}\to R_{4} + 0.6621\,R_{3}$ removes the entry below pivot 3 (multiplier = entry / pivot, not rounded in the working).
+$R_{4}\to R_{4} + 0.6621\,R_{3}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{5}\to R_{5} + 0.7428\,R_{4}$ removes the entry below pivot 4 (multiplier = entry / pivot, not rounded in the working).
+$R_{5}\to R_{5} + 0.7428\,R_{4}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & 0 & 0.9409 & 199.8317\end{array}\right]$
+Back-substitution:
+$\begin{aligned}T_5=\frac{199.8317}{0.9409}=212.38 \\ T_4=\frac{268.5207+3.6\times 212.378}{4.8465}=213.16 \\ T_3=\frac{404.4429+3.6\times 213.158}{5.4375}=215.51 \\ T_2=\frac{810.75+3.6\times 215.507}{7.23}=219.44 \\ T_1=\frac{225}{1}=225\end{aligned}$
+Table 2: FVM against the analytical solution (cosh form).
+$\begin{array}{c|c|c|c}\text{node} & x\ (\text{mm}) & T_{\text{FVM}}\ (^\circ\text{C}) & T_{\text{exact}}\ (^\circ\text{C}) \\ \hline 1 & 0 & 225.00 & 225.00 \\ 2 & 5 & 219.44 & 219.44 \\ 3 & 10 & 215.51 & 215.50 \\ 4 & 15 & 213.16 & 213.15 \\ 5 & 20 & 212.38 & 212.37\end{array}$
+Heat loss. Numerical: sum of convection (equal to the base conduction). Analytical: $\sqrt{hPkA_c}\,(T_B-T_\infty)\tanh mL$ with $m=18.257$ m $^{-1}$ , $mL=0.3651$ .
+$Q_{\text{FVM}}=23.00\ \text{W},\qquad Q_{\text{exact}}=\sqrt{15\times0.4\times45\times4\times10^{-4}}\times200\times\tanh(0.3651)=22.99\ \text{W}$
+Answer: FVM: $T=225.00,\ 219.44,\ 215.51,\ 213.16,\ 212.38\ ^\circ$ C; exact: 225.00, 219.44, 215.50, 213.15, 212.37. $Q_{FVM}=23.00$ W, $Q_{exact}=22.99$ W.
+Assumptions: The question does not state the tip condition; sir's fin solution takes the tip as insulated (half control volume, no east flux). Perimeter $P=2b=0.4$ m as in sir's solution; the thickness edges $2t$ are ignored. Heat loss is not computed in sir's slides; the convection sum above (equal to the base conduction) is the standard way. The assignment prints $\cos$ in the analytical formula; a fin gives $\cosh$ (and $\tanh$ for Q), so cosh is used. With cos the exact column would not match the physics.
+2026 A2 Q3
+?
+open
+
+Consider one-dimensional unsteady-state heat conduction in a plane slab of width 2a is initially at temperature of 120 C. At certain time t > 0, both the sides of the plane slab are exposed to ambient at a temperature of 20 C and convective heat transfer coefficient of 20 W/m^2 C. Take a = 0.1 m. The thermophysical properties of plane slab is given by: k = 2 W/mK, rho = 1000 kg/m^3, c = 20 J/kg K. Calculate the transient temperature distribution of plane slab using the finite volume method considering 4 equally spaced control volumes, FTCS Scheme with (i) Fully Explicit Scheme (theta = 0) (ii) Fully Implicit Scheme (theta = 1). Also compare with the analytical solution: (T(x,t) - T_inf)/(T_i - T_inf) = 4 sum_{n=1}^{inf} [sin(lambda_n)/(2 lambda_n + sin(2 lambda_n))] cos(lambda_n x/a) exp(-alpha lambda_n^2 t/a^2), where lambda_n tan(lambda_n) = h a/k. Table-3a (fully explicit) and Table-3b (fully implicit): nodes 1 to 5, time steps 1 to 4.
+
+Given: Same data as MST-2 Q1(c): $a=0.1$ m, $T_i=120^\circ$ C, $T_\infty=20^\circ$ C, $h=20$ , $k=2$ , $\rho=1000$ , $c=20$ · 4 control volumes · $\Delta t=2.5$ s (chosen from stability)
+To find: Tables 3a (explicit) and 3b (implicit), 4 time steps, 5 nodes
+$T_i^{n+1}=Fo\,(T_{i-1}+T_{i+1})+(1-2Fo)\,T_i$
+$-\tfrac{k}{\Delta x}T_{i-1}+\left(C+\tfrac{2k}{\Delta x}\right)T_i-\tfrac{k}{\Delta x}T_{i+1}=C\,T_i^0$
+(i) Fully explicit scheme. The working is identical to MST-2 Q1(c) (question m26b-1c). Steps I to III and the stability argument:
+Step I: Develop the GDE: 1-D unsteady conduction in the slab (both faces cooled, so the problem is symmetric about the centre).
+$\frac{\partial}{\partial t}(\rho cT)=\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)$
+Step II: IC and BCs. Symmetry: the centre is insulated, so only the half slab $0\le x\le a$ is solved. At the face x = a the heat conducted to the face is lost by convection.
+$\text{IC: }T(x,0)=120^\circ\text{C};\quad \text{BCs: }\left.\frac{\partial T}{\partial x}\right|_{x=0}=0,\quad -k\left.\frac{\partial T}{\partial x}\right|_{x=a}=h\,(T-T_\infty)$
+Step III: Discretise the domain. 4 equal control volumes over the half slab give 5 nodes. Node 1 is the centre (half CV, insulated) and node 5 is the surface (half CV, convective).
+$\Delta x=\frac{a}{4}=\frac{0.1}{4}=0.025\ \text{m},\qquad N=5,\qquad \alpha=\frac{k}{\rho c}=\frac{2}{1000\times20}=10^{-4}\ \text{m}^2/\text{s}$
+Dimensionless numbers: Fourier number $Fo=\alpha\Delta t/\Delta x^2$ and cell Biot number $Bi=h\Delta x/k$ .
+$Bi=\frac{20\times0.025}{2}=0.25$
+No $\Delta t$ is printed, so choose it from stability. Interior nodes need $Fo\le0.5$ . The surface node (coefficient of $T_5^0$ is $1-2Fo(1+Bi)$ ) needs $2Fo(1+Bi)\le1$ , so $Fo\le0.4$ .
+$Fo\le\frac{1}{2(1+0.25)}=0.4\ \Rightarrow\ \Delta t\le\frac{0.4\,\Delta x^2}{\alpha}=\frac{0.4\times0.025^2}{10^{-4}}=2.5\ \text{s}$
+Take the largest stable step $\Delta t=2.5$ s, i.e. $Fo=0.4$ .
+$Fo=\frac{10^{-4}\times2.5}{0.025^2}=0.4$
+Step IV: Fully explicit scheme ( $\theta=0$ ). Every flux is at the old level, so $T^{n+1}$ comes directly from $T^n$ . Coefficient table (C = $\rho c\Delta x/\Delta t$ ):
+$\begin{array}{c|c|c|c|c}\text{node} & C_{AW}^0 & C_{AE}^0 & C_{AP}^0 & C_{AP} \\ \hline \text{interior} & \dfrac{k}{\Delta x} & \dfrac{k}{\Delta x} & C-\dfrac{2k}{\Delta x} & C \\ \text{interior} & 80 & 80 & 40 & 200\end{array}$
+Dividing by $C=200$ gives $Fo=0.4$ and the update formulas:
+$\begin{aligned}\text{interior: }&T_i^{n+1}=0.4(T_{i-1}+T_{i+1})+0.2\,T_i\\ \text{node 1: }&T_1^{n+1}=0.8\,T_2+0.2\,T_1\\ \text{node 5: }&T_5^{n+1}=0.8\,T_4+\big(1-0.8(1.25)\big)T_5+0.8(0.25)(20)=0.8\,T_4+0\cdot T_5+4\end{aligned}$
+Node 5 comes from the half control volume at the surface: $\dfrac{\rho c\Delta x}{2\Delta t}(T_5^{n+1}-T_5)=\dfrac{k}{\Delta x}(T_4-T_5)-h(T_5-T_\infty)$ .
+Step V: Time step 1 ( $t=2.5$ s), computed from $T^0=120$ at all nodes:
+$\begin{aligned}T_1^1&=0.8(120)+0.2(120)=120\\ T_2^1&=0.4(120+120)+0.2(120)=120\\ T_3^1&=0.4(120+120)+0.2(120)=120\\ T_4^1&=0.4(120+120)+0.2(120)=120\\ T_5^1&=0.8(120)+0+4=100\end{aligned}$
+Time step 2, for the one node that changes first (node 4 sees the cooled node 5):
+$T_4^2=0.4(T_3^1+T_5^1)+0.2\,T_4^1=0.4(120+100)+0.2(120)=112$
+Steps 2 to 4 by the same formulas (a table is enough in the exam). Temperatures in C:
+$\begin{array}{c|c|c|c|c|c|c}\text{step} & t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 0 & 120.00 & 120.00 & 120.00 & 120.00 & 120.00 \\ 1 & 2.5 & 120.00 & 120.00 & 120.00 & 120.00 & 100.00 \\ 2 & 5 & 120.00 & 120.00 & 120.00 & 112.00 & 100.00 \\ 3 & 7.5 & 120.00 & 120.00 & 116.80 & 110.40 & 93.60 \\ 4 & 10 & 120.00 & 118.72 & 115.52 & 106.24 & 92.32\end{array}$
+Table 3a: fully explicit against the analytical solution (numerical / analytical).
+$\begin{array}{c|c|c|c|c|c}\text{node} & x\,(\text{m}) & t=2.5\,\text{s} & 5.0\,\text{s} & 7.5\,\text{s} & 10.0\,\text{s} \\ \hline 1 & 0 & 120.00\,/\,120.00 & 120.00\,/\,119.97 & 120.00\,/\,119.78 & 120.00\,/\,119.31 \\ 2 & 0.025 & 120.00\,/\,120.00 & 120.00\,/\,119.83 & 120.00\,/\,119.30 & 118.72\,/\,118.46 \\ 3 & 0.05 & 120.00\,/\,119.82 & 120.00\,/\,118.63 & 116.80\,/\,116.91 & 115.52\,/\,115.05 \\ 4 & 0.075 & 120.00\,/\,117.30 & 112.00\,/\,113.31 & 110.40\,/\,109.90 & 106.24\,/\,106.99 \\ 5 & 0.1 & 100.00\,/\,104.39 & 100.00\,/\,99.04 & 93.60\,/\,95.29 & 92.32\,/\,92.36\end{array}$
+(ii) Fully implicit scheme ( $\theta=1$ ): all flux terms at the new level, one matrix per time step. $C=\rho c\Delta x/\Delta t=200$ and $k/\Delta x=80$ (same $\Delta t=2.5$ s so the same analytical columns serve both tables).
+$\begin{array}{c|c|c|c|c|c}\text{node} & C_{AW} & C_{AE} & C^0_{AP} & C_{AP} & S_u \\ \hline 1\ (\text{centre}) & 0 & \tfrac{k}{\Delta x} & \tfrac{C}{2} & \tfrac{C}{2}+\tfrac{k}{\Delta x} & 0 \\ 2\text{ to }4 & \tfrac{k}{\Delta x} & \tfrac{k}{\Delta x} & C & C+\tfrac{2k}{\Delta x} & 0 \\ 5\ (\text{surface}) & \tfrac{k}{\Delta x} & 0 & \tfrac{C}{2} & \tfrac{C}{2}+\tfrac{k}{\Delta x}+h & hT_\infty \\ \text{numbers} & 80 & 80 & 100 / 200 & 180 / 360 / 200 & 400 (node 5)\end{array}$
+Equations (the end nodes are half control volumes, so half the storage):
+$\begin{aligned}\text{node 1: }&180\,T_1-80\,T_2=100\,T_1^0\\ \text{interior: }&-80\,T_{i-1}+360\,T_i-80\,T_{i+1}=200\,T_i^0\\ \text{node 5: }&-80\,T_4+200\,T_5=100\,T_5^0+20(20)=100\,T_5^0+400\end{aligned}$
+Step V, time step 1: right-hand side from $T^0=120$ at all nodes.
+$\{S_u\}=\begin{bmatrix}100(120)\\200(120)\\200(120)\\200(120)\\100(120)+400\end{bmatrix}=\begin{bmatrix}12000\\24000\\24000\\24000\\12400\end{bmatrix}$
+Matrix form $[A]\{T\}=\{S_u\}$ at step 1:
+$\begin{bmatrix}180 & -80 & 0 & 0 & 0 \\ -80 & 360 & -80 & 0 & 0 \\ 0 & -80 & 360 & -80 & 0 \\ 0 & 0 & -80 & 360 & -80 \\ 0 & 0 & 0 & -80 & 200\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}12000 \\ 24000 \\ 24000 \\ 24000 \\ 12400\end{bmatrix}$
+Augmented matrix:
+$\left[\begin{array}{ccccc|c}180 & -80 & 0 & 0 & 0 & 12000 \\ -80 & 360 & -80 & 0 & 0 & 24000 \\ 0 & -80 & 360 & -80 & 0 & 24000 \\ 0 & 0 & -80 & 360 & -80 & 24000 \\ 0 & 0 & 0 & -80 & 200 & 12400\end{array}\right]$
+Forward elimination: $R_{2}\to 180R_{2} + 80R_{1}$ removes the entry below pivot 1.
+$R_{2}\to 180R_{2} + 80R_{1}\ \ (\text{divide the row by } 800)$
+$\left[\begin{array}{ccccc|c}180 & -80 & 0 & 0 & 0 & 12000 \\ 0 & 73 & -18 & 0 & 0 & 6600 \\ 0 & -80 & 360 & -80 & 0 & 24000 \\ 0 & 0 & -80 & 360 & -80 & 24000 \\ 0 & 0 & 0 & -80 & 200 & 12400\end{array}\right]$
+Forward elimination: $R_{3}\to 73R_{3} + 80R_{2}$ removes the entry below pivot 2.
+$R_{3}\to 73R_{3} + 80R_{2}\ \ (\text{divide the row by } 40)$
+$\left[\begin{array}{ccccc|c}180 & -80 & 0 & 0 & 0 & 12000 \\ 0 & 73 & -18 & 0 & 0 & 6600 \\ 0 & 0 & 621 & -146 & 0 & 57000 \\ 0 & 0 & -80 & 360 & -80 & 24000 \\ 0 & 0 & 0 & -80 & 200 & 12400\end{array}\right]$
+Forward elimination: $R_{4}\to 621R_{4} + 80R_{3}$ removes the entry below pivot 3.
+$R_{4}\to 621R_{4} + 80R_{3}\ \ (\text{divide the row by } 40)$
+$\left[\begin{array}{ccccc|c}180 & -80 & 0 & 0 & 0 & 12000 \\ 0 & 73 & -18 & 0 & 0 & 6600 \\ 0 & 0 & 621 & -146 & 0 & 57000 \\ 0 & 0 & 0 & 5297 & -1242 & 486600 \\ 0 & 0 & 0 & -80 & 200 & 12400\end{array}\right]$
+Forward elimination: $R_{5}\to 5297R_{5} + 80R_{4}$ removes the entry below pivot 4.
+$R_{5}\to 5297R_{5} + 80R_{4}\ \ (\text{divide the row by } 40)$
+$\left[\begin{array}{ccccc|c}180 & -80 & 0 & 0 & 0 & 12000 \\ 0 & 73 & -18 & 0 & 0 & 6600 \\ 0 & 0 & 621 & -146 & 0 & 57000 \\ 0 & 0 & 0 & 5297 & -1242 & 486600 \\ 0 & 0 & 0 & 0 & 24001 & 2615270\end{array}\right]$
+Backward substitution (to 3 decimals):
+$\begin{aligned}T_5=\frac{2615270}{24001}=108.97 \\ T_4=\frac{486600+1242\times 108.965}{5297}=117.41 \\ T_3=\frac{57000+146\times 117.413}{621}=119.39 \\ T_2=\frac{6600+18\times 119.392}{73}=119.85 \\ T_1=\frac{12000+80\times 119.85}{180}=119.93\end{aligned}$
+Steps 2 to 4 repeat this solve with the new right-hand side (a table is enough). Table 3b: temperatures in C, implicit / analytical.
+$\begin{array}{c|c|c|c|c|c}\text{node} & x\,(\text{m}) & t=2.5\,\text{s} & 5.0\,\text{s} & 7.5\,\text{s} & 10.0\,\text{s} \\ \hline 1 & 0 & 119.93\,/\,120.00 & 119.73\,/\,119.97 & 119.33\,/\,119.78 & 118.74\,/\,119.31 \\ 2 & 0.025 & 119.85\,/\,120.00 & 119.47\,/\,119.83 & 118.84\,/\,119.30 & 118.00\,/\,118.46 \\ 3 & 0.05 & 119.39\,/\,119.82 & 118.26\,/\,118.63 & 116.79\,/\,116.91 & 115.15\,/\,115.05 \\ 4 & 0.075 & 117.41\,/\,117.30 & 114.21\,/\,113.31 & 111.08\,/\,109.90 & 108.19\,/\,106.99 \\ 5 & 0.1 & 108.97\,/\,104.39 & 102.17\,/\,99.04 & 97.51\,/\,95.29 & 94.03\,/\,92.36\end{array}$
+Answer: Explicit (step 4, t = 10 s): 120, 118.72, 115.52, 106.24, 92.32 C. Implicit (step 4): 118.74, 118.00, 115.15, 108.19, 94.03 C. Analytical (step 4): 119.31, 118.46, 115.05, 106.99, 92.36 C.
+Assumptions: The question prints no time step. Stability fixes the limit $\Delta t\le2.5$ s (surface node, $Fo\le0.4$ ); $\Delta t=2.5$ s is taken. A larger step makes the surface coefficient negative and the scheme blows up. Half slab $0\le x\le a$ by symmetry, 4 control volumes of 0.025 m, 5 nodes (node 1 centre, node 5 surface), as in sir's MST-2 key. Four time steps are tabulated (assignment Table 3); the MST question only needs the first steps. Implicit end nodes use the half storage term $C/2$ (sir's 2026 slides, which reproduce his MST-2 numbers). His April 2025 solution uses the full term at the end node; follow the 2026 slides for assignment and MST questions. The same $\Delta t=2.5$ s is used for both schemes. The analytical column is the series with $\lambda_n\tan\lambda_n=ha/k=1$ (80 terms), taken from the reference computation.
+All formulas (14)
+Integrated steady diffusion equation
+$\left(k\frac{d\phi}{dx}\right)_e-\left(k\frac{d\phi}{dx}\right)_w+\bar S\,\Delta x=0$
+Piecewise linear gradients
+$\left(k\frac{d\phi}{dx}\right)_e\approx k_e\frac{\phi_E-\phi_P}{\Delta x_e},\quad \left(k\frac{d\phi}{dx}\right)_w\approx k_w\frac{\phi_P-\phi_W}{\Delta x_w}$
+Algebraic equation
+$C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$
+FVM equation
+$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$
+Implicit interior equation
+$\left(\rho c\tfrac{\Delta x}{\Delta t}+\tfrac{2k}{\Delta x}\right)T_i=\tfrac{k}{\Delta x}(T_{i-1}+T_{i+1})+\rho c\tfrac{\Delta x}{\Delta t}T_i^0$
+Fin equation (FVM interior)
+$\left(\tfrac{2kA_c}{\Delta x}+hP\Delta x\right)T_P=\tfrac{kA_c}{\Delta x}(T_E+T_W)+hPT_\infty\Delta x$
+Heat loss
+$Q=\sum hP\,\Delta x\,(T_i-T_\infty)$
+Explicit interior
+$T_i^{n+1}=Fo\,(T_{i-1}+T_{i+1})+(1-2Fo)\,T_i$
+Stability
+$2Fo(1+Bi)\le1$
+Interior node
+$-\tfrac{k}{\Delta x}T_{i-1}+\tfrac{2k}{\Delta x}T_i-\tfrac{k}{\Delta x}T_{i+1}=\dot q_G\Delta x$
+Convective boundary node
+$\left(\tfrac{k}{\Delta x}+h\right)T_1-\tfrac{k}{\Delta x}T_2=hT_\infty+\dot q_G\tfrac{\Delta x}{2}$
+Analytical fin temperature (insulated tip)
+$\frac{T-T_\infty}{T_B-T_\infty}=\frac{\cosh m(L-x)}{\cosh mL}$
+Analytical heat loss
+$Q=\sqrt{hPkA_c}\,(T_B-T_\infty)\tanh mL$
+Implicit equation
+$-\tfrac{k}{\Delta x}T_{i-1}+\left(C+\tfrac{2k}{\Delta x}\right)T_i-\tfrac{k}{\Delta x}T_{i+1}=C\,T_i^0$
+Numerical recipes
+Type	Formula	Recipe
+Steady 1-D diffusion with source (fixed or convective ends)	$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$	
+Fin by FVM	$C_{AP}=\frac{2kA_c}{\Delta x}+hP\Delta x,\ S_u=hPT_\infty\Delta x$	
+Transient, fully implicit	$(C+\frac{2k}{\Delta x})T_P-\frac{k}{\Delta x}(T_E+T_W)=CT_P^0$	
+Transient, fully explicit	$T_i^{n+1}=Fo(T_{i-1}+T_{i+1})+(1-2Fo)T_i$	
+Definitions (19)
+Control volume (CV)
+A small cell around a node, bounded by faces w and e. The equation is balanced over this cell.
+Face
+The surface between two neighbouring control volumes, written w (west) and e (east).
+$C_{AW}, C_{AE}, C_{AP}, S_u$
+Coefficients of the algebraic equation $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$ .
+$\dot q_G$
+Heat generated per unit volume, $20\times10^3$ W/m $^3$ .
+Node
+Point where we compute T. Node 1 and node 5 sit on the two ends.
+Fully implicit scheme
+The flux terms use the new time level. Always stable, but needs a matrix solve every step.
+$\rho c$
+Volumetric heat capacity of the plate, $10\times10^6$ J/m $^3$ K.
+Insulated end
+$\partial T/\partial x=0$ : no heat crosses the face.
+Control volume
+The cell around a node over which the equation is integrated.
+Fin
+Extended surface that loses heat by convection along its length.
+$P$
+Perimeter of the fin cross-section exposed to the air.
+$A_c$
+Cross-sectional area of the fin, $bt$ .
+Fully explicit scheme
+New temperature from old values only; no matrix, but stable only for small $\Delta t$ .
+Fourier number $Fo$
+$\alpha\Delta t/\Delta x^2$ , the dimensionless time step.
+Cell Biot number $Bi$
+$h\Delta x/k$ , the surface convection against conduction over one cell.
+Half control volume
+Boundary node CV of width $\Delta x/2$ ; carries half the source and the convective face.
+Symmetry
+Both faces are cooled the same way, so the temperature is symmetric about the centre.
+Analytical fin solution
+Exact solution of the fin equation with an insulated tip, in $\cosh$ form.
+Analytical solution
+Series with eigenvalues from $\lambda_n\tan\lambda_n=ha/k$ .
+Rapid sheet: formulas, definitions, diagrams to draw, 2- and 7-mark answers, patterns, checklist
+Unit 3: FVM for diffusion: rapid revision
+
+The FVM procedure, steady 1-D diffusion with sources, fins, and unsteady diffusion with explicit, implicit and Crank-Nicolson schemes.
+
+Formula sheet
+FVM algebraic equation
+$C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$
+C_AW = k_w/dx_w, C_AE = k_e/dx_e, C_AP = C_AW + C_AE - S_p dx, S_u = S_c dx
+Convective end node
+$(\frac{k}{\Delta x}+h)T_1-\frac{k}{\Delta x}T_2=hT_\infty+\dot q\frac{\Delta x}{2}$
+half control volume; h coefficient; T_inf ambient
+Fin interior
+$C_{AP}=\frac{2kA_c}{\Delta x}+hP\Delta x,\ S_u=hPT_\infty\Delta x$
+A_c cross-section, P = 2b
+Explicit update and stability
+$T_P=Fo(T_E+T_W)+(1-2Fo)T_P,\ Fo\le\frac12$
+Fo = alpha dt / dx^2, alpha = k/(rho c)
+Implicit interior
+$(C+\frac{2k}{\Delta x})T_P-\frac{k}{\Delta x}(T_E+T_W)=CT_P^0$
+C = rho c dx / dt
+Definitions
+Control volume
+The cell around a node over which the governing equation is integrated, from face w to face e.
+Half control volume
+The cell of a boundary node, width dx/2, carrying the boundary flux or convection.
+Fourier number
+Fo = alpha dt / dx^2, the dimensionless time step; explicit needs Fo <= 1/2.
+Diagrams you must be able to draw
+Control volume with W, P, E, w, e
+dx_w, dx, dx_e marked, shaded CV, piecewise linear profile below
+Figure not available yet
+Grid of N control volumes with half CVs at the ends
+N+1 nodes, end nodes on the boundary
+Figure not available yet
+Two-mark answers
+How many nodes do 4 control volumes give?
+Five, with the end nodes on the boundaries.
+Write the explicit stability condition.
+Fo = alpha dt / dx^2 <= 1/2, i.e. dt <= dx^2/(2 alpha).
+Why does a fin have a source term?
+Convection from the surface removes hP(T - T_inf) per metre.
+Seven-mark answers: structure and keywords
+General FVM procedure
+discretise the domain into control volumes
+integrate over w to e
+assume piecewise linear profile
+algebraic equation with C coefficients
+boundary conditions as half CVs
+solve by Gauss elimination
+control volume
+profile
+C_AP
+Gauss elimination
+Steady rod, fixed ends
+GDE
+BCs
+N = 1 + L/dx
+coefficient table
+interior equation
+matrix and elimination
+back-substitution
+coefficient table
+forward elimination
+backward substitution
+Last-minute checklist
+Draw the control volume figure first
+State N = 1 + L/dx and dx
+Write the coefficient table, then the interior equation
+Write each boundary node as a half control volume
+Show every elimination row with the pivot multiplier
+If no dt is printed, justify it by stability

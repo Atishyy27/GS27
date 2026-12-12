@@ -1,0 +1,50 @@
+{
+ "report": {
+  "u1": {
+   "built": true,
+   "errors": 0,
+   "topics": 3,
+   "pyqs": 6,
+   "examples": 0,
+   "figures": 2
+  },
+  "u2": {
+   "built": true,
+   "errors": 0,
+   "topics": 4,
+   "pyqs": 7,
+   "examples": 10,
+   "figures": 2
+  },
+  "u3": {
+   "built": true,
+   "errors": 0,
+   "topics": 3,
+   "pyqs": 9,
+   "examples": 7,
+   "figures": 3
+  },
+  "u4": {
+   "built": true,
+   "errors": 0,
+   "topics": 2,
+   "pyqs": 8,
+   "examples": 3,
+   "figures": 3
+  },
+  "u5": {
+   "built": true,
+   "errors": 0,
+   "topics": 2,
+   "pyqs": 6,
+   "examples": 0,
+   "figures": 2
+  }
+ },
+ "stats": {
+  "checks": 449,
+  "checks_failed": 0
+ },
+ "errors": [],
+ "warnings": []
+}

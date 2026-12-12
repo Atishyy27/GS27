@@ -24,7 +24,15 @@ SITES = {
     "me46018": "C:/tmp/me46018-x7k2q",
     "me46020": "C:/tmp/me46020-fea9q",
     "me46327": "C:/tmp/me46327-dsml4k-new",
+    "me46220": "C:/Users/Atishay Jain/Desktop/cfd-study",
+    "me46051": "C:/Users/Atishay Jain/Desktop/vnc-study",
 }
+
+# per-site files that were for one student's exam night, not for GS27 readers (print/ = 30 MB of PDFs whose
+# questions are already in the site; tasks/likely/check = personal plan pages, likely is inside Quick revise now)
+EXTRA_SKIP = {"me46051": {"print", "tasks.html", "likely.html", "lookup.html"}, "me46220": {"check.html"}}
+# menu links that pointed at those files
+DROP_LINKS = {"me46051": ("tasks.html", "print/", "likely.html"), "me46220": ("check.html",)}
 
 SKIP_NAMES = {".vercel", "vercel.json", "api", "package.json", "node_modules", "SCHEMA.md", "PAGES.md",
               "catalog.json", "catalog-pages.json", "manifest.json", ".DS_Store"}
@@ -52,7 +60,15 @@ def import_site(code, src):
         sys.exit(f"{code}: refusing to write outside {PUBLIC}")
     if os.path.exists(dest):
         shutil.rmtree(dest)
-    shutil.copytree(src, dest, ignore=lambda d, names: [n for n in names if n in SKIP_NAMES])
+    skip = SKIP_NAMES | EXTRA_SKIP.get(code, set())
+    shutil.copytree(src, dest, ignore=lambda d, names: [n for n in names if n in skip])
+    course = os.path.join(dest, "data", "course.js")
+    if DROP_LINKS.get(code) and os.path.exists(course):
+        c = open(course, encoding="utf-8").read()
+        c2 = re.sub(r'\{"label": "[^"]*", "url": "(?:' + "|".join(re.escape(x) for x in DROP_LINKS[code]) + r')[^"]*"\},? ?', "", c)
+        c2 = c2.replace(", ]", "]")
+        open(course, "w", encoding="utf-8", newline="").write(c2)
+        print(f"{code}: menu links dropped {c.count('url') - c2.count('url')}")
 
     # every img/... string in text files outside img/ (dims.js lists every image, so it does not count as a use)
     refs = set()

@@ -1,0 +1,615 @@
+ME46051 Vibration & Noise Control (SGSITS). Math is LaTeX between $ signs.
+
+UNIT 1: SDOF free vibration  (14 marks in the paper: short parts 2+2+3 and one 7-mark part with OR)
+
+WHAT THIS UNIT IS: A single-DOF system, with or without damping, vibrates at its own natural frequency. Find the equivalent stiffness and mass, then $\omega_n=\sqrt{k/m}$; add damping and the decay is measured by the logarithmic decrement.
+
+A. DEFINITIONS (write these word for word)
+- Degree of freedom (DOF): Number of independent coordinates needed to describe the motion.
+- Natural frequency: Frequency of free vibration of an undamped system, $\sqrt{k/m}$.
+- Damping ratio: $\zeta=c/c_c$, actual damping over critical damping.
+- Logarithmic decrement: Natural log of the ratio of successive peak amplitudes.
+- Beats: Periodic swelling of the sum of two harmonic motions of nearby frequency.
+
+B. FORMULAS (symbols and SI units after the colon)
+- SHM: $x=X\sin(\omega t+\phi),\ v_{max}=\omega X,\ a_{max}=\omega^2X$   [X amplitude m; omega rad/s]
+- Natural frequency: $\omega_n=\sqrt{k_{eq}/m_{eq}},\ f_n=\omega_n/2\pi$   [k N/m, m kg]
+- Torsion: $k_t=GI_p/L,\ I_p=\pi d^4/32,\ \omega_n=\sqrt{k_t/J}$   [G Pa, d m, L m, J kg m^2]
+- Springs: $k_{par}=\sum k,\ 1/k_{ser}=\sum1/k$   [k N/m]
+- Spring mass: $m_{eq}=m+m_s/3$   [m_s spring mass]
+- Damping ratio: $\zeta=c/c_c,\ c_c=2\sqrt{km}$   [c N s/m]
+- Damped frequency: $\omega_d=\omega_n\sqrt{1-\zeta^2}$   [rad/s]
+- Log decrement: $\delta=2\pi\zeta/\sqrt{1-\zeta^2}=\ln(x_n/x_{n+1})$   [no unit]
+- Beat frequency: $f_b=|f_2-f_1|$   [Hz]
+
+C. NUMERICAL PATTERNS (how each type is solved)
+- N1 Natural frequency of lever, pulley or bar system: $\omega_n=\sqrt{k_{eq}/m_{eq}}$ with $T=\tfrac12m_{eq}\dot q^2$, $U=\tfrac12k_{eq}q^2$  -> method: Displacements = distance x theta; write T and U (or the moment equation); omega_n; CHECK a limit.
+- N2 Equivalent spring (series, parallel, lever, cut spring): $k_{par}=\sum k_i,\ 1/k_{ser}=\sum1/k_i$  -> method: Name series or parallel for each step, draw the reduced chain, then omega_n.
+- N3 Torsional rod and disc, composite shaft: $k_t=GI_p/L,\ \omega_n=\sqrt{k_t/J}$  -> method: I_p in m^4, k_t, J = m k_G^2, omega_n. Layers in parallel, segments in series.
+- N4 Spring mass and mass change: $\omega_n=\sqrt{k/(m+m_s/3)}$, $\omega^2=k/m$  -> method: Write the equation for each case and solve the two equations.
+- N5 Damped free vibration, log decrement: $\delta=\ln(x_n/x_{n+1})=2\pi\zeta/\sqrt{1-\zeta^2}$  -> method: zeta from delta or c; c_c = 2 sqrt(km); omega_d; amplitude after n cycles is e^(-n delta).
+- N6 SHM numbers: $v_{max}=\omega X,\ a_{max}=\omega^2X$  -> method: Convert units first, then omega, then peak values.
+
+D. THEORY ANSWER FRAMES (7-mark and short answers: points in writing order)
+- Natural frequency of a lever, pulley or bar system: Pick the coordinate theta | Displacements = distance x theta | T and U in theta (or moments about the pivot) | (I + sum m d^2) theta'' + (sum k d^2) theta = 0 | omega_n = sqrt(ratio) | CHECK: limiting case and units
+    keywords: small oscillation, static equilibrium, equivalent system
+- Damped design (find k and c): delta from the decay ratio | zeta = delta / sqrt(4 pi^2 + delta^2) | omega_d = 2 pi / T_d | omega_n = omega_d / sqrt(1 - zeta^2) | k = m omega_n^2, c = 2 zeta m omega_n | CHECK: back-substitute delta
+    keywords: log decrement, critical damping
+- Derive delta = 2 pi zeta / sqrt(1 - zeta^2): x = X e^(-zeta wn t) sin(wd t + phi) | peaks one damped period apart | x1/x2 = e^(zeta wn tau_d) | delta = zeta wn 2 pi / wd | small zeta: 2 pi zeta
+    keywords: successive peaks
+
+E. DIAGRAMS TO DRAW
+- Beating with envelope: two close waves, the sum, dotted envelope
+- Free vibration for zeta < 1, = 1, > 1: x(t) curves, mark the exponential envelope
+- Lever and equivalent system: bar, pivot, spring, mass, distances, small angle theta
+
+F. LAST-MINUTE CHECKLIST
+- Units: m not mm; rad/s vs Hz
+- Write the equation of motion before the formula
+- Draw the system with the distances
+- State assumptions: small oscillation, gravity cancels at equilibrium
+- End with a CHECK line
+
+
+===== PAST PAPER MAP (Unit 1: SDOF free vibration) =====
+Source: real ME46051 papers, SGSITS Indore. End-sem = 3 h, 70 marks, 5 questions (one per unit, usually 2+2+3+7 style parts, OR options). MST = mid-sem test.
+Total past parts in this unit: 36 (28 end-sem, 8 MST).
+
+Marks from this unit in each end-sem (OR options counted):
+- End-sem Nov-Dec 2025: 21 marks over 5 parts
+- End-sem Nov 2024: 25 marks over 7 parts
+- End-sem Dec 2023: 21 marks over 5 parts
+- End-sem Nov 2019: 21 marks over 8 parts
+- End-sem Nov 2018: 14 marks over 3 parts
+
+How often each numerical type was asked (ids = year-question+part, m = MST):
+- N1 Natural frequency of lever, pulley or bar system: asked 6 times -> End-sem Nov-Dec 2025 Q1(d) [7m], End-sem Nov-Dec 2025 Q1(d) OR [7m], End-sem Nov 2024 Q1(d) OR [7m], End-sem Dec 2023 Q1(d) [7m], End-sem Nov 2018 Q1(a) [7m], MST-1 Aug 2025 Q1 [5m]
+- N2 Equivalent spring (series, parallel, lever, cut spring): asked 6 times -> End-sem Nov 2024 Q1(a) [2m], End-sem Nov 2024 Q1(d) [7m], End-sem Nov 2019 Q1(i) [4m], End-sem Nov 2019 Q1(ii) [3m], End-sem Nov 2019 Q1(ii) OR [3m], MST-1 Sep 2026 Q1(a) [5m]
+- N3 Torsional rod and disc, composite shaft: asked 3 times -> End-sem Nov-Dec 2025 Q1(b) [2m], End-sem Nov 2024 Q1(c) [3m], End-sem Nov 2018 Q1(c) [Nonem]
+- N4 Spring mass and mass change: asked 3 times -> End-sem Dec 2023 Q1(c) [3m], End-sem Nov 2019 Q1(v) [3m], MST-1 Aug 2019 Q3 [10m]
+- N5 Damped free vibration, log decrement: asked 5 times -> End-sem Nov-Dec 2025 Q1(c) [3m], End-sem Dec 2023 Q1(d) OR [7m], End-sem Nov 2019 Q1(iii) OR [2m], End-sem Nov 2018 Q1(b) [7m], MST-1 Sep 2026 Q2(b) [5m]
+- N6 SHM numbers: asked 4 times -> End-sem Nov 2024 Q2(a) [2m], End-sem Nov 2024 Q2(b) [2m], MST-1 Sep 2026 Q1(b) [5m], End-sem Nov-Dec 2025 Q1(a) [2m]
+
+Every past question in this unit with its full worked answer, newest first. The answers and numbers were computed and checked in Python; explain them, do not change them.
+
+### End-sem Nov-Dec 2025 | Q1(a) | 2 marks | type N6 | id 25-1a
+QUESTION: Two tuning forks produce sound waves of frequencies 256 Hz and 260 Hz. Find out beat frequency produced, (ii) Number of beats heard in 5 seconds?
+GIVEN: $f_1=256$ Hz; $f_2=260$ Hz; $t=5$ s
+TO FIND: beat frequency; number of beats in 5 s
+FORMULA (Beat frequency): $$f_b=|f_2-f_1|$$  where $f_1,f_2$ the two frequencies, Hz; $f_b$ beat frequency, Hz
+WHY THIS METHOD: When two sounds of close frequency add, the loudness rises and falls. The rise-and-fall rate is the difference of the two frequencies.
+  Given: $f_1 = 256$ Hz, $f_2 = 260$ Hz, $t = 5$ s. WHY: beats come from two nearby frequencies.
+  (i) Beat frequency = difference of the two frequencies. WHY: the sum $\cos\omega_1 t+\cos\omega_2 t$ has an envelope that repeats at $|f_1-f_2|$. $$f_b=|f_2-f_1|=260-256=4\ \text{Hz}$$
+  (ii) Number of beats in 5 s = beat frequency times time. WHY: $f_b$ beats occur every second. $$N=f_b\,t=4\times5=20\ \text{beats}$$
+  CHECK: beat period $=1/f_b=0.25$ s, and $20$ beats $\times 0.25$ s $=5$ s. Unit of $f_b$ is Hz (beats per second).
+ANSWER: Beat frequency 4 Hz; 20 beats in 5 s.
+EXAM TIP: Write f_b = |f2 - f1| first, then multiply by time. Slip: using the average frequency.
+
+### End-sem Nov-Dec 2025 | Q1(b) | 2 marks | type N3 | id 25-1b
+QUESTION: A disc of mass 10 kg and radius of gyration of sqrt(2)m is attached at one end of a rod of length 500 mm. The rod is fixed at the other end and has circular cross section of diameter 12.63 mm. Consider Rod's Modulus of rigidity as 80 GPa. Find out torsional stiffness and natural frequency of the system in torsion. (Assumption: Do not considered Rod's inertia)
+GIVEN: $m=10$ kg; $k_G=\sqrt2$ m; $L=0.5$ m; $d=12.63$ mm; $G=80$ GPa
+TO FIND: $k_t$; $\omega_n$
+FORMULA (Natural frequency, torsional system): $$\omega_n=\sqrt{\frac{k_t}{J}},\quad k_t=\frac{GI_p}{L},\quad I_p=\frac{\pi d^4}{32}$$  where $k_t$ torsional stiffness, N m/rad; $J$ mass moment of inertia of the disc, kg m$^2$; $G$ modulus of rigidity, Pa; $I_p$ polar second moment of area of the solid round rod, m$^4$; $L$ rod length, m; $d$ rod diameter, m
+FORMULA (Inertia from radius of gyration): $$J=mk_G^2$$  where $k_G$ radius of gyration, m; $m$ disc mass, kg
+WHY THIS METHOD: The rod twists like a spring. The disc's resistance to being spun (inertia $J$) plays the role of mass. So $\omega_n=\sqrt{k_t/J}$ is the torsional twin of $\sqrt{k/m}$.
+  Given: $m=10$ kg, $k_G=\sqrt2$ m, $L=0.5$ m, $d=12.63$ mm, $G=80$ GPa. Rod inertia ignored (paper).
+  Disc inertia. WHY: $J=m k_G^2$ is the definition of radius of gyration. $$J=mk_G^2=10\times(\sqrt2)^2=20\ \text{kg m}^2$$
+  Polar second moment of area of the solid round rod. WHY: twisting stiffness depends on how far the material sits from the axis. $$I_p=\frac{\pi d^4}{32}=\frac{\pi(0.01263)^4}{32}=2.4981e-09\ \text{m}^4$$
+  Torsional stiffness. WHY: torque per unit twist from $T/I_p=G\theta/L$. $$k_t=\frac{GI_p}{L}=\frac{80\times10^9\times2.4981e-09}{0.5}=399.7\ \text{N m/rad}$$
+  Natural frequency. WHY: equation of motion $J\ddot\theta+k_t\theta=0$. $$\omega_n=\sqrt{\frac{k_t}{J}}=\sqrt{\frac{399.7}{20}}=4.47\ \text{rad/s},\quad f_n=\frac{\omega_n}{2\pi}=0.7115\ \text{Hz}$$
+  CHECK: $k_t$ in N m/rad, $\omega_n$ in rad/s; $\omega_n^2 J=k_t$: 399.7 N m/rad. Matches.
+ANSWER: $k_{t}$ = 399.7 N m/rad; $\omega_{n}$ = 4.47 rad/s ($f_{n}$ = 0.7115 Hz).
+EXAM TIP: Convert mm to m before the fourth power (12.63 mm = 0.01263 m). Slip: using d^4/64 (that is bending, not torsion).
+
+### End-sem Nov-Dec 2025 | Q1(c) | 3 marks | type N5 | id 25-1c
+QUESTION: A damper with the damping coefficient c is attached to a mass of 5 kg and a spring of stiffness 10 kN/m as shown in the Figure 1. The system undergoes under-damped oscillations. If the ratio of the 3rd amplitude to the 4th amplitude of oscillations is 1.5. Find out the value of viscous damping coefficient in Ns/m. [Figure: Figure 1: vertical spring labelled 10 kN/m and damper labelled c, both fixed to ceiling above a mass labelled 5 kg (label blurry)]
+FIGURE IN PAPER: Figure 1: vertical spring labelled 10 kN/m and damper labelled c, both fixed to ceiling above a mass labelled 5 kg (label blurry)
+GIVEN: $m=5$ kg; $k=10000$ N/m; $x_3/x_4=1.5$
+TO FIND: $c$ in N s/m
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+WHY THIS METHOD: In free damped vibration each peak is a fixed fraction of the one before. The log of that ratio is the logarithmic decrement and it ties directly to the damping ratio.
+  Given: $m=5$ kg, $k=10\ \text{kN/m}=10000$ N/m, $x_3/x_4=1.5$. WHY: 3rd and 4th peaks are successive peaks, so the ratio is the same as $x_n/x_{n+1}$.
+  Logarithmic decrement. WHY: $\delta$ is the natural log of successive peak ratio. $$\delta=\ln\frac{x_3}{x_4}=\ln1.5=0.4055$$
+  Damping ratio. WHY: from $\delta=2\pi\zeta/\sqrt{1-\zeta^2}$ solved for $\zeta$. $$\zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}=\frac{0.4055}{\sqrt{4\pi^2+0.1644}}=0.0644$$
+  Critical damping. WHY: $c_c$ is the damping at which motion just stops oscillating. $$c_c=2\sqrt{km}=2\sqrt{10000\times5}=447.2\ \text{N s/m}$$
+  Damping coefficient. WHY: $\zeta=c/c_c$. $$c=\zeta c_c=0.0644\times447.2=28.8\ \text{N s/m}$$
+  CHECK: $\zeta=0.0644<1$ so under-damped (as the paper says). Put back: $2\pi\zeta/\sqrt{1-\zeta^2}=0.4055=\delta$.
+ANSWER: c = 28.8 N s/m ($\zeta$ = 0.0644).
+EXAM TIP: Write delta first, then zeta, then c_c. Slip: using 1.5 directly as zeta.
+
+### End-sem Nov-Dec 2025 | Q1(d) | 7 marks | type N1 | id 25-1d
+QUESTION: Find out natural frequency of the spring mass system shown in the Figure 2. [Figure: Figure 2: horizontal lever with pivot, left arm length r with spring k = 400 N/m attached at left end to ceiling, right arm length 2r with mass m = 1kg at right end]
+FIGURE IN PAPER: Figure 2: horizontal lever with pivot, left arm length r with spring k = 400 N/m attached at left end to ceiling, right arm length 2r with mass m = 1kg at right end
+GIVEN: $k=400$ N/m at $r$; $m=1$ kg at $2r$
+TO FIND: $\omega_n$
+FORMULA (Lever: equation of motion about the pivot): $$J_O\ddot\theta+k_\theta\theta=0,\quad J_O=m(2r)^2,\ k_\theta=kr^2$$  where $J_O$ moment of inertia of the mass about the pivot, kg m$^2$; $k_\theta$ torsional stiffness about pivot, N m/rad; $r$ arm length, m
+FORMULA (Natural frequency of a spring-mass system): $$\omega_n=\sqrt{\frac{k_{eq}}{m_{eq}}},\quad f_n=\frac{\omega_n}{2\pi}$$  where $\omega_n$ natural frequency, rad/s; $f_n$ in Hz; $k_{eq}$ equivalent stiffness, N/m; $m_{eq}$ equivalent mass, kg
+WHY THIS METHOD: The lever changes how far each end moves. Refer the spring to the mass (equivalent stiffness at the mass), or use energy. Both give the same frequency.
+  Given: $k=400$ N/m at distance $r$ from pivot, $m=1$ kg at distance $2r$. Lever rigid and massless, small rotation $\theta$, gravity cancels in static equilibrium.
+  Displacements. WHY: a point at distance $a$ from the pivot moves $a\theta$. $$x_m=2r\theta,\qquad x_s=r\theta$$
+  Energy. WHY: for $\omega_n$ we need kinetic and potential energy in one coordinate. $$T=\tfrac12 m\dot x_m^2=\tfrac12 m(2r)^2\dot\theta^2,\qquad U=\tfrac12 kx_s^2=\tfrac12 k r^2\theta^2$$
+  Equation of motion (Lagrange or $T_{max}=U_{max}$). WHY: $\omega_n^2=U\text{-coefficient}/T\text{-coefficient}$. $$4mr^2\ddot\theta+kr^2\theta=0\ \Rightarrow\ \omega_n=\sqrt{\frac{k}{4m}}$$
+  Numbers. $$\omega_n=\sqrt{\frac{400}{4\times1}}=10\ \text{rad/s},\quad f_n=1.592\ \text{Hz}$$
+  CHECK: equivalent stiffness at the mass is $k(r/2r)^2=k/4=100$ N/m, and $\sqrt{100/1}=10$ rad/s. Same. The long arm of the mass lowers the frequency below $\sqrt{k/m}=20$.
+ANSWER: $\omega_{n}$ = 10 rad/s ($f_{n}$ = 1.592 Hz).
+SKETCH: Lever with pivot, left arm r with spring k to the ceiling, right arm 2r with mass m. Mark small angle theta.
+EXAM TIP: Write both arm lengths with the pivot first. Slip: forgetting the square on the arm ratio.
+
+### End-sem Nov-Dec 2025 | Q1(d) OR (OR) | 7 marks | type N1 | id 25-1e
+QUESTION: Find out natural frequency of the [blank] system shown in Figure 3 . [Figure: Figure 3: spring k connects horizontally from the top of the larger wheel (radius R) to a wall; stepped pulley pivoted at centre O; mass m hangs from a string leaving the smaller wheel (radius r)]
+FIGURE IN PAPER: Figure 3: spring k connects horizontally from the top of the larger wheel (radius R) to a wall; stepped pulley pivoted at centre O; mass m hangs from a string leaving the smaller wheel (radius r)
+FORMULA (Stepped pulley): $$\omega_n=\sqrt{\frac{kR^2}{J_O+mr^2}}$$  where $k$ spring, N/m; $R$ radius where the spring acts, m; $r$ radius where the mass hangs, m; $J_O$ pulley inertia about O, kg m$^2$; $m$ kg
+WHY THIS METHOD: Turning the pulley by $\theta$ moves the spring end by $R\theta$ and the hanging mass by $r\theta$. Put both in one coordinate $\theta$ and use energy.
+  Figure reading: spring $k$ is attached at the top of the large wheel (radius $R$); the string carrying mass $m$ leaves the small wheel (radius $r$); centre O. Take pulley inertia $J_O$ (zero if the pulley is light).
+  Displacements for rotation $\theta$. WHY: arc length = radius times angle. $$x_s=R\theta,\qquad x_m=r\theta$$
+  Energies. WHY: kinetic energy of pulley and mass, spring potential energy. $$T=\tfrac12J_O\dot\theta^2+\tfrac12m(r\dot\theta)^2,\qquad U=\tfrac12k(R\theta)^2$$
+  Equation of motion. WHY: $d(T+U)/dt=0$ gives mass-like and stiffness-like terms. $$(J_O+mr^2)\ddot\theta+kR^2\theta=0$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{kR^2}{J_O+mr^2}}\ \xrightarrow{J_O=0}\ \omega_n=\frac{R}{r}\sqrt{\frac{k}{m}}$$
+  CHECK: if $R=r$ and $J_O=0$ it reduces to $\sqrt{k/m}$. Units of $kR^2$ are N m/rad and of $mr^2$ are kg m$^2$, so $\omega_n$ is in rad/s.
+ANSWER: $\omega_{n}$ = sqrt(k $R^2$ / ($J_{O}$ + m $r^2$)); for a light pulley $\omega_{n}$ = (R/r) sqrt(k/m).
+ASSUMPTIONS: The question has a missing word and no pulley inertia. Pulley inertia $J_O$ is kept in the answer and set to zero for a light pulley. Gravity cancels at static equilibrium. The spring is attached at the large radius R and the string leaves the small radius r (read from the scan).
+SKETCH: Stepped pulley centre O, large radius R with spring k going right to a wall, small radius r with a string down to mass m.
+EXAM TIP: Draw the pulley with R and r labelled and the spring at R. Slip: swapping R and r.
+
+### End-sem Nov 2024 | Q1(a) | 2 marks | type N2 | id 24-1a
+QUESTION: Find out natural frequency of the system shown in figure 1. [Figure: Figure 1: wall at left, two springs in parallel each labelled k/2 (top and bottom, labels small), in series with a spring labelled k, then a mass m on wheels (labels partly blurry)]
+FIGURE IN PAPER: Figure 1: wall at left, two springs in parallel each labelled k/2 (top and bottom, labels small), in series with a spring labelled k, then a mass m on wheels (labels partly blurry)
+FORMULA (Parallel and series): $$k_{par}=k_1+k_2,\qquad \frac1{k_{ser}}=\frac1{k_1}+\frac1{k_2}$$  where $k_1,k_2$ spring stiffnesses, N/m
+WHY THIS METHOD: Springs side by side (same displacement) add. Springs end to end (same force) add as flexibilities.
+  Two $k/2$ springs are in parallel. WHY: both stretch by the same amount, forces add. $$k_p=\frac k2+\frac k2=k$$
+  $k_p$ is in series with the spring $k$. WHY: the same force passes through both, extensions add. $$\frac1{k_{eq}}=\frac1k+\frac1k=\frac2k\ \Rightarrow\ k_{eq}=\frac k2$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{k_{eq}}m}=\sqrt{\frac{k}{2m}}$$
+  CHECK: a series connection must be softer than either spring: $k/2<k$. True.
+ANSWER: $\omega_{n}$ = sqrt(k / 2m).
+ASSUMPTIONS: Figure labels are blurry: read as two springs k/2 in parallel, in series with a spring k, then the mass.
+SKETCH: Wall, two springs k/2 in parallel, then spring k in series, then mass m.
+EXAM TIP: Name which is series and which is parallel. Slip: adding series springs directly.
+
+### End-sem Nov 2024 | Q1(b) | 2 marks | type theory/other | id 24-1b
+QUESTION: Explain beating phenomenon using suitable diagrams.
+WHY THIS METHOD: Beating is the simplest example of adding harmonic motions with different frequencies.
+  Definition: when two harmonic motions of nearly equal frequency are added, the amplitude of the sum swells and fades periodically. This is beating.
+  Take $x_1=X\cos\omega_1t$ and $x_2=X\cos\omega_2t$ with $\omega_1\approx\omega_2$. WHY: equal amplitudes make the fade-out complete. $$x=x_1+x_2=2X\cos\frac{\omega_2-\omega_1}{2}t\;\cos\frac{\omega_1+\omega_2}{2}t$$
+  The fast factor oscillates at the mean frequency. The slow factor is the changing amplitude (the envelope). WHY: the envelope is what the ear or an instrument follows.
+  Amplitude is largest twice per cycle of the slow cosine, so the beat frequency is the difference. $$\omega_b=\omega_2-\omega_1,\qquad f_b=|f_2-f_1|\ \text{Hz}$$
+  Draw: the two waves, and their sum with a dotted envelope $\pm2X\cos(\omega_bt/2)$; mark one beat period $2\pi/\omega_b$.
+  CHECK: if $f_1=f_2$ there is no beat (period infinite); beat frequency has unit Hz.
+ANSWER: Beating: sum of two close frequencies has a slowly changing amplitude; beat frequency = |f2 - f1|.
+SKETCH: Three stacked traces: x1, x2, and x1+x2 with a dotted envelope; mark the beat period.
+EXAM TIP: Always draw the envelope. Slip: calling the beat frequency the sum.
+
+### End-sem Nov 2024 | Q1(c) | 3 marks | type N3 | id 24-1c
+QUESTION: A one meter vertical rod is fixed at the upper end. Rod diameter is 10 mm. At the other end a disc (mass M. I. = 2 kg-m2) is attached. Rod's material modulus of rigidity is 80 GPa. Find out natural frequency of the system.
+GIVEN: $L=1$ m; $d=10$ mm; $J=2$ kg m$^2$; $G=80$ GPa
+TO FIND: $\omega_n$ (and $f_n$)
+FORMULA (Natural frequency, torsional system): $$\omega_n=\sqrt{\frac{k_t}{J}},\quad k_t=\frac{GI_p}{L},\quad I_p=\frac{\pi d^4}{32}$$  where $k_t$ torsional stiffness, N m/rad; $J$ mass moment of inertia of the disc, kg m$^2$; $G$ modulus of rigidity, Pa; $I_p$ polar second moment of area of the solid round rod, m$^4$; $L$ rod length, m; $d$ rod diameter, m
+WHY THIS METHOD: The rod is a torsion spring, the disc is the mass.
+  Given: $L=1$ m, $d=10$ mm, $J=2$ kg m$^2$, $G=80$ GPa. Rod mass ignored.
+  Polar moment. WHY: twist resistance of a solid round rod. $$I_p=\frac{\pi d^4}{32}=\frac{\pi(0.01)^4}{32}=9.8175e-10\ \text{m}^4$$
+  Torsional stiffness. WHY: $T=GI_p\theta/L$. $$k_t=\frac{GI_p}{L}=\frac{80\times10^9\times9.8175e-10}{1}=78.54\ \text{N m/rad}$$
+  Natural frequency. WHY: $J\ddot\theta+k_t\theta=0$. $$\omega_n=\sqrt{\frac{k_t}{J}}=\sqrt{\frac{78.54}{2}}=6.267\ \text{rad/s},\ f_n=0.9974\ \text{Hz}$$
+  CHECK: $\omega_n^2J=78.54=k_t$.
+ANSWER: $\omega_{n}$ = 6.267 rad/s, $f_{n}$ = 0.9974 Hz.
+EXAM TIP: Metres, not mm, in d^4.
+
+### End-sem Nov 2024 | Q1(d) | 7 marks | type N2 | id 24-1d
+QUESTION: Consider a system of two springs arranged in parallel as shown in Figure 2. The rigid bar to which the two springs are connected remains horizontal when the force F is zero. Determine the equivalent spring constant of the system that relates the force applied (F) to the resulting displacement (x) as F = Ke x [Figure: Figure 2: horizontal rigid bar on two springs k1 (left) and k2 (right) standing on the ground; force F applied on the bar at a point, displacement x marked; distances l1 and l2 marked from the force to each spring]
+FIGURE IN PAPER: Figure 2: horizontal rigid bar on two springs k1 (left) and k2 (right) standing on the ground; force F applied on the bar at a point, displacement x marked; distances l1 and l2 marked from the force to each spring
+FORMULA (Rigid bar on two springs): $$K_e=\frac{k_1k_2(l_1+l_2)^2}{k_1l_1^2+k_2l_2^2}$$  where $k_1,k_2$ spring stiffnesses, N/m; $l_1,l_2$ distances of $F$ from spring 1 and 2, m
+WHY THIS METHOD: The force splits between the springs by the lever rule, each spring deflects by its own force, and the displacement under $F$ is found by interpolation along the bar.
+  Let $F$ act at distance $l_1$ from spring 1 and $l_2$ from spring 2. Let spring forces be $F_1,F_2$. Take moments about the point of $F$. WHY: the bar is in equilibrium. $$F_1l_1=F_2l_2,\qquad F_1+F_2=F\ \Rightarrow\ F_1=\frac{Fl_2}{l_1+l_2},\ F_2=\frac{Fl_1}{l_1+l_2}$$
+  Spring deflections. WHY: Hooke's law for each spring. $$x_1=\frac{F_1}{k_1}=\frac{Fl_2}{k_1(l_1+l_2)},\qquad x_2=\frac{F_2}{k_2}=\frac{Fl_1}{k_2(l_1+l_2)}$$
+  The bar is rigid, so it stays straight. WHY: the deflection under $F$ lies on the line joining the two spring ends. $$x=\frac{x_1l_2+x_2l_1}{l_1+l_2}=\frac{F}{(l_1+l_2)^2}\left(\frac{l_2^2}{k_1}+\frac{l_1^2}{k_2}\right)$$
+  Equivalent stiffness from $F=K_ex$. $$K_e=\frac{F}{x}=\frac{(l_1+l_2)^2}{\dfrac{l_2^2}{k_1}+\dfrac{l_1^2}{k_2}}=\frac{k_1k_2(l_1+l_2)^2}{k_2l_2^2+k_1l_1^2}$$
+  CHECK: with $l_1=l_2$ and $k_1=k_2=k$ the load splits equally and $K_e=2k$ (springs in parallel). The formula gives $4k^2/(2k)=2k$.
+ANSWER: $K_{e}$ = k1 k2 (l1 + l2)^2 / (k1 l1^2 + k2 l2^2).
+ASSUMPTIONS: The bar is rigid, F is applied between the springs at distances l1 (from k1) and l2 (from k2); bar tilts under F but stays straight.
+SKETCH: Rigid bar on two springs k1 (left) and k2 (right), force F between them at l1 from k1 and l2 from k2, displacement x under F.
+EXAM TIP: State clearly: l1 is the distance of F from spring 1. Slip: adding k1 + k2 directly.
+
+### End-sem Nov 2024 | Q1(d) OR (OR) | 7 marks | type N1 | id 24-1e
+QUESTION: An indicator mechanism is shown in the Figure 3. The arm is pivoted at point O and has a mass moment of inertia I. Find the natural frequency for the system. The symbols have their usual meaning. [Figure: Figure 3: lever arm pivoted at O with angle theta; mass m2 with spring k2 at top left, spring k3 to wall on right, mass m1 with spring k1 at bottom; dimensions a, b, c marked (scan blurry)]
+FIGURE IN PAPER: Figure 3: lever arm pivoted at O with angle theta; mass m2 with spring k2 at top left, spring k3 to wall on right, mass m1 with spring k1 at bottom; dimensions a, b, c marked (scan blurry)
+FORMULA (Indicator mechanism): $$\omega_n=\sqrt{\frac{k_1c^2+k_2a^2+k_3b^2}{I+m_1c^2+m_2a^2}}$$  where $k_i$ N/m; $m_i$ kg; $a,b,c$ distances of the springs and masses from O, m; $I$ arm inertia about O, kg m$^2$
+WHY THIS METHOD: For small rotation each point moves (distance from O) times $\theta$. Kinetic energy of masses and arm, and potential energy of springs, are then written in $\theta$.
+  Read from the figure: $m_2$ and $k_2$ act at distance $a$ from O, $k_3$ acts at distance $b$ from O, $m_1$ and $k_1$ act at distance $c$ from O. Arm inertia $I$ about O.
+  Displacements for small $\theta$. WHY: point at distance $s$ moves $s\theta$. $$x_{m_2}=a\theta,\ x_{k_2}=a\theta,\ x_{k_3}=b\theta,\ x_{m_1}=x_{k_1}=c\theta$$
+  Kinetic energy. WHY: arm rotates, masses translate with the arm. $$T=\tfrac12\left(I+m_1c^2+m_2a^2\right)\dot\theta^2$$
+  Potential energy. WHY: spring energy $\tfrac12kx^2$ summed. $$U=\tfrac12\left(k_1c^2+k_2a^2+k_3b^2\right)\theta^2$$
+  Equation of motion and natural frequency. $$(I+m_1c^2+m_2a^2)\ddot\theta+(k_1c^2+k_2a^2+k_3b^2)\theta=0$$
+   $$\omega_n=\sqrt{\frac{k_1c^2+k_2a^2+k_3b^2}{I+m_1c^2+m_2a^2}}$$
+  CHECK: numerator is in N m/rad, denominator in kg m$^2$. If $a=b=c=1$ and $I=0$ this is $\sqrt{(k_1+k_2+k_3)/(m_1+m_2)}$, the parallel-spring result.
+ANSWER: $\omega_{n}$ = sqrt((k1 $c^2$ + k2 $a^2$ + k3 $b^2$) / (I + m1 $c^2$ + m2 $a^2$)).
+ASSUMPTIONS: Figure is blurry. Read as: m2 with k2 at distance a, k3 at distance b, m1 with k1 at distance c from O; all measured from the pivot. Standard textbook indicator-mechanism result.
+SKETCH: L-shaped arm pivoted at O, m2 with k2 at a, k3 at b, m1 with k1 at c.
+EXAM TIP: Say 'small oscillation, gravity cancels at static position'. Slip: forgetting the arm's own I.
+
+### End-sem Nov 2024 | Q2(a) | 2 marks | type N6 | id 24-2a
+QUESTION: When the displacement of a machine is given by x = 18 cos(8t) where x is measured in millimeters and t in seconds, find (a) the period of the machine in sec, and (b) the frequency of oscillation of the machine in rad/sec as well as in Hz
+GIVEN: $x=18\cos8t$ mm
+TO FIND: T; $\omega$; f
+FORMULA (Period and frequency): $$T=\frac{2\pi}{\omega},\quad f=\frac1T$$  where $T$ s; $\omega$ rad/s; $f$ Hz
+WHY THIS METHOD: Compare the given motion with the standard form to read $\omega$.
+  Compare $x=18\cos(8t)$ mm with $x=X\cos\omega t$. WHY: the coefficient of $t$ is the circular frequency. $$X=18\ \text{mm},\qquad \omega=8\ \text{rad/s}$$
+  Period. WHY: one cycle is $2\pi$ radians. $$T=\frac{2\pi}{\omega}=\frac{2\pi}{8}=0.7854\ \text{s}$$
+  Frequency in rad/s and Hz. $$\omega=8\ \text{rad/s},\qquad f=\frac1T=\frac{\omega}{2\pi}=1.273\ \text{Hz}$$
+  CHECK: $f\times T=1$: 1.
+ANSWER: T = 0.7854 s; $\omega$ = 8 rad/s; f = 1.273 Hz.
+EXAM TIP: Write rad/s and Hz both.
+
+### End-sem Nov 2024 | Q2(b) | 2 marks | type N6 | id 24-2b
+QUESTION: The amplitudes of displacement and acceleration of an unbalanced turbine rotor are found to be 0.5 mm and 0.5g, respectively. Find the rotational speed of the rotor using the value of g as 9.81 m/s^2. Assume motion to be SHM.
+GIVEN: $X=0.5$ mm; $\ddot x_{max}=0.5g$; $g=9.81$ m/s$^2$
+TO FIND: rotor speed N (rpm)
+FORMULA (SHM peak values): $$x_{max}=X,\ \dot x_{max}=\omega X,\ \ddot x_{max}=\omega^2X$$  where $X$ amplitude, m; $\omega$ rad/s
+WHY THIS METHOD: SHM: $x=X\sin\omega t$, so $\ddot x_{max}=\omega^2X$.
+  Given: $X=0.5$ mm $=0.0005$ m, $\ddot x_{max}=0.5g=4.905$ m/s$^2$.
+  Peak acceleration of SHM. WHY: differentiate $x$ twice. $$\ddot x_{max}=\omega^2X\ \Rightarrow\ \omega=\sqrt{\frac{0.5g}{X}}=\sqrt{\frac{4.905}{0.0005}}=99.05\ \text{rad/s}$$
+  Convert to rpm. WHY: $1$ rev $=2\pi$ rad, $1$ min $=60$ s. $$N=\frac{60\omega}{2\pi}=\frac{60\times99.05}{2\pi}=945.8\ \text{rpm}$$
+  CHECK: $\omega^2X/g=0.5=0.5$ as given.
+ANSWER: $\omega$ = 99.05 rad/s, N = 945.8 rpm.
+EXAM TIP: Convert mm to m first.
+
+### End-sem Dec 2023 | Q1(a) | 2 marks | type theory/other | id 23-1a
+QUESTION: What is damping ratio? Classify vibration systems on the basis of damping ratio.
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+WHY THIS METHOD: The damping ratio decides the shape of free motion.
+  Definition: damping ratio $\zeta$ is the ratio of the actual damping coefficient to the critical damping coefficient. $$\zeta=\frac{c}{c_c},\qquad c_c=2\sqrt{km}$$
+  Critical damping $c_c$ is the least damping at which the system does not oscillate when displaced and released.
+  Classification by $\zeta$: $$\zeta>1\ \text{over-damped};\quad \zeta=1\ \text{critically damped};\quad 0<\zeta<1\ \text{under-damped};\quad \zeta=0\ \text{undamped}$$
+  Over-damped: slow creep back, no oscillation. Critically damped: fastest return with no overshoot. Under-damped: decaying oscillation at $\omega_d=\omega_n\sqrt{1-\zeta^2}$. Undamped: oscillation forever.
+  CHECK: $\zeta$ has no unit; $c$ and $c_c$ are both N s/m.
+ANSWER: $\zeta$ = c / $c_{c}$; $\zeta$ > 1 over, = 1 critical, < 1 under, = 0 undamped.
+EXAM TIP: Write the four ranges in a row.
+
+### End-sem Dec 2023 | Q1(b) | 2 marks | type theory/other | id 23-1b
+QUESTION: Write various applications of critically damped systems.
+WHY THIS METHOD: Critical damping gives the fastest return without overshoot.
+  Critically damped systems return to rest in the shortest time with no overshoot. WHY: that is exactly what $\zeta=1$ gives.
+  Applications: (i) automatic door closers; (ii) galvanometers, weighing balances and other pointer instruments (pointer settles quickly without swinging); (iii) recoil mechanism of guns; (iv) vehicle shock absorbers (kept slightly below 1 for comfort); (v) large machine foundations and seismographs.
+  CHECK: each use needs a quick settle with no oscillation.
+ANSWER: Door closers, instruments, gun recoil, shock absorbers.
+EXAM TIP: Name 3 to 4 uses, one line each.
+
+### End-sem Dec 2023 | Q1(c) | 3 marks | type N4 | id 23-1c
+QUESTION: The natural frequency of a spring mass system is 10 rad/s. The spring stiffness is 1x10^6 N/m. Find out the value of the mass at the free end of the spring if the mass of spring is 90kg.
+GIVEN: $\omega_n=10$ rad/s; $k=10^6$ N/m; $m_s=90$ kg
+TO FIND: end mass m
+FORMULA (Spring mass correction): $$\omega_n=\sqrt{\frac{k}{m+m_s/3}}$$  where $m$ end mass, kg; $m_s$ spring mass, kg; $k$ N/m
+WHY THIS METHOD: The spring itself moves (more near the free end, none at the wall). By Rayleigh's energy method its effective mass is $m_s/3$.
+  Given: $\omega_n=10$ rad/s, $k=10^6$ N/m, $m_s=90$ kg.
+  Rayleigh's effective mass of the spring. WHY: kinetic energy of a uniform spring is $\tfrac12(m_s/3)v^2$. $$m_{eq}=m+\frac{m_s}{3}$$
+  Natural frequency. WHY: spring-mass formula with the effective mass. $$\omega_n=\sqrt{\frac{k}{m+m_s/3}}\ \Rightarrow\ m+\frac{m_s}{3}=\frac{k}{\omega_n^2}=\frac{10^6}{100}=1e+04\ \text{kg}$$
+  End mass. $$m=1e+04-\frac{90}{3}=9970\ \text{kg}$$
+  CHECK: $\sqrt{10^6/(9970+30)}=10$ rad/s, as given.
+ANSWER: m = 9970 kg.
+EXAM TIP: Do not use the full 90 kg.
+
+### End-sem Dec 2023 | Q1(d) | 7 marks | type N1 | id 23-1d
+QUESTION: Find the natural frequency of the system shown in Figure 1 assuming the bar CD to be weightless and rigid. [Figure: Fig 1: horizontal bar C-B-D, C is pinned/fixed at left, D connected up to fixed point A by spring k1 (vertical, length l from C to A marked); mass m hangs from B by spring k2; distance a from C to B marked]
+FIGURE IN PAPER: Fig 1: horizontal bar C-B-D, C is pinned/fixed at left, D connected up to fixed point A by spring k1 (vertical, length l from C to A marked); mass m hangs from B by spring k2; distance a from C to B marked
+FORMULA (Series with lever): $$\omega_n=\sqrt{\frac{k_1k_2l^2}{m(k_2a^2+k_1l^2)}}$$  where $l$ distance of $k_1$ from pin, m; $a$ distance of the mass spring from pin, m; $k_1,k_2$ N/m; $m$ kg
+WHY THIS METHOD: Spring 1 acts at the far end, so referred to the mass point its stiffness is multiplied by $(\text{lever ratio})^2$. It is then in series with spring 2.
+  Figure: bar pinned at C (A in 18-1a). Mass spring $k_2$ is at B, distance $a$ from the pin (b in 18-1a). Spring $k_1$ is at the far end D, distance $l$ from the pin.
+  Rotate the bar by $\theta$. The point B moves $a\theta$ and D moves $l\theta$. WHY: arc = radius times angle.
+  Spring $k_1$ force at D is $k_1l\theta$, moment about pin $k_1l^2\theta$. Referred to B (force at B = moment/a): $$k_{1B}=k_1\frac{l^2}{a^2}$$
+  At B, $k_{1B}$ and $k_2$ act one after the other on the mass. WHY: the same force goes through both, so they are in series. $$\frac1{k_{eq}}=\frac1{k_2}+\frac{a^2}{k_1l^2}\ \Rightarrow\ k_{eq}=\frac{k_1k_2l^2}{k_2a^2+k_1l^2}$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{k_{eq}}m}=\sqrt{\frac{k_1k_2l^2}{m\,(k_2a^2+k_1l^2)}}$$
+  CHECK: if $a=l$ (mass at the end) it becomes $\sqrt{k_1k_2/(m(k_1+k_2))}$, two springs in series. If $k_1\to\infty$ it gives $\sqrt{k_2/m}$.
+ANSWER: $\omega_{n}$ = sqrt( k1 k2 $l^2$ / ( m (k2 $a^2$ + k1 $l^2$) ) ).
+ASSUMPTIONS: Bar massless and rigid, small rotation, mass hangs below B on spring k2 (gravity cancels at static position). Pin is C (23-1d) / A (18-1a); a = distance to B; l = bar length.
+SKETCH: Rigid bar pinned at one end, spring k1 at the far end to ceiling, spring k2 at B (distance a) carrying mass m below.
+EXAM TIP: Draw the bar with a, l and the two springs. Slip: forgetting the square on l/a.
+
+### End-sem Dec 2023 | Q1(d) OR (OR) | 7 marks | type N5 | id 23-1e
+QUESTION: A vibratory system in a vehicle is to be designed with following parameters: k = 100 N/m, c = 2 N-sec/m, m = 1 kg. Calculate the decrease in amplitude from its starting value after 3 complete oscillations and the frequency of oscillations.
+GIVEN: $k=100$ N/m; $c=2$ N s/m; $m=1$ kg; n = 3 cycles
+TO FIND: percentage decrease after 3 cycles; $f_d$
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+FORMULA (Damped natural frequency): $$\omega_d=\omega_n\sqrt{1-\zeta^2}$$  where $\omega_d$ damped natural frequency, rad/s; $\omega_n$ rad/s; $\zeta$ damping ratio
+FORMULA (Amplitude after n cycles): $$\frac{x_0}{x_n}=e^{n\delta}$$  where $x_0$ start amplitude; $x_n$ after $n$ full cycles; $\delta$ log decrement
+WHY THIS METHOD: Each full cycle multiplies the amplitude by $e^{-\delta}$. After 3 cycles it is $e^{-3\delta}$ times the start.
+  Given: $k=100$ N/m, $c=2$ N s/m, $m=1$ kg.
+  Natural frequency and critical damping. WHY: needed for $\zeta$. $$\omega_n=\sqrt{k/m}=10\ \text{rad/s},\quad c_c=2\sqrt{km}=20\ \text{N s/m}$$
+  Damping ratio. $$\zeta=\frac c{c_c}=\frac{2}{20}=0.1\ (<1,\ \text{under-damped})$$
+  Logarithmic decrement. WHY: log of the ratio of successive peaks. $$\delta=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}=0.6315$$
+  After 3 complete oscillations. WHY: peaks one cycle apart differ by $e^{\delta}$, so $x_0/x_3=e^{3\delta}$. $$\frac{x_0}{x_3}=e^{3\delta}=e^{1.894}=6.649,\quad \frac{x_3}{x_0}=0.1504$$
+  Decrease in amplitude. $$\frac{x_0-x_3}{x_0}=1-0.1504=84.96\ \%$$
+  Damped frequency of oscillation. $$\omega_d=\omega_n\sqrt{1-\zeta^2}=9.95\ \text{rad/s},\quad f_d=\frac{\omega_d}{2\pi}=1.584\ \text{Hz}$$
+  CHECK: $\omega_d<\omega_n$ (9.95<10); amplitude after 3 cycles is a small fraction (about 15.04 percent) because $\zeta=0.1$ is not tiny.
+ANSWER: Amplitude falls by 84.96 % (x3 = 0.1504 of the start); $f_{d}$ = 1.584 Hz ($\omega_{d}$ = 9.95 rad/s).
+EXAM TIP: Use e^(3 delta), not 3 times the single-cycle drop.
+
+### End-sem Nov 2019 | Q1(i) | 4 marks | type N2 | id 19-1a
+QUESTION: Find the equivalent torsional spring constant of the system shown in Figure 1 and Figure 2. [Figure: Figure 1: shaft fixed at left with torsional springs k1, k2, k3 along it, disc at the right end with radius R and linear springs k5 (up) and k6 (down) to ground, k4 near disc; note printed: 'Assume that k1, k2, k3, and k4 are torsional and k5 and k6 are linear spring constants.' Figure 2: wall, two springs k in parallel (top), then two springs k in series (bottom) in parallel with a parallel pair of springs k, force F at right end (all spring labels are k)]
+FIGURE IN PAPER: Figure 1: shaft fixed at left with torsional springs k1, k2, k3 along it, disc at the right end with radius R and linear springs k5 (up) and k6 (down) to ground, k4 near disc; note printed: 'Assume that k1, k2, k3, and k4 are torsional and k5 and k6 are linear spring constants.' Figure 2: wall, two springs k in parallel (top), then two springs k in series (bottom) in parallel with a parallel pair of springs k, force F at right end (all spring labels are k)
+FORMULA (Parallel and series): $$k_{par}=\sum k_i,\qquad \frac1{k_{ser}}=\sum\frac1{k_i}$$  where $k_i$ stiffnesses, N/m or N m/rad
+FORMULA (Linear spring at radius R): $$k_t=kR^2$$  where $k$ N/m; $R$ radius at which the spring acts, m
+WHY THIS METHOD: Springs that share the same twist (or stretch) add. Springs that carry the same torque (or force) add as reciprocals. A linear spring $k$ acting at radius $R$ gives torsional stiffness $kR^2$.
+  Figure 1: shaft segments $k_1,k_2,k_3$ are in series between the left wall and the disc. WHY: the same torque passes through each. $$\frac1{k_{t,s}}=\frac1{k_1}+\frac1{k_2}+\frac1{k_3}$$
+  Springs $k_5,k_6$ pull on the rim at radius $R$: a force $kR\theta$ times arm $R$. WHY: torque from a linear spring = force x radius. $$k_{t5}=k_5R^2,\qquad k_{t6}=k_6R^2$$
+  $k_4$ is the shaft on the right of the disc, fixed at its far end. All of $k_{t,s}$, $k_4$, $k_{t5}$, $k_{t6}$ resist the same disc rotation, so they are in parallel. WHY: the disc has one common twist. $$k_{t,eq}=\frac{1}{\frac1{k_1}+\frac1{k_2}+\frac1{k_3}}+k_4+(k_5+k_6)R^2$$
+  Figure 2: top pair of $k$ springs in parallel: $k+k=2k$. Lower pair in series: $\frac{1}{1/k+1/k}=k/2$. The top pair and lower pair both go from the wall to the same node, so they are in parallel. $$k_A=2k+\frac k2=\frac{5k}2$$
+  Right-hand pair of $k$ springs, in parallel: $2k$. It is in series with $k_A$. WHY: the force $F$ goes through both blocks one after the other. $$\frac1{k_{eq}}=\frac{2}{5k}+\frac1{2k}=\frac{9}{10k}\ \Rightarrow\ k_{eq}=\frac{10k}{9}=1.111k$$
+  CHECK: a series result must be below the smaller of its two parts ($2k$ and $2.5k$). $1.111k<2k$. True.
+ANSWER: Fig 1: $k_{t,eq}$ = 1/(1/k1 + 1/k2 + 1/k3) + k4 + (k5 + k6) $R^2$.  Fig 2: $k_{eq}$ = 10k/9 = 1.111 k.
+ASSUMPTIONS: Figure 1: k1, k2, k3 shaft segments in series from the left wall; k4 is the shaft to the right of the disc fixed at its far end; k5, k6 act on the rim at radius R. All parallel at the disc. | Figure 2 read as: wall to a node through (two k in parallel) in parallel with (two k in series); then two k in parallel to F.
+SKETCH: Redraw Fig 2 as: [2k parallel k/2] in series with [2k]; and Fig 1 as k1-k2-k3 in series, parallel with k4, k5R^2, k6R^2.
+EXAM TIP: Draw the equivalent chain after each step. Slip: forgetting the R^2 on k5 and k6.
+
+### End-sem Nov 2019 | Q1(ii) | 3 marks | type N2 | id 19-1b
+QUESTION: The static equilibrium position of a massless rigid bar, hinged at point O and connected with springs k1 and k2, is shown in Figure 3. Assuming that the displacement (x) resulting from the application of a force F at point A is small, find the equivalent spring constant ke of the system, that relates the applied force F to the displacement x as F = ke x. [Figure: Figure 3: horizontal bar hinged at O, force F and displacement x at end A, spring k2 below bar on left, spring on right labelled k1 = 2k (reading approximate), distances l/4 and l/2 marked]
+FIGURE IN PAPER: Figure 3: horizontal bar hinged at O, force F and displacement x at end A, spring k2 below bar on left, spring on right labelled k1 = 2k (reading approximate), distances l/4 and l/2 marked
+FORMULA (Energy equivalence): $$\tfrac12k_ex^2=\sum\tfrac12k_ix_i^2$$  where $x$ displacement at A, m; $x_i$ displacement of spring i, m
+WHY THIS METHOD: A spring at distance $s$ from the hinge moves $x\,s/s_A$ when A moves $x$. Equate the work done at A to the energy stored in both springs.
+  Read from the figure: A is at distance $l/2$ from O. Spring $k_2$ (on the A side) is at distance $l/4$ from O, spring $k_1=2k$ at distance $l/4$ on the other side of O. $k_2$ read as $k$.
+  Spring displacements. WHY: the rigid bar rotates about O, so displacement is proportional to distance from O. $$x_2=x\,\frac{l/4}{l/2}=\frac x2,\qquad x_1=\frac x2$$
+  Energy at A equals energy in the springs. WHY: one rigid motion, one stored energy. $$\tfrac12k_ex^2=\tfrac12k_2\left(\tfrac x2\right)^2+\tfrac12k_1\left(\tfrac x2\right)^2\ \Rightarrow\ k_e=\frac{k_1+k_2}{4}$$
+  Put $k_1=2k$, $k_2=k$. $$k_e=\frac{2k+k}{4}=\frac{3k}4=0.75k$$
+  CHECK: moments about O: $F\frac l2=k_2x_2\frac l4+k_1x_1\frac l4$ gives $F=\frac{(k_1+k_2)x}{4}$. Same. The result is below $k_1+k_2$ because the springs sit closer to the hinge than A.
+ANSWER: $k_{e}$ = (k1 + k2)/4 = 3k/4.
+ASSUMPTIONS: Figure blurry: k1 = 2k, k2 = k, springs at l/4 either side of O, A at l/2 from O (read from the scan).
+SKETCH: Bar hinged at O, force F and x at A, springs k2 and k1 at l/4 either side of O.
+EXAM TIP: Write the distance ratio first.
+
+### End-sem Nov 2019 | Q1(ii) OR (OR) | 3 marks | type N2 | id 19-1c
+QUESTION: A helical spring of stiffness k is cut into two halves and a mass m is connected to the two halves as shown in Fig. 4(a). The natural time period of this system is found to be 0.5 s. If an identical spring is cut so that one part is one-fourth and the other part three-fourths of the original length, and the mass m is connected to the two parts as shown in Fig. 4(b), what would be the natural period of the system? [Figure: Figure 4(a): mass m on wheels between two springs each of length l/2 between two walls; Figure 4(b): mass m between a spring of length l/4 and a spring of length 3l/4]
+FIGURE IN PAPER: Figure 4(a): mass m on wheels between two springs each of length l/2 between two walls; Figure 4(b): mass m between a spring of length l/4 and a spring of length 3l/4
+GIVEN: $T_a=0.5$ s
+TO FIND: $T_b$
+FORMULA (Period): $$T=2\pi\sqrt{m/k}$$  where $T$ s; $m$ kg; $k$ N/m
+WHY THIS METHOD: A shorter piece of the same spring is stiffer. Two springs on either side of the mass are in parallel.
+  A spring of stiffness $k$ and length $l$: a piece of length $l_1$ has stiffness $k\,l/l_1$. WHY: the same load stretches fewer coils.
+  Case (a): each half has $2k$. Both act on the mass in parallel. WHY: both are stretched or squeezed together. $$k_a=2k+2k=4k$$
+  Case (b): $l/4$ piece has $4k$ and $3l/4$ piece has $\frac43k$. $$k_b=4k+\tfrac43k=\tfrac{16}3k$$
+  Period $T=2\pi\sqrt{m/k}$ so $T\propto1/\sqrt k$. $$\frac{T_b}{T_a}=\sqrt{\frac{k_a}{k_b}}=\sqrt{\frac{4}{16/3}}=0.866$$
+  New period. $$T_b=0.5\times0.866=0.433\ \text{s}$$
+  CHECK: stiffer system so shorter period: $0.433<0.5$.
+ANSWER: $T_{b}$ = 0.433 s.
+EXAM TIP: Both springs act in parallel.
+
+### End-sem Nov 2019 | Q1(iii) | 2 marks | type theory/other | id 19-1d
+QUESTION: A spring mass system has a natural frequency of 10 Hz on earth. How will its natural frequency be influenced on moon?
+WHY THIS METHOD: $\omega_n=\sqrt{k/m}$ has no $g$ in it.
+  $\omega_n=\sqrt{k/m}$. WHY: gravity only shifts the static equilibrium; it does not appear in the equation of motion about equilibrium.
+  $k$ and $m$ (mass, not weight) are the same on the moon.
+  So the natural frequency stays 10 Hz. Only the static deflection $mg/k$ is smaller on the moon. $$f_n=10\ \text{Hz (unchanged)}$$
+  CHECK: frequency has $k$ and $m$ only; a pendulum would change with $g$ but this does not.
+ANSWER: No change: still 10 Hz.
+EXAM TIP: Say mass, not weight.
+
+### End-sem Nov 2019 | Q1(iii) OR (OR) | 2 marks | type N5 | id 19-1e
+QUESTION: For a spring-mass-damper system, m = 50 kg and k = 5000 N/m. Find the following: (a) critical damping constant (b) damped natural frequency when and (c) logarithmic decrement. [handwritten: c = 100 N-s/m]
+GIVEN: $m=50$ kg; $k=5000$ N/m; $c=100$ N s/m
+TO FIND: $c_c$; $\omega_d$; $\delta$
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+FORMULA (Damped natural frequency): $$\omega_d=\omega_n\sqrt{1-\zeta^2}$$  where $\omega_d$ damped natural frequency, rad/s; $\omega_n$ rad/s; $\zeta$ damping ratio
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+WHY THIS METHOD: All three come from $\zeta=c/c_c$.
+  Given: $m=50$ kg, $k=5000$ N/m, $c=100$ N s/m (handwritten on the paper).
+  (a) Critical damping. WHY: smallest damping for no oscillation. $$c_c=2\sqrt{km}=2\sqrt{5000\times50}=1000\ \text{N s/m}$$
+  Natural frequency and damping ratio. $$\omega_n=\sqrt{5000/50}=10\ \text{rad/s},\quad \zeta=\frac{100}{1000}=0.1$$
+  (b) Damped natural frequency. WHY: damping lowers the frequency slightly. $$\omega_d=\omega_n\sqrt{1-\zeta^2}=9.95\ \text{rad/s}\ (1.584\ \text{Hz})$$
+  (c) Logarithmic decrement. $$\delta=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}=0.6315$$
+  CHECK: $\zeta<1$, $\omega_d<\omega_n$, and $\delta\approx2\pi\zeta=0.6283$ for small $\zeta$.
+ANSWER: $c_{c}$ = 1000 N s/m; $\omega_{d}$ = 9.95 rad/s; $\delta$ = 0.6315.
+ASSUMPTIONS: The printed value of c is missing; the handwritten c = 100 N s/m is used.
+EXAM TIP: Mention c = 100 is read from the handwritten note.
+
+### End-sem Nov 2019 | Q1(iv) | 2 marks | type theory/other | id 19-1f
+QUESTION: What is damping ratio? Classify vibration systems on the basis of damping ratio. Write the applications of critically damped systems.
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+WHY THIS METHOD: As 23-1a and 23-1b together.
+  Definition: damping ratio $\zeta$ is the ratio of the actual damping coefficient to the critical damping coefficient. $$\zeta=\frac{c}{c_c},\qquad c_c=2\sqrt{km}$$
+  Critical damping $c_c$ is the least damping at which the system does not oscillate when displaced and released.
+  Classification by $\zeta$: $$\zeta>1\ \text{over-damped};\quad \zeta=1\ \text{critically damped};\quad 0<\zeta<1\ \text{under-damped};\quad \zeta=0\ \text{undamped}$$
+  Over-damped: slow creep back, no oscillation. Critically damped: fastest return with no overshoot. Under-damped: decaying oscillation at $\omega_d=\omega_n\sqrt{1-\zeta^2}$. Undamped: oscillation forever.
+  Critically damped systems return to rest in the shortest time with no overshoot. WHY: that is exactly what $\zeta=1$ gives.
+  Applications: (i) automatic door closers; (ii) galvanometers, weighing balances and other pointer instruments (pointer settles quickly without swinging); (iii) recoil mechanism of guns; (iv) vehicle shock absorbers (kept slightly below 1 for comfort); (v) large machine foundations and seismographs.
+  CHECK: four classes written with their $\zeta$ ranges.
+ANSWER: $\zeta$ = c / $c_{c}$; four classes; critical damping used in door closers, instruments, recoil, shock absorbers.
+EXAM TIP: Keep it to the point as the paper asks.
+
+### End-sem Nov 2019 | Q1(iv) OR (OR) | 2 marks | type theory/other | id 19-1g
+QUESTION: What is beating phenomenon explain?
+WHY THIS METHOD: Same answer as 24-1b.
+  Definition: when two harmonic motions of nearly equal frequency are added, the amplitude of the sum swells and fades periodically. This is beating.
+  Take $x_1=X\cos\omega_1t$ and $x_2=X\cos\omega_2t$ with $\omega_1\approx\omega_2$. WHY: equal amplitudes make the fade-out complete. $$x=x_1+x_2=2X\cos\frac{\omega_2-\omega_1}{2}t\;\cos\frac{\omega_1+\omega_2}{2}t$$
+  The fast factor oscillates at the mean frequency. The slow factor is the changing amplitude (the envelope). WHY: the envelope is what the ear or an instrument follows.
+  Amplitude is largest twice per cycle of the slow cosine, so the beat frequency is the difference. $$\omega_b=\omega_2-\omega_1,\qquad f_b=|f_2-f_1|\ \text{Hz}$$
+  Draw: the two waves, and their sum with a dotted envelope $\pm2X\cos(\omega_bt/2)$; mark one beat period $2\pi/\omega_b$.
+  CHECK: if $f_1=f_2$ there is no beat (period infinite); beat frequency has unit Hz.
+ANSWER: Beating: sum of two close frequencies has a slowly changing amplitude; beat frequency = |f2 - f1|.
+SKETCH: Sum of two close-frequency waves with the envelope dotted.
+EXAM TIP: Write the three-line version if only 2 marks.
+
+### End-sem Nov 2019 | Q1(v) | 3 marks | type N4 | id 19-1h
+QUESTION: The natural frequency of a spring mass system is 10 rad/s. The spring stiffness is 1x10^6 N/m. Find out the value of the mass at the free end of the spring if the mass of spring is 90kg.
+GIVEN: $\omega_n=10$ rad/s; $k=10^6$ N/m; $m_s=90$ kg
+TO FIND: end mass m
+FORMULA (Spring mass correction): $$\omega_n=\sqrt{\frac{k}{m+m_s/3}}$$  where $m$ end mass, kg; $m_s$ spring mass, kg; $k$ N/m
+WHY THIS METHOD: The spring itself moves (more near the free end, none at the wall). By Rayleigh's energy method its effective mass is $m_s/3$.
+  Given: $\omega_n=10$ rad/s, $k=10^6$ N/m, $m_s=90$ kg.
+  Rayleigh's effective mass of the spring. WHY: kinetic energy of a uniform spring is $\tfrac12(m_s/3)v^2$. $$m_{eq}=m+\frac{m_s}{3}$$
+  Natural frequency. WHY: spring-mass formula with the effective mass. $$\omega_n=\sqrt{\frac{k}{m+m_s/3}}\ \Rightarrow\ m+\frac{m_s}{3}=\frac{k}{\omega_n^2}=\frac{10^6}{100}=1e+04\ \text{kg}$$
+  End mass. $$m=1e+04-\frac{90}{3}=9970\ \text{kg}$$
+  CHECK: $\sqrt{10^6/(9970+30)}=10$ rad/s, as given.
+ANSWER: m = 9970 kg.
+EXAM TIP: Do not use the full 90 kg.
+
+### End-sem Nov 2018 | Q1(a) | 7 marks | type N1 | id 18-1a
+QUESTION: Find natural frequency of vibration of the system shown in Figure 1. The rod AC may be assumed to be weightless and of length L. The rod is supported by a spring of stiffness k1 at C and supports a spring-mass system (k2, m) at an intermediate point B at a distance b from A. [Figure: Figure 1: horizontal rod A-B-C, A hinged to wall at left, spring K1 from C up to ceiling, spring k2 from B down to mass m; distance b from A to B and a from B to C marked]
+FIGURE IN PAPER: Figure 1: horizontal rod A-B-C, A hinged to wall at left, spring K1 from C up to ceiling, spring k2 from B down to mass m; distance b from A to B and a from B to C marked
+FORMULA (Series with lever): $$\omega_n=\sqrt{\frac{k_1k_2l^2}{m(k_2a^2+k_1l^2)}}$$  where $l$ distance of $k_1$ from pin, m; $a$ distance of the mass spring from pin, m; $k_1,k_2$ N/m; $m$ kg
+WHY THIS METHOD: Spring 1 acts at the far end, so referred to the mass point its stiffness is multiplied by $(\text{lever ratio})^2$. It is then in series with spring 2.
+  Figure: rod AC pinned at A. Mass spring $k_2$ is at B, distance $b$ from A. Spring $k_1$ is at C, distance $L$ from A. (Use $a\to b$, $l\to L$ from the 23-1d result.)
+  Rotate the bar by $\theta$. The point B moves $a\theta$ and D moves $l\theta$. WHY: arc = radius times angle.
+  Spring $k_1$ force at D is $k_1l\theta$, moment about pin $k_1l^2\theta$. Referred to B (force at B = moment/a): $$k_{1B}=k_1\frac{l^2}{a^2}$$
+  At B, $k_{1B}$ and $k_2$ act one after the other on the mass. WHY: the same force goes through both, so they are in series. $$\frac1{k_{eq}}=\frac1{k_2}+\frac{b^2}{k_1L^2}\ \Rightarrow\ k_{eq}=\frac{k_1k_2L^2}{k_2b^2+k_1L^2}$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{k_1k_2L^2}{m\,(k_2b^2+k_1L^2)}}$$
+  CHECK: if $a=l$ (mass at the end) it becomes $\sqrt{k_1k_2/(m(k_1+k_2))}$, two springs in series. If $k_1\to\infty$ it gives $\sqrt{k_2/m}$.
+ANSWER: $\omega_{n}$ = sqrt( k1 k2 $L^2$ / ( m (k2 $b^2$ + k1 $L^2$) ) ).
+ASSUMPTIONS: Bar massless and rigid, small rotation, mass hangs below B on spring k2 (gravity cancels at static position). Pin is C (23-1d) / A (18-1a); a = distance to B; l = bar length.
+SKETCH: Rigid bar pinned at one end, spring k1 at the far end to ceiling, spring k2 at B (distance a) carrying mass m below.
+EXAM TIP: Draw the bar with a, l and the two springs. Slip: forgetting the square on l/a.
+
+### End-sem Nov 2018 | Q1(b) | 7 marks | type N5 | id 18-1b
+QUESTION: An underdamped shock absorber is to be designed for a motorcycle of mass 200 kg as shown in Figure 2(a) . When the shock absorber is subjected to an initial vertical velocity due to a road bump, the resulting displacement-time curve is to be as indicated in Figure 2(b). Find the necessary stiffness and damping constants of the shock absorber if the damped period of vibration is to be 2 s and the amplitude x1 is to be reduced to one-fouthr in one half cycle (i.e. x1.5 = x1/4). [Figure: Figure 2(a): motorcycle wheel with fork carrying mass m, springs k/2 each side and damper c; Figure 2(b): decaying x(t) curve with peaks x1, x1.5, x2, x3 marked (labels small)]
+FIGURE IN PAPER: Figure 2(a): motorcycle wheel with fork carrying mass m, springs k/2 each side and damper c; Figure 2(b): decaying x(t) curve with peaks x1, x1.5, x2, x3 marked (labels small)
+GIVEN: $m=200$ kg; $T_d=2$ s; $x_{1.5}=x_1/4$
+TO FIND: k; c
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+FORMULA (Damped natural frequency): $$\omega_d=\omega_n\sqrt{1-\zeta^2}$$  where $\omega_d$ damped natural frequency, rad/s; $\omega_n$ rad/s; $\zeta$ damping ratio
+FORMULA (Stiffness and damping): $$k=m\omega_n^2,\quad c=2\zeta m\omega_n$$  where $m$ kg; $\omega_n$ rad/s
+WHY THIS METHOD: Half a cycle shrinks the amplitude by 4. A full cycle shrinks it by $4^2=16$. That fixes $\delta$, then $\zeta$, then $\omega_n$ from the damped period.
+  Given: $m=200$ kg, $T_d=2$ s, $x_{1.5}=x_1/4$.
+  Log decrement per full cycle. WHY: the decay factor in half a cycle is 4, so in a full cycle $4\times4=16$. $$\delta=\ln\frac{x_1}{x_2}=\ln16=2\ln4=2.773$$
+  Damping ratio. $$\zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}=0.4037$$
+  Damped frequency from the period. WHY: $\omega_d=2\pi/T_d$. $$\omega_d=\frac{2\pi}{2}=3.142\ \text{rad/s}$$
+  Natural frequency. WHY: $\omega_d=\omega_n\sqrt{1-\zeta^2}$. $$\omega_n=\frac{\omega_d}{\sqrt{1-\zeta^2}}=3.434\ \text{rad/s}$$
+  Stiffness. WHY: $\omega_n^2=k/m$. $$k=m\omega_n^2=200\times11.79=2358\ \text{N/m}$$
+  Damping coefficient. WHY: $c=\zeta c_c=2\zeta m\omega_n$. $$c=2\zeta m\omega_n=2\times0.4037\times200\times3.434=554.5\ \text{N s/m}$$
+  CHECK: put back $2\pi\zeta/\sqrt{1-\zeta^2}=2.773=\delta$ and $\omega_n\sqrt{1-\zeta^2}=3.142=\pi$.
+ANSWER: k = 2358 N/m; c = 554.5 N s/m ($\zeta$ = 0.4037).
+ASSUMPTIONS: The system is the single shock absorber with total stiffness k and damping c; the half-cycle amplitude ratio of 4 means 16 per full cycle.
+EXAM TIP: Do not take ln 4 as the log decrement.
+
+### End-sem Nov 2018 | Q1(c) | None marks | type N3 | id 18-1c
+QUESTION: A heavy ring of mass moment of inertia 1 kg-m2 is attached at the end of a two layered hollow shaft of length 2 m as shown in the Figure 3. If the two layers of the shaft are made of steel and brass, determine the torsional stiffness of the hollow shaft and natural time period of torsional vibrations of the heavy ring. [Figure: Figure 3: two-layered hollow shaft, brass inner layer and steel outer layer, length 2 m, heavy ring at end; handwritten on the page: G steel = 80 GPa, G brass = 40 GPa, inner diameter (brass) = 3 cm, outer diameter (brass) = 4 cm, outer diameter (steel) = 5 cm]
+FIGURE IN PAPER: Figure 3: two-layered hollow shaft, brass inner layer and steel outer layer, length 2 m, heavy ring at end; handwritten on the page: G steel = 80 GPa, G brass = 40 GPa, inner diameter (brass) = 3 cm, outer diameter (brass) = 4 cm, outer diameter (steel) = 5 cm
+GIVEN: $L=2$ m; $J=1$ kg m$^2$; steel $G=80$ GPa, 4 to 5 cm; brass $G=40$ GPa, 3 to 4 cm
+TO FIND: $k_t$; T
+FORMULA (Hollow shaft): $$I_p=\frac{\pi(d_o^4-d_i^4)}{32},\quad k=\frac{GI_p}{L}$$  where $d_o,d_i$ outer and inner diameters, m; $G$ Pa; $L$ m
+FORMULA (Parallel torsion): $$k_t=k_s+k_b$$
+WHY THIS METHOD: Both layers twist through the same angle, so their torsional stiffnesses add (parallel). Each layer's $J$ is a hollow-section polar moment.
+  Given: $L=2$ m, ring $J=1$ kg m$^2$. Brass: $d_i=3$ cm, $d_o=4$ cm, $G_b=40$ GPa. Steel: $d_i=4$ cm, $d_o=5$ cm, $G_s=80$ GPa.
+  Polar moment of each layer. WHY: hollow circle = outer minus inner. $$I_{p,s}=\frac{\pi(0.05^4-0.04^4)}{32}=3.6226e-07\ \text{m}^4,\quad I_{p,b}=\frac{\pi(0.04^4-0.03^4)}{32}=1.7181e-07\ \text{m}^4$$
+  Layer stiffness. WHY: $k=GI_p/L$ for each layer. $$k_s=\frac{80\times10^9\times3.6226e-07}{2}=1.449e+04,\quad k_b=\frac{40\times10^9\times1.7181e-07}{2}=3436\ \text{N m/rad}$$
+  Total stiffness. WHY: same twist, torques add (parallel). $$k_t=k_s+k_b=1.793e+04\ \text{N m/rad}$$
+  Natural frequency and period. WHY: $J\ddot\theta+k_t\theta=0$. $$\omega_n=\sqrt{\frac{k_t}{J}}=133.9\ \text{rad/s},\quad T=\frac{2\pi}{\omega_n}=0.04693\ \text{s}$$
+  CHECK: steel carries most of the stiffness (80.83 percent); $T=1/f$ with $f=21.31$ Hz.
+ANSWER: $k_{t}$ = $1.793\times10^{4}$ N m/rad; T = 0.04693 s.
+ASSUMPTIONS: G and diameters are the handwritten values on the paper; the brass tube is the inner layer and the steel tube is bonded around it, so both twist through the same angle.
+EXAM TIP: Do not add the diameters or the G values.
+
+### MST-1 Sep 2026 | Q1(a) | 5 marks | type N2 | id m26a-1a
+QUESTION: A spring mass system has a natural period of 0.21 seconds. What will be the new period if the spring constant is (i) increased by 50% and (ii) decreased by 50%.
+GIVEN: $T_0=0.21$ s
+TO FIND: new period for 1.5k and 0.5k
+FORMULA (Period): $$T=2\pi\sqrt{m/k}$$  where $T$ s; $m$ kg; $k$ N/m
+WHY THIS METHOD: $T=2\pi\sqrt{m/k}$ with the same mass.
+  Given: $T_0=0.21$ s. WHY: $T=2\pi\sqrt{m/k}$, $m$ unchanged so $T_2/T_1=\sqrt{k_1/k_2}$.
+  (i) $k$ increased by 50 percent: $k_2=1.5k$. $$T=T_0\sqrt{\frac{k}{1.5k}}=0.21\times0.8165=0.1715\ \text{s}$$
+  (ii) $k$ decreased by 50 percent: $k_2=0.5k$. $$T=0.21\sqrt{\frac{1}{0.5}}=0.21\times1.414=0.297\ \text{s}$$
+  CHECK: stiffer spring gives a shorter period (0.1715<0.21); softer gives longer (0.297>0.21).
+ANSWER: (i) 0.1715 s; (ii) 0.297 s.
+EXAM TIP: Use the ratio, no need for m.
+
+### MST-1 Sep 2026 | Q1(b) | 5 marks | type N6 | id m26a-1b
+QUESTION: The maximum velocity attained by the mass of a simple harmonic oscillator is 10 cm/s and the period of oscillation is 2 s. If the mass is released with initial displacement of 2 cm, find: (i) the amplitude, (ii) the initial velocity, (iii) the maximum acceleration and (iv) the phase angle
+GIVEN: $v_{max}=10$ cm/s; $T=2$ s; $x_0=2$ cm
+TO FIND: X; $v_0$; $a_{max}$; $\phi$
+FORMULA (SHM): $$x=X\sin(\omega t+\phi),\ v^2=\omega^2(X^2-x^2),\ a_{max}=\omega^2X$$  where $X$ amplitude, cm; $\omega$ rad/s; $\phi$ phase, rad
+WHY THIS METHOD: In SHM with $x=X\sin(\omega t+\phi)$, speed and acceleration are $\omega$ and $\omega^2$ times $X$ at their peaks.
+  Given: $v_{max}=10$ cm/s, $T=2$ s, $x_0=2$ cm at $t=0$.
+  Circular frequency. WHY: $\omega=2\pi/T$. $$\omega=\frac{2\pi}{2}=3.142\ \text{rad/s}$$
+  (i) Amplitude. WHY: $v_{max}=\omega X$. $$X=\frac{v_{max}}{\omega}=\frac{10}{3.142}=3.183\ \text{cm}$$
+  (ii) Initial velocity. WHY: $v^2=\omega^2(X^2-x^2)$ from energy. $$v_0=\omega\sqrt{X^2-x_0^2}=3.142\sqrt{10.13-4}=7.78\ \text{cm/s}$$
+  (iii) Maximum acceleration. WHY: differentiate $x$ twice. $$a_{max}=\omega^2X=9.87\times3.183=31.42\ \text{cm/s}^2$$
+  (iv) Phase angle. WHY: $x_0=X\sin\phi$ at $t=0$ for $x=X\sin(\omega t+\phi)$. $$\phi=\sin^{-1}\frac{x_0}{X}=\sin^{-1}\frac{2}{3.183}=38.93^\circ=0.6794\ \text{rad}$$
+  CHECK: $a_{max}=\omega v_{max}=31.42$, matches; $x_0<X$ as required.
+ANSWER: X = 3.183 cm; v0 = 7.78 cm/s; $a_{max}$ = 31.42 $\mathrm{cm/s}^2$; $\phi$ = 38.93 deg.
+ASSUMPTIONS: Printed '10 cm/s' read as the maximum velocity; phase defined for x = X sin(wt + phi); the initial velocity is taken positive (moving away from the centre).
+EXAM TIP: State the form x = X sin(wt + phi) you use for phi.
+
+### MST-1 Sep 2026 | Q2(b) | 5 marks | type N5 | id m26a-2b
+QUESTION: For a spring-mass-damper system, m = 50 kg and k = 5000 N/m. Find the following: (1) critical damping constant c_c, (ii) damped natural frequency when c = c_c/2 and (iii) logarithmic decrement.
+GIVEN: $m=50$ kg; $k=5000$ N/m; $c=c_c/2$
+TO FIND: $c_c$; $\omega_d$; $\delta$
+FORMULA (Damping ratio and critical damping): $$\zeta=\frac{c}{c_c},\quad c_c=2\sqrt{km}=2m\omega_n$$  where $c$ damping coefficient, N s/m; $c_c$ critical damping coefficient, N s/m; $k$ N/m; $m$ kg
+FORMULA (Damped natural frequency): $$\omega_d=\omega_n\sqrt{1-\zeta^2}$$  where $\omega_d$ damped natural frequency, rad/s; $\omega_n$ rad/s; $\zeta$ damping ratio
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+WHY THIS METHOD: $c=c_c/2$ means $\zeta=0.5$ exactly.
+  Given: $m=50$ kg, $k=5000$ N/m.
+  (i) Critical damping. $$c_c=2\sqrt{km}=1000\ \text{N s/m}$$
+  (ii) $c=c_c/2=500$ N s/m so $\zeta=0.5$. WHY: $\zeta=c/c_c$. $$\omega_d=\omega_n\sqrt{1-\zeta^2}=10\sqrt{1-0.25}=8.66\ \text{rad/s}\ (1.378\ \text{Hz})$$
+  (iii) Logarithmic decrement. $$\delta=\frac{2\pi(0.5)}{\sqrt{1-0.25}}=3.628$$
+  CHECK: $\omega_d=0.866\omega_n$, as $\sqrt{0.75}=0.866$. $e^{\delta}=37.62$ so each peak is about 1/37 of the last.
+ANSWER: $c_{c}$ = 1000 N s/m; $\omega_{d}$ = 8.66 rad/s (1.378 Hz); $\delta$ = 3.628.
+EXAM TIP: State zeta = 0.5 first.
+
+### MST-1 Aug 2025 | Q1 | 5 marks | type N1 | id m25a-1
+QUESTION: Figure shows a single degree of freedom system. The system consists of a massless rigid bar OP hinged O and a mass m at end P. Find out the natural frequency of vibration of the system. [Figure: Horizontal massless rigid bar from hinge O to mass m at end P; spring k attached at point Q, which is a distance a from O; Q to P is also distance a (dimensions a, a).]
+FIGURE IN PAPER: Horizontal massless rigid bar from hinge O to mass m at end P; spring k attached at point Q, which is a distance a from O; Q to P is also distance a (dimensions a, a).
+FORMULA (Natural frequency of a spring-mass system): $$\omega_n=\sqrt{\frac{k_{eq}}{m_{eq}}},\quad f_n=\frac{\omega_n}{2\pi}$$  where $\omega_n$ natural frequency, rad/s; $f_n$ in Hz; $k_{eq}$ equivalent stiffness, N/m; $m_{eq}$ equivalent mass, kg
+WHY THIS METHOD: Moments about the hinge give the equation of motion directly.
+  Bar massless, hinged at O. Spring $k$ at Q, distance $a$ from O. Mass $m$ at P, distance $2a$ from O. Small $\theta$.
+  Displacements: spring end $a\theta$, mass $2a\theta$. WHY: arc = radius x angle.
+  Moment equation about O. WHY: Newton for rotation, $J_O\ddot\theta=-$ spring moment. $$m(2a)^2\ddot\theta+(ka\theta)a=0\ \Rightarrow\ 4ma^2\ddot\theta+ka^2\theta=0$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{k}{4m}}$$
+  CHECK: equivalent stiffness at P is $k(a/2a)^2=k/4$, same $\sqrt{k/4m}$. Units: rad/s.
+ANSWER: $\omega_{n}$ = sqrt(k / 4m).
+SKETCH: Bar OP hinged at O, spring k at Q (distance a), mass m at P (distance 2a).
+EXAM TIP: The a^2 cancels, so a does not appear.
+
+### MST-1 Aug 2019 | Q2 | 10 marks | type theory/other | id m19a-2
+QUESTION: A uniform rod of mass 'm' and length 'l' is suspended freely at one end. Find out its natural frequency of oscillation.
+FORMULA (Physical pendulum): $$\omega_n=\sqrt{\frac{mg\,d}{I_O}}$$  where $d$ distance from pivot to centre of mass, m; $I_O$ inertia about the pivot, kg m$^2$
+WHY THIS METHOD: Weight gives a restoring moment about the pivot; the rod's inertia about the end is $ml^2/3$.
+  Let $\theta$ be the angle from the vertical, $O$ the pivot. The centre of mass is at $l/2$ from O. WHY: uniform rod.
+  Moment of inertia about O. WHY: parallel axis theorem: $ml^2/12+m(l/2)^2$. $$I_O=\frac{ml^2}{3}$$
+  Restoring moment of the weight. WHY: weight acts at the centre of mass, arm $\frac l2\sin\theta$. $$-mg\frac l2\sin\theta$$
+  Equation of motion about O, small $\theta$ ($\sin\theta\approx\theta$). WHY: gives the standard form $\ddot\theta+\omega_n^2\theta=0$. $$\frac{ml^2}{3}\ddot\theta+\frac{mgl}{2}\theta=0$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{3g}{2l}},\qquad f_n=\frac1{2\pi}\sqrt{\frac{3g}{2l}},\qquad T=2\pi\sqrt{\frac{2l}{3g}}$$
+  CHECK: same as a simple pendulum of length $\frac23l$. For $l=1$ m, $\omega_n=3.836$ rad/s. Mass cancels.
+ANSWER: $\omega_{n}$ = sqrt(3g / 2l); equivalent simple pendulum length 2l/3.
+SKETCH: Uniform rod length l hung from one end O, angle theta from the vertical, weight mg at l/2.
+EXAM TIP: Say 'small angle' when sin theta = theta.
+
+### MST-1 Aug 2019 | Q3 | 10 marks | type N4 | id m19a-3
+QUESTION: A spring-mass system has spring stiffness of 'k' N/m and a mass of 'M' kg. It has natural frequency of vibration as 12 Hz. An extra 2 kg mass is coupled to M and its natural frequency reduces by 2 Hz. Find k and M.
+GIVEN: $f_1=12$ Hz; $f_2=10$ Hz; $\Delta m=2$ kg
+TO FIND: k; M
+FORMULA (Natural frequency of a spring-mass system): $$\omega_n=\sqrt{\frac{k_{eq}}{m_{eq}}},\quad f_n=\frac{\omega_n}{2\pi}$$  where $\omega_n$ natural frequency, rad/s; $f_n$ in Hz; $k_{eq}$ equivalent stiffness, N/m; $m_{eq}$ equivalent mass, kg
+WHY THIS METHOD: $\omega_n^2=k/M$ so the ratio of squared frequencies equals the ratio of masses.
+  Given: $f_1=12$ Hz with mass $M$, $f_2=12-2=10$ Hz with mass $M+2$.
+  Both frequencies share the same $k$. WHY: only the mass changed. $$k=M(2\pi f_1)^2=(M+2)(2\pi f_2)^2$$
+  Ratio of masses. $$\frac{M+2}{M}=\left(\frac{f_1}{f_2}\right)^2=\left(\frac{12}{10}\right)^2=1.44$$
+  Solve for $M$. $$M=\frac{2}{1.44-1}=4.545\ \text{kg}$$
+  Then $k$. $$k=M\omega_1^2=4.545\times(2\pi\times12)^2=2.584e+04\ \text{N/m}$$
+  CHECK: $k/(M+2)=3948=(2\pi\times10)^2=3948$. Matches.
+ANSWER: M = 4.545 kg; k = $2.584\times10^{4}$ N/m.
+EXAM TIP: Convert Hz to rad/s before using k = M w^2.
+
+### MST-1 Aug 2018 | Q2 | 10 marks | type theory/other | id m18a-2
+QUESTION: A Compound pendulum of mass M is pivoted at a point which is at a distance D from its center of mass. It is free to rotate under its own gravitational force. Find the frequency of oscillation of such pendulum.
+FORMULA (Compound pendulum): $$\omega_n=\sqrt{\frac{MgD}{I_G+MD^2}}$$  where $M$ kg; $g$ m/s$^2$; $D$ pivot to centre of mass, m; $I_G$ inertia about G, kg m$^2$
+WHY THIS METHOD: Use the moment equation about the pivot. The inertia about the pivot comes from the parallel axis theorem.
+  Let $I_G$ be the moment of inertia about the centre of mass G, $M$ the mass, O the pivot, $OG=D$, $\theta$ the angle from the vertical.
+  Inertia about the pivot. WHY: parallel axis theorem. $$I_O=I_G+MD^2=M(k_G^2+D^2)$$
+  Restoring moment of the weight about O. WHY: weight acts at G with arm $D\sin\theta$. $$-MgD\sin\theta\approx-MgD\theta$$
+  Equation of motion for small $\theta$. $$I_O\ddot\theta+MgD\theta=0$$
+  Natural frequency. $$\omega_n=\sqrt{\frac{MgD}{I_O}}=\sqrt{\frac{gD}{k_G^2+D^2}},\qquad f_n=\frac{\omega_n}{2\pi}$$
+  CHECK: simple pendulum ($k_G=0$, all mass at G): $\omega_n=\sqrt{g/D}$. A uniform rod pivoted at its end ($k_G^2=l^2/12$, $D=l/2$) gives $\sqrt{3g/2l}$, as in m19a-2.
+ANSWER: $\omega_{n}$ = sqrt(M g D / $I_{O}$) = sqrt(g D / ($k_{G}^2$ + $D^2$)).
+ASSUMPTIONS: Moment of inertia about G is not given, so it is kept as I_G (or radius of gyration k_G).
+SKETCH: Body pivoted at O, centre of mass G at distance D below O, angle theta.
+EXAM TIP: Draw the body with O and G. State I_G is the inertia about the centre of mass.
+
+### MST-1 Aug 2018 | Q3 | 10 marks | type theory/other | id m18a-3
+QUESTION: What is logarithmic decrement and establish its relationship with damping factor
+FORMULA (Logarithmic decrement): $$\delta=\ln\frac{x_n}{x_{n+1}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}},\quad \zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}$$  where $x_n,x_{n+1}$ successive peak amplitudes, m; $\zeta$ damping ratio (no unit); $\delta$ no unit
+WHY THIS METHOD: Under-damped peaks form a geometric series; the decrement is the log of the ratio.
+  Definition: logarithmic decrement is the natural logarithm of the ratio of two successive peak amplitudes of free damped vibration. $$\delta=\ln\frac{x_1}{x_2}$$
+  Under-damped motion (WHY: $\zeta<1$ gives oscillation). $$x=Xe^{-\zeta\omega_nt}\sin(\omega_dt+\phi)$$
+  Successive peaks are one damped period apart, $\tau_d=2\pi/\omega_d$. The sine factor is the same, so the ratio is the exponential factor alone. $$\frac{x_1}{x_2}=\frac{e^{-\zeta\omega_nt_1}}{e^{-\zeta\omega_n(t_1+\tau_d)}}=e^{\zeta\omega_n\tau_d}$$
+  Take the log. $$\delta=\zeta\omega_n\tau_d=\zeta\omega_n\frac{2\pi}{\omega_n\sqrt{1-\zeta^2}}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}$$
+  For small $\zeta$ ($\zeta<0.2$): $\delta\approx2\pi\zeta$. Inverse relation: $\zeta=\delta/\sqrt{4\pi^2+\delta^2}$.
+  Over $n$ cycles: $\delta=\frac1n\ln\frac{x_0}{x_n}$. WHY: measuring over many cycles reduces reading error.
+  CHECK: $\zeta=0$ gives $\delta=0$ (no decay). $\delta$ has no unit.
+ANSWER: $\delta$ = ln(x1/x2) = 2 $\pi$ $\zeta$ / sqrt(1 - $\zeta^2$) ~ 2 $\pi$ $\zeta$.
+SKETCH: Decaying x(t) curve with peaks x1 and x2 one damped period apart.
+EXAM TIP: Write x = X e^(-zeta wn t) sin(wd t + phi) at the start.

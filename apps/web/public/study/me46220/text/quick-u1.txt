@@ -1,0 +1,338 @@
+ME46220 CFD study site, plain-text copy of #/quick/u1 (math in LaTeX between $ signs)
+
+Revise: quick, rapid and one-shot in one page
+Unit 
+All units
+U1: Governing equations and boundary conditions
+U2: Finite difference method
+U3: FVM for diffusion
+U4: FVM for convection-diffusion
+U5: Flow field by FVM
+Must-draw diagrams
+Every question type, highest weightage first
+(1 numerical, 3 theory). Every unit is 14 marks: (a) theory 7 + (b) numerical 7, so theory is HALF the paper.
+U1: 14 marks = theory 7 + numerical 7
+
+Theory (7 marks)
+
+U1 Theory: Flow chart of a CFD code
+asked 2x in end-sem/MST
+2025 Q1(a)
+2026 MST-1 Q1
+
+Spot it: 'Draw the basic structure of CFD code using flow chart'.
+
+Three boxes with arrows: Pre-processor, Solver, Post-processor.
+Pre: geometry and domain, grid, physical models, properties, initial and boundary conditions.
+Solver: integrate over CVs, discretise (CDS/UDS/QUICK, explicit/implicit), pressure-velocity coupling (SIMPLE, SIMPLEC, PISO), iterate to convergence.
+Post: grid display, contour and vector plots, line/2-D/3-D plots, animation, export.
+
+Key: Marks: boxes 2, bullets 5.
+
+U1 Theory: General transport equation → continuity, momentum, energy (backup)
+backup, not asked yet
+
+Spot it: 'Write the general transport equation and obtain mass, momentum and energy equations'.
+
+$\dfrac{\partial(\rho\phi)}{\partial t} + \nabla\cdot(\rho\vec V\phi) = \nabla\cdot(\Gamma\nabla\phi) + S_\phi$ : transient + convection = diffusion + source.
+Table: continuity $\phi = 1, \Gamma = 0, S = 0$ ; momentum $\phi = \vec V, \Gamma = \mu, S = \rho\vec g - \nabla P$ ; energy $\phi = c_pT, \Gamma = k/c_p, S = \dot q_G$ ; species $\phi = Y_i, \Gamma = \rho D$ .
+Write each resulting equation.
+
+Key: Practised in Mock 3 Q1(a).
+
+U1 Theory: Dirichlet, Neumann, Robin boundary conditions (backup)
+backup, not asked yet
+
+Spot it: 'Explain the types of boundary conditions with examples'.
+
+Dirichlet: value given, $T|_{x=0} = T_0$ .
+Neumann: flux given, heater $k\,dT/dx|_{x=L} = q_0$ ; insulated $dT/dx = 0$ .
+Robin: convection, $-k\,dT/dx|_{x=L} = h(T_L - T_\infty)$ .
+Interface: $T$ and flux continuous.
+
+Key: Practised in Mock 2 Q1(a).
+
+Numerical (7 marks)
+
+U1 Numerical: Classify a second-order PDE
+asked 3x in end-sem/MST + 1 assignment
+2025 Q1(b)
+2025 Q1(c) (OR)
+2026 MST-1 Q2
+2026 A1 Q1
+
+Spot it: 'Predict the mathematical behaviour' of an equation with $\phi_{xx}$ , $\phi_{xy}$ , $\phi_{yy}$ over a region (Euler-Tricomi, velocity-potential).
+
+Compare with $A\phi_{xx}+B\phi_{xy}+C\phi_{yy}+\dots=0$ and write $A$ , $B$ , $C$ (they may depend on $x$ , $y$ or $M$ ).
+Characteristic equation $A(dy/dx)^2-B(dy/dx)+C=0$ , so $dy/dx=\dfrac{B\pm\sqrt{B^2-4AC}}{2A}$ .
+Discriminant $D=B^2-4AC$ ; solve $D=0$ to split the region.
+Per sub-region: $D>0$ hyperbolic (2 real characteristics), $D=0$ parabolic (1), $D<0$ elliptic (none).
+One line on meaning: elliptic = steady/diffusion (all boundaries), parabolic = marching (time), hyperbolic = waves/supersonic.
+
+Key: Euler-Tricomi $\phi_{xx}+x\phi_{yy}=0$ : $D=-4x$ , so $x<0$ hyperbolic, $x=0$ parabolic, $x>0$ elliptic.
+
+U1: Governing equations and boundary conditions 6 questions to know
+Unit map: what comes, how often, what to write
+★★★ CFD code flow chart: April 2025 Q1(a) and MST-1 Q1
+25-1a (7 marks) = m26-1 (4 marks), same question
+Pre-processor 5 points, solver 4, post-processor 3
+★★★ Velocity-potential type: 3x (April 2025 Q1(c), MST-1 Q2, Assignment 1 Q1)
+D = 4(2M^2 - 1)
+April: M = 1/2, 1, 2 gives -2, 4, 28
+MST-1: M = 1/2, 1/sqrt2, sqrt2 gives -2, 0, 12
+A1: M = 1/sqrt2, 1, 2 gives 0, 4, 28
+★★ Euler-Tricomi type: April 2025 Q1(b)
+D = -4x; elliptic x > 0, parabolic x = 0, hyperbolic x < 0
+★ Boundary conditions and the transport equation: short theory
+Dirichlet, Neumann, Robin, interface
+mass, momentum, energy from one equation
+Questions with quick steps (6)
+2025 Q1(a)
+7m
+open
+
+Draw the basic structure of computational fluid dynamics code using flow chart.
+
+Definition: the basic structure of a CFD code has three parts, joined in this order by arrows: Pre-Processor, Solver, Post-Processing. Draw three boxes, one below the other, with an arrow from each to the next.
+Box 1, Pre-Processor, (i) define the computational domain.
+(ii) Generate the grid / mesh.
+(iii) Select the physical model.
+(iv) Define the thermo-physical properties of fluid and solid.
+(v) Specify the initial and boundary conditions.
+Arrow down to Box 2, Solver, (i) select the solution method for pressure-velocity coupling, i.e. SIMPLE, SIMPLEC, PISO.
+(ii) Specify the discretisation method for first-order accuracy.
+(iii) Set the convergence criterion for the solution.
+(iv) Initialise the solution.
+Arrow down to Box 3, Post-Processing, (i) generate the vector and contour plots.
+(ii) Plot the line and 2-D surface plots.
+(iii) Extract the post-script data file.
+Answer: Flow chart: Pre-Processor (domain, mesh, physical model, properties, initial and boundary conditions), then Solver (pressure-velocity coupling SIMPLE/SIMPLEC/PISO, discretisation, convergence criterion, initialise), then Post-Processing (vector and contour plots, line and 2-D surface plots, post-script data file).
+Assumptions: Sir's April 2025 page 1 is followed word for word. The iteration until convergence is part of the solver box; he draws no separate loop.
+2025 Q1(b)
+7m
+open
+
+Consider two-dimensional Euler-Tricomi's differential equation is described as: d2phi/dx2 + x d2phi/dy2 = 0, -1 < x < 1. Predict the mathematical behavior of this equation within the region -1 < x < 1.
+
+Given: $\dfrac{\partial^2\phi}{\partial x^2}+x\dfrac{\partial^2\phi}{\partial y^2}=0$ · $-1<x<1$
+To find: mathematical behaviour (type) of the equation in the region -1 < x < 1
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0$
+$D=B^2-4AC$
+2-D Euler-Tricomi equation:
+$\frac{\partial^2\phi}{\partial x^2}+x\frac{\partial^2\phi}{\partial y^2}=0,\qquad -1<x<1$
+General second-order differential equation:
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0$
+Comparing the two equations (there is no cross term, so B = 0):
+$A=1,\qquad B=0,\qquad C=x$
+Discriminant:
+$B^2-4AC=0-4(1)(x)=-4x$
+Rule: B^2 - 4AC < 0 elliptic; B^2 - 4AC = 0 parabolic; B^2 - 4AC > 0 hyperbolic.
+Table: mathematical behaviour of Euler-Tricomi's equation.
+$\begin{array}{c|c|c|l} \text{Case} & x & B^2-4AC=-4x & \text{Behaviour}\\ \hline \text{I} & x=1>0 & -4<0 & \text{Elliptic PDE}\\ \text{II} & x=0 & 0 & \text{Parabolic PDE}\\ \text{III} & x=-1<0 & +4>0 & \text{Hyperbolic PDE}\end{array}$
+Region wise: for 0 < x < 1, D = -4x < 0, elliptic. At x = 0, D = 0, parabolic. For -1 < x < 0, D = -4x > 0, hyperbolic.
+Conclusion: the equation changes its type with x. It is elliptic for x > 0, parabolic at x = 0 and hyperbolic for x < 0.
+Answer: B^2 - 4AC = -4x. Elliptic for 0 < x < 1 (D = -4 at x = 1), parabolic at x = 0 (D = 0), hyperbolic for -1 < x < 0 (D = +4 at x = -1).
+Assumptions: Sir's table uses the three sample values x = 1, 0, -1; the region statement for the whole interval follows from D = -4x.
+2025 Q1(c) (OR)
+7m
+open
+
+Consider two-dimensional Velocity-Potential equation for compressible flow is described as: (1 - M_inf^2) d2phi/dx2 - 2 M_inf^2 d2phi/dxdy + (1 - M_inf^2) d2phi/dy2 = 0, 1 <= M_inf <= 1 where M_inf is free stream Mach number. Predict the mathematical behavior of this equation for (i) Subsonic flow (M_inf < 1), (ii) Sonic flow (M_inf = 1) and (iii) Supersonic flow (M_inf > 1).
+
+Given: $(1-M_\infty^2)\phi_{xx}-2M_\infty^2\phi_{xy}+(1-M_\infty^2)\phi_{yy}=0$ · Subsonic $M_\infty=\tfrac12$ , sonic $M_\infty=1$ , supersonic $M_\infty=2$ (sir's choice, the paper prints none)
+To find: type of the equation for subsonic, sonic and supersonic flow
+$B^2-4AC=4(2M_\infty^2-1)$
+2-D velocity-potential equation for compressible flow:
+$(1-M_\infty^2)\frac{\partial^2\phi}{\partial x^2}-2M_\infty^2\frac{\partial^2\phi}{\partial x\partial y}+(1-M_\infty^2)\frac{\partial^2\phi}{\partial y^2}=0\qquad (1)$
+General second-order differential equation:
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0\qquad (2)$
+Comparing (1) and (2):
+$A=1-M_\infty^2,\qquad B=-2M_\infty^2,\qquad C=1-M_\infty^2$
+Discriminant:
+$B^2-4AC=(-2M_\infty^2)^2-4(1-M_\infty^2)^2=4\left[(M_\infty^2)^2-(1-M_\infty^2)^2\right]=4(2M_\infty^2-1)$
+Rule: B^2 - 4AC < 0 elliptic; = 0 parabolic; > 0 hyperbolic.
+Case I, subsonic flow, $M_\infty=\tfrac12<1$ , so $M_\infty^2=\tfrac14$ :
+$B^2-4AC=4\left[\left(\tfrac14\right)^2-\left(\tfrac34\right)^2\right]=4\left[\tfrac1{16}-\tfrac9{16}\right]=-2<0$
+Case II, sonic flow, $M_\infty=1$ , so $M_\infty^2=1$ :
+$B^2-4AC=4\left[1^2-0^2\right]=4>0$
+Case III, supersonic flow, $M_\infty=2>1$ , so $M_\infty^2=4$ :
+$B^2-4AC=4\left[4^2-(-3)^2\right]=4(16-9)=28>0$
+Table: mathematical behaviour of the velocity-potential equation.
+$\begin{array}{c|l|c|l} \text{Case} & \text{Compressible flow type} & B^2-4AC=4(2M_\infty^2-1) & \text{Behaviour}\\ \hline \text{I} & \text{Subsonic, } M_\infty=\tfrac12<1 & -2<0 & \text{Elliptic PDE}\\ \text{II} & \text{Sonic, } M_\infty=1 & 4>0 & \text{Hyperbolic PDE}\\ \text{III} & \text{Supersonic, } M_\infty=2>1 & 28>0 & \text{Hyperbolic PDE}\end{array}$
+Conclusion: the equation is elliptic for subsonic flow (M = 1/2) and hyperbolic for sonic (M = 1) and supersonic (M = 2) flow.
+Remark: the sign change is at M = 1/sqrt2 (D = 0, parabolic), not at M = 1. M = 1/2 is below it, so elliptic.
+Answer: D = 4(2M^2 - 1). Subsonic M = 1/2: D = -2, elliptic. Sonic M = 1: D = 4, hyperbolic. Supersonic M = 2: D = 28, hyperbolic.
+Assumptions: The paper prints the range '1 <= M <= 1' and no Mach numbers; sir's solution uses M = 1/2, 1, 2 and this answer follows it. Discriminant method only, as sir does.
+2026 MST-1 Q2
+6m
+open
+
+Consider two-dimensional velocity-potential equation for compressible fluid flow is described as: (1 - M_inf^2) d2phi/dx2 - 2 M_inf^2 d2phi/dxdy + (1 - M_inf^2) d2phi/dy2 = 0, where M_inf is free stream Mach number. Predict the mathematical behaviour of this equation for (i) Subsonic flow [M_inf (= 1/2) < 1], (ii) Sonic flow [M_inf = 1/sqrt(2)] and (iii) Supersonic flow [M_inf (= sqrt(2)) > 1].
+
+Given: $(1-M_\infty^2)\phi_{xx}-2M_\infty^2\phi_{xy}+(1-M_\infty^2)\phi_{yy}=0$ · $M_\infty=\tfrac12$ (subsonic), $M_\infty=\tfrac1{\sqrt2}$ (printed as sonic), $M_\infty=\sqrt2$ (supersonic)
+To find: type of the equation in each case
+$B^2-4AC=4(2M_\infty^2-1)$
+2-D velocity-potential equation for compressible flow:
+$(1-M_\infty^2)\frac{\partial^2\phi}{\partial x^2}-2M_\infty^2\frac{\partial^2\phi}{\partial x\partial y}+(1-M_\infty^2)\frac{\partial^2\phi}{\partial y^2}=0\qquad (1)$
+General second-order differential equation:
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0\qquad (2)$
+Comparing (1) and (2):
+$A=1-M_\infty^2,\qquad B=-2M_\infty^2,\qquad C=1-M_\infty^2$
+Discriminant:
+$B^2-4AC=(-2M_\infty^2)^2-4(1-M_\infty^2)^2=4\left[(M_\infty^2)^2-(1-M_\infty^2)^2\right]=4(2M_\infty^2-1)$
+Rule: B^2 - 4AC < 0 elliptic; = 0 parabolic; > 0 hyperbolic.
+Case I, subsonic flow, $M_\infty=\tfrac12<1$ , $M_\infty^2=\tfrac14$ :
+$B^2-4AC=4\left[\tfrac1{16}-\tfrac9{16}\right]=4(2\cdot\tfrac14-1)=-2<0$
+Case II, printed as sonic flow, $M_\infty=\dfrac1{\sqrt2}$ , $M_\infty^2=\tfrac12$ :
+$B^2-4AC=4\left[\left(\tfrac12\right)^2-\left(\tfrac12\right)^2\right]=4(2\cdot\tfrac12-1)=0$
+Case III, supersonic flow, $M_\infty=\sqrt2>1$ , $M_\infty^2=2$ :
+$B^2-4AC=4\left[2^2-(-1)^2\right]=4(4-1)=12>0$
+Table: mathematical behaviour of the velocity-potential equation.
+$\begin{array}{c|l|c|l} \text{Case} & \text{Flow} & B^2-4AC=4(2M_\infty^2-1) & \text{Behaviour}\\ \hline \text{I} & \text{Subsonic, } M_\infty=\tfrac12<1 & -2<0 & \text{Elliptic PDE}\\ \text{II} & \text{Sonic (as printed), } M_\infty=\tfrac1{\sqrt2} & 0 & \text{Parabolic PDE}\\ \text{III} & \text{Supersonic, } M_\infty=\sqrt2>1 & 12>0 & \text{Hyperbolic PDE}\end{array}$
+Conclusion: elliptic for M = 1/2, parabolic for M = 1/sqrt2 and hyperbolic for M = sqrt2.
+Note: the paper calls M = 1/sqrt2 sonic. Write the value you are given and its D. For true sonic flow, M = 1, D = 4 > 0, so hyperbolic.
+Answer: M = 1/2: D = -2, elliptic. M = 1/sqrt2: D = 0, parabolic. M = sqrt2: D = 12, hyperbolic.
+Assumptions: The paper labels M = 1/sqrt2 as sonic; physically sonic is M = 1. The answer uses the value given and notes the label. Discriminant method. Sir's eigenvalue slide calls M = 1/sqrt2 hyperbolic because it puts B instead of B/2 in the matrix; use the discriminant result.
+2026 MST-1 Q1
+4m
+open
+
+Draw the basic structure of computational fluid dynamics code using flow chart.
+
+Draw three boxes joined by downward arrows: Pre-Processor, Solver, Post-Processing.
+Pre-Processor: define the computational domain; generate the grid / mesh; select the physical model; define the thermo-physical properties of fluid and solid; specify the initial and boundary conditions.
+Solver: select the method for pressure-velocity coupling (SIMPLE, SIMPLEC, PISO); specify the discretisation method; set the convergence criterion; initialise the solution.
+Post-Processing: generate the vector and contour plots; plot the line and 2-D surface plots; extract the data file.
+Answer: Pre-Processor, then Solver, then Post-Processing, each with its bullets (domain, mesh, model, properties, BCs; coupling, discretisation, convergence, initialise; plots and data file).
+Assumptions: Same chart as 25-1a; for 4 marks the bullets can be shortened.
+2026 A1 Q1
+?
+open
+
+Consider two-dimensional Velocity-Potential equation for compressible flow is described as: (1 - M_inf^2) d2phi/dx2 - 2 M_inf^2 d2phi/dxdy + (1 - M_inf^2) d2phi/dy2 = 0, 1 <= M_inf <= 1, where M_inf is free stream Mach number. Predict the mathematical behaviour of this equation for (i) Subsonic flow (M_inf = 1/sqrt(2) < 1), (ii) Sonic flow (M_inf = 1) and (iii) Supersonic flow (M_inf = 2 > 1).
+
+Given: $(1-M_\infty^2)\phi_{xx}-2M_\infty^2\phi_{xy}+(1-M_\infty^2)\phi_{yy}=0$ · $M_\infty=\tfrac1{\sqrt2}$ , $M_\infty=1$ , $M_\infty=2$
+To find: type of the equation in each case
+$B^2-4AC=4(2M_\infty^2-1)$
+2-D velocity-potential equation for compressible flow:
+$(1-M_\infty^2)\frac{\partial^2\phi}{\partial x^2}-2M_\infty^2\frac{\partial^2\phi}{\partial x\partial y}+(1-M_\infty^2)\frac{\partial^2\phi}{\partial y^2}=0\qquad (1)$
+General second-order differential equation:
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0\qquad (2)$
+Comparing (1) and (2):
+$A=1-M_\infty^2,\qquad B=-2M_\infty^2,\qquad C=1-M_\infty^2$
+Discriminant:
+$B^2-4AC=(-2M_\infty^2)^2-4(1-M_\infty^2)^2=4\left[(M_\infty^2)^2-(1-M_\infty^2)^2\right]=4(2M_\infty^2-1)$
+Rule: B^2 - 4AC < 0 elliptic; = 0 parabolic; > 0 hyperbolic.
+Case I, subsonic flow, $M_\infty=\dfrac1{\sqrt2}<1$ , $M_\infty^2=\tfrac12$ :
+$B^2-4AC=4\left[\left(\tfrac12\right)^2-\left(\tfrac12\right)^2\right]=4(2\cdot\tfrac12-1)=0$
+Case II, sonic flow, $M_\infty=1$ , $M_\infty^2=1$ :
+$B^2-4AC=4\left[1^2-0^2\right]=4>0$
+Case III, supersonic flow, $M_\infty=2>1$ , $M_\infty^2=4$ :
+$B^2-4AC=4\left[4^2-(-3)^2\right]=4(16-9)=28>0$
+Table: mathematical behaviour of the velocity-potential equation.
+$\begin{array}{c|l|c|l} \text{Case} & \text{Flow} & B^2-4AC=4(2M_\infty^2-1) & \text{Behaviour}\\ \hline \text{I} & \text{Subsonic, } M_\infty=\tfrac1{\sqrt2}<1 & 0 & \text{Parabolic PDE}\\ \text{II} & \text{Sonic, } M_\infty=1 & 4>0 & \text{Hyperbolic PDE}\\ \text{III} & \text{Supersonic, } M_\infty=2>1 & 28>0 & \text{Hyperbolic PDE}\end{array}$
+Conclusion: parabolic for M = 1/sqrt2, hyperbolic for M = 1 and M = 2.
+Note: the subsonic value M = 1/sqrt2 is exactly the point where the type changes from elliptic (M < 1/sqrt2) to hyperbolic (M > 1/sqrt2).
+Answer: M = 1/sqrt2: D = 0, parabolic. M = 1: D = 4, hyperbolic. M = 2: D = 28, hyperbolic.
+Assumptions: The assignment prints the range '1 <= M <= 1', which is unreadable as a range; the three Mach numbers given in the question are used. Discriminant method.
+All formulas (2)
+General second-order equation
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0$
+Discriminant
+$D=B^2-4AC$
+Numerical recipes
+Type	Formula	Recipe
+Classify a second-order PDE	$B^2-4AC$	
+Definitions (7)
+Pre-processor
+Everything set before the run: domain, mesh, physical model, properties, initial and boundary conditions.
+Solver
+The numerical part: coupling method, discretisation, convergence criterion, initialisation, iteration.
+Post-processor
+Plots and data extraction to read the result.
+Discriminant
+$B^2-4AC$ , built from the coefficients of $\phi_{xx}$ , $\phi_{xy}$ , $\phi_{yy}$ .
+Elliptic / parabolic / hyperbolic
+Discriminant negative / zero / positive.
+Free-stream Mach number
+$M_\infty$ = flow speed divided by the speed of sound, far from the body.
+Velocity potential
+$\phi$ with velocity $=\nabla\phi$ ; it satisfies the second-order PDE given.
+Rapid sheet: formulas, definitions, diagrams to draw, 2- and 7-mark answers, patterns, checklist
+Unit 1: Governing equations and boundary conditions: rapid revision
+
+The flow chart of a CFD code, the general transport equation, boundary conditions, and classifying a second-order PDE with B^2 - 4AC.
+
+Formula sheet
+Discriminant
+$B^2-4AC$
+A, B, C coefficients of phi_xx, phi_xy, phi_yy; < 0 elliptic, = 0 parabolic, > 0 hyperbolic
+Velocity-potential discriminant
+$4(2M_\infty^2-1)$
+M_inf free-stream Mach number; A = C = 1 - M^2, B = -2 M^2
+Euler-Tricomi discriminant
+$-4x$
+A = 1, B = 0, C = x
+General transport equation
+$\dfrac{\partial(\rho\phi)}{\partial t}+\nabla\cdot(\rho\phi\vec V)=S_\phi+\nabla\cdot(\Gamma\nabla\phi)$
+phi transported quantity; S source; Gamma diffusion coefficient
+Flux BC
+$q''=-k\dfrac{dT}{dx}$
+q'' heat flux; k conductivity; insulated means dT/dx = 0
+Robin BC
+$-k\dfrac{dT}{dx}=h(T-T_\infty)$
+h heat transfer coefficient; T_inf fluid temperature
+Definitions
+CFD
+Numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer.
+Dirichlet BC
+The value of the variable is specified at the boundary.
+Neumann BC
+The flux (gradient) is specified at the boundary; insulated means zero gradient.
+Robin BC
+Convective condition relating gradient and value, -k dT/dx = h (T - T_inf).
+Elliptic / parabolic / hyperbolic
+Discriminant B^2 - 4AC negative / zero / positive.
+Diagrams you must be able to draw
+CFD code flow chart
+three boxes with arrows: Pre-Processor (5 points), Solver (4 points), Post-Processing (3 points)
+Figure not available yet
+Table of PDE type against the parameter
+columns: case, parameter value, B^2 - 4AC, behaviour
+Figure not available yet
+Two-mark answers
+Define CFD.
+Numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer.
+Name the three parts of a CFD code.
+Pre-processor, solver, post-processor.
+State the discriminant rule.
+B^2 - 4AC < 0 elliptic, = 0 parabolic, > 0 hyperbolic.
+Write the Robin condition at x = 0.
+-k dT/dx = h (T - T_inf).
+Seven-mark answers: structure and keywords
+Flow chart of a CFD code (25-1a, m26-1)
+three boxes with arrows: Pre-Processor, Solver, Post-Processing
+pre-processor: domain, mesh, physical model, properties, initial and boundary conditions
+solver: pressure-velocity coupling (SIMPLE, SIMPLEC, PISO), discretisation, convergence criterion, initialise
+post-processor: vector and contour plots, line and surface plots, data file
+pre-processor
+solver
+post-processor
+SIMPLE
+convergence
+Type of a second-order PDE (25-1b, 25-1c, m26-2, a1-01)
+write the equation and the general form
+read A, B, C
+compute B^2 - 4AC (velocity potential 4(2M^2 - 1), Euler-Tricomi -4x)
+table of cases with value and type
+one-line conclusion
+B^2 - 4AC
+elliptic
+parabolic
+hyperbolic
+table
+Last-minute checklist
+Draw the three boxes before writing bullets
+Write A, B and C before the discriminant
+Use the discriminant, not the eigenvalue slide
+Give D with its sign and the type in every case row

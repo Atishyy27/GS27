@@ -7,6 +7,8 @@ export const STUDY_SITES: StudySiteInfo[] = [
   { code: "ME46018", title: "Automobile Engineering study site", url: "/study/me46018", frame: true },
   { code: "ME46020", title: "Finite Element Analysis study site", url: "/study/me46020", frame: true },
   { code: "ME46327", title: "Data Science and Machine Learning study site", url: "/study/me46327", frame: true },
+  { code: "ME46220", title: "Computational Fluid Dynamics study site", url: "/study/me46220", frame: true },
+  { code: "ME46051", title: "Vibration and Noise Control study site", url: "/study/me46051", frame: true },
 ];
 
 /** The first code of the subject that has a study site. */

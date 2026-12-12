@@ -1,0 +1,429 @@
+ME46051 Vibration & Noise Control (SGSITS). Math is LaTeX between $ signs.
+
+UNIT 5: Noise control  (14 marks in the paper: short parts 2+2+3 and one 7-mark part with OR)
+
+WHAT THIS UNIT IS: How much noise is harmful, how it is measured with weighted and octave-band readings, how levels are added and corrected, and how it is controlled at the source, along the path and at the receiver.
+
+A. DEFINITIONS (write these word for word)
+- Daily noise dose: Sum of C_i/T_i: the actual exposure time at each level divided by the permissible time at that level. D > 1 means the limit is exceeded.
+- Weighting network: A filter in the sound level meter that makes the reading follow the ear's response: A (40 phon), B (70 phon), C (100 phon).
+- Sound absorption coefficient: Ratio of absorbed to incident sound energy, 0 to 1.
+- Octave band: Frequency band whose upper edge is twice the lower edge.
+- Background noise: Noise at the measuring point when the machine under test is off.
+- NRC: Mean of alpha at 250, 500, 1000 and 2000 Hz.
+
+B. FORMULAS (symbols and SI units after the colon)
+- SPL: $L_p=10\log_{10}\dfrac{p^2}{p_{ref}^2},\ p_{ref}=20\ \mu\mathrm{Pa}$   [p rms pressure Pa]
+- Adding levels: $L_T=10\log_{10}\sum 10^{L_i/10}$   [equal sources: +3 dB per doubling; +10 log n for n equal]
+- Background correction: $L_s=10\log_{10}(10^{L_{s+b}/10}-10^{L_b/10})$   [gap of 10 dB or more: no correction needed]
+- Permissible time (OSHA): $T=\dfrac{8}{2^{(L-90)/5}}\ \mathrm{h}$   [L dB(A); halves every 5 dB]
+- Daily noise dose: $D=\sum C_i/T_i$   [D > 1 means exceeded]
+- NRC: $NRC=\tfrac14(\alpha_{250}+\alpha_{500}+\alpha_{1000}+\alpha_{2000})$   [alpha absorption coefficient]
+- Octave band: $f_u=2f_l,\ f_c=\sqrt{f_lf_u},\ \Delta f=0.707f_c$   [1/3 octave: f_u = 2^(1/3) f_l, delta f = 0.232 f_c]
+- Distance effect: $\Delta L=L_2-L_1=-20\log_{10}(r_2/r_1)$   [level falls 6 dB per doubling of distance (free field)]
+
+C. NUMERICAL PATTERNS (how each type is solved)
+- N1 Daily noise dose (OSHA, 5 dB rule): $D=\sum C_i/T_i,\quad T_i=\dfrac{8}{2^{(L_i-90)/5}}$  -> method: Definition, rule (90 dB(A) for 8 h, halve every 5 dB), table L, C_i, T_i, C_i/T_i, sum, then 'D > 1 so exceeded'. Asked in every end-sem (5 of 5).
+- N2 Adding and subtracting SPLs: $L_T=10\log_{10}\sum 10^{L_i/10}$  -> method: Convert to 10^(L/10), add or subtract, convert back. For the third source: L3 = 10 log(10^(Lnew/10) - 10^(L12/10)). For bands, p^2 = p_ref^2 x sum.
+- N3 Background noise correction: $L_s=10\log_{10}\left(10^{L_{s+b}/10}-10^{L_b/10}\right)$  -> method: Subtract the background power from every reading first, then add the corrected machines.
+- N4 Noise reduction coefficient and room absorption: $NRC=\dfrac{\alpha_{250}+\alpha_{500}+\alpha_{1000}+\alpha_{2000}}{4}$  -> method: Mean of alpha at 250, 500, 1000, 2000 Hz, rounded to the nearest 0.05. Not yet asked as a numerical; likely follow-up of 25-5c.
+
+D. THEORY ANSWER FRAMES (7-mark and short answers: points in writing order)
+- Daily noise dose numerical: definition D = sum C_i/T_i | rule: 90 dB(A) for 8 h, halve every 5 dB | table of T_i | table of C_i/T_i | sum D | D > 1 so exceeded
+    keywords: OSHA, 5 dB, T_i = 8/2^((L-90)/5), exceeded
+- Weighting networks: definition | need: ear sensitivity varies with frequency | A (40 phon) | B (70 phon) | C (100 phon) | D, Z and response curves
+    keywords: phon, dB(A), equal loudness contour
+- Background noise numerical: background 86 dB as 10^8.6 | correct each machine | add powers | 89.72 dB
+    keywords: subtract power, 10^(L/10)
+- Noise control methods: source examples | path examples | receiver examples | 6 dB per doubling | engineering control first
+    keywords: source-path-receiver, enclosure, barrier, ear muffs
+
+E. DIAGRAMS TO DRAW
+- A, B, C weighting curves: relative response in dB vs log frequency, all 0 dB at 1 kHz
+- Source - path - receiver diagram: three boxes with control methods under each
+
+F. LAST-MINUTE CHECKLIST
+- Write the definition of daily noise dose before the table
+- State which standard (OSHA, 5 dB) before computing T_i
+- Never add dB directly: convert to 10^(L/10)
+- Subtract background from each machine before adding
+- End the dose answer with 'D > 1, exceeded'
+- Draw the weighting curves or the source-path-receiver diagram
+
+
+===== PAST PAPER MAP (Unit 5: Noise control) =====
+Source: real ME46051 papers, SGSITS Indore. End-sem = 3 h, 70 marks, 5 questions (one per unit, usually 2+2+3+7 style parts, OR options). MST = mid-sem test.
+Total past parts in this unit: 22 (18 end-sem, 4 MST).
+
+Marks from this unit in each end-sem (OR options counted):
+- End-sem Nov-Dec 2025: 23 marks over 6 parts
+- End-sem Nov 2024: 21 marks over 3 parts
+- End-sem Dec 2023: 21 marks over 3 parts
+- End-sem Nov 2019: 21 marks over 3 parts
+- End-sem Nov 2018: 14 marks over 3 parts
+
+How often each numerical type was asked (ids = year-question+part, m = MST):
+- N1 Daily noise dose (OSHA, 5 dB rule): asked 5 times -> End-sem Nov-Dec 2025 Q5(d) [7m], End-sem Nov 2024 Q5(b) [7m], End-sem Dec 2023 Q5(b) [7m], End-sem Nov 2019 Q5(b) [7m], End-sem Nov 2018 Q4(c) [7m]
+- N2 Adding and subtracting SPLs: asked 2 times -> End-sem Nov-Dec 2025 Q4(a) [2m], End-sem Nov 2018 Q4(a) [7m]
+- N3 Background noise correction: asked 2 times -> End-sem Dec 2023 Q5(a) [7m], MST-1 Aug 2018 Q1 [10m]
+- N4 Noise reduction coefficient and room absorption: asked 0 times -> not yet asked
+
+Every past question in this unit with its full worked answer, newest first. The answers and numbers were computed and checked in Python; explain them, do not change them.
+
+### End-sem Nov-Dec 2025 | Q4(a) | 2 marks | type N2 | id 25-4a
+QUESTION: Two sound sources produce 68 dB and 71 dB. A third source is added such that the total sound increases by 1.5 dB. What is the sound level of the third source?
+GIVEN: $L_1=68\ \mathrm{dB},\ L_2=71\ \mathrm{dB}$; Total rises by $1.5\ \mathrm{dB}$ after adding source 3
+TO FIND: $L_3$
+FORMULA (Combining levels): $$L_T=10\log_{10}\sum_i 10^{L_i/10}$$  where L_i level of source i in dB; L_T total in dB
+FORMULA (Subtracting a level): $$L_3=10\log_{10}\left(10^{L_{new}/10}-10^{L_{12}/10}\right)$$  where L_new total after adding source 3; L_12 total of sources 1 and 2
+WHY THIS METHOD: Decibels are logarithms, so levels cannot be added directly. Sound powers (intensities) add. Convert each level back to a power ratio 10^(L/10), add or subtract, and convert back to dB.
+  Step I: Total of the first two sources. Why: powers add, not dB. $$L_{12}=10\log_{10}\left(10^{6.8}+10^{7.1}\right)=10\log_{10}(18898828)=72.764\ \mathrm{dB}$$
+  Step II: New total. Why: the question says the total rises by 1.5 dB. $$L_{new}=72.764+1.5=74.264\ \mathrm{dB}$$
+  Step III: Power of the third source = new total power minus old power. Why: the third source adds only its own power. $$10^{L_3/10}=10^{7.4264}-10^{7.2764}=26695303-18898828=7796476$$
+  Step IV: Back to dB. Why: the answer must be a level. $$L_3=10\log_{10}(7796476)=68.92\ \mathrm{dB}$$
+  CHECK: adding 68.92 dB to 72.76 dB must give 74.26 dB (+1.5 dB). Power ratio new/old = 10^0.15 = 1.413, so the third source is 0.413 of the old power: 10 log10(0.413) = -3.84 dB below 72.76 dB = 68.92 dB. It is less than 71 dB and close to 68 dB, as expected for a small rise. $$10\log_{10}(10^{0.15}-1)+72.764=68.92\ \mathrm{dB}$$
+ANSWER: L3 = 68.92 dB (sources 1 and 2 together give 72.76 dB; new total 74.26 dB).
+ASSUMPTIONS: The 1.5 dB rise is measured on the total of the first two sources (72.76 dB).
+EXAM TIP: Do not write 71 + 68. Show 10^(L/10) for each and the final subtraction of powers.
+
+### End-sem Nov-Dec 2025 | Q5(a) | 2 marks | type theory/other | id 25-5a
+QUESTION: Explain methods of industrial noise control: at source, along path, and at receiver. Give at least one example of each.
+WHY THIS METHOD: Control at the source helps everybody. Path and receiver measures are used when the source cannot be changed.
+  (A) At the source: change or fix the machine, for example balancing rotating parts, damping panels, fitting a silencer on an exhaust, mounting on isolators. Why: removes the noise for everyone.
+  (B) Along the path: stop the sound travelling, for example an enclosure around the machine, a barrier or screen, absorbent lining on walls and ceiling, more distance. Why: sound energy is blocked or absorbed on its way.
+  (C) At the receiver: protect the person, for example ear plugs or ear muffs, a sound-proof control room, job rotation to cut exposure time. Why: last resort when the source and path cannot be fixed.
+  CHECK: three headings, one example each, and the order source, path, receiver.
+ANSWER: Source: balancing, silencer, isolators. Path: enclosure, barrier, absorbent lining, distance. Receiver: ear plugs and muffs, control booth, job rotation.
+SKETCH: Optional: source - path - receiver block diagram.
+EXAM TIP: Three short lines, one per heading, each with a named example.
+
+### End-sem Nov-Dec 2025 | Q5(b) | 2 marks | type theory/other | id 25-5b
+QUESTION: Explain how machine or process noise affects operators and employees. Mention at least three types of impacts
+WHY THIS METHOD: Noise acts on the ear (physical damage) and on the mind and body (stress, distraction). Both lower safety and output.
+  Hearing loss: long exposure above 85 to 90 dB(A) causes temporary threshold shift (hearing dull after work, recovers) and then permanent noise-induced hearing loss. Tinnitus (ringing in the ears) can follow. Why: the hair cells of the inner ear are damaged.
+  Interference with speech and warning signals: workers cannot hear instructions or alarms, which causes mistakes and accidents. Why: noise masks speech.
+  Reduced concentration, efficiency and productivity, more errors, fatigue and irritability. Why: noise is a distraction and keeps the body under stress.
+  Stress and health effects: annoyance, headache, raised blood pressure and heart rate, sleep disturbance, and long-term cardiovascular problems.
+  Effects on the company: absenteeism, compensation claims, lower quality and legal action for exceeding limits.
+  CHECK: at least three different kinds of effect are written (hearing, communication or safety, performance, health or annoyance).
+ANSWER: Hearing loss and tinnitus; masked speech and warnings (accidents); reduced concentration and productivity; stress, annoyance, headache, sleep loss and high blood pressure.
+EXAM TIP: Use bullet headings: Hearing, Safety, Performance, Health, Community.
+
+### End-sem Nov-Dec 2025 | Q5(c) | 3 marks | type theory/other | id 25-5c
+QUESTION: What is the sound absorption coefficient (α) and what does a value of α = 0.8 indicate?
+WHY THIS METHOD: A surface reflects part of the sound that hits it and takes in the rest. alpha tells how much is taken in.
+  Definition: the sound absorption coefficient alpha is the ratio of the sound energy absorbed by a surface to the sound energy incident on it. $$\alpha=\frac{E_{absorbed}}{E_{incident}}=1-\frac{E_{reflected}}{E_{incident}}$$
+  It lies between 0 (perfect reflector, hard concrete) and 1 (perfect absorber, open window). It depends on frequency, so it is quoted per octave band.
+  alpha = 0.8 means 80 percent of the incident sound energy is absorbed and 20 percent is reflected. The material is a good absorber (such as mineral wool or acoustic tile).
+  Absorption in a room: A = alpha x S in metric sabin (m^2); the sum over all surfaces sets the reverberation time. $$A=\sum\alpha_iS_i$$
+  CHECK: 0.8 x 100 units incident = 80 absorbed, 100 - 80 = 20 reflected, and alpha stays between 0 and 1.
+ANSWER: $\alpha$ = absorbed energy / incident energy. $\alpha$ = 0.8 means 80 percent absorbed, 20 percent reflected: a good absorber.
+SKETCH: Sketch a wall with an incident arrow, a reflected arrow (0.2) and an absorbed part (0.8).
+EXAM TIP: Write the ratio formula and then the numbers 80 and 20 percent.
+
+### End-sem Nov-Dec 2025 | Q5(d) | 7 marks | type N1 | id 25-5d
+QUESTION: Define the term "Daily noise dose". A worker is expected to noise according to the following schedule: Exposure level (dBA): 94, 98, 97, 103; Period of exposure (Hrs): 2, 1.5, 1, 1. Does the daily noise dose exceeded as per OSHA standards? [Figure: Table: Exposure level (dBA) 94 | 98 | 97 | 103; Period of exposure (Hrs) 2 | 1.5 | 1 | 1]
+FIGURE IN PAPER: Table: Exposure level (dBA) 94 | 98 | 97 | 103; Period of exposure (Hrs) 2 | 1.5 | 1 | 1
+GIVEN: $L_i=94,\ 98,\ 97,\ 103\ \mathrm{dB(A)}$; $C_i=2,\ 1.5,\ 1,\ 1\ \mathrm{h}$; Standard: OSHA, criterion 90 dB(A) for 8 h, exchange rate 5 dB
+TO FIND: Daily noise dose D; Is D > 1 (limit exceeded)?
+FORMULA (Permissible time (OSHA, 5 dB rule)): $$T_i=\frac{8}{2^{(L_i-90)/5}}\ \mathrm{h}$$  where T_i permissible hours at level L_i; L_i level in dB(A); 8 h at 90 dB(A) is the base
+FORMULA (Daily noise dose): $$D=\sum_i\frac{C_i}{T_i}$$  where C_i actual exposure hours at level i; T_i permissible hours at that level; D is a pure number, D = 1 means 100 percent of the allowance
+FORMULA (Equivalent 8 h level (extra)): $$L_{TWA}=90+\frac{5}{\log_{10}2}\log_{10}D=90+16.61\log_{10}D$$  where L_TWA the steady 8 h level that gives the same dose, dB(A)
+WHY THIS METHOD: Hearing damage adds up through the day. A level above 90 dB(A) uses up a fraction of the day's allowance: C_i/T_i. If all the fractions add to more than 1, the worker has taken more noise than the standard allows, even if no single exposure is over its own limit.
+  Step I: Definition. Daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level, D = sum of C_i/T_i. D > 1 (100 percent) means the limit is exceeded. Why: each level uses up its own fraction of the safe daily allowance. $$D=\sum_i \frac{C_i}{T_i}$$
+  Step II: Standard used. OSHA allows 8 h at 90 dB(A) and halves the time for every 5 dB above that. Why: the ear needs recovery time, and OSHA fixes a 5 dB exchange rate. $$T_i=\frac{8}{2^{(L_i-90)/5}}$$
+  Step III: Permissible time at each level. Why: this converts each level into hours of allowance. $$T(94)=\frac{8}{2^{(94-90)/5}}=4.595\ \mathrm{h}\quad T(98)=\frac{8}{2^{(98-90)/5}}=2.639\ \mathrm{h}\quad T(97)=\frac{8}{2^{(97-90)/5}}=3.031\ \mathrm{h}\quad T(103)=\frac{8}{2^{(103-90)/5}}=1.320\ \mathrm{h}$$
+  Step IV: Fraction used by each exposure, C_i/T_i. Why: the dose is the sum of these fractions. Table: $$\begin{array}{c|c|c|c} L\,[\mathrm{dB(A)}] & C_i\,(\mathrm{h}) & T_i\,(\mathrm{h}) & C_i/T_i \\ \hline 94 & 2 & 4.595 & 0.4353 \\ 98 & 1.5 & 2.639 & 0.5684 \\ 97 & 1 & 3.031 & 0.3299 \\ 103 & 1 & 1.320 & 0.7579\end{array}$$
+  Step V: Add the fractions. Why: allowances add up. $$D=0.4353+0.5684+0.3299+0.7579=2.091$$
+  Step VI: Conclusion. D = 2.091 > 1, so the daily noise dose (209 percent of the allowance) EXCEEDS the OSHA limit. Equivalent 8 h level is 95.3 dB(A), above 90 dB(A). The worker is over-exposed and needs control (engineering first, then ear protection, job rotation). $$L_{TWA}=90+16.61\log_{10}(2.091)=95.3\ \mathrm{dB(A)}$$
+  CHECK: every level is above 90 dB(A), so each T_i is below 8 h and each C_i/T_i is positive. Spot checks: at 95 dB(A) T = 4 h (one halving) and at 100 dB(A) T = 2 h. If I used the 3 dB rule I would get D = 4.97, even larger, so the conclusion 'exceeded' holds either way.
+ANSWER: D = 2.091 (209 percent) > 1, so the daily noise dose EXCEEDS the OSHA limit. Equivalent 8 h level = 95.3 dB(A).
+ASSUMPTIONS: OSHA permissible limit used: 8 h at 90 dB(A), time halves for every 5 dB above 90 dB(A) (OSHA 29 CFR 1910.95 exchange rate). The question names OSHA, so the 5 dB rule is used, not the 3 dB rule of NIOSH/ISO. | All four levels are above 90 dB(A), so each one counts. Total exposure time is 5.5 h.
+SKETCH: Draw the 4-column table L, C_i, T_i, C_i/T_i with a total row. Optional small sketch: permissible time halving at 90, 95, 100, 105 dB(A).
+EXAM TIP: Write the definition and the rule T = 8 / 2^((L-90)/5) first, then a table. The conclusion line (D = ... > 1, exceeded) carries marks.
+
+### End-sem Nov-Dec 2025 | Q5(d) OR (OR) | 7 marks | type theory/other | id 25-5e
+QUESTION: Write about the need of using weighting networks in sound level meters? What are the different weighting networks, explain?
+WHY THIS METHOD: The ear hears mid frequencies better than low or very high ones. A weighting network applies the opposite of the ear's contour so that a single dB number tracks perceived loudness and damage risk.
+  Definition. A weighting network is an electronic filter in a sound level meter that adjusts the reading at each frequency so that the meter responds like the human ear.
+  Need. The ear is not equally sensitive at all frequencies: it is most sensitive between about 2 and 5 kHz and much less sensitive at low frequencies (equal loudness contours). A flat (linear) meter would treat 50 Hz and 3000 Hz as equally loud and over-rate low-frequency noise. Why: one reading must match how loud or how harmful the noise is.
+  Standard networks make readings from different meters and laws comparable. Result is quoted as dB(A), dB(B) or dB(C).
+  A-network: follows the inverse of the 40 phon equal loudness contour, so it cuts low frequencies strongly (-26.2 dB at 63 Hz) and gives a small rise at 2 to 4 kHz. Used for low and medium levels (below about 55 dB). It matches hearing damage and annoyance best, so it is the most used: OSHA, daily noise dose and community noise limits are all in dB(A).
+  B-network: follows the 70 phon contour, medium levels (55 to 85 dB). Cuts low frequencies less than A. Now rarely used.
+  C-network: follows the 100 phon contour, for loud sounds above about 85 dB. Almost flat from 63 Hz to 4 kHz (within 1 dB), so it measures the real level including low frequencies. Used for peak and low-frequency heavy machinery noise. If dB(C) is much higher than dB(A), the noise has strong low-frequency content.
+  D-network (and Z): D is a special weighting for aircraft (jet) noise with extra boost in the 1 to 10 kHz region. Z (linear) is flat from 10 Hz to 20 kHz and is used for spectrum analysis.
+  Weighting values at octave centre frequencies (computed from the IEC formulas): $$\begin{array}{c|c|c|c} f\,(\mathrm{Hz}) & A\,(\mathrm{dB}) & B\,(\mathrm{dB}) & C\,(\mathrm{dB}) \\ \hline 31.5 & -39.5 & -17.1 & -3.0 \\ 63 & -26.2 & -9.4 & -0.8 \\ 125 & -16.2 & -4.2 & -0.2 \\ 250 & -8.7 & -1.4 & 0.0 \\ 500 & -3.2 & -0.3 & 0.0 \\ 1000 & 0.0 & 0.0 & 0.0 \\ 2000 & +1.2 & -0.1 & -0.2 \\ 4000 & +1.0 & -0.7 & -0.8 \\ 8000 & -1.1 & -2.9 & -3.0\end{array}$$
+  CHECK: all three networks are 0 dB at 1000 Hz. A cuts low frequencies the most, C the least. A reading of 90 dB(A) is not the same as 90 dB(C) unless the noise sits near 1 kHz.
+ANSWER: Weighting networks make the meter respond like the ear. A (40 phon, low levels, most used, dB(A)), B (70 phon, medium), C (100 phon, loud, nearly flat), D (aircraft); all are 0 dB at 1 kHz.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/weighting.png): A, B and C weighting curves: filters that copy the ear's response at low, medium and high loudness; all are 0 dB at 1 kHz. Points: All three pass 1 kHz unchanged (0 dB). | A cuts low frequencies hardest (about -50 dB at 20 Hz): the inverse of the 40-phon contour; used for noise regulation, dB(A). | B is in between (70 phon), rarely used now. | C is almost flat: for loud sounds and peak measurement, dB(C). | D (aircraft) and Z (flat, zero) may be mentioned.
+SKETCH: Axes: frequency (log scale, 31.5 Hz to 8 kHz) and relative response (dB, +5 to -40). Curves: A (steepest low cut), B, C (almost flat), crossing 0 dB at 1 kHz. See figure u5-t2-f1.
+EXAM TIP: Draw the three response curves (A, B, C) against log frequency, all crossing 0 dB at 1000 Hz. That drawing is worth about 2 of the 7 marks.
+
+### End-sem Nov 2024 | Q5(a) | 7 marks | type theory/other | id 24-5a
+QUESTION: Differentiate between constant bandwidth and constant percentage bandwidth filters. Explain.
+WHY THIS METHOD: To see the frequency content of noise, a spectrum analyser splits the signal into bands. Either every band has the same width in Hz (constant bandwidth) or every band is the same fraction of its own centre frequency (constant percentage).
+  Constant bandwidth filter: the width delta f is the same in Hz at every centre frequency, for example 5 Hz or 10 Hz wide at 100 Hz and at 5000 Hz. $$\Delta f=\mathrm{constant}$$
+  It gives equal resolution everywhere on a linear frequency axis. Used for narrow-band analysis, FFT analysers, picking out harmonics and discrete tones of rotating machines. Many bands are needed to cover a wide range.
+  Constant percentage bandwidth filter: the width is a fixed percentage of the centre frequency, so it grows with frequency. $$\frac{\Delta f}{f_c}=\mathrm{constant}$$
+  Octave filter: f_upper = 2 f_lower, so delta f = 0.707 f_c (70.7 percent). One-third octave filter: f_upper = 2^(1/3) f_lower, so delta f = 0.232 f_c (23.2 percent). $$f_c=\sqrt{f_lf_u},\quad \Delta f_{oct}=0.707f_c,\quad \Delta f_{1/3}=0.232f_c$$
+  Example: octave band at 250 Hz is 176.8 to 353.6 Hz (width 176.8 Hz); at 1000 Hz it is 707.1 to 1414.2 Hz (width 707.1 Hz); at 4000 Hz the width is 2828 Hz. A 10 Hz constant-bandwidth filter is 10 Hz wide at all three.
+  Constant percentage filters give a logarithmic frequency axis, cover 20 Hz to 20 kHz with few filters (10 octave or 30 one-third octave bands) and match the ear, which judges pitch on a log scale. Used in sound level meters and for noise rating.
+  Difference in one line: constant bandwidth has equal width in Hz (good resolution at high frequency, linear axis); constant percentage has equal width in percent (wide at high frequency, log axis, fewer filters).
+  CHECK: for the octave filter delta f / f_c = 1/sqrt(2) = 0.707 at every centre frequency (176.8/250 = 0.707, 707.1/1000 = 0.707).
+ANSWER: Constant bandwidth: same $\delta$ f (Hz) at all frequencies, linear axis, narrow-band FFT analysis. Constant percentage: $\delta$ f / $f_{c}$ fixed (octave 70.7 percent, 1/3 octave 23.2 percent), log axis, used in sound level meters.
+SKETCH: Two sketches of a spectrum: (a) equal-width bands vs f (linear axis); (b) bands of increasing width on a log f axis (octave bands).
+EXAM TIP: Draw two small bar plots: equal-width bars on a linear axis, and bars that widen with frequency on a log axis.
+
+### End-sem Nov 2024 | Q5(b) | 7 marks | type N1 | id 24-5b
+QUESTION: Define the term "Daily noise dose". A worker is expected to noise according to the following schedule: Exposure level (dBA): 92, 98, 97, 103; Period of exposure (Hrs): 2.5, 1.5, 1, 1. Does the daily noise dose exceeded as per OSHA standards? [Figure: Table: Exposure level (dBA) 92 | 98 | 97 | 103; Period of exposure (Hrs) 2.5 | 1.5 | 1 | 1]
+FIGURE IN PAPER: Table: Exposure level (dBA) 92 | 98 | 97 | 103; Period of exposure (Hrs) 2.5 | 1.5 | 1 | 1
+GIVEN: $L_i=92,\ 98,\ 97,\ 103\ \mathrm{dB(A)}$; $C_i=2.5,\ 1.5,\ 1,\ 1\ \mathrm{h}$; Standard: OSHA, criterion 90 dB(A) for 8 h, exchange rate 5 dB
+TO FIND: Daily noise dose D; Is D > 1 (limit exceeded)?
+FORMULA (Permissible time (OSHA, 5 dB rule)): $$T_i=\frac{8}{2^{(L_i-90)/5}}\ \mathrm{h}$$  where T_i permissible hours at level L_i; L_i level in dB(A); 8 h at 90 dB(A) is the base
+FORMULA (Daily noise dose): $$D=\sum_i\frac{C_i}{T_i}$$  where C_i actual exposure hours at level i; T_i permissible hours at that level; D is a pure number, D = 1 means 100 percent of the allowance
+FORMULA (Equivalent 8 h level (extra)): $$L_{TWA}=90+\frac{5}{\log_{10}2}\log_{10}D=90+16.61\log_{10}D$$  where L_TWA the steady 8 h level that gives the same dose, dB(A)
+WHY THIS METHOD: Hearing damage adds up through the day. A level above 90 dB(A) uses up a fraction of the day's allowance: C_i/T_i. If all the fractions add to more than 1, the worker has taken more noise than the standard allows, even if no single exposure is over its own limit.
+  Step I: Definition. Daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level, D = sum of C_i/T_i. D > 1 (100 percent) means the limit is exceeded. Why: each level uses up its own fraction of the safe daily allowance. $$D=\sum_i \frac{C_i}{T_i}$$
+  Step II: Standard used. OSHA allows 8 h at 90 dB(A) and halves the time for every 5 dB above that. Why: the ear needs recovery time, and OSHA fixes a 5 dB exchange rate. $$T_i=\frac{8}{2^{(L_i-90)/5}}$$
+  Step III: Permissible time at each level. Why: this converts each level into hours of allowance. $$T(92)=\frac{8}{2^{(92-90)/5}}=6.063\ \mathrm{h}\quad T(98)=\frac{8}{2^{(98-90)/5}}=2.639\ \mathrm{h}\quad T(97)=\frac{8}{2^{(97-90)/5}}=3.031\ \mathrm{h}\quad T(103)=\frac{8}{2^{(103-90)/5}}=1.320\ \mathrm{h}$$
+  Step IV: Fraction used by each exposure, C_i/T_i. Why: the dose is the sum of these fractions. Table: $$\begin{array}{c|c|c|c} L\,[\mathrm{dB(A)}] & C_i\,(\mathrm{h}) & T_i\,(\mathrm{h}) & C_i/T_i \\ \hline 92 & 2.5 & 6.063 & 0.4123 \\ 98 & 1.5 & 2.639 & 0.5684 \\ 97 & 1 & 3.031 & 0.3299 \\ 103 & 1 & 1.320 & 0.7579\end{array}$$
+  Step V: Add the fractions. Why: allowances add up. $$D=0.4123+0.5684+0.3299+0.7579=2.068$$
+  Step VI: Conclusion. D = 2.068 > 1, so the daily noise dose (207 percent of the allowance) EXCEEDS the OSHA limit. Equivalent 8 h level is 95.2 dB(A), above 90 dB(A). The worker is over-exposed and needs control (engineering first, then ear protection, job rotation). $$L_{TWA}=90+16.61\log_{10}(2.068)=95.2\ \mathrm{dB(A)}$$
+  CHECK: every level is above 90 dB(A), so each T_i is below 8 h and each C_i/T_i is positive. Spot checks: at 95 dB(A) T = 4 h (one halving) and at 100 dB(A) T = 2 h. If I used the 3 dB rule I would get D = 4.84, even larger, so the conclusion 'exceeded' holds either way.
+ANSWER: D = 2.068 (207 percent) > 1, so the daily noise dose EXCEEDS the OSHA limit. Equivalent 8 h level = 95.2 dB(A).
+ASSUMPTIONS: OSHA permissible limit used: 8 h at 90 dB(A), time halves for every 5 dB above 90 dB(A) (OSHA 29 CFR 1910.95 exchange rate). The question names OSHA, so the 5 dB rule is used, not the 3 dB rule of NIOSH/ISO. | All four levels are above 90 dB(A), so each one counts. Total exposure time is 6 h. | The scan digits 98 and 1.5 are slightly blurry (read with moderate confidence). If a digit differs, only that row of the table changes.
+SKETCH: Draw the 4-column table L, C_i, T_i, C_i/T_i with a total row. Optional small sketch: permissible time halving at 90, 95, 100, 105 dB(A).
+EXAM TIP: Write the definition and the rule T = 8 / 2^((L-90)/5) first, then a table. The conclusion line (D = ... > 1, exceeded) carries marks.
+
+### End-sem Nov 2024 | Q5(c) | 7 marks | type theory/other | id 24-5c
+QUESTION: Write a note on sound spectra and Octave band analysis.
+WHY THIS METHOD: One overall dB reading cannot tell which frequencies cause the problem. The spectrum shows it, and that decides the control method and the material to use.
+  A sound spectrum is a plot of sound pressure level against frequency. It shows how the sound energy is spread across frequency.
+  Kinds of spectrum: line (discrete) spectrum with sharp peaks from tones and harmonics (gear mesh, fan blade pass); continuous spectrum, a smooth curve from random broadband noise (jets, flow); mixed spectrum of peaks on a continuous floor, the usual machine noise.
+  Octave band analysis: the audible range is split into bands with f_upper = 2 f_lower. Centre frequencies are 31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000 Hz. $$f_c=\sqrt{f_lf_u},\quad f_u=2f_l,\quad \Delta f=0.707f_c$$
+  A meter with a bank of constant percentage filters reads the SPL in each band. For finer detail use 1/3 octave bands (f_u = 2^(1/3) f_l, three bands per octave, 30 bands in the audible range).
+  Overall level from the band levels: add the powers. $$L_T=10\log_{10}\sum_i 10^{L_i/10}$$
+  Uses: finding the dominant frequencies of a machine, choosing absorbent and barrier (absorbers work at high frequency, mass is needed at low frequency), noise rating (NR/NC curves), checking against limits, and comparing before and after control.
+  CHECK: 1/3 octave bands in an octave are three; the sum of the three 1/3 octave powers equals the octave band power; total level is always above the highest single band and not more than 10 log10 of the number of bands above it.
+ANSWER: A spectrum plots SPL against frequency (line, continuous or mixed). Octave band analysis splits it into bands with $f_{upper}$ = 2 $f_{lower}$ (31.5 Hz to 16 kHz) and total L = 10 log sum 10^(Li/10).
+SKETCH: (a) Line spectrum with peaks at f, 2f, 3f. (b) Octave band bar chart on a log frequency axis, centre frequencies 63 to 8000 Hz.
+EXAM TIP: Sketch a bar chart of band levels at 63, 125, ..., 8000 Hz with log frequency on the axis, and a line spectrum with peaks beside it.
+
+### End-sem Dec 2023 | Q5(a) | 7 marks | type N3 | id 23-5a
+QUESTION: When operating independently in the presence of background noise, measurement at a given location of the SPL for machines 1, 2 and 3 are respectively 88 dB, 90 dB and 87 dB. When the machines are turned off, the sound pressure level at the same point is 86 dB. Determine the overall SPL of the three machines independent of the background noise.
+GIVEN: $L_{1+b}=88,\ L_{2+b}=90,\ L_{3+b}=87\ \mathrm{dB}$; $L_b=86\ \mathrm{dB}$ (machines off)
+TO FIND: Overall SPL of the three machines without background
+FORMULA (Background correction): $$L_s=10\log_{10}\left(10^{L_{s+b}/10}-10^{L_b/10}\right)$$  where L_(s+b) reading with machine and background; L_b background alone; L_s machine alone, dB
+FORMULA (Combining levels): $$L_T=10\log_{10}\sum_i 10^{L_i/10}$$  where L_i corrected level of machine i, dB
+WHY THIS METHOD: Each reading is machine plus background. Powers add, so the machine alone is the reading's power minus the background's power. Do this for every machine first, then add the three machine powers.
+  Step I: Background as a power ratio. Why: dB cannot be subtracted directly. $$10^{86/10}=10^{8.6}=398.107\times10^{6}$$
+  Step II: Machine 1 alone. Why: remove the background power from the reading's power. $$L_1=10\log_{10}(10^{8.8}-10^{8.6})=10\log_{10}(232.850\times10^6)=83.67\ \mathrm{dB}$$
+  Step III: Machine 2 alone. $$L_2=10\log_{10}(10^{9.0}-10^{8.6})=10\log_{10}(601.893\times10^6)=87.80\ \mathrm{dB}$$
+  Step IV: Machine 3 alone. $$L_3=10\log_{10}(10^{8.7}-10^{8.6})=10\log_{10}(103.080\times10^6)=80.13\ \mathrm{dB}$$
+  Step V: Combine the three corrected machines. Why: the machines run together, so their powers add. $$L_T=10\log_{10}\left[(232.850+601.893+103.080)\times10^6\right]=10\log_{10}(937.823\times10^6)=89.72\ \mathrm{dB}$$
+  CHECK: each corrected level is below its reading (88 to 83.67, 90 to 87.80, 87 to 80.13), the total 89.72 dB is above the loudest machine alone (87.80) and below the uncorrected sum of the readings (93.29 dB, which wrongly counts the background three times).
+ANSWER: Overall SPL of the three machines = 89.72 dB (corrected levels 83.67, 87.80, 80.13 dB).
+ASSUMPTIONS: Each reading (88, 90, 87 dB) includes the 86 dB background, so the background is removed from every reading before adding. Machine 1 is only 2 dB above the background, so its corrected value is less accurate (a real test would say 'low margin').
+EXAM TIP: Show the 10^(L/10) values. The three subtractions and the final sum are the marks.
+
+### End-sem Dec 2023 | Q5(b) | 7 marks | type N1 | id 23-5b
+QUESTION: Define the term "Daily noise dose". A worker is expected to noise according to the following schedule: Exposure level (dBA): 92, 95, 97, 102; Period of exposure (Hrs): 2, 1, 1, 2. Does the daily noise dose exceeded as per OSHA standards? [Figure: Table: Exposure level (dBA) 92 | 95 | 97 | 102; Period of exposure (Hrs) 2 | 1 | 1 | 2]
+FIGURE IN PAPER: Table: Exposure level (dBA) 92 | 95 | 97 | 102; Period of exposure (Hrs) 2 | 1 | 1 | 2
+GIVEN: $L_i=92,\ 95,\ 97,\ 102\ \mathrm{dB(A)}$; $C_i=2,\ 1,\ 1,\ 2\ \mathrm{h}$; Standard: OSHA, criterion 90 dB(A) for 8 h, exchange rate 5 dB
+TO FIND: Daily noise dose D; Is D > 1 (limit exceeded)?
+FORMULA (Permissible time (OSHA, 5 dB rule)): $$T_i=\frac{8}{2^{(L_i-90)/5}}\ \mathrm{h}$$  where T_i permissible hours at level L_i; L_i level in dB(A); 8 h at 90 dB(A) is the base
+FORMULA (Daily noise dose): $$D=\sum_i\frac{C_i}{T_i}$$  where C_i actual exposure hours at level i; T_i permissible hours at that level; D is a pure number, D = 1 means 100 percent of the allowance
+FORMULA (Equivalent 8 h level (extra)): $$L_{TWA}=90+\frac{5}{\log_{10}2}\log_{10}D=90+16.61\log_{10}D$$  where L_TWA the steady 8 h level that gives the same dose, dB(A)
+WHY THIS METHOD: Hearing damage adds up through the day. A level above 90 dB(A) uses up a fraction of the day's allowance: C_i/T_i. If all the fractions add to more than 1, the worker has taken more noise than the standard allows, even if no single exposure is over its own limit.
+  Step I: Definition. Daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level, D = sum of C_i/T_i. D > 1 (100 percent) means the limit is exceeded. Why: each level uses up its own fraction of the safe daily allowance. $$D=\sum_i \frac{C_i}{T_i}$$
+  Step II: Standard used. OSHA allows 8 h at 90 dB(A) and halves the time for every 5 dB above that. Why: the ear needs recovery time, and OSHA fixes a 5 dB exchange rate. $$T_i=\frac{8}{2^{(L_i-90)/5}}$$
+  Step III: Permissible time at each level. Why: this converts each level into hours of allowance. $$T(92)=\frac{8}{2^{(92-90)/5}}=6.063\ \mathrm{h}\quad T(95)=\frac{8}{2^{(95-90)/5}}=4.000\ \mathrm{h}\quad T(97)=\frac{8}{2^{(97-90)/5}}=3.031\ \mathrm{h}\quad T(102)=\frac{8}{2^{(102-90)/5}}=1.516\ \mathrm{h}$$
+  Step IV: Fraction used by each exposure, C_i/T_i. Why: the dose is the sum of these fractions. Table: $$\begin{array}{c|c|c|c} L\,[\mathrm{dB(A)}] & C_i\,(\mathrm{h}) & T_i\,(\mathrm{h}) & C_i/T_i \\ \hline 92 & 2 & 6.063 & 0.3299 \\ 95 & 1 & 4.000 & 0.2500 \\ 97 & 1 & 3.031 & 0.3299 \\ 102 & 2 & 1.516 & 1.3195\end{array}$$
+  Step V: Add the fractions. Why: allowances add up. $$D=0.3299+0.2500+0.3299+1.3195=2.229$$
+  Step VI: Conclusion. D = 2.229 > 1, so the daily noise dose (223 percent of the allowance) EXCEEDS the OSHA limit. Equivalent 8 h level is 95.8 dB(A), above 90 dB(A). The worker is over-exposed and needs control (engineering first, then ear protection, job rotation). $$L_{TWA}=90+16.61\log_{10}(2.229)=95.8\ \mathrm{dB(A)}$$
+  CHECK: every level is above 90 dB(A), so each T_i is below 8 h and each C_i/T_i is positive. Spot checks: at 95 dB(A) T = 4 h (one halving) and at 100 dB(A) T = 2 h. If I used the 3 dB rule I would get D = 5.42, even larger, so the conclusion 'exceeded' holds either way.
+ANSWER: D = 2.229 (223 percent) > 1, so the daily noise dose EXCEEDS the OSHA limit. Equivalent 8 h level = 95.8 dB(A).
+ASSUMPTIONS: OSHA permissible limit used: 8 h at 90 dB(A), time halves for every 5 dB above 90 dB(A) (OSHA 29 CFR 1910.95 exchange rate). The question names OSHA, so the 5 dB rule is used, not the 3 dB rule of NIOSH/ISO. | All four levels are above 90 dB(A), so each one counts. Total exposure time is 6 h.
+SKETCH: Draw the 4-column table L, C_i, T_i, C_i/T_i with a total row. Optional small sketch: permissible time halving at 90, 95, 100, 105 dB(A).
+EXAM TIP: Write the definition and the rule T = 8 / 2^((L-90)/5) first, then a table. The conclusion line (D = ... > 1, exceeded) carries marks.
+
+### End-sem Dec 2023 | Q5(c) | 7 marks | type theory/other | id 23-5c
+QUESTION: Write about the need of using weighting networks in sound level meters? What are the different weighting networks, explain?
+WHY THIS METHOD: The ear hears mid frequencies better than low or very high ones. A weighting network applies the opposite of the ear's contour so that a single dB number tracks perceived loudness and damage risk.
+  Definition. A weighting network is an electronic filter in a sound level meter that adjusts the reading at each frequency so that the meter responds like the human ear.
+  Need. The ear is not equally sensitive at all frequencies: it is most sensitive between about 2 and 5 kHz and much less sensitive at low frequencies (equal loudness contours). A flat (linear) meter would treat 50 Hz and 3000 Hz as equally loud and over-rate low-frequency noise. Why: one reading must match how loud or how harmful the noise is.
+  Standard networks make readings from different meters and laws comparable. Result is quoted as dB(A), dB(B) or dB(C).
+  A-network: follows the inverse of the 40 phon equal loudness contour, so it cuts low frequencies strongly (-26.2 dB at 63 Hz) and gives a small rise at 2 to 4 kHz. Used for low and medium levels (below about 55 dB). It matches hearing damage and annoyance best, so it is the most used: OSHA, daily noise dose and community noise limits are all in dB(A).
+  B-network: follows the 70 phon contour, medium levels (55 to 85 dB). Cuts low frequencies less than A. Now rarely used.
+  C-network: follows the 100 phon contour, for loud sounds above about 85 dB. Almost flat from 63 Hz to 4 kHz (within 1 dB), so it measures the real level including low frequencies. Used for peak and low-frequency heavy machinery noise. If dB(C) is much higher than dB(A), the noise has strong low-frequency content.
+  D-network (and Z): D is a special weighting for aircraft (jet) noise with extra boost in the 1 to 10 kHz region. Z (linear) is flat from 10 Hz to 20 kHz and is used for spectrum analysis.
+  Weighting values at octave centre frequencies (computed from the IEC formulas): $$\begin{array}{c|c|c|c} f\,(\mathrm{Hz}) & A\,(\mathrm{dB}) & B\,(\mathrm{dB}) & C\,(\mathrm{dB}) \\ \hline 31.5 & -39.5 & -17.1 & -3.0 \\ 63 & -26.2 & -9.4 & -0.8 \\ 125 & -16.2 & -4.2 & -0.2 \\ 250 & -8.7 & -1.4 & 0.0 \\ 500 & -3.2 & -0.3 & 0.0 \\ 1000 & 0.0 & 0.0 & 0.0 \\ 2000 & +1.2 & -0.1 & -0.2 \\ 4000 & +1.0 & -0.7 & -0.8 \\ 8000 & -1.1 & -2.9 & -3.0\end{array}$$
+  CHECK: all three networks are 0 dB at 1000 Hz. A cuts low frequencies the most, C the least. A reading of 90 dB(A) is not the same as 90 dB(C) unless the noise sits near 1 kHz.
+ANSWER: Weighting networks make the meter respond like the ear. A (40 phon, low levels, most used, dB(A)), B (70 phon, medium), C (100 phon, loud, nearly flat), D (aircraft); all are 0 dB at 1 kHz.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/weighting.png): A, B and C weighting curves: filters that copy the ear's response at low, medium and high loudness; all are 0 dB at 1 kHz. Points: All three pass 1 kHz unchanged (0 dB). | A cuts low frequencies hardest (about -50 dB at 20 Hz): the inverse of the 40-phon contour; used for noise regulation, dB(A). | B is in between (70 phon), rarely used now. | C is almost flat: for loud sounds and peak measurement, dB(C). | D (aircraft) and Z (flat, zero) may be mentioned.
+SKETCH: Axes: frequency (log scale, 31.5 Hz to 8 kHz) and relative response (dB, +5 to -40). Curves: A (steepest low cut), B, C (almost flat), crossing 0 dB at 1 kHz. See figure u5-t2-f1.
+EXAM TIP: Draw the three response curves (A, B, C) against log frequency, all crossing 0 dB at 1000 Hz. That drawing is worth about 2 of the 7 marks.
+
+### End-sem Nov 2019 | Q5(a) | 7 marks | type theory/other | id 19-5a
+QUESTION: What are various ways of noise control?
+WHY THIS METHOD: Every noise problem has a source, a path and a receiver. Control can be applied at any of the three.
+  Noise control follows the source, path, receiver model: reduce the noise at the source first, then along the path, and last at the receiver (cheapest and most effective in that order). Why: removing noise at its origin helps every person near the machine.
+  (A) At the source: replace noisy process or part (belt for gear, welding for riveting), balance rotating parts, reduce speed or impact force, use better gears and bearings with correct lubrication and clearance, fit mufflers or silencers on exhaust and intake, apply damping to vibrating panels, use vibration isolators (springs, rubber mounts) under machines.
+  (B) Along the path: increase the distance (level falls 6 dB for every doubling in the free field), enclose the machine, put up barriers or screens, line walls and ceilings with absorbing material, use acoustic ducts and silencers, seal gaps and doors, change the layout so noisy machines are far from quiet areas. $$\Delta L=20\log_{10}\frac{r_2}{r_1}=6.02\ \mathrm{dB\ for}\ r_2=2r_1$$
+  (C) At the receiver: ear plugs and ear muffs (personal protection), sound-proof control rooms or booths, job rotation and limits on exposure time (keeps daily dose below 1), regular audiometry and hearing conservation programme.
+  Add administrative control: warning signs, maintenance schedule, buying quiet machines, noise limits in purchase orders.
+  CHECK: the three headings are source, path and receiver, with at least one example each; engineering control (A and B) comes before ear protection (C).
+ANSWER: Control noise at the source (design change, balancing, damping, silencers, isolators), along the path (distance, enclosure, barrier, absorbent lining) and at the receiver (ear plugs and muffs, rotation, control room).
+SKETCH: Three boxes joined by arrows: SOURCE (balance, damp, silencer) -> PATH (enclosure, barrier, lining, distance) -> RECEIVER (ear muffs, booth, rotation). See figure u5-t3-f1.
+EXAM TIP: Draw the three-box diagram source - path - receiver with examples under each box.
+
+### End-sem Nov 2019 | Q5(b) | 7 marks | type N1 | id 19-5b
+QUESTION: Define the term "Daily noise dose". A worker is expected to noise according to the following schedule: Exposure level (dBA): 92, 95, 97, 102; Period of exposure (Hrs): 2, 1, 1, 2. Does the daily noise dose exceeded as per OSHA standards? [Figure: Table: Exposure level (dBA) 92 | 95 | 97 | 102; Period of exposure (Hrs) 2 | 1 | 1 | 2]
+FIGURE IN PAPER: Table: Exposure level (dBA) 92 | 95 | 97 | 102; Period of exposure (Hrs) 2 | 1 | 1 | 2
+GIVEN: $L_i=92,\ 95,\ 97,\ 102\ \mathrm{dB(A)}$; $C_i=2,\ 1,\ 1,\ 2\ \mathrm{h}$; Standard: OSHA, criterion 90 dB(A) for 8 h, exchange rate 5 dB
+TO FIND: Daily noise dose D; Is D > 1 (limit exceeded)?
+FORMULA (Permissible time (OSHA, 5 dB rule)): $$T_i=\frac{8}{2^{(L_i-90)/5}}\ \mathrm{h}$$  where T_i permissible hours at level L_i; L_i level in dB(A); 8 h at 90 dB(A) is the base
+FORMULA (Daily noise dose): $$D=\sum_i\frac{C_i}{T_i}$$  where C_i actual exposure hours at level i; T_i permissible hours at that level; D is a pure number, D = 1 means 100 percent of the allowance
+FORMULA (Equivalent 8 h level (extra)): $$L_{TWA}=90+\frac{5}{\log_{10}2}\log_{10}D=90+16.61\log_{10}D$$  where L_TWA the steady 8 h level that gives the same dose, dB(A)
+WHY THIS METHOD: Hearing damage adds up through the day. A level above 90 dB(A) uses up a fraction of the day's allowance: C_i/T_i. If all the fractions add to more than 1, the worker has taken more noise than the standard allows, even if no single exposure is over its own limit.
+  Step I: Definition. Daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level, D = sum of C_i/T_i. D > 1 (100 percent) means the limit is exceeded. Why: each level uses up its own fraction of the safe daily allowance. $$D=\sum_i \frac{C_i}{T_i}$$
+  Step II: Standard used. OSHA allows 8 h at 90 dB(A) and halves the time for every 5 dB above that. Why: the ear needs recovery time, and OSHA fixes a 5 dB exchange rate. $$T_i=\frac{8}{2^{(L_i-90)/5}}$$
+  Step III: Permissible time at each level. Why: this converts each level into hours of allowance. $$T(92)=\frac{8}{2^{(92-90)/5}}=6.063\ \mathrm{h}\quad T(95)=\frac{8}{2^{(95-90)/5}}=4.000\ \mathrm{h}\quad T(97)=\frac{8}{2^{(97-90)/5}}=3.031\ \mathrm{h}\quad T(102)=\frac{8}{2^{(102-90)/5}}=1.516\ \mathrm{h}$$
+  Step IV: Fraction used by each exposure, C_i/T_i. Why: the dose is the sum of these fractions. Table: $$\begin{array}{c|c|c|c} L\,[\mathrm{dB(A)}] & C_i\,(\mathrm{h}) & T_i\,(\mathrm{h}) & C_i/T_i \\ \hline 92 & 2 & 6.063 & 0.3299 \\ 95 & 1 & 4.000 & 0.2500 \\ 97 & 1 & 3.031 & 0.3299 \\ 102 & 2 & 1.516 & 1.3195\end{array}$$
+  Step V: Add the fractions. Why: allowances add up. $$D=0.3299+0.2500+0.3299+1.3195=2.229$$
+  Step VI: Conclusion. D = 2.229 > 1, so the daily noise dose (223 percent of the allowance) EXCEEDS the OSHA limit. Equivalent 8 h level is 95.8 dB(A), above 90 dB(A). The worker is over-exposed and needs control (engineering first, then ear protection, job rotation). $$L_{TWA}=90+16.61\log_{10}(2.229)=95.8\ \mathrm{dB(A)}$$
+  CHECK: every level is above 90 dB(A), so each T_i is below 8 h and each C_i/T_i is positive. Spot checks: at 95 dB(A) T = 4 h (one halving) and at 100 dB(A) T = 2 h. If I used the 3 dB rule I would get D = 5.42, even larger, so the conclusion 'exceeded' holds either way.
+ANSWER: D = 2.229 (223 percent) > 1, so the daily noise dose EXCEEDS the OSHA limit. Equivalent 8 h level = 95.8 dB(A).
+ASSUMPTIONS: OSHA permissible limit used: 8 h at 90 dB(A), time halves for every 5 dB above 90 dB(A) (OSHA 29 CFR 1910.95 exchange rate). The question names OSHA, so the 5 dB rule is used, not the 3 dB rule of NIOSH/ISO. | All four levels are above 90 dB(A), so each one counts. Total exposure time is 6 h.
+SKETCH: Draw the 4-column table L, C_i, T_i, C_i/T_i with a total row. Optional small sketch: permissible time halving at 90, 95, 100, 105 dB(A).
+EXAM TIP: Write the definition and the rule T = 8 / 2^((L-90)/5) first, then a table. The conclusion line (D = ... > 1, exceeded) carries marks.
+
+### End-sem Nov 2019 | Q5(c) | 7 marks | type theory/other | id 19-5c
+QUESTION: Write about the need of using weighting networks in sound level meters? What are the different weighting networks, explain?
+WHY THIS METHOD: The ear hears mid frequencies better than low or very high ones. A weighting network applies the opposite of the ear's contour so that a single dB number tracks perceived loudness and damage risk.
+  Definition. A weighting network is an electronic filter in a sound level meter that adjusts the reading at each frequency so that the meter responds like the human ear.
+  Need. The ear is not equally sensitive at all frequencies: it is most sensitive between about 2 and 5 kHz and much less sensitive at low frequencies (equal loudness contours). A flat (linear) meter would treat 50 Hz and 3000 Hz as equally loud and over-rate low-frequency noise. Why: one reading must match how loud or how harmful the noise is.
+  Standard networks make readings from different meters and laws comparable. Result is quoted as dB(A), dB(B) or dB(C).
+  A-network: follows the inverse of the 40 phon equal loudness contour, so it cuts low frequencies strongly (-26.2 dB at 63 Hz) and gives a small rise at 2 to 4 kHz. Used for low and medium levels (below about 55 dB). It matches hearing damage and annoyance best, so it is the most used: OSHA, daily noise dose and community noise limits are all in dB(A).
+  B-network: follows the 70 phon contour, medium levels (55 to 85 dB). Cuts low frequencies less than A. Now rarely used.
+  C-network: follows the 100 phon contour, for loud sounds above about 85 dB. Almost flat from 63 Hz to 4 kHz (within 1 dB), so it measures the real level including low frequencies. Used for peak and low-frequency heavy machinery noise. If dB(C) is much higher than dB(A), the noise has strong low-frequency content.
+  D-network (and Z): D is a special weighting for aircraft (jet) noise with extra boost in the 1 to 10 kHz region. Z (linear) is flat from 10 Hz to 20 kHz and is used for spectrum analysis.
+  Weighting values at octave centre frequencies (computed from the IEC formulas): $$\begin{array}{c|c|c|c} f\,(\mathrm{Hz}) & A\,(\mathrm{dB}) & B\,(\mathrm{dB}) & C\,(\mathrm{dB}) \\ \hline 31.5 & -39.5 & -17.1 & -3.0 \\ 63 & -26.2 & -9.4 & -0.8 \\ 125 & -16.2 & -4.2 & -0.2 \\ 250 & -8.7 & -1.4 & 0.0 \\ 500 & -3.2 & -0.3 & 0.0 \\ 1000 & 0.0 & 0.0 & 0.0 \\ 2000 & +1.2 & -0.1 & -0.2 \\ 4000 & +1.0 & -0.7 & -0.8 \\ 8000 & -1.1 & -2.9 & -3.0\end{array}$$
+  CHECK: all three networks are 0 dB at 1000 Hz. A cuts low frequencies the most, C the least. A reading of 90 dB(A) is not the same as 90 dB(C) unless the noise sits near 1 kHz.
+ANSWER: Weighting networks make the meter respond like the ear. A (40 phon, low levels, most used, dB(A)), B (70 phon, medium), C (100 phon, loud, nearly flat), D (aircraft); all are 0 dB at 1 kHz.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/weighting.png): A, B and C weighting curves: filters that copy the ear's response at low, medium and high loudness; all are 0 dB at 1 kHz. Points: All three pass 1 kHz unchanged (0 dB). | A cuts low frequencies hardest (about -50 dB at 20 Hz): the inverse of the 40-phon contour; used for noise regulation, dB(A). | B is in between (70 phon), rarely used now. | C is almost flat: for loud sounds and peak measurement, dB(C). | D (aircraft) and Z (flat, zero) may be mentioned.
+SKETCH: Axes: frequency (log scale, 31.5 Hz to 8 kHz) and relative response (dB, +5 to -40). Curves: A (steepest low cut), B, C (almost flat), crossing 0 dB at 1 kHz. See figure u5-t2-f1.
+EXAM TIP: Draw the three response curves (A, B, C) against log frequency, all crossing 0 dB at 1000 Hz. That drawing is worth about 2 of the 7 marks.
+
+### End-sem Nov 2018 | Q4(a) | 7 marks | type N2 | id 18-4a
+QUESTION: Define Sound Pressure Level (SPL). An octave band analysis was done on an automatic wood lathe in operation. It was found that the octave band sound pressure levels were 93 dB at 250 Hz, 94 dB at 500 Hz, 96 dB at 2000 Hz and 96 dB at 4000 Hz, and 93 dB at 8000 Hz. What is the total mean square pressure?
+GIVEN: Octave band levels: 93 dB (250 Hz), 94 dB (500 Hz), 96 dB (2000 Hz), 96 dB (4000 Hz), 93 dB (8000 Hz); $p_{ref}=20\ \mu\mathrm{Pa}=2\times10^{-5}\ \mathrm{Pa}$
+TO FIND: Total SPL; Total mean square pressure $p^2$
+FORMULA (SPL): $$L_p=10\log_{10}\frac{p^2}{p_{ref}^2}=20\log_{10}\frac{p}{p_{ref}}$$  where p rms sound pressure (Pa); p_ref = 2e-5 Pa reference; L_p in dB
+FORMULA (Total mean square pressure): $$p^2=p_{ref}^2\sum_i 10^{L_i/10}$$  where L_i band level in dB; p^2 in Pa^2
+WHY THIS METHOD: Bands do not overlap, so their mean square pressures add. Each band level gives its p^2 from the definition of SPL. Adding p^2 gives the total p^2, and the total SPL follows.
+  Step I: Definition. Sound pressure level is 10 times the log to base 10 of the ratio of the mean square sound pressure to the square of the reference pressure 20 micro Pa, expressed in dB. Why: the ear responds to a huge range of pressure, so a log scale is used. $$L_p=10\log_{10}\frac{p^2}{p_{ref}^2},\quad p_{ref}=2\times10^{-5}\ \mathrm{Pa}$$
+  Step II: Band pressures as ratios p^2/p_ref^2 = 10^(L/10). Why: this inverts the definition of SPL. $$\begin{array}{c|c|c} f\,(\mathrm{Hz}) & L\,(\mathrm{dB}) & 10^{L/10}\ (\times10^{9}) \\ \hline 250 & 93 & 1.9953 \\ 500 & 94 & 2.5119 \\ 2000 & 96 & 3.9811 \\ 4000 & 96 & 3.9811 \\ 8000 & 93 & 1.9953\end{array}$$
+  Step III: Sum of the ratios. Why: mean square pressures of separate bands add. $$\sum 10^{L_i/10}=14.4646\times10^{9}$$
+  Step IV: Total mean square pressure. $$p^2=(2\times10^{-5})^2\times14.4646\times10^{9}=4\times10^{-10}\times14.4646\times10^{9}=5.786\ \mathrm{Pa^2}$$
+  Step V: Overall level and rms pressure (for information). $$L_T=10\log_{10}(14.4646\times10^9)=101.60\ \mathrm{dB},\qquad p_{rms}=\sqrt{5.786}=2.405\ \mathrm{Pa}$$
+  CHECK: the total 101.60 dB is above the loudest band (96 dB) and below 96 + 10 log10(5) = 103 dB (five bands). p^2 from L_T directly: 4e-10 x 10^10.16 = 5.786 Pa^2, the same.
+ANSWER: Total mean square pressure $p^2$ = 5.786 $Pa^2$ ($p_{rms}$ = 2.405 Pa, total SPL = 101.60 dB).
+ASSUMPTIONS: Only the five bands printed in the question are used (no 1000 Hz band is given, so it is taken as not present or negligible). | p_ref = 20 micro Pa for air.
+SKETCH: Table of f, L and 10^(L/10) for the five bands with a total row.
+EXAM TIP: Write the definition first (2 to 3 marks). Then a clear table of 10^(L/10). Units of p^2 are Pa^2.
+
+### End-sem Nov 2018 | Q4(c) | 7 marks | type N1 | id 18-4c
+QUESTION: What is "Daily noise dose"? A worker was exposed to noise according to the following schedule: Exposure level [dB(A)]: 92, 95, 97, 102; Period of exposure (Hrs): 3, 2, 2, 1. Does the daily dose exceed the OSHA standard? [Figure: Table: Exposure level [dB(A)] 92 | 95 | 97 | 102; Period of exposure (Hrs) 3 | 2 | 2 | 1]
+FIGURE IN PAPER: Table: Exposure level [dB(A)] 92 | 95 | 97 | 102; Period of exposure (Hrs) 3 | 2 | 2 | 1
+GIVEN: $L_i=92,\ 95,\ 97,\ 102\ \mathrm{dB(A)}$; $C_i=3,\ 2,\ 2,\ 1\ \mathrm{h}$; Standard: OSHA, criterion 90 dB(A) for 8 h, exchange rate 5 dB
+TO FIND: Daily noise dose D; Is D > 1 (limit exceeded)?
+FORMULA (Permissible time (OSHA, 5 dB rule)): $$T_i=\frac{8}{2^{(L_i-90)/5}}\ \mathrm{h}$$  where T_i permissible hours at level L_i; L_i level in dB(A); 8 h at 90 dB(A) is the base
+FORMULA (Daily noise dose): $$D=\sum_i\frac{C_i}{T_i}$$  where C_i actual exposure hours at level i; T_i permissible hours at that level; D is a pure number, D = 1 means 100 percent of the allowance
+FORMULA (Equivalent 8 h level (extra)): $$L_{TWA}=90+\frac{5}{\log_{10}2}\log_{10}D=90+16.61\log_{10}D$$  where L_TWA the steady 8 h level that gives the same dose, dB(A)
+WHY THIS METHOD: Hearing damage adds up through the day. A level above 90 dB(A) uses up a fraction of the day's allowance: C_i/T_i. If all the fractions add to more than 1, the worker has taken more noise than the standard allows, even if no single exposure is over its own limit.
+  Step I: Definition. Daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level, D = sum of C_i/T_i. D > 1 (100 percent) means the limit is exceeded. Why: each level uses up its own fraction of the safe daily allowance. $$D=\sum_i \frac{C_i}{T_i}$$
+  Step II: Standard used. OSHA allows 8 h at 90 dB(A) and halves the time for every 5 dB above that. Why: the ear needs recovery time, and OSHA fixes a 5 dB exchange rate. $$T_i=\frac{8}{2^{(L_i-90)/5}}$$
+  Step III: Permissible time at each level. Why: this converts each level into hours of allowance. $$T(92)=\frac{8}{2^{(92-90)/5}}=6.063\ \mathrm{h}\quad T(95)=\frac{8}{2^{(95-90)/5}}=4.000\ \mathrm{h}\quad T(97)=\frac{8}{2^{(97-90)/5}}=3.031\ \mathrm{h}\quad T(102)=\frac{8}{2^{(102-90)/5}}=1.516\ \mathrm{h}$$
+  Step IV: Fraction used by each exposure, C_i/T_i. Why: the dose is the sum of these fractions. Table: $$\begin{array}{c|c|c|c} L\,[\mathrm{dB(A)}] & C_i\,(\mathrm{h}) & T_i\,(\mathrm{h}) & C_i/T_i \\ \hline 92 & 3 & 6.063 & 0.4948 \\ 95 & 2 & 4.000 & 0.5000 \\ 97 & 2 & 3.031 & 0.6598 \\ 102 & 1 & 1.516 & 0.6598\end{array}$$
+  Step V: Add the fractions. Why: allowances add up. $$D=0.4948+0.5000+0.6598+0.6598=2.314$$
+  Step VI: Conclusion. D = 2.314 > 1, so the daily noise dose (231 percent of the allowance) EXCEEDS the OSHA limit. Equivalent 8 h level is 96.1 dB(A), above 90 dB(A). The worker is over-exposed and needs control (engineering first, then ear protection, job rotation). $$L_{TWA}=90+16.61\log_{10}(2.314)=96.1\ \mathrm{dB(A)}$$
+  CHECK: every level is above 90 dB(A), so each T_i is below 8 h and each C_i/T_i is positive. Spot checks: at 95 dB(A) T = 4 h (one halving) and at 100 dB(A) T = 2 h. If I used the 3 dB rule I would get D = 4.65, even larger, so the conclusion 'exceeded' holds either way.
+ANSWER: D = 2.314 (231 percent) > 1, so the daily noise dose EXCEEDS the OSHA limit. Equivalent 8 h level = 96.1 dB(A).
+ASSUMPTIONS: OSHA permissible limit used: 8 h at 90 dB(A), time halves for every 5 dB above 90 dB(A) (OSHA 29 CFR 1910.95 exchange rate). The question names OSHA, so the 5 dB rule is used, not the 3 dB rule of NIOSH/ISO. | All four levels are above 90 dB(A), so each one counts. Total exposure time is 8 h.
+SKETCH: Draw the 4-column table L, C_i, T_i, C_i/T_i with a total row. Optional small sketch: permissible time halving at 90, 95, 100, 105 dB(A).
+EXAM TIP: Write the definition and the rule T = 8 / 2^((L-90)/5) first, then a table. The conclusion line (D = ... > 1, exceeded) carries marks.
+
+### End-sem Nov 2018 | Q5(c) | None marks | type theory/other | id 18-5c
+QUESTION: Write a note on various types of weighting networks used in measurement of sound/noise. Also write the areas of applications of these weighting network.
+WHY THIS METHOD: The ear hears mid frequencies better than low or very high ones. A weighting network applies the opposite of the ear's contour so that a single dB number tracks perceived loudness and damage risk.
+  Definition. A weighting network is an electronic filter in a sound level meter that adjusts the reading at each frequency so that the meter responds like the human ear.
+  Need. The ear is not equally sensitive at all frequencies: it is most sensitive between about 2 and 5 kHz and much less sensitive at low frequencies (equal loudness contours). A flat (linear) meter would treat 50 Hz and 3000 Hz as equally loud and over-rate low-frequency noise. Why: one reading must match how loud or how harmful the noise is.
+  A-network: follows the inverse of the 40 phon equal loudness contour, so it cuts low frequencies strongly (-26.2 dB at 63 Hz) and gives a small rise at 2 to 4 kHz. Used for low and medium levels (below about 55 dB). It matches hearing damage and annoyance best, so it is the most used: OSHA, daily noise dose and community noise limits are all in dB(A).
+  B-network: follows the 70 phon contour, medium levels (55 to 85 dB). Cuts low frequencies less than A. Now rarely used.
+  C-network: follows the 100 phon contour, for loud sounds above about 85 dB. Almost flat from 63 Hz to 4 kHz (within 1 dB), so it measures the real level including low frequencies. Used for peak and low-frequency heavy machinery noise. If dB(C) is much higher than dB(A), the noise has strong low-frequency content.
+  D-network (and Z): D is a special weighting for aircraft (jet) noise with extra boost in the 1 to 10 kHz region. Z (linear) is flat from 10 Hz to 20 kHz and is used for spectrum analysis.
+  Weighting values at octave centre frequencies (computed from the IEC formulas): $$\begin{array}{c|c|c|c} f\,(\mathrm{Hz}) & A\,(\mathrm{dB}) & B\,(\mathrm{dB}) & C\,(\mathrm{dB}) \\ \hline 31.5 & -39.5 & -17.1 & -3.0 \\ 63 & -26.2 & -9.4 & -0.8 \\ 125 & -16.2 & -4.2 & -0.2 \\ 250 & -8.7 & -1.4 & 0.0 \\ 500 & -3.2 & -0.3 & 0.0 \\ 1000 & 0.0 & 0.0 & 0.0 \\ 2000 & +1.2 & -0.1 & -0.2 \\ 4000 & +1.0 & -0.7 & -0.8 \\ 8000 & -1.1 & -2.9 & -3.0\end{array}$$
+  Areas of application: A for occupational noise, hearing damage risk, OSHA limits, environmental and community noise, machinery and vehicles. B for medium-level sounds (now almost obsolete). C for peak levels, loud machinery, music and noise with low-frequency content (compare dB(C) with dB(A)). D for aircraft noise near airports. Z/linear for narrow-band and spectrum analysis.
+  CHECK: all three networks are 0 dB at 1000 Hz. A cuts low frequencies the most, C the least. A reading of 90 dB(A) is not the same as 90 dB(C) unless the noise sits near 1 kHz.
+ANSWER: Weighting networks make the meter respond like the ear. A (40 phon, low levels, most used, dB(A)), B (70 phon, medium), C (100 phon, loud, nearly flat), D (aircraft); all are 0 dB at 1 kHz.
+ASSUMPTIONS: Marks are not printed for this part (18-5c); it is answered as a 7-mark note.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/weighting.png): A, B and C weighting curves: filters that copy the ear's response at low, medium and high loudness; all are 0 dB at 1 kHz. Points: All three pass 1 kHz unchanged (0 dB). | A cuts low frequencies hardest (about -50 dB at 20 Hz): the inverse of the 40-phon contour; used for noise regulation, dB(A). | B is in between (70 phon), rarely used now. | C is almost flat: for loud sounds and peak measurement, dB(C). | D (aircraft) and Z (flat, zero) may be mentioned.
+SKETCH: Axes: frequency (log scale, 31.5 Hz to 8 kHz) and relative response (dB, +5 to -40). Curves: A (steepest low cut), B, C (almost flat), crossing 0 dB at 1 kHz. See figure u5-t2-f1.
+EXAM TIP: Draw the three response curves (A, B, C) against log frequency, all crossing 0 dB at 1000 Hz. That drawing is worth about 2 of the 7 marks.
+
+### MST-2 Oct 2026 | Q2(a) | 5 marks | type theory/other | id m26b-2a
+QUESTION: Explain the causes of noise in mechanical systems using the source-path-receiver model.
+WHY THIS METHOD: Noise is only a problem when a source, a path and a receiver all exist. Naming the three shows where it comes from and where to cut it.
+  Source: the vibrating or moving part that makes sound. Causes: unbalance of rotating parts, impacts (press, forging, gear tooth impact), friction and rubbing (bearings, brakes), gear meshing errors and backlash, fluid flow (turbulence, jets, fans, cavitation, pressure pulses), combustion in engines, electromagnetic forces in motors and transformers, resonance of panels.
+  Path: how the noise reaches the receiver. Airborne path through the air and openings; structure-borne path through frames, floors, pipes and supports which then radiate sound; reflections from walls in a reverberant room make it louder.
+  Receiver: the person (or sensor) that hears the noise. The level at the receiver depends on distance, on room absorption and on how sensitive the receiver is (operator, neighbour, instrument).
+  Link to control: reduce source strength, block or absorb on the path, protect the receiver.
+  CHECK: the answer names causes under source, the two paths (airborne, structure-borne) and the receiver.
+ANSWER: Source: unbalance, impacts, friction, gear errors, flow, combustion, electromagnetic forces. Path: airborne and structure-borne. Receiver: operator or neighbour.
+SKETCH: Block diagram: SOURCE -> PATH (air, structure) -> RECEIVER, with causes listed under source.
+EXAM TIP: Draw the three boxes first and list causes under SOURCE.
+
+### MST-2 Oct 2026 | Q2(b) | 5 marks | type theory/other | id m26b-2b
+QUESTION: What are the effects of machine/process noise on operator, employees and residents.
+WHY THIS METHOD: Noise acts on the ear (physical damage) and on the mind and body (stress, distraction). Both lower safety and output.
+  Hearing loss: long exposure above 85 to 90 dB(A) causes temporary threshold shift (hearing dull after work, recovers) and then permanent noise-induced hearing loss. Tinnitus (ringing in the ears) can follow. Why: the hair cells of the inner ear are damaged.
+  Interference with speech and warning signals: workers cannot hear instructions or alarms, which causes mistakes and accidents. Why: noise masks speech.
+  Reduced concentration, efficiency and productivity, more errors, fatigue and irritability. Why: noise is a distraction and keeps the body under stress.
+  Stress and health effects: annoyance, headache, raised blood pressure and heart rate, sleep disturbance, and long-term cardiovascular problems.
+  Effects on the company: absenteeism, compensation claims, lower quality and legal action for exceeding limits.
+  Effects on residents near the plant: annoyance and complaints, sleep disturbance, interference with speech, TV and study, stress, lower property value and legal action by the community.
+  CHECK: at least three different kinds of effect are written (hearing, communication or safety, performance, health or annoyance).
+ANSWER: Hearing loss and tinnitus; masked speech and warnings (accidents); reduced concentration and productivity; stress, annoyance, headache, sleep loss and high blood pressure; complaints and sleep loss for residents.
+EXAM TIP: Use bullet headings: Hearing, Safety, Performance, Health, Community.
+
+### MST-2 Oct 2024 | Q3 | 5 marks | type theory/other | id m24b-3
+QUESTION: Write a note on weighting networks used in sound measurement.
+WHY THIS METHOD: The ear hears mid frequencies better than low or very high ones. A weighting network applies the opposite of the ear's contour so that a single dB number tracks perceived loudness and damage risk.
+  Definition. A weighting network is an electronic filter in a sound level meter that adjusts the reading at each frequency so that the meter responds like the human ear.
+  Need. The ear is not equally sensitive at all frequencies: it is most sensitive between about 2 and 5 kHz and much less sensitive at low frequencies (equal loudness contours). A flat (linear) meter would treat 50 Hz and 3000 Hz as equally loud and over-rate low-frequency noise. Why: one reading must match how loud or how harmful the noise is.
+  A-network: follows the inverse of the 40 phon equal loudness contour, so it cuts low frequencies strongly (-26.2 dB at 63 Hz) and gives a small rise at 2 to 4 kHz. Used for low and medium levels (below about 55 dB). It matches hearing damage and annoyance best, so it is the most used: OSHA, daily noise dose and community noise limits are all in dB(A).
+  B-network: follows the 70 phon contour, medium levels (55 to 85 dB). Cuts low frequencies less than A. Now rarely used.
+  C-network: follows the 100 phon contour, for loud sounds above about 85 dB. Almost flat from 63 Hz to 4 kHz (within 1 dB), so it measures the real level including low frequencies. Used for peak and low-frequency heavy machinery noise. If dB(C) is much higher than dB(A), the noise has strong low-frequency content.
+  CHECK: all three networks are 0 dB at 1000 Hz. A cuts low frequencies the most, C the least. A reading of 90 dB(A) is not the same as 90 dB(C) unless the noise sits near 1 kHz.
+ANSWER: Weighting networks make the meter respond like the ear. A (40 phon, low levels, most used, dB(A)), B (70 phon, medium), C (100 phon, loud, nearly flat), D (aircraft); all are 0 dB at 1 kHz.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/weighting.png): A, B and C weighting curves: filters that copy the ear's response at low, medium and high loudness; all are 0 dB at 1 kHz. Points: All three pass 1 kHz unchanged (0 dB). | A cuts low frequencies hardest (about -50 dB at 20 Hz): the inverse of the 40-phon contour; used for noise regulation, dB(A). | B is in between (70 phon), rarely used now. | C is almost flat: for loud sounds and peak measurement, dB(C). | D (aircraft) and Z (flat, zero) may be mentioned.
+SKETCH: Axes: frequency (log scale, 31.5 Hz to 8 kHz) and relative response (dB, +5 to -40). Curves: A (steepest low cut), B, C (almost flat), crossing 0 dB at 1 kHz. See figure u5-t2-f1.
+EXAM TIP: Draw the three response curves (A, B, C) against log frequency, all crossing 0 dB at 1000 Hz. That drawing is worth about 2 of the 7 marks.
+
+### MST-1 Aug 2018 | Q1 | 10 marks | type N3 | id m18a-1
+QUESTION: When operating independently in the presence of background noise measurement at a given location of the SPL for machine 1, 2 and 3 are respectively 88 dB, 90 dB and 87 dB. When the machines are turned off, the sound pressure level at the same point is 86 dB. Determine the overall SPL of the three machines independent of the background noise.
+GIVEN: $L_{1+b}=88,\ L_{2+b}=90,\ L_{3+b}=87\ \mathrm{dB}$; $L_b=86\ \mathrm{dB}$ (machines off)
+TO FIND: Overall SPL of the three machines without background
+FORMULA (Background correction): $$L_s=10\log_{10}\left(10^{L_{s+b}/10}-10^{L_b/10}\right)$$  where L_(s+b) reading with machine and background; L_b background alone; L_s machine alone, dB
+FORMULA (Combining levels): $$L_T=10\log_{10}\sum_i 10^{L_i/10}$$  where L_i corrected level of machine i, dB
+WHY THIS METHOD: Each reading is machine plus background. Powers add, so the machine alone is the reading's power minus the background's power. Do this for every machine first, then add the three machine powers.
+  Step I: Background as a power ratio. Why: dB cannot be subtracted directly. $$10^{86/10}=10^{8.6}=398.107\times10^{6}$$
+  Step II: Machine 1 alone. Why: remove the background power from the reading's power. $$L_1=10\log_{10}(10^{8.8}-10^{8.6})=10\log_{10}(232.850\times10^6)=83.67\ \mathrm{dB}$$
+  Step III: Machine 2 alone. $$L_2=10\log_{10}(10^{9.0}-10^{8.6})=10\log_{10}(601.893\times10^6)=87.80\ \mathrm{dB}$$
+  Step IV: Machine 3 alone. $$L_3=10\log_{10}(10^{8.7}-10^{8.6})=10\log_{10}(103.080\times10^6)=80.13\ \mathrm{dB}$$
+  Step V: Combine the three corrected machines. Why: the machines run together, so their powers add. $$L_T=10\log_{10}\left[(232.850+601.893+103.080)\times10^6\right]=10\log_{10}(937.823\times10^6)=89.72\ \mathrm{dB}$$
+  CHECK: each corrected level is below its reading (88 to 83.67, 90 to 87.80, 87 to 80.13), the total 89.72 dB is above the loudest machine alone (87.80) and below the uncorrected sum of the readings (93.29 dB, which wrongly counts the background three times).
+ANSWER: Overall SPL of the three machines = 89.72 dB (corrected levels 83.67, 87.80, 80.13 dB).
+ASSUMPTIONS: Each reading (88, 90, 87 dB) includes the 86 dB background, so the background is removed from every reading before adding. Machine 1 is only 2 dB above the background, so its corrected value is less accurate (a real test would say 'low margin').
+EXAM TIP: Show the 10^(L/10) values. The three subtractions and the final sum are the marks.

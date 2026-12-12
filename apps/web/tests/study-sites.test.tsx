@@ -8,10 +8,12 @@ import StudySite from "@/components/library/StudySite";
 const PUBLIC = join(__dirname, "..", "public");
 
 describe("study site map", () => {
-  it("maps the three subject codes to their GS27 paths", () => {
+  it("maps the five subject codes to their GS27 paths", () => {
     expect(studySiteFor(["ME46018"])?.url).toBe("/study/me46018");
     expect(studySiteFor(["ME46020"])?.url).toBe("/study/me46020");
     expect(studySiteFor(["ME46327"])?.url).toBe("/study/me46327");
+    expect(studySiteFor(["ME46220"])?.url).toBe("/study/me46220");
+    expect(studySiteFor(["ME46051"])?.url).toBe("/study/me46051");
   });
 
   it("ignores case, spaces and empty codes, and returns null for other subjects", () => {
@@ -35,7 +37,7 @@ describe("imported study site files", () => {
       // index.html loads these by relative path; a missing one leaves the site stuck on its loading screen
       const listed = /window\.ME_DATA = (\[[^\]]*\])/.exec(index);
       expect(listed).not.toBeNull();
-      for (const f of JSON.parse(listed![1]) as string[]) expect(existsSync(join(dir, f)), f).toBe(true);
+      for (const f of JSON.parse(listed![1]) as string[]) expect(existsSync(join(dir, f.split("?")[0])), f).toBe(true); // ?v= is a cache tag
     });
 
     it(`${s.code}: the old per-site progress sync is off`, () => {
