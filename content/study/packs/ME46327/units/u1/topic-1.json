@@ -1,0 +1,136 @@
+{
+ "id": "u1-t1",
+ "unit": "u1",
+ "order": 1,
+ "title": "Least squares and projection",
+ "priority": "high",
+ "intro": {
+  "what": "When Ax = b has no exact solution, least squares finds the x that makes Ax as close to b as possible.",
+  "why": "Most data problems have more equations than unknowns, so an exact fit does not exist.",
+  "learn": [
+   "write the normal equations A^T A x = A^T b",
+   "solve a 2 x 2 system by Cramer's rule",
+   "check that the error e is perpendicular to the columns of A"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why there is no exact answer",
+   "body": [
+    "Three equations in two unknowns usually have no common solution. Least squares picks the x that makes the error e = b - Ax as small as possible."
+   ]
+  },
+  {
+   "h": "The normal equations",
+   "body": [
+    "Minimise ||Ax - b||^2. Set the gradient 2A^T(Ax - b) to zero. You get A^T A x = A^T b, a small square system."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "The least-squares solution x minimises ||Ax - b||^2. The normal equations A^T A x = A^T b give x. Ax is the projection of b onto the column space of A, and e = b - Ax is perpendicular to every column.",
+  "book": "Normal equations A^T A x = A^T b; error e = b - Ax; A^T e = 0.",
+  "simple": "Get the closest possible answer when no exact answer exists.",
+  "real": "Fitting the best straight line through scattered measurements."
+ },
+ "exam": {
+  "two": "State A^T A x = A^T b and that e = b - Ax is perpendicular to the columns (A^T e = 0).",
+  "three": "Formula, A^T A and A^T b from dot products, then the 2 x 2 system.",
+  "seven": "Full procedure: objective, gradient, normal equations, A^T A and A^T b, Cramer solve, Ax, e, ||e||^2, A^T e = 0, principle in two lines.",
+  "mistakes": [
+   "wrong sign in A^T b (take the signs of b with each column)",
+   "using A A^T instead of A^T A",
+   "stopping before e and ||e||^2",
+   "forgetting to say the principle when the question asks to discuss it"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t1-s1",
+    "marks": 2,
+    "q": "Why solve Ax = b by least squares when it is inconsistent?",
+    "a": "No x makes Ax exactly equal to b, so we minimise ||Ax - b||^2 instead."
+   },
+   {
+    "id": "u1-t1-s2",
+    "marks": 2,
+    "q": "Write the normal equations.",
+    "a": "A^T A x = A^T b."
+   },
+   {
+    "id": "u1-t1-s3",
+    "marks": 3,
+    "q": "What is the error vector, and why is it perpendicular to the columns of A?",
+    "a": "e = b - Ax. The least-squares choice makes A^T e = 0, so e is perpendicular to each column; Ax is the projection of b onto the column space."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t1-m1",
+    "marks": 1,
+    "q": "The condition A^T e = 0 means e is",
+    "options": [
+     "parallel to b",
+     "perpendicular to the columns of A",
+     "zero always",
+     "equal to Ax"
+    ],
+    "answer": 1,
+    "why": [
+     "Parallel to b is not implied.",
+     "Correct: A^T e = 0 says e is perpendicular to every column.",
+     "e is zero only for an exact solution.",
+     "Ax is the projection, not the error."
+    ]
+   },
+   {
+    "id": "u1-t1-m2",
+    "marks": 1,
+    "q": "The normal equations for a 3 x 2 matrix A form a system of size",
+    "options": [
+     "3 x 3",
+     "2 x 2",
+     "3 x 2",
+     "2 x 3"
+    ],
+    "answer": 1,
+    "why": [
+     "3 x 3 would be A A^T, not A^T A.",
+     "Correct: A^T A is (2 x 3)(3 x 2) = 2 x 2.",
+     "3 x 2 is the shape of A.",
+     "2 x 3 is the shape of A^T."
+    ]
+   },
+   {
+    "id": "u1-t1-m3",
+    "marks": 1,
+    "q": "The least-squares solution is unique when",
+    "options": [
+     "A has more rows than columns",
+     "the columns of A are independent, so A^T A is invertible",
+     "b = 0",
+     "A is square"
+    ],
+    "answer": 1,
+    "why": [
+     "More rows alone does not make the columns independent.",
+     "Correct: independent columns give an invertible A^T A.",
+     "b = 0 does not affect uniqueness.",
+     "A square A can still have dependent columns."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Least squares minimises ||Ax - b||^2.",
+   "The normal equations are A^T A x = A^T b.",
+   "Ax is the projection of b onto the column space of A.",
+   "The error e = b - Ax is perpendicular to every column: A^T e = 0.",
+   "Show A^T A, A^T b, the 2 x 2 solve, e and ||e||^2 in that order."
+  ],
+  "oneMinute": "Least squares answers an inconsistent system by picking the closest possible Ax. Form A^T A and A^T b, solve the small system, and check that the error is perpendicular to the columns."
+ }
+}

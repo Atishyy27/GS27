@@ -1,0 +1,129 @@
+{
+ "id": "u1",
+ "no": 1,
+ "title": "Approximate methods and energy principles",
+ "syllabus": "Solution to engineering problems, mathematical modeling, discrete and continuum modeling, need for numerical methods of solution, relevance and scope of finite element methods, engineering applications of FEA, Initial value and boundary value problems. Weighted residual methods, weak formulation of the weighted residual statement, principle of stationary total potential, Rayleigh Ritz method.",
+ "blurb": "How FEM equations are set up: weighted residuals, the weak form, and energy (Rayleigh-Ritz) methods.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (attempt any two of parts (a), (b), (c), 7 marks each).",
+ "topicOrder": [
+  "u1-t1",
+  "u1-t2",
+  "u1-t3",
+  "u1-t4"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Rayleigh-Ritz on a bar or spring",
+   "formula": "$\\Pi = U - W$",
+   "asked": [],
+   "how": "Write U and W for the trial function, minimise Pi with respect to each unknown, solve the linear equations."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Total potential energy",
+    "latex": "$\\Pi = U - W$",
+    "symbols": "U strain energy; W potential of the applied loads"
+   },
+   {
+    "name": "Weighted residual statement",
+    "latex": "$\\int_\\Omega w\\,R\\,d\\Omega = 0$",
+    "symbols": "w weight function; R residual of the approximate solution"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Essential boundary condition",
+    "def": "A prescribed primary variable such as displacement, imposed on the trial functions."
+   },
+   {
+    "term": "Natural boundary condition",
+    "def": "A prescribed flux or force, which appears as a boundary term in the weak form."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Discretised bar with nodes and elements",
+    "hint": "label nodes, elements and DOF"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Define degree of freedom.",
+    "a": "An unknown value at a node, such as displacement or temperature."
+   },
+   {
+    "q": "What is the Galerkin weight function?",
+    "a": "The shape (trial) function itself."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Rayleigh-Ritz on a spring or bar",
+    "steps": [
+     "write U and W for the chosen trial function",
+     "form Pi = U - W",
+     "differentiate Pi with respect to each unknown",
+     "set the derivatives to zero",
+     "solve and substitute back"
+    ],
+    "keywords": [
+     "total potential",
+     "trial function",
+     "stationary"
+    ]
+   }
+  ],
+  "checklist": [
+   "Name the method (Galerkin or Rayleigh-Ritz) before the working",
+   "Write the weak form with its boundary terms",
+   "Say which boundary conditions are essential",
+   "Check the trial function satisfies the essential boundary conditions"
+  ]
+ },
+ "map": [
+  {
+   "h": "★ Spring assembly by min potential energy: 4x",
+   "sub": [
+    "2023 Q1(c), 2024 Q1(c), MST Q1 (+ A1 Q21)",
+    "Assemble K, strike fixed rows, solve; write Pi and dPi/du = 0"
+   ]
+  },
+  {
+   "h": "★ Galerkin method: 2x + assignment",
+   "sub": [
+    "2023 Q1(a), 2025 Q1(b) (+ A1 Q11)",
+    "Trial satisfying essential BC, weight = trial function, integrate, solve a"
+   ]
+  },
+  {
+   "h": "★ Weighted residual / weak form theory: 3x",
+   "sub": [
+    "2023 Q1(b), 2024 Q1(a), 2025 Q1(c) (+ A1 Q20)",
+    "Residual, 4 weightings, integrate by parts, natural vs essential BC"
+   ]
+  },
+  {
+   "h": "Rayleigh-Ritz: 3x",
+   "sub": [
+    "2023 Q2(b) bar own weight, 2023 Q3(b) cantilever, 2024 Q1(b) steps (+ MST Q1 OR)",
+    "Pi = U - W, polynomial trial, dPi/da = 0"
+   ]
+  },
+  {
+   "h": "Point collocation: 1x + assignment",
+   "sub": [
+    "2025 Q1(a) (+ A1 Q10)",
+    "Trial c x(1-x), residual = 0 at x = 1/2"
+   ]
+  },
+  {
+   "h": "Min potential energy for element equations: 1x",
+   "sub": [
+    "2024 Q3(c)"
+   ]
+  }
+ ]
+}

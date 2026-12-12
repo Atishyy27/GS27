@@ -1,0 +1,337 @@
+{
+ "id": "u5-t1",
+ "unit": "u5",
+ "order": 1,
+ "title": "Effects of noise, exposure limits and daily noise dose",
+ "priority": "high",
+ "intro": {
+  "what": "Noise harms hearing, communication, performance and health. Standards (OSHA 90 dB(A) for 8 h with a 5 dB exchange rate) give a permissible time at each level. The daily noise dose D = sum of C_i/T_i tells whether a worker's day is within the limit.",
+  "why": "The daily noise dose numerical is in every end-sem from 2018 to 2025 (5 of 5, 7 marks). It is the surest 7 marks in the unit.",
+  "learn": [
+   "write the definition of daily noise dose",
+   "state OSHA: 90 dB(A), 8 h, 5 dB rule",
+   "compute T_i for each level",
+   "build the table and add D",
+   "write 'D > 1 so exceeded'",
+   "list three effects of noise on workers"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What noise does to people",
+   "body": [
+    "Short loud noise makes the hearing dull for a while (temporary threshold shift). Years of exposure leave permanent noise-induced hearing loss, and tinnitus (ringing).",
+    "Noise also hides speech and alarms, which causes accidents. It spoils concentration, raises stress, blood pressure and annoyance, and costs the company through absenteeism and compensation claims. Neighbours of a plant complain about annoyance and lost sleep."
+   ]
+  },
+  {
+   "h": "Exposure limits (OSHA)",
+   "body": [
+    "OSHA lets a worker have 8 hours a day at 90 dB(A). For every 5 dB more, the allowed time is halved: 95 dB(A) for 4 h, 100 dB(A) for 2 h, 105 dB(A) for 1 h.",
+    "The formula is T = 8 / 2^((L - 90)/5). Other bodies (NIOSH, ISO) start at 85 dB(A) and halve the time every 3 dB, which is stricter. The paper says OSHA, so use 5 dB."
+   ]
+  },
+  {
+   "h": "Daily noise dose",
+   "body": [
+    "A worker is at different levels for different times. For each, work out the fraction of the allowance used: actual time C divided by permitted time T.",
+    "Add the fractions. If D is more than 1 (100 percent) the day's limit is exceeded, even if the total hours look small.",
+    "Worked pattern: 2 h at 94 dB(A) uses 2 / 4.595 = 0.435 of the allowance."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-t1-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 215' role='img'><line x1='50' y1='170' x2='520' y2='170' stroke='currentColor' stroke-width='2'/><rect x='60' y='40.0' width='45' height='130.0' fill='currentColor' opacity='0.35'/><text x='82' y='35.0' text-anchor='middle' font-size='12' fill='currentColor'>8 h</text><text x='82' y='190' text-anchor='middle' font-size='12' fill='currentColor'>90</text><rect x='135' y='105.0' width='45' height='65.0' fill='currentColor' opacity='0.35'/><text x='157' y='100.0' text-anchor='middle' font-size='12' fill='currentColor'>4 h</text><text x='157' y='190' text-anchor='middle' font-size='12' fill='currentColor'>95</text><rect x='210' y='137.5' width='45' height='32.5' fill='currentColor' opacity='0.35'/><text x='232' y='132.5' text-anchor='middle' font-size='12' fill='currentColor'>2 h</text><text x='232' y='190' text-anchor='middle' font-size='12' fill='currentColor'>100</text><rect x='285' y='153.8' width='45' height='16.2' fill='currentColor' opacity='0.35'/><text x='307' y='148.8' text-anchor='middle' font-size='12' fill='currentColor'>1 h</text><text x='307' y='190' text-anchor='middle' font-size='12' fill='currentColor'>105</text><rect x='360' y='161.9' width='45' height='8.1' fill='currentColor' opacity='0.35'/><text x='382' y='156.9' text-anchor='middle' font-size='12' fill='currentColor'>0.5 h</text><text x='382' y='190' text-anchor='middle' font-size='12' fill='currentColor'>110</text><rect x='435' y='165.9' width='45' height='4.1' fill='currentColor' opacity='0.35'/><text x='457' y='160.9' text-anchor='middle' font-size='12' fill='currentColor'>0.25 h</text><text x='457' y='190' text-anchor='middle' font-size='12' fill='currentColor'>115</text><text x='290' y='208' text-anchor='middle' font-size='13' fill='currentColor'>level dB(A)</text><text x='20' y='100' font-size='12' fill='currentColor'>T (h)</text></svg>",
+   "alt": "Bar chart of permissible daily exposure time against sound level, halving every 5 dB from 8 hours at 90 dB(A)",
+   "caption": "OSHA permissible time: 8, 4, 2, 1, 0.5, 0.25 h at 90, 95, 100, 105, 110, 115 dB(A).",
+   "explain": [
+    "Each bar is half the one before: a rise of 5 dB halves the allowed time.",
+    "The dose of one exposure is hours actually spent divided by the bar height."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "Daily noise dose D = sum over exposures of C_i/T_i, where C_i is the actual time at level L_i and T_i = 8/2^((L_i - 90)/5) h is the OSHA permissible time. D > 1 (100 percent) means the permissible limit is exceeded.",
+  "book": "The daily noise dose is the sum of the ratios of the actual exposure time to the permissible exposure time at each noise level.",
+  "simple": "How much of the day's safe noise allowance the worker has used up. More than 1 means too much.",
+  "real": "A press operator spends 2 h at 94 dB(A) and 1 h at 103 dB(A). The 103 dB(A) hour alone uses 0.76 of the allowance."
+ },
+ "formulas": [
+  {
+   "id": "u5-t1-F1",
+   "name": "OSHA permissible time",
+   "latex": "$$T=\\frac{8}{2^{(L-90)/5}}$$",
+   "symbols": [
+    {
+     "sym": "$L$",
+     "meaning": "level",
+     "unit": "dB(A)"
+    },
+    {
+     "sym": "$T$",
+     "meaning": "permitted hours",
+     "unit": "h"
+    }
+   ],
+   "when": "OSHA, 5 dB exchange rate",
+   "conditions": "L at or above 90 dB(A)",
+   "mistakes": [
+    "using the 3 dB rule",
+    "forgetting that time halves, not divides by 5"
+   ]
+  },
+  {
+   "id": "u5-t1-F2",
+   "name": "Daily noise dose",
+   "latex": "$$D=\\sum_i\\frac{C_i}{T_i}$$",
+   "symbols": [
+    {
+     "sym": "$C_i$",
+     "meaning": "actual exposure time",
+     "unit": "h"
+    },
+    {
+     "sym": "$T_i$",
+     "meaning": "permissible time",
+     "unit": "h"
+    }
+   ],
+   "when": "several levels in one day",
+   "conditions": "D > 1 means exceeded",
+   "mistakes": [
+    "adding the hours instead of the ratios"
+   ]
+  },
+  {
+   "id": "u5-t1-F3",
+   "name": "Equivalent 8 h level",
+   "latex": "$$L_{TWA}=90+16.61\\log_{10}D$$",
+   "symbols": [
+    {
+     "sym": "$L_{TWA}$",
+     "meaning": "8 h time-weighted average",
+     "unit": "dB(A)"
+    }
+   ],
+   "when": "optional extra line",
+   "conditions": "OSHA 5 dB rule",
+   "mistakes": [
+    "using 10 log D"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t1-e1",
+   "level": "easy",
+   "question": "Find the OSHA permissible time at 97 dB(A).",
+   "given": [
+    {
+     "sym": "$L$",
+     "val": "97",
+     "unit": "dB(A)"
+    }
+   ],
+   "find": "T",
+   "why": "Needed for every row of the dose table.",
+   "steps": [
+    {
+     "say": "Insert in the formula.",
+     "latex": "$$T=\\frac{8}{2^{(97-90)/5}}=3.031\\ \\mathrm{h}$$"
+    }
+   ],
+   "answer": {
+    "text": "T = 3.031 h"
+   },
+   "check": [
+    {
+     "name": "T97",
+     "py": "8/2**((97-90)/5)",
+     "expect": 3.031433,
+     "tol": 0.001
+    }
+   ],
+   "source": "25-5d data"
+  },
+  {
+   "id": "u5-t1-e2",
+   "level": "exam",
+   "question": "A worker has 4 h at 90 dB(A) and 2 h at 100 dB(A). Find D and say if the limit is exceeded.",
+   "given": [
+    {
+     "sym": "$C$",
+     "val": "4 and 2",
+     "unit": "h"
+    }
+   ],
+   "find": "D",
+   "why": "Simple version of the exam pattern.",
+   "steps": [
+    {
+     "say": "T at 90 is 8 h, T at 100 is 2 h.",
+     "latex": "$$D=\\frac{4}{8}+\\frac{2}{2}=1.5$$"
+    },
+    {
+     "say": "D > 1.",
+     "latex": "$$D=1.5>1\\ \\Rightarrow\\ \\mathrm{exceeded}$$"
+    }
+   ],
+   "answer": {
+    "text": "D = 1.5, exceeded"
+   },
+   "check": [
+    {
+     "name": "D",
+     "py": "4/(8/2**((90-90)/5))+2/(8/2**((100-90)/5))",
+     "expect": 1.5,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice"
+  }
+ ],
+ "exam": {
+  "two": "State the OSHA permitted time at 90 dB(A) and the exchange rate (8 h, halves every 5 dB).",
+  "three": "Name three effects of machine noise on operators: hearing loss, masked speech and warnings, reduced concentration and stress.",
+  "seven": "Definition of daily noise dose, OSHA rule and formula for T, table of L, C, T, C/T, sum D, conclusion 'exceeded'.",
+  "mistakes": [
+   "adding the exposure hours instead of C_i/T_i",
+   "using 3 dB rule when the question says OSHA",
+   "not stating the conclusion",
+   "computing T with (L-90)/3 or dividing by 5 instead of halving"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t1-s1",
+    "marks": 2,
+    "q": "Define daily noise dose.",
+    "a": "Sum of C_i/T_i, actual time over permissible time at each level. D > 1 means the limit is exceeded."
+   },
+   {
+    "id": "u5-t1-s2",
+    "marks": 2,
+    "q": "What is the OSHA permissible time at 95 dB(A)?",
+    "a": "4 h, because the time halves for every 5 dB above 90 dB(A) for 8 h."
+   },
+   {
+    "id": "u5-t1-s3",
+    "marks": 3,
+    "q": "Name three impacts of noise on employees.",
+    "a": "Permanent hearing loss and tinnitus; masked speech and warning signals causing accidents; lower concentration and productivity, stress and raised blood pressure."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t1-m1",
+    "marks": 1,
+    "q": "Under OSHA, the permissible time at 100 dB(A) is",
+    "options": [
+     "1 h",
+     "2 h",
+     "4 h",
+     "8 h"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the time at 105 dB(A).",
+     "Correct: 8 h at 90, 4 h at 95, 2 h at 100.",
+     "That is the time at 95 dB(A).",
+     "That is the time at 90 dB(A)."
+    ]
+   },
+   {
+    "id": "u5-t1-m2",
+    "marks": 1,
+    "q": "A daily noise dose of 1.3 means",
+    "options": [
+     "the limit is not exceeded",
+     "the limit is exceeded by 30 percent",
+     "the worker has used 13 percent",
+     "the exposure is exactly at the limit"
+    ],
+    "answer": 1,
+    "why": [
+     "D must be 1 or less for that.",
+     "Correct: D = 1.3 is 130 percent of the allowance.",
+     "1.3 is 130 percent, not 13.",
+     "The limit is exactly met only at D = 1."
+    ]
+   },
+   {
+    "id": "u5-t1-m3",
+    "marks": 1,
+    "q": "Which is NOT an effect of long exposure to loud noise?",
+    "options": [
+     "Hearing loss",
+     "Tinnitus",
+     "Improved concentration",
+     "Stress and annoyance"
+    ],
+    "answer": 2,
+    "why": [
+     "It is an effect.",
+     "It is an effect.",
+     "Correct: noise lowers concentration.",
+     "It is an effect."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t1-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "1 h at 95 dB(A) and 2 h at 100 dB(A) (OSHA). Find D. (Practice.)",
+    "given": [
+     {
+      "sym": "$C$",
+      "val": "1 and 2",
+      "unit": "h"
+     }
+    ],
+    "find": "D",
+    "steps": [
+     {
+      "say": "T = 4 h and 2 h.",
+      "latex": "$$D=\\frac{1}{4}+\\frac{2}{2}=1.25$$"
+     }
+    ],
+    "answer": {
+     "text": "D = 1.25 > 1, exceeded"
+    },
+    "check": [
+     {
+      "name": "D",
+      "py": "1/4+2/2",
+      "expect": 1.25,
+      "tol": 1e-06
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Daily noise dose D = sum of C_i/T_i; D > 1 means exceeded.",
+   "OSHA: 8 h at 90 dB(A), time halves every 5 dB: T = 8/2^((L-90)/5).",
+   "Always write the table L, C, T, C/T and a conclusion line.",
+   "The 3 dB rule (NIOSH, 85 dB(A)) is stricter; use it only if asked.",
+   "Effects: hearing loss, communication and safety, performance, stress and health, community annoyance."
+  ],
+  "oneMinute": "D = sum C/T, T = 8/2^((L-90)/5). D > 1: exceeded. Effects: hearing, safety, performance, health."
+ },
+ "pyqRefs": [
+  "25-5b",
+  "25-5d",
+  "24-5b",
+  "23-5b",
+  "19-5b",
+  "18-4c",
+  "m26b-2b"
+ ]
+}

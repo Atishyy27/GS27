@@ -1,0 +1,996 @@
+{
+ "id": "u1-t4",
+ "unit": "u1",
+ "order": 4,
+ "title": "Ride: ride rate, natural frequency and road input",
+ "priority": "high",
+ "intro": {
+  "what": "How soft the suspension and tyres feel, how fast the body bounces, and what the road feeds into the wheels.",
+  "why": "A 3-mark numerical appears in every paper: natural frequency or road frequency (2023, 2024, 2025) plus the MST-I acceleration problem.",
+  "where": "Comfort tuning of every car and bus.",
+  "learn": [
+   "combine spring and tyre as a series pair",
+   "find natural frequency from stiffness, mass or static deflection",
+   "find the frequency and acceleration a road feeds the wheel",
+   "describe human response and the quarter-car model"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Springs in a row",
+   "body": [
+    "The car body sits on a suspension spring. The spring sits on the wheel and the wheel on a rubber tyre, which is also a spring. The load passes through both one after the other, so they act in series.",
+    "Two springs in series are softer than either one alone."
+   ],
+   "analogy": "Standing on a sofa cushion placed on a mattress: both squash, total squash is larger.",
+   "terms": [
+    {
+     "t": "ride rate",
+     "d": "equivalent stiffness of spring and tyre in series"
+    },
+    {
+     "t": "stiffness k",
+     "d": "force needed per metre of deflection, N/m"
+    }
+   ]
+  },
+  {
+   "h": "Natural frequency",
+   "body": [
+    "Push the car body down and let go. It bounces up and down at a rate that belongs to the car. That rate is the natural frequency.",
+    "Heavier or softer means slower bounce. Stiffer or lighter means faster."
+   ],
+   "analogy": "A child on a swing has its own rhythm.",
+   "terms": [
+    {
+     "t": "natural frequency",
+     "d": "how many bounces per second a mass makes on a spring when left alone"
+    },
+    {
+     "t": "Hz",
+     "d": "one cycle per second"
+    }
+   ]
+  },
+  {
+   "h": "What humans like",
+   "body": [
+    "The human body feels best at about 1 to 1.5 Hz, the rate of walking. Much slower causes motion sickness; much faster feels like buzz.",
+    "A 1 Hz body frequency needs a static deflection of about 0.25 m, so car springs are soft."
+   ],
+   "analogy": "A stroll feels fine; a jog bounces your stomach.",
+   "terms": [
+    {
+     "t": "static deflection",
+     "d": "sag of the spring under its load"
+    }
+   ]
+  },
+  {
+   "h": "The road is a wave",
+   "body": [
+    "A wavy road is like a sine wave of height A and wavelength lambda. Drive over it at speed v and your wheel is lifted by one crest every lambda metres.",
+    "Number of crests per second is $f = v/\\lambda$, the input frequency."
+   ],
+   "analogy": "Running a stick along a fence: the faster you go, the faster the clicks.",
+   "terms": [
+    {
+     "t": "wavelength",
+     "d": "distance between two crests"
+    },
+    {
+     "t": "amplitude A",
+     "d": "height of a crest above the mean level"
+    }
+   ]
+  },
+  {
+   "h": "Quarter car model",
+   "body": [
+    "To study ride, take one wheel corner: body mass on a spring and damper, then a light wheel mass on the tyre spring. That is the quarter-car model with two degrees of freedom.",
+    "It shows two resonances: body bounce near 1 Hz and wheel hop near 12 Hz."
+   ],
+   "analogy": "A snowman: big ball on top, small ball below, each able to wobble.",
+   "terms": [
+    {
+     "t": "sprung mass",
+     "d": "body weight carried by the spring"
+    },
+    {
+     "t": "unsprung mass",
+     "d": "wheel, axle and parts that move with the road"
+    },
+    {
+     "t": "resonance",
+     "d": "large vibration when input frequency meets natural frequency"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f11",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 260' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='130' y='20' width='120' height='36' fill='var(--c1)'/><path d='M190 56 L190 70 L176 78 L204 92 L176 106 L204 120 L176 134 L190 142 L190 156'/><rect x='140' y='156' width='100' height='14' fill='var(--c2)'/><path d='M190 170 L190 182 L176 190 L204 204 L176 218 L204 232 L190 240 L190 250'/><line x1='120' y1='252' x2='260' y2='252'/><path d='M340 60 L340 90 L325 100 L355 115 L325 130 L355 145 L340 155 L340 190' stroke-width='3'/><line x1='300' y1='60' x2='380' y2='60'/><line x1='300' y1='190' x2='380' y2='190'/></g><g font-size='12' fill='currentColor'><text x='265' y='42'>body mass m</text><text x='215' y='115'>suspension ks</text><text x='248' y='166'>wheel</text><text x='215' y='215'>tyre kt</text><text x='385' y='128'>equivalent spring k ride</text><text x='20' y='128'>one load path,</text><text x='20' y='144'>two springs in series</text></g></svg>",
+   "alt": "Spring and tyre in series",
+   "caption": "Suspension spring and tyre stack up in one load path, so they act as two springs in series.",
+   "explain": [
+    "Body mass at the top.",
+    "Suspension spring ks between body and wheel.",
+    "Wheel in the middle.",
+    "Tyre kt between wheel and road.",
+    "Right: the equivalent single spring k ride."
+   ],
+   "source": "own schematic"
+  },
+  {
+   "id": "u1-f12",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 280' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='150' y='20' width='140' height='42' fill='var(--c1)'/><path d='M185 62 L185 80 L172 88 L198 100 L172 112 L198 124 L185 132 L185 150'/><rect x='240' y='80' width='20' height='40'/><line x1='250' y1='62' x2='250' y2='80'/><line x1='250' y1='120' x2='250' y2='150'/><rect x='150' y='150' width='140' height='28' fill='var(--c2)'/><path d='M220 178 L220 192 L207 200 L233 212 L207 224 L233 236 L220 244 L220 256'/><line x1='140' y1='258' x2='300' y2='258'/></g><g font-size='12' fill='currentColor'><text x='300' y='45'>sprung mass Ms (body)</text><text x='70' y='105'>spring Ks</text><text x='268' y='105'>damper Cs</text><text x='300' y='168'>unsprung mass Mu (wheel)</text><text x='245' y='220'>tyre Kt</text><text x='300' y='265'>road</text><text x='20' y='20'>body bounce about 1 Hz</text><text x='20' y='36'>wheel hop about 12 Hz</text></g></svg>",
+   "alt": "Quarter-car model",
+   "caption": "Quarter-car model: sprung mass on spring Ks and damper Cs, unsprung mass on tyre stiffness Kt.",
+   "explain": [
+    "Sprung mass Ms is the body corner.",
+    "Ks and Cs are suspension spring and damper in parallel.",
+    "Mu is the wheel mass.",
+    "Kt is the tyre stiffness, ending at the road.",
+    "Body bounce is about 1 Hz and wheel hop about 12 Hz (class notes p129)."
+   ],
+   "source": "own schematic after class notes quarter-car model"
+  },
+  {
+   "id": "u1-f13",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 220' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><path d='M20 110 C50 40 100 40 130 110 C160 180 210 180 240 110 C270 40 320 40 350 110 C380 180 430 180 460 110'/><line x1='20' y1='110' x2='480' y2='110' stroke-dasharray='4 3'/><line x1='20' y1='195' x2='250' y2='195'/><line x1='75' y1='40' x2='75' y2='110'/><circle cx='190' cy='171' r='12' fill='var(--c3)'/><line x1='210' y1='171' x2='260' y2='171' stroke-width='3'/></g><g font-size='12' fill='currentColor'><text x='85' y='80'>A</text><text x='115' y='212'>wavelength</text><text x='145' y='186'>λ</text><text x='265' y='175'>speed v</text><text x='300' y='20'>wheel meets v / λ crests every second</text></g></svg>",
+   "alt": "Road wave with wavelength and amplitude",
+   "caption": "A sinusoidal road: A is crest height, lambda is wavelength. At speed v the wheel meets v/lambda crests per second.",
+   "explain": [
+    "Dashed line is the mean road level.",
+    "A is measured from the mean to a crest.",
+    "Lambda is the length of one full wave.",
+    "Arrow shows vehicle speed v."
+   ],
+   "source": "own schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Series pair: suspension spring then tyre, $\\frac{1}{k_{ride}} = \\frac{1}{k_s}+\\frac{1}{k_t}$.",
+   "Quarter car: Ms, Ks, Cs, Mu, Kt.",
+   "Damping ratio $\\zeta = c/(2\\sqrt{km})$, typically 0.2 to 0.4 in the notes."
+  ],
+  "working": [
+   "Road wave of wavelength lambda excites the wheel at $f = v/\\lambda$.",
+   "Tyre passes input to the unsprung mass, then spring and damper to the body.",
+   "Body transmits low-frequency input near 1 Hz (resonance) and filters high frequencies.",
+   "Undamped, response at resonance is unbounded; with damping the transmissibility peak is limited (class notes show about 2.5)."
+  ],
+  "types": [
+   {
+    "name": "Body bounce",
+    "desc": "about 1 Hz, the one humans feel most."
+   },
+   {
+    "name": "Wheel hop",
+    "desc": "about 12 Hz, unsprung mass on tyre stiffness."
+   }
+  ],
+  "functions": [
+   "Keep body frequency near 1 to 1.5 Hz.",
+   "Keep wheel contact with the road.",
+   "Limit resonance peaks with damping."
+  ],
+  "advantages": [
+   "Soft suspension gives comfort.",
+   "Damper removes resonance peaks."
+  ],
+  "disadvantages": [
+   "Too soft allows large body motion and roll.",
+   "Short sharp bumps (high frequency, small amplitude) give large accelerations."
+  ],
+  "applications": [
+   "Ride tuning",
+   "Suspension design",
+   "Road roughness (power spectral density: about 1.25e-6 smooth, 1.25e-5 rough, ft^2/cycle/ft from class notes)"
+  ],
+  "terms": [
+   "ride rate",
+   "series springs",
+   "natural frequency",
+   "static deflection",
+   "wavelength",
+   "amplitude",
+   "quarter-car",
+   "resonance",
+   "damping ratio"
+  ]
+ },
+ "definitions": {
+  "dense": "Ride rate is the equivalent vertical stiffness at the wheel centre formed by suspension spring and tyre acting in series; ride natural frequency is $\\frac{1}{2\\pi}\\sqrt{k_{ride}/m}$.",
+  "book": "Class notes p13: ride rate = k1 k2 / (k1 + k2), natural frequency f = (1/2 pi) sqrt(k/m).",
+  "simple": "How soft the car feels and how often the body bounces after a bump.",
+  "real": "The slow floating bounce after a speed breaker is the body's natural frequency."
+ },
+ "formulas": [
+  {
+   "id": "u1-t4-F1",
+   "name": "Ride rate",
+   "latex": "$$k_{ride} = \\frac{k_s k_t}{k_s + k_t}$$",
+   "symbols": [
+    {
+     "sym": "$k_s$",
+     "meaning": "suspension spring rate",
+     "unit": "N/m (or lb/in)"
+    },
+    {
+     "sym": "$k_t$",
+     "meaning": "tyre rate",
+     "unit": "N/m (or lb/in)"
+    }
+   ],
+   "when": "Spring and tyre in the same load path.",
+   "conditions": "Both in the same units; ride rate is below the smaller one.",
+   "mistakes": [
+    "Adding them like springs in parallel."
+   ]
+  },
+  {
+   "id": "u1-t4-F2",
+   "name": "Natural frequency",
+   "latex": "$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta_{st}}}$$",
+   "symbols": [
+    {
+     "sym": "$k$",
+     "meaning": "stiffness (ride rate)",
+     "unit": "N/m"
+    },
+    {
+     "sym": "$m$",
+     "meaning": "sprung mass at that wheel",
+     "unit": "kg"
+    },
+    {
+     "sym": "$\\delta_{st}$",
+     "meaning": "static deflection, mg = k delta",
+     "unit": "m"
+    }
+   ],
+   "when": "Body bounce; imperial form $\\frac{1}{2\\pi}\\sqrt{kg/W}$ with g = 386 in/s^2.",
+   "conditions": "Undamped, linear.",
+   "mistakes": [
+    "Using lb as mass.",
+    "Mixing mm and m."
+   ]
+  },
+  {
+   "id": "u1-t4-F3",
+   "name": "Road input frequency",
+   "latex": "$$f = \\frac{v}{\\lambda}$$",
+   "symbols": [
+    {
+     "sym": "$v$",
+     "meaning": "vehicle speed",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\lambda$",
+     "meaning": "road wavelength",
+     "unit": "m"
+    }
+   ],
+   "when": "Wheel moving over a sine-wave road.",
+   "conditions": "Convert km/h by dividing by 3.6. For spatial frequency nu (cycles/ft), $f = v\\nu$.",
+   "mistakes": [
+    "Forgetting 3.6."
+   ]
+  },
+  {
+   "id": "u1-t4-F4",
+   "name": "Acceleration amplitude",
+   "latex": "$$\\ddot z_{max} = A(2\\pi f)^2$$",
+   "symbols": [
+    {
+     "sym": "$A$",
+     "meaning": "road amplitude",
+     "unit": "m"
+    },
+    {
+     "sym": "$f$",
+     "meaning": "input frequency",
+     "unit": "Hz"
+    }
+   ],
+   "when": "Road $z = A\\sin(2\\pi f t)$.",
+   "conditions": "Keep A in the same length unit as the answer.",
+   "mistakes": [
+    "Using 2 pi once only; forgetting the square.",
+    "Using A in inches with a ft/s^2 answer."
+   ]
+  },
+  {
+   "id": "u1-t4-F5",
+   "name": "Damping ratio",
+   "latex": "$$\\zeta = \\frac{c}{2\\sqrt{k m}},\\qquad \\omega_d = \\omega_n\\sqrt{1-\\zeta^2}$$",
+   "symbols": [
+    {
+     "sym": "$c$",
+     "meaning": "damping coefficient",
+     "unit": "N s/m"
+    }
+   ],
+   "when": "Describing how heavily damped the body motion is.",
+   "conditions": "Class notes give a range 0.2 to 0.4 for ride.",
+   "mistakes": [
+    "Confusing damped and undamped frequency."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u1-t4-e1",
+   "level": "easy",
+   "question": "A suspension spring of 25 kN/m acts in series with a tyre of 200 kN/m. Find the ride rate.",
+   "given": [
+    {
+     "sym": "$k_s$",
+     "val": "25",
+     "unit": "kN/m"
+    },
+    {
+     "sym": "$k_t$",
+     "val": "200",
+     "unit": "kN/m"
+    }
+   ],
+   "find": "$k_{ride}$",
+   "formulaRef": "u1-t4-F1",
+   "why": "The same load goes through spring and tyre, so both deflect and their softnesses add.",
+   "steps": [
+    {
+     "say": "Series formula.",
+     "latex": "$$k_{ride}=\\frac{k_sk_t}{k_s+k_t}=\\frac{25\\times200}{225}$$"
+    },
+    {
+     "say": "Evaluate.",
+     "latex": "$$k_{ride} = 22.2\\ \\mathrm{kN/m}$$"
+    }
+   ],
+   "answer": {
+    "text": "22.2 kN/m"
+   },
+   "interpret": "The ride rate is lower than either spring, always below the softer one.",
+   "check": [
+    {
+     "name": "k",
+     "py": "25*200/225",
+     "expect": 22.222222,
+     "tol": 0.01
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t4-e2",
+   "level": "easy",
+   "question": "That corner carries 300 kg. Find the natural frequency and say if it is comfortable.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "300",
+     "unit": "kg"
+    },
+    {
+     "sym": "$k_{ride}$",
+     "val": "22222",
+     "unit": "N/m"
+    }
+   ],
+   "find": "$f_n$",
+   "formulaRef": "u1-t4-F2",
+   "why": "Natural frequency decides how the body bounces; the human sweet spot is about 1 to 1.5 Hz.",
+   "steps": [
+    {
+     "say": "Use SI.",
+     "latex": "$$k=k_{ride}=22.22\\ \\mathrm{kN/m}=22.22\\times10^3\\ \\mathrm{N/m}$$"
+    },
+    {
+     "say": "Natural frequency.",
+     "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}=\\frac{1}{2\\pi}\\sqrt{\\frac{22222}{300}}=1.37\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "1.37 Hz, inside the 1-1.5 Hz comfort band"
+   },
+   "interpret": "The body bounces about once and a third per second, like a brisk walk.",
+   "check": [
+    {
+     "name": "f",
+     "py": "sqrt(22222/300)/(2*pi)",
+     "expect": 1.369781,
+     "tol": 0.01
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t4-e3",
+   "level": "exam",
+   "question": "Spring rate 143 lb/in and tyre rate 1198 lb/in are in series. Find the ride rate and the natural frequency for a load of 957 lb on the suspension.",
+   "given": [
+    {
+     "sym": "$k_s$",
+     "val": "143",
+     "unit": "lb/in"
+    },
+    {
+     "sym": "$k_t$",
+     "val": "1198",
+     "unit": "lb/in"
+    },
+    {
+     "sym": "$W$",
+     "val": "957",
+     "unit": "lb"
+    }
+   ],
+   "find": "$k_{ride}$, $f_n$",
+   "formulaRef": "u1-t4-F2",
+   "why": "Paper is in imperial units; mass is W/g with g = 386 in/s^2.",
+   "steps": [
+    {
+     "say": "Ride rate.",
+     "latex": "$$k_{ride}=\\frac{k_sk_t}{k_s+k_t}=\\frac{143\\times1198}{143+1198}=127.75\\ \\mathrm{lb/in}$$"
+    },
+    {
+     "say": "Mass term in the imperial system.",
+     "latex": "$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k_{ride}\\,g}{W}}$$"
+    },
+    {
+     "say": "Substitute.",
+     "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k_{ride}\\,g}{W}}=\\frac{1}{2\\pi}\\sqrt{\\frac{127.75\\times386}{957}}=1.14\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "k ride = 127.75 lb/in, fn = 1.14 Hz"
+   },
+   "interpret": "Slightly above 1 Hz, near the human comfort zone. This matches the class notes worked example.",
+   "check": [
+    {
+     "name": "k",
+     "py": "143*1198/(143+1198)",
+     "expect": 127.750932,
+     "tol": 0.01
+    },
+    {
+     "name": "f",
+     "py": "sqrt(143*1198/(143+1198)*386/957)/(2*pi)",
+     "expect": 1.142457,
+     "tol": 0.005
+    }
+   ],
+   "source": "class notes p13; instinct notebook unit 1 worked PYQ"
+  },
+  {
+   "id": "u1-t4-e4",
+   "level": "exam",
+   "question": "A road has wavelength 10 m. Find the frequency it feeds the wheel at 30, 60 and 80 km/h.",
+   "given": [
+    {
+     "sym": "$\\lambda$",
+     "val": "10",
+     "unit": "m"
+    },
+    {
+     "sym": "$v$",
+     "val": "30, 60, 80",
+     "unit": "km/h"
+    }
+   ],
+   "find": "$f$ at each speed",
+   "formulaRef": "u1-t4-F3",
+   "why": "The wheel meets one crest every wavelength; speed divided by wavelength is crests per second.",
+   "steps": [
+    {
+     "say": "Convert km/h to m/s by dividing by 3.6.",
+     "latex": "$$v=\\frac{V}{3.6}:\\ \\frac{30}{3.6}=8.33,\\ \\frac{60}{3.6}=16.67,\\ \\frac{80}{3.6}=22.22\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Divide by wavelength.",
+     "latex": "$$f = \\frac{v}{\\lambda} = 0.83,\\ 1.67,\\ 2.22\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "0.83 Hz, 1.67 Hz, 2.22 Hz"
+   },
+   "interpret": "At 30 km/h the input is close to the 1 Hz body-bounce zone, the worst for comfort.",
+   "check": [
+    {
+     "name": "f30",
+     "py": "30/3.6/10",
+     "expect": 0.833333,
+     "tol": 0.005
+    },
+    {
+     "name": "f60",
+     "py": "60/3.6/10",
+     "expect": 1.666667,
+     "tol": 0.005
+    },
+    {
+     "name": "f80",
+     "py": "80/3.6/10",
+     "expect": 2.222222,
+     "tol": 0.005
+    }
+   ],
+   "source": "instinct notebook unit 1 worked PYQ"
+  },
+  {
+   "id": "u1-t4-e5",
+   "level": "exam",
+   "question": "A road profile is z = A sin(2 pi nu x), nu in cycles per foot. At 50 mph (73.3 ft/s) find the frequency and acceleration amplitude for (i) A = 10 in, nu = 0.005 cycle/ft and (ii) A = 0.01 in, nu = 0.5 cycle/ft.",
+   "given": [
+    {
+     "sym": "$v$",
+     "val": "73.3",
+     "unit": "ft/s"
+    }
+   ],
+   "find": "$f$ and acceleration amplitude",
+   "formulaRef": "u1-t4-F4",
+   "why": "Spatial frequency nu times speed gives time frequency; acceleration amplitude is A times omega squared.",
+   "steps": [
+    {
+     "say": "(i) Frequency.",
+     "latex": "$$f = v\\nu = 73.3\\times0.005 = 0.367\\ \\mathrm{Hz}$$"
+    },
+    {
+     "say": "(i) Acceleration, with A in feet (10/12 ft).",
+     "latex": "$$\\ddot z=A(2\\pi f)^2=\\frac{10}{12}(2\\pi\\times0.367)^2=4.42\\ \\mathrm{ft/s^2}=0.14\\,g$$"
+    },
+    {
+     "say": "(ii) Frequency.",
+     "latex": "$$f=v\\nu=73.3\\times0.5=36.7\\ \\mathrm{Hz}$$"
+    },
+    {
+     "say": "(ii) Acceleration, A = 0.01/12 ft.",
+     "latex": "$$\\ddot z=A(2\\pi f)^2=\\frac{0.01}{12}(2\\pi\\times36.7)^2=44.2\\ \\mathrm{ft/s^2}=1.37\\,g$$"
+    }
+   ],
+   "answer": {
+    "text": "(i) 0.367 Hz, 4.42 ft/s^2 (0.14 g); (ii) 36.7 Hz, 44.2 ft/s^2 (1.37 g)"
+   },
+   "interpret": "The tiny short-wave bump gives about ten times the acceleration of the big long wave, because acceleration grows with frequency squared.",
+   "check": [
+    {
+     "name": "f1",
+     "py": "73.3*0.005",
+     "expect": 0.3665,
+     "tol": 0.001
+    },
+    {
+     "name": "a1",
+     "py": "(10/12)*(2*pi*73.3*0.005)**2",
+     "expect": 4.419025,
+     "tol": 0.01
+    },
+    {
+     "name": "f2",
+     "py": "73.3*0.5",
+     "expect": 36.65,
+     "tol": 0.01
+    },
+    {
+     "name": "a2",
+     "py": "(0.01/12)*(2*pi*73.3*0.5)**2",
+     "expect": 44.190249,
+     "tol": 0.1
+    }
+   ],
+   "source": "instinct notebook unit 1 worked MST-I Aug 2024 Q2"
+  },
+  {
+   "id": "u1-t4-e6",
+   "level": "easy",
+   "question": "What static deflection gives a natural frequency of 1 Hz?",
+   "given": [
+    {
+     "sym": "$f_n$",
+     "val": "1",
+     "unit": "Hz"
+    }
+   ],
+   "find": "$\\delta_{st}$",
+   "formulaRef": "u1-t4-F2",
+   "why": "Invert the static deflection form of the natural frequency.",
+   "steps": [
+    {
+     "say": "Rearrange.",
+     "latex": "$$\\delta_{st} = \\frac{g}{(2\\pi f_n)^2} = \\frac{9.81}{(2\\pi)^2}$$"
+    },
+    {
+     "say": "Evaluate.",
+     "latex": "$$\\delta_{st} = 0.2485\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "248.5 mm"
+   },
+   "interpret": "A 1 Hz car must sag about a quarter of a metre under its own load; that is why suspensions are soft.",
+   "check": [
+    {
+     "name": "delta",
+     "py": "9.81/(2*pi)**2",
+     "expect": 0.24849,
+     "tol": 0.0005
+    }
+   ],
+   "source": "instinct notebook unit 1"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Write the formula, substitute, answer with unit in 3 lines.",
+   "keywords": [
+    "static deflection",
+    "natural frequency",
+    "g = 9.81"
+   ],
+   "drawing": "None needed; a tiny spring-mass sketch if time allows"
+  },
+  "three": {
+   "format": "Convert units, state the formula and relevance, calculate for each case, add one comment line.",
+   "keywords": [
+    "f = v/lambda",
+    "ride rate",
+    "series"
+   ],
+   "drawing": "Series spring-tyre sketch (u1-f11)"
+  },
+  "seven": {
+   "format": "Given data, formula with symbols, all steps with unit conversion, final answer, one-line interpretation (comfort band 1 to 1.5 Hz).",
+   "keywords": [
+    "ride rate",
+    "natural frequency",
+    "1 Hz human",
+    "wheel hop",
+    "quarter-car"
+   ],
+   "drawing": "Quarter-car model (u1-f12) if the question asks for the model",
+   "structure": [
+    "given and units",
+    "formula",
+    "substitution",
+    "answer",
+    "interpretation"
+   ]
+  },
+  "mistakes": [
+   "Treating springs in parallel.",
+   "Using lb in f formula without dividing by g.",
+   "Forgetting 3.6 in km/h.",
+   "Dropping the square on 2 pi f.",
+   "Using inches with ft/s^2."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t4-s1",
+    "marks": 2,
+    "q": "Define ride rate.",
+    "a": "The equivalent stiffness of suspension spring and tyre in series: $k_s k_t/(k_s+k_t)$."
+   },
+   {
+    "id": "u1-t4-s2",
+    "marks": 2,
+    "q": "State the natural frequency in terms of static deflection.",
+    "a": "$f_n = \\frac{1}{2\\pi}\\sqrt{g/\\delta_{st}}$ Hz."
+   },
+   {
+    "id": "u1-t4-s3",
+    "marks": 3,
+    "q": "Why does a small short-wavelength bump feel harsher than a large long hump?",
+    "a": "Acceleration amplitude grows with the square of frequency; the small bump has a much higher frequency."
+   },
+   {
+    "id": "u1-t4-s4",
+    "marks": 2,
+    "q": "Name the two resonances of the quarter-car model.",
+    "a": "Body bounce about 1 Hz and wheel hop about 12 Hz."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t4-m1",
+    "marks": 1,
+    "q": "Ride rate of 25 kN/m and 200 kN/m in series is",
+    "options": [
+     "225",
+     "22.2",
+     "5000",
+     "12.5"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the sum, parallel springs.",
+     "Correct: 25 x 200 / 225.",
+     "That is the product.",
+     "Not the result."
+    ]
+   },
+   {
+    "id": "u1-t4-m2",
+    "marks": 1,
+    "q": "The most comfortable body frequency is",
+    "options": [
+     "0.1 Hz",
+     "1 to 1.5 Hz",
+     "5 Hz",
+     "12 Hz"
+    ],
+    "answer": 1,
+    "why": [
+     "Too slow, causes sickness.",
+     "Correct, walking pace.",
+     "Correct: about 1 Hz is the body-bounce target in the class notes (p12); the usual quoted comfort band is 1 to 1.5 Hz.",
+     "That is wheel hop."
+    ]
+   },
+   {
+    "id": "u1-t4-m3",
+    "marks": 1,
+    "q": "Road frequency at 36 km/h and 10 m wavelength is",
+    "options": [
+     "1 Hz",
+     "0.36 Hz",
+     "3.6 Hz",
+     "10 Hz"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 10/10.",
+     "Forgot to convert km/h.",
+     "Multiplied by 3.6.",
+     "That is speed in m/s."
+    ]
+   },
+   {
+    "id": "u1-t4-m4",
+    "marks": 1,
+    "q": "Acceleration amplitude varies as",
+    "options": [
+     "f",
+     "f squared",
+     "1/f",
+     "constant"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the velocity amplitude.",
+     "Correct: A(2 pi f)^2.",
+     "Opposite.",
+     "It rises with f."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t4-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "Spring 30 kN/m and tyre 150 kN/m act in series under a body mass of 400 kg per corner. Find the ride rate and natural frequency.",
+    "given": [],
+    "find": "$k_{ride}$, $f_n$",
+    "steps": [
+     {
+      "say": "Ride rate.",
+      "latex": "$$k=\\frac{k_sk_t}{k_s+k_t}=\\frac{30\\times150}{180}=25\\ \\mathrm{kN/m}$$"
+     },
+     {
+      "say": "Frequency.",
+      "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}=\\frac{1}{2\\pi}\\sqrt{\\frac{25000}{400}}=1.26\\ \\mathrm{Hz}$$"
+     }
+    ],
+    "answer": {
+     "text": "25 kN/m, 1.26 Hz"
+    },
+    "check": [
+     {
+      "name": "k",
+      "py": "30*150/180",
+      "expect": 25.0,
+      "tol": 0.001
+     },
+     {
+      "name": "f",
+      "py": "sqrt(25000/400)/(2*pi)",
+      "expect": 1.25823,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Ride rate (springs in series)",
+      "latex": "$$k_{ride}=\\frac{k_sk_t}{k_s+k_t}$$"
+     },
+     {
+      "name": "Natural frequency",
+      "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t4-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Road wavelength 8 m, vehicle speed 72 km/h, amplitude 0.02 m. Find the frequency and acceleration amplitude.",
+    "given": [],
+    "find": "$f$, $\\ddot z_{max}$",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=\\frac{V}{3.6}=72/3.6=20\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Frequency.",
+      "latex": "$$f=\\frac{v}{\\lambda}=20/8=2.5\\ \\mathrm{Hz}$$"
+     },
+     {
+      "say": "Acceleration.",
+      "latex": "$$\\ddot z=A(2\\pi f)^2=0.02\\times(2\\pi\\times2.5)^2=4.93\\ \\mathrm{m/s^2}$$"
+     }
+    ],
+    "answer": {
+     "text": "2.5 Hz, 4.93 m/s^2 (0.50 g)"
+    },
+    "check": [
+     {
+      "name": "f",
+      "py": "72/3.6/8",
+      "expect": 2.5,
+      "tol": 0.001
+     },
+     {
+      "name": "a",
+      "py": "0.02*(2*pi*2.5)**2",
+      "expect": 4.934802,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Road input frequency",
+      "latex": "$$f=\\frac{v}{\\lambda}$$"
+     },
+     {
+      "name": "Acceleration amplitude",
+      "latex": "$$\\ddot z=A(2\\pi f)^2$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t4-n3",
+    "marks": 2,
+    "level": "easy",
+    "question": "A suspension has 150 mm static deflection. Find its natural frequency.",
+    "given": [],
+    "find": "$f_n$",
+    "steps": [
+     {
+      "say": "Apply.",
+      "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta_{st}}}=\\frac{1}{2\\pi}\\sqrt{\\frac{9.81}{0.15}}=1.29\\ \\mathrm{Hz}$$"
+     }
+    ],
+    "answer": {
+     "text": "1.29 Hz"
+    },
+    "check": [
+     {
+      "name": "f",
+      "py": "sqrt(9.81/0.15)/(2*pi)",
+      "expect": 1.28709,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Natural frequency from static deflection",
+      "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta_{st}}}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Spring and tyre are in series: k ride = ks kt / (ks + kt), below both.",
+   "Natural frequency = (1/2 pi) sqrt(k/m) = (1/2 pi) sqrt(g/static deflection).",
+   "Humans prefer about 1 to 1.5 Hz; 1 Hz needs 0.25 m deflection.",
+   "Road frequency f = v/lambda; acceleration amplitude = A(2 pi f)^2.",
+   "Quarter car: body bounce about 1 Hz, wheel hop about 12 Hz; damping limits the peak."
+  ],
+  "formulas": [
+   "u1-t4-F1",
+   "u1-t4-F2",
+   "u1-t4-F3",
+   "u1-t4-F4"
+  ],
+  "mustDraw": [
+   "u1-f11",
+   "u1-f12"
+  ],
+  "oneMinute": "Ride rate: series. 143 and 1198 lb/in give 127.75 lb/in; 957 lb gives 1.14 Hz using g = 386 in/s^2. Road: f = v/lambda, v in m/s. 10 m wave: 0.83, 1.67, 2.22 Hz at 30, 60, 80 km/h. Acceleration A(2 pi f)^2."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "notes",
+    "label": "Class notes ride",
+    "page": "p10-p13"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-1c",
+  "24-1b",
+  "24-1c",
+  "25-1c",
+  "m24a-2"
+ ],
+ "sources": [
+  "class notes p10-p13 (teacher numbering p128-129)",
+  "instinct notebook unit 1",
+  "earlier unit1.html"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t4-g1",
+   "concept": "Coil spring: the springing element in ride",
+   "search": "coil spring suspension car",
+   "items": [
+    {
+     "file": "img/web/u1/spring-coil-jeep.jpg",
+     "alt": "Pair of steel coil springs from a Jeep Liberty",
+     "caption": "Helical coil springs; stiffness comes from wire diameter, coil diameter and number of active coils.",
+     "credit": {
+      "title": "File:Jeep Liberty Springs 2005.jpg",
+      "author": "Michael Robinson (unixxx)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeep_Liberty_Springs_2005.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t4-g2",
+   "concept": "Shock absorber (damper)",
+   "search": "shock absorber damper car cutaway",
+   "items": [
+    {
+     "file": "img/web/u1/damper-jeep-shocks.jpg",
+     "alt": "Pair of telescopic rear shock absorbers",
+     "caption": "Telescopic dampers: they dissipate the energy the spring stores, controlling the ride oscillation.",
+     "credit": {
+      "title": "File:Jeep Liberty Shocks 2005.jpg",
+      "author": "Michael Robinson (unixxx)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeep_Liberty_Shocks_2005.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t4-g3",
+   "concept": "Leaf spring suspension",
+   "search": "leaf spring truck suspension",
+   "items": [],
+   "gap": "No free-licensed image verified yet."
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "u2-t4",
+ "unit": "u2",
+ "order": 4,
+ "title": "Dimensionality reduction: PCA and LDA",
+ "priority": "high",
+ "intro": {
+  "what": "PCA keeps the directions where the data spreads most. LDA finds the direction that best separates two classes.",
+  "why": "Fewer features means faster models and less noise, and the exam asks for the arithmetic, which is the same every time.",
+  "learn": [
+   "list the goals of PCA",
+   "compute the covariance matrix with n-1, the eigenvalues, the unit PC1 and the 1-D values",
+   "compute w = Sw^-1 (m1 - m2), the projected means and a test point",
+   "set the LDA threshold at the midpoint and decide the class"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "PCA in four lines",
+   "body": [
+    "Centre the data (subtract the means). Build the covariance matrix with n-1. Find its eigenvalues and eigenvectors.",
+    "The eigenvector with the largest eigenvalue is PC1. Project each centred point on PC1 to get its 1-D value; the eigenvalue is the variance kept."
+   ]
+  },
+  {
+   "h": "LDA in four lines",
+   "body": [
+    "Find the two class means and the within-class scatter Sw = S1 + S2.",
+    "w = Sw^-1 (m1 - m2) is the direction. Project the means and the test point; the threshold is the midpoint of the two projected means. The side of the threshold (or the nearer projected mean) gives the class."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "PCA: the principal components are the unit eigenvectors of the sample covariance matrix, ordered by eigenvalue (variance). LDA (Fisher, two classes): w = Sw^-1 (m1 - m2) maximises the separation of the projected class means relative to the within-class scatter.",
+  "book": "Covariance uses n-1. Variance explained by PC k = lambda_k / sum of all lambda. Threshold = (y(m1) + y(m2))/2 with equal class sizes.",
+  "simple": "Pick the direction where the data spreads the most (PCA). Pick the direction where the two groups are furthest apart compared with their spread (LDA).",
+  "real": "The shadow of a 3-D object on a wall: PCA chooses the angle that keeps the most detail; LDA chooses the angle that best separates two kinds of object."
+ },
+ "exam": {
+  "two": {
+   "format": "PCA: name one goal and the covariance formula with n-1. LDA: write w = Sw^-1 (m1 - m2) and what Sw is.",
+   "keywords": [
+    "n-1",
+    "eigenvector",
+    "Sw = S1 + S2",
+    "w = Sw^-1 (m1 - m2)"
+   ]
+  },
+  "three": {
+   "format": "PCA steps: means, centred data, covariance, eigenvalues, unit PC1, one projection. LDA steps: class means, S1, S2, Sw, w, threshold.",
+   "keywords": [
+    "centred data",
+    "characteristic equation",
+    "variance explained",
+    "threshold midpoint"
+   ]
+  },
+  "seven": {
+   "format": "Full PCA (7 marks): goals, centred table, covariance with n-1, eigenvalues, unit PC1, 1-D values, variance explained. Full LDA (7 marks): class means, S1, S2, Sw, inverse, w, projected means, threshold, distance check, decision.",
+   "keywords": [
+    "goals of PCA",
+    "n-1",
+    "lambda_1 = 8.3333",
+    "unit eigenvector",
+    "Sw^-1",
+    "threshold",
+    "nearer projected mean"
+   ]
+  },
+  "mistakes": [
+   "Dividing the covariance by n instead of n-1 without saying so.",
+   "Projecting with an eigenvector that is not unit length.",
+   "Using Sw instead of Sw^-1 in w.",
+   "Reading the threshold side wrongly when the class with the larger projection is not the one you expect."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t4-s1",
+    "marks": 2,
+    "q": "Write the sample covariance matrix formula used for PCA.",
+    "a": "C = (1/(n-1)) sum (x - mean)(x - mean)^T. Diagonal entries are variances; off-diagonal entries are covariances."
+   },
+   {
+    "id": "u2-t4-s2",
+    "marks": 2,
+    "q": "Why is the second eigenvalue 0 when X2 = 2 X1?",
+    "a": "All points lie exactly on one line, so there is no spread across it. PC1 explains 100% of the variance."
+   },
+   {
+    "id": "u2-t4-s3",
+    "marks": 3,
+    "q": "Write w for two-class Fisher LDA and say what each part is.",
+    "a": "w = Sw^-1 (m1 - m2). Sw = S1 + S2 is the within-class scatter; m1 and m2 are the class means; w is the projection direction."
+   },
+   {
+    "id": "u2-t4-s4",
+    "marks": 3,
+    "q": "How is the LDA threshold set, and how is a test point classified?",
+    "a": "Threshold = (y(m1) + y(m2))/2, the midpoint of the projected means. Project the test point; the class whose projected mean is nearer is the answer."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t4-m1",
+    "marks": 1,
+    "q": "The principal component with the largest eigenvalue is",
+    "options": [
+     "the mean of the data",
+     "the direction of largest variance",
+     "the smallest eigenvector",
+     "the centred data"
+    ],
+    "answer": 1,
+    "why": [
+     "The mean is a point, not a direction.",
+     "Correct: the largest eigenvalue is the largest variance along its unit eigenvector.",
+     "The smallest eigenvalue gives the least variance.",
+     "Centred data is the input, not a direction."
+    ]
+   },
+   {
+    "id": "u2-t4-m2",
+    "marks": 1,
+    "q": "The sample covariance matrix divides by",
+    "options": [
+     "n",
+     "n-1",
+     "n+1",
+     "2n"
+    ],
+    "answer": 1,
+    "why": [
+     "n is the population form, not the sample form used in the exam.",
+     "Correct: the sample covariance uses n-1.",
+     "n+1 is not used.",
+     "2n is not used."
+    ]
+   },
+   {
+    "id": "u2-t4-m3",
+    "marks": 1,
+    "q": "In two-class LDA the decision threshold is",
+    "options": [
+     "0",
+     "the mean of all the data",
+     "the midpoint of the projected class means",
+     "the largest projected value"
+    ],
+    "answer": 2,
+    "why": [
+     "0 is only right when the projection is centred there.",
+     "The overall mean matches the midpoint only in special cases such as equal class sizes.",
+     "Correct: (y(m1) + y(m2))/2 with equal class sizes.",
+     "The largest projected value is one sample, not a threshold."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "PCA keeps the directions of largest variance: unit eigenvectors of the covariance matrix, ordered by eigenvalue.",
+   "Variance explained = lambda_k / sum of all eigenvalues; a zero eigenvalue means a redundant direction.",
+   "LDA: w = Sw^-1 (m1 - m2) maximises class separation relative to the within-class scatter.",
+   "Threshold = midpoint of the projected means; compare the projected test point with it and with each projected mean.",
+   "Any positive multiple of w gives the same LDA decision, so the scale of w does not matter."
+  ],
+  "oneMinute": "PCA: centre, covariance (n-1), eigenvalues, unit eigenvector of the largest, project, variance explained = lambda_1 / total. LDA: class means, S1 and S2, Sw, w = Sw^-1 (m1 - m2), project the means and the point, threshold = midpoint, nearer projected mean wins."
+ },
+ "pyqRefs": [
+  "25-2b",
+  "m26-2"
+ ]
+}

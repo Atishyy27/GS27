@@ -1,0 +1,666 @@
+{
+ "id": "u5-t5",
+ "unit": "u5",
+ "order": 5,
+ "title": "Fluid coupling and torque converter",
+ "priority": "medium",
+ "intro": {
+  "what": "A fluid coupling transmits torque from the engine to the gearbox through oil circulating between a pump (impeller) and a turbine (runner), with no mechanical link. A torque converter adds a stator so the output torque can exceed the input.",
+  "why": "It lets the engine idle with the car stopped, gives smooth take-off with no clutch pedal, and in the converter multiplies torque at low speed. It is the 'clutch' of an automatic.",
+  "where": "2024 Q4a (what is a hydrokinetic coupling and how does it operate, 2 marks).",
+  "learn": [
+   "explain how a fluid coupling transfers torque",
+   "say why slip is unavoidable and what it costs",
+   "state what the stator and lock-up clutch add in a torque converter"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Two fans facing each other",
+   "body": [
+    "Put two electric fans face to face and switch only one on. The air from the first pushes the blades of the second and it starts to turn. No shaft connects them.",
+    "A fluid coupling does this with oil. The driving half is the impeller (pump), the driven half is the turbine (runner). Both sit in a sealed housing full of oil."
+   ],
+   "analogy": "Two fans facing each other: the air is the link between them.",
+   "terms": [
+    {
+     "t": "impeller (pump)",
+     "d": "driving half, bolted to the engine flywheel"
+    },
+    {
+     "t": "turbine (runner)",
+     "d": "driven half, connected to the gearbox input"
+    }
+   ]
+  },
+  {
+   "h": "What the oil does",
+   "body": [
+    "The spinning impeller flings oil outward by centrifugal force. The oil leaves the impeller blades with speed and crosses to the turbine, where it hits the blades and pushes them round.",
+    "It then flows inward along the turbine and returns to the impeller, round and round. The oil's momentum carries the torque."
+   ],
+   "terms": [
+    {
+     "t": "slip",
+     "d": "how much slower the turbine turns than the pump, as a fraction of pump speed"
+    }
+   ]
+  },
+  {
+   "h": "Why there is always slip",
+   "body": [
+    "For the oil to circulate there must be a speed difference. If both turned at the same speed no oil would flow and no torque would pass. So the turbine always turns slightly slower than the pump when transmitting power.",
+    "Slip is lost power turned into heat. Efficiency is about the speed ratio, because a coupling does not multiply torque."
+   ],
+   "analogy": "Walking on a moving walkway: you only get pushed if you are slower than the belt."
+  },
+  {
+   "h": "Torque converter and lock-up",
+   "body": [
+    "A torque converter adds a third element, the stator (reactor), between the turbine outlet and the pump inlet. At low speed ratio the stator redirects the returning oil so it pushes the pump forward, and the turbine torque becomes larger than the pump torque.",
+    "A one-way clutch holds the stator while multiplying and lets it spin freely near the coupling point. A lock-up clutch, when fitted and engaged, connects pump and turbine mechanically to stop slip losses at cruise."
+   ],
+   "terms": [
+    {
+     "t": "stator",
+     "d": "fixed or one-way-clutched vane wheel that redirects returning oil"
+    },
+    {
+     "t": "lock-up clutch",
+     "d": "friction clutch bypassing the fluid drive"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f14",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 350 195' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f14' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='20' y='40' width='90' height='100' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='65' y='85' text-anchor='middle' fill='currentColor' stroke='none'>Impeller</text><text x='65' y='102' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>(pump)</text><text x='65' y='155' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>driven by engine</text><rect x='240' y='40' width='90' height='100' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='285' y='85' text-anchor='middle' fill='currentColor' stroke='none'>Turbine</text><text x='285' y='102' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>(runner)</text><text x='285' y='155' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>drives gearbox</text><rect x='130' y='60' width='90' height='40' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='175' y='84' text-anchor='middle' fill='currentColor' stroke='none'>Stator</text><text x='175' y='118' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>one-way clutch</text><path d='M110 50 C170 20 200 20 240 50' stroke-dasharray='4 3' marker-end='url(#mu5-f14)'/><path d='M240 130 C200 160 150 160 110 130' stroke-dasharray='4 3' marker-end='url(#mu5-f14)'/><text x='175' y='30' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>fluid thrown outward to turbine</text><text x='175' y='182' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>fluid returns through the stator to the pump</text></svg>",
+   "alt": "Torque converter schematic with impeller, turbine, stator with one-way clutch and the fluid circulation path",
+   "caption": "Torque converter: three elements; the stator redirects the returning fluid.",
+   "explain": [
+    "Impeller (pump) is driven by the engine and throws fluid outward.",
+    "The fluid hits the turbine blades, gives up momentum and drives the output.",
+    "The returning fluid passes through the stator, whose blades turn it so it helps the impeller instead of opposing it; this multiplies torque at low speed ratio.",
+    "The one-way clutch holds the stator while multiplying and lets it freewheel near the coupling point."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Two bowl-shaped halves with radial vanes: impeller fixed to the flywheel (engine side) and turbine on the gearbox input shaft.",
+   "Housing is filled with oil; a torus guide core guides the flow in the coupling.",
+   "Torque converter: adds a vaned stator on a one-way clutch between turbine and impeller.",
+   "Lock-up: a friction clutch plate that joins turbine to the housing."
+  ],
+  "working": [
+   "Engine turns the impeller; oil is flung outward along its vanes.",
+   "Oil strikes the turbine vanes and pushes the turbine round; it returns inward to the impeller, setting up a circulating flow.",
+   "Torque on the turbine equals torque on the impeller in a coupling (no multiplication); speed difference is slip.",
+   "In a converter the stator redirects returning oil so turbine torque exceeds pump torque at low speed ratio."
+  ],
+  "types": [
+   {
+    "name": "Fluid coupling",
+    "desc": "two elements, torque ratio about 1, needs slip"
+   },
+   {
+    "name": "Torque converter",
+    "desc": "three elements, torque ratio above 1 at low speed ratio"
+   },
+   {
+    "name": "Lock-up torque converter",
+    "desc": "adds a mechanical bypass to cut slip loss"
+   }
+  ],
+  "functions": [
+   "smooth take-up and isolation of engine pulses",
+   "allow the engine to idle with the car stopped",
+   "torque multiplication (converter)",
+   "no driver clutch pedal in automatics"
+  ],
+  "advantages": [
+   "smooth, shock-free drive",
+   "no wear in the fluid drive",
+   "damps torsional vibrations"
+  ],
+  "disadvantages": [
+   "slip wastes power as heat; lower fuel economy",
+   "coupling does not multiply torque",
+   "needs cooling and some drag at idle"
+  ],
+  "applications": [
+   "automatic transmissions (converter)",
+   "heavy vehicles, buses (couplings)"
+  ],
+  "terms": [
+   "impeller",
+   "turbine",
+   "stator",
+   "one-way clutch",
+   "slip",
+   "torque ratio",
+   "speed ratio",
+   "lock-up clutch",
+   "torus"
+  ]
+ },
+ "definitions": {
+  "dense": "A hydrokinetic fluid coupling is a drive in which a pump (impeller) driven by the engine imparts kinetic energy to oil, which drives a turbine (runner) connected to the load, transmitting torque with no mechanical connection and with a small slip.",
+  "book": "Heisler pp98-108, Fig 4.1: two-element coupling where the impeller accelerates fluid outward, it crosses to the turbine, transfers momentum, flows inward and returns (paraphrased).",
+  "simple": "Two bowls of vanes in oil: the engine-side bowl churns the oil and the oil spins the other bowl.",
+  "real": "Two fans facing each other, but with oil instead of air."
+ },
+ "formulas": [
+  {
+   "id": "u5-t5-F1",
+   "name": "Slip and efficiency of a coupling",
+   "latex": "$$s=\\frac{N_p-N_t}{N_p},\\qquad \\eta\\approx\\frac{N_t}{N_p}=1-s$$",
+   "symbols": [
+    {
+     "sym": "$N_p$",
+     "meaning": "pump (impeller) speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$N_t$",
+     "meaning": "turbine speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$s$",
+     "meaning": "slip, as a fraction",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$\\eta$",
+     "meaning": "efficiency (output power / input power)",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Fluid coupling at steady load.",
+   "conditions": "Torque ratio is about 1 (turbine torque equals pump torque), other losses ignored.",
+   "mistakes": [
+    "using turbine speed in the denominator",
+    "expecting torque multiplication from a plain coupling"
+   ]
+  },
+  {
+   "id": "u5-t5-F2",
+   "name": "Torque converter efficiency",
+   "latex": "$$TR=\\frac{T_t}{T_p},\\quad SR=\\frac{N_t}{N_p},\\quad \\eta=TR\\times SR$$",
+   "symbols": [
+    {
+     "sym": "$T_t,T_p$",
+     "meaning": "turbine and pump torque",
+     "unit": "N m"
+    },
+    {
+     "sym": "$TR$",
+     "meaning": "torque ratio",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$SR$",
+     "meaning": "speed ratio",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Torque converter at a given operating point.",
+   "conditions": "Illustrative: stall torque ratio is typically about 2:1; coupling point at 80 to 90 percent speed ratio.",
+   "mistakes": [
+    "saying power is multiplied",
+    "mixing up pump and turbine"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t5-e1",
+   "level": "easy",
+   "question": "A fluid coupling has pump speed 2000 rpm and turbine speed 1900 rpm. Find slip and ideal efficiency.",
+   "given": [
+    {
+     "sym": "$N_p$",
+     "val": "2000",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$N_t$",
+     "val": "1900",
+     "unit": "rpm"
+    }
+   ],
+   "find": "s and efficiency",
+   "formulaRef": "u5-t5-F1",
+   "why": "Plain coupling: torque ratio 1, so efficiency equals speed ratio.",
+   "steps": [
+    {
+     "say": "Slip.",
+     "latex": "$$s=\\frac{N_p-N_t}{N_p}=\\frac{2000-1900}{2000}=0.05$$"
+    },
+    {
+     "say": "Efficiency.",
+     "latex": "$$\\eta=\\frac{N_t}{N_p}=\\frac{1900}{2000}=0.95$$"
+    }
+   ],
+   "answer": {
+    "text": "Slip 5 percent, efficiency 95 percent"
+   },
+   "interpret": "5 percent of the input power turns into heat in the oil.",
+   "check": [
+    {
+     "name": "s",
+     "py": "(2000-1900)/2000",
+     "expect": 0.05,
+     "tol": 0.0006
+    },
+    {
+     "name": "eta",
+     "py": "1900/2000",
+     "expect": 0.95,
+     "tol": 0.0019
+    }
+   ],
+   "source": "notebook example, Heisler"
+  },
+  {
+   "id": "u5-t5-e2",
+   "level": "exam",
+   "question": "A torque converter has pump torque 150 N m at 2500 rpm. At a speed ratio of 0.30 the torque ratio is 2.0. Find turbine torque, turbine speed, efficiency and the output power in kW.",
+   "given": [
+    {
+     "sym": "$T_p$",
+     "val": "150",
+     "unit": "N m"
+    },
+    {
+     "sym": "$N_p$",
+     "val": "2500",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$SR$",
+     "val": "0.3",
+     "unit": ""
+    },
+    {
+     "sym": "$TR$",
+     "val": "2.0",
+     "unit": ""
+    }
+   ],
+   "find": "T_t, N_t, eta, P_out",
+   "formulaRef": "u5-t5-F2",
+   "why": "Efficiency is torque ratio times speed ratio; output power is input power times efficiency.",
+   "steps": [
+    {
+     "say": "Turbine torque.",
+     "latex": "$$T_t=TR\\times T_p=2.0\\times 150=300\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Turbine speed.",
+     "latex": "$$N_t=SR\\times N_p=0.30\\times 2500=750\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Efficiency.",
+     "latex": "$$\\eta=TR\\times SR=2.0\\times 0.30=0.60$$"
+    },
+    {
+     "say": "Input and output power.",
+     "latex": "$$P_{in}=\\frac{2\\pi N_p T_p}{60}=\\frac{2\\pi\\,2500\\,150}{60}=39.27\\ \\mathrm{kW},\\quad P_{out}=\\eta P_{in}=0.60P_{in}=23.56\\ \\mathrm{kW}$$"
+    }
+   ],
+   "answer": {
+    "text": "T_t = 300 N m, N_t = 750 rpm, efficiency 0.60, P_out = 23.56 kW"
+   },
+   "interpret": "Torque is doubled but speed is only 30 percent, so output power is 60 percent of input: torque multiplication is not power multiplication.",
+   "check": [
+    {
+     "name": "Tt",
+     "py": "2.0*150",
+     "expect": 300.0,
+     "tol": 0.6
+    },
+    {
+     "name": "Nt",
+     "py": "0.30*2500",
+     "expect": 750.0,
+     "tol": 1.5
+    },
+    {
+     "name": "eta",
+     "py": "2.0*0.30",
+     "expect": 0.6,
+     "tol": 0.0012
+    },
+    {
+     "name": "Pout kW",
+     "py": "0.6*2*pi*2500*150/60000",
+     "expect": 23.561945,
+     "tol": 0.047124
+    }
+   ],
+   "source": "own, numbers as in the notebook illustration"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define the hydrokinetic coupling and describe the oil path in two lines: pump flings oil, turbine receives it, oil returns.",
+   "keywords": [
+    "impeller",
+    "turbine",
+    "oil",
+    "slip"
+   ],
+   "drawing": "Two half-tori with flow arrows."
+  },
+  "three": {
+   "format": "Explain coupling vs converter: torque ratio 1 vs above 1, role of the stator.",
+   "keywords": [
+    "stator",
+    "one-way clutch",
+    "lock-up"
+   ],
+   "drawing": "Three-element schematic."
+  },
+  "seven": {
+   "format": "Draw the fluid coupling, describe its working and slip, and compare with a torque converter and lock-up.",
+   "keywords": [
+    "flywheel",
+    "impeller",
+    "turbine",
+    "fluid cells",
+    "torus guide core",
+    "slip",
+    "stator"
+   ],
+   "drawing": "Heisler Fig 4.1 (u5-f13); torque converter schematic (u5-f14).",
+   "structure": [
+    "definition",
+    "labelled drawing",
+    "working steps",
+    "slip and efficiency formula",
+    "converter and lock-up in 3 lines",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "saying the impeller and turbine rub against each other",
+   "claiming a plain coupling multiplies torque",
+   "writing slip with turbine speed in the denominator",
+   "confusing the stator with the sun gear"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t5-s1",
+    "marks": 2,
+    "q": "What is a hydrokinetic coupling and how does it operate?",
+    "a": "A drive where an engine-driven impeller flings oil onto a turbine through kinetic energy of the oil; the oil crosses to the turbine, transfers momentum, returns to the impeller and so transmits torque with no mechanical link, with slip."
+   },
+   {
+    "id": "u5-t5-s2",
+    "marks": 2,
+    "q": "Why must a fluid coupling have slip?",
+    "a": "Oil circulates only when the pump is faster than the turbine; with equal speeds there is no flow and no torque."
+   },
+   {
+    "id": "u5-t5-s3",
+    "marks": 2,
+    "q": "What does the stator do in a torque converter?",
+    "a": "It redirects the oil returning from the turbine to the pump so that it assists the pump, giving torque multiplication at low speed ratio."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t5-m1",
+    "marks": 1,
+    "q": "A plain fluid coupling",
+    "options": [
+     "multiplies torque by 2",
+     "has torque ratio about 1",
+     "needs a stator",
+     "has zero slip"
+    ],
+    "answer": 1,
+    "why": [
+     "That is a torque converter at stall.",
+     "Correct.",
+     "A converter has the stator.",
+     "It needs slip to work."
+    ]
+   },
+   {
+    "id": "u5-t5-m2",
+    "marks": 1,
+    "q": "Torque converter efficiency equals",
+    "options": [
+     "TR x SR",
+     "TR + SR",
+     "TR / SR",
+     "SR / TR"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "Sum has no physical meaning.",
+     "Dividing is wrong.",
+     "Dividing is wrong."
+    ]
+   },
+   {
+    "id": "u5-t5-m3",
+    "marks": 1,
+    "q": "The lock-up clutch",
+    "options": [
+     "adds torque multiplication",
+     "removes slip loss by a mechanical bypass",
+     "is the stator",
+     "prevents the engine idling"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not multiply torque.",
+     "Correct.",
+     "The stator is a vaned wheel.",
+     "It is released at idle."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t5-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A coupling has pump speed 2400 rpm and turbine speed 2184 rpm. Find slip and efficiency.",
+    "given": [],
+    "find": "s, eta",
+    "steps": [
+     {
+      "say": "Slip and efficiency.",
+      "latex": "$$s=\\frac{N_p-N_t}{N_p}=\\frac{2400-2184}{2400}=0.09,\\quad \\eta=1-s=0.91$$"
+     }
+    ],
+    "answer": {
+     "text": "slip 9 percent, efficiency 91 percent"
+    },
+    "check": [
+     {
+      "name": "s",
+      "py": "(2400-2184)/2400",
+      "expect": 0.09,
+      "tol": 0.0006
+     },
+     {
+      "name": "eta",
+      "py": "2184/2400",
+      "expect": 0.91,
+      "tol": 0.00182
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Slip",
+      "latex": "$$s=\\frac{N_p-N_t}{N_p}$$"
+     },
+     {
+      "name": "Coupling efficiency",
+      "latex": "$$\\eta\\approx 1-s$$"
+     }
+    ]
+   },
+   {
+    "id": "u5-t5-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A converter has pump torque 160 N m at 2200 rpm; at turbine speed 1100 rpm the torque ratio is 1.5. Find turbine torque, efficiency and output power.",
+    "given": [],
+    "find": "T_t, eta, P_out",
+    "steps": [
+     {
+      "say": "Turbine torque.",
+      "latex": "$$T_t=TR\\times T_p=1.5\\times 160=240\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "SR and efficiency.",
+      "latex": "$$SR=\\frac{N_t}{N_p}=\\frac{1100}{2200}=0.5,\\quad \\eta=TR\\times SR=1.5\\times 0.5=0.75$$"
+     },
+     {
+      "say": "Power.",
+      "latex": "$$P_{out}=\\frac{2\\pi N_t T_t}{60000}=\\frac{2\\pi\\,1100\\,240}{60000}=27.65\\ \\mathrm{kW}$$"
+     }
+    ],
+    "answer": {
+     "text": "T_t = 240 N m, efficiency 0.75, P_out = 27.65 kW"
+    },
+    "check": [
+     {
+      "name": "Tt",
+      "py": "1.5*160",
+      "expect": 240.0,
+      "tol": 0.48
+     },
+     {
+      "name": "eta",
+      "py": "1.5*(1100/2200)",
+      "expect": 0.75,
+      "tol": 0.0015
+     },
+     {
+      "name": "P",
+      "py": "2*pi*1100*240/60000",
+      "expect": 27.646015,
+      "tol": 0.055292
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Torque ratio",
+      "latex": "$$TR=\\frac{T_t}{T_p}$$"
+     },
+     {
+      "name": "Speed ratio",
+      "latex": "$$SR=\\frac{N_t}{N_p}$$"
+     },
+     {
+      "name": "Converter efficiency",
+      "latex": "$$\\eta=TR\\times SR$$"
+     },
+     {
+      "name": "Output power",
+      "latex": "$$P_{out}=\\frac{2\\pi N_t T_t}{60000}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A fluid coupling transmits torque through oil circulating between an impeller and a turbine.",
+   "It needs slip and cannot multiply torque; efficiency is about the speed ratio.",
+   "A torque converter adds a stator that redirects returning oil and multiplies torque at low speed ratio.",
+   "Converter efficiency = torque ratio x speed ratio; power is not multiplied.",
+   "A lock-up clutch, when engaged, bypasses the fluid to remove slip loss."
+  ],
+  "formulas": [
+   "u5-t5-F1",
+   "u5-t5-F2"
+  ],
+  "mustDraw": [
+   "u5-f14"
+  ],
+  "oneMinute": "Pump (impeller) on the engine, turbine on the gearbox, oil between them. Slip = (Np - Nt)/Np, efficiency about Nt/Np for a coupling. Converter adds the stator: torque ratio above 1 at low speed ratio, efficiency = TR x SR. Lock-up clutch bypasses at cruise."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler fluid coupling and torque converter",
+    "page": "printed p98-108 (PDF p107-117)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-4a"
+ ],
+ "sources": [
+  "Heisler p98-108, Fig 4.1",
+  "instinct notebook Unit 5 section 5"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g10",
+   "concept": "Torque converter",
+   "search": "torque converter cutaway cross section impeller turbine stator",
+   "items": [
+    {
+     "file": "img/web/u5/torque-converter-exploded.jpg",
+     "alt": "Photo of a torque converter taken apart and mounted on a glass stand, showing several separate bladed discs along one shaft.",
+     "caption": "The converter is a stack of bladed members on one axis, shown here pulled apart.",
+     "credit": {
+      "title": "File:Torque-converter.jpg",
+      "author": "Comyu",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Torque-converter.jpg"
+     }
+    },
+    {
+     "file": "img/web/u5/torque-converter-section.png",
+     "alt": "Line drawing of a converter cross section as two loops stacked either side of a shaft, with letters A to E and red arrows showing fluid circulation.",
+     "caption": "Red arrows show fluid going round the loop; the image does not explain what letters A to E stand for.",
+     "credit": {
+      "title": "File:Torque converter a cross section.png",
+      "author": "Toshinori baba",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Torque_converter_a_cross_section.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g11",
+   "concept": "Fluid coupling (fluid flywheel)",
+   "search": "fluid coupling fluid flywheel cutaway vanes impeller runner",
+   "items": [
+    {
+     "file": "img/web/u5/fluid-flywheel-part-section.jpg",
+     "alt": "Part-sectioned ink drawing of a fluid flywheel: a bolted housing with ring-gear teeth on the rim, curved vaned halves facing each other and a splined shaft at the right.",
+     "caption": "Two halves with vanes face each other inside one casing; there is no mechanical link between them.",
+     "credit": {
+      "title": "File:Fluid flywheel, part section (Autocar Handbook, 13th ed, 1935).jpg",
+      "author": "Andy Dingley (scanner)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Fluid_flywheel,_part_section_(Autocar_Handbook,_13th_ed,_1935).jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,774 @@
+{
+ "id": "u3-t6",
+ "unit": "u3",
+ "order": 6,
+ "title": "Drum brakes: leading/trailing, both leading, duo-servo and shoe force",
+ "priority": "high",
+ "intro": {
+  "what": "A drum brake pushes friction-lined shoes outward against the inside of a spinning drum. Depending on where the shoes are pinned, friction can help or hinder the push (self-energising).",
+  "why": "The drum-brake layout drawing was a 7-mark OR question in 2024 and 2025, and the shoe-force numerical was 7 marks in 2023. The faculty said the 7-mark layouts come from the lab journal.",
+  "where": "Rear brakes of many cars, and heavy vehicle brakes.",
+  "learn": [
+   "Name the parts of a drum brake.",
+   "Explain leading and trailing shoes and self-energising.",
+   "Draw leading-trailing, both-leading, both-trailing and duo-servo layouts.",
+   "Solve the shoe-factor numerical of 2023."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Parts of a drum brake",
+   "body": [
+    "The drum is a metal bowl bolted to the wheel and spinning with it. Inside, two curved brake shoes are lined with friction material (the lining). They do not turn.",
+    "To brake, a wheel cylinder pushes the shoes outward against the drum. The friction slows the drum and the wheel. Return (retraction) springs pull the shoes back when the pedal is released."
+   ],
+   "analogy": "Like putting a curved hand against the inside of a spinning bowl.",
+   "terms": [
+    {
+     "t": "drum",
+     "d": "rotating bowl-shaped part fixed to the wheel"
+    },
+    {
+     "t": "shoe",
+     "d": "curved, non-rotating carrier of the friction lining"
+    },
+    {
+     "t": "wheel cylinder / expander",
+     "d": "device that pushes the shoes apart"
+    },
+    {
+     "t": "anchor",
+     "d": "fixed pin that the shoe presses against"
+    }
+   ]
+  },
+  {
+   "h": "Leading shoe and trailing shoe",
+   "body": [
+    "The friction force of the spinning drum drags the shoe along with it. If the drag pulls the shoe tighter into the drum, the brake helps itself: that is a leading shoe, also called self-energising or energising.",
+    "If the drag pulls the shoe away from the drum, the brake fights itself: a trailing (de-energising) shoe. It needs more pedal force.",
+    "Which is which depends only on drum direction. Reverse the drum and leading becomes trailing."
+   ],
+   "analogy": "Pull a door shut with the handle on the far side: the swing helps you. Push the other way and it resists.",
+   "terms": [
+    {
+     "t": "self-energising",
+     "d": "friction force increases the shoe's own application force"
+    },
+    {
+     "t": "leading shoe",
+     "d": "shoe wedged in by drum friction"
+    },
+    {
+     "t": "trailing shoe",
+     "d": "shoe pushed off by drum friction"
+    }
+   ]
+  },
+  {
+   "h": "The four layouts",
+   "body": [
+    "Leading-trailing: one wheel cylinder and one anchor; one shoe leads, the other trails; works the same in both directions overall.",
+    "Both leading (two-leading): two cylinders; both shoes self-energise in forward, strong braking; in reverse both become trailing.",
+    "Both trailing: both shoes de-energise; needs more force, but the braking is steadier because it is less sensitive to changes in friction.",
+    "Duo-servo: a floating link joins the two shoes so the first (primary) shoe pushes the second (secondary) shoe into the drum as well. Very high braking effect for a given pedal force."
+   ]
+  },
+  {
+   "h": "Shoe factor",
+   "body": [
+    "Shoe factor S tells how much drum drag you get for each newton you push the shoe tip: S = F_t / F_e, where F_t is the tangential friction force at the drum and F_e is the expander force.",
+    "A higher S means a more powerful brake. Brake torque on the drum is F_t x r, where r is the drum radius.",
+    "The tyre-road friction mu_a and the lining-drum friction mu are different numbers. Do not mix them."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f13",
+   "kind": "img",
+   "src": "img/notebook/nb18.jpg",
+   "alt": "Hand-drawn duo-servo drum brake with anchor pivot, double acting cylinder expander, retraction springs, leading shoe, trailing shoe, brake lining, brake drum, floating adjuster and a direction-of-rotation arrow",
+   "caption": "Duo-servo drum brake from the lab journal (Exp 4 page 11), the layout drawing for the 7-mark question.",
+   "explain": [
+    "Brake drum: the outer ring (label at the left edge). Brake lining: the friction strip on the shoes inside the drum.",
+    "Anchor pivot and double acting cylinder expander: both drawn at the top between the shoe ends. The cylinder pushes the shoe tops apart.",
+    "Retraction springs: the two coiled springs across the middle that pull the shoes back when the brake is released.",
+    "Leading shoe (right) and trailing shoe (left) are labelled, with the direction-of-rotation arrow at top left.",
+    "Floating adjuster at the bottom links the two shoe bottoms; this link is what makes it duo-servo."
+   ],
+   "source": "lab journal Exp 4 p11 (catalog nb18)"
+  },
+  {
+   "id": "u3-f14",
+   "kind": "img",
+   "src": "img/notebook/nb22.jpg",
+   "alt": "Hand-drawn drum brake shoe force diagram with a leading energizing shoe and a trailing de-energizing shoe, expander forces Fe, normal reactions N and friction forces Ft = mu N",
+   "caption": "Leading and trailing shoe forces from the lab journal (Exp 4 page 15).",
+   "explain": [
+    "Two concentric rings are the drum and the shoes; 'Direction of rotation' is the arrow at the top.",
+    "Two small arrows labelled Fe at the top gap are the expander forces pushing the shoe tips apart.",
+    "Right shoe is labelled 'Leading shoe', 'F_L = F_t + F_e', 'Energizing shoe'.",
+    "Left shoe is labelled 'Trailing shoe', 'F_L = F_e - F_t', 'De-energizing shoe'.",
+    "On each shoe a hatched pad shows N pressing on the drum and the friction force F_t = mu N along the drum surface.",
+    "The two dark circles at the bottom are the shoe pivots."
+   ],
+   "source": "lab journal Exp 4 p15 (catalog nb22)"
+  },
+  {
+   "id": "u3-f15",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 440 330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3f\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><text x=\"110\" y=\"31\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >a  leading-trailing</text><circle cx=\"110\" cy=\"95\" r=\"48\"/><path d=\"M116,57.5 A38 38 0 0 1 116,132.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M104,132.5 A38 38 0 0 1 104,57.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M129,42 A56 56 0 0 1 160,70\" stroke-width=\"1.5\" marker-end=\"url(#u3f)\"/><rect x=\"105\" y=\"51.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><polygon points=\"110,130 104,140 116,140\" fill=\"var(--c5)\"/><text x=\"130\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>L</text><text x=\"90\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>T</text><text x=\"330\" y=\"31\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >b  both leading</text><circle cx=\"330\" cy=\"95\" r=\"48\"/><path d=\"M336,57.5 A38 38 0 0 1 336,132.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M324,132.5 A38 38 0 0 1 324,57.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M349,42 A56 56 0 0 1 380,70\" stroke-width=\"1.5\" marker-end=\"url(#u3f)\"/><polygon points=\"316,50 310,60 322,60\" fill=\"var(--c5)\"/><rect x=\"339\" y=\"51.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><rect x=\"311\" y=\"131.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><polygon points=\"344,130 338,140 350,140\" fill=\"var(--c5)\"/><text x=\"350\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>L</text><text x=\"310\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>L</text><text x=\"110\" y=\"176\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >c  both trailing</text><circle cx=\"110\" cy=\"240\" r=\"48\"/><path d=\"M116,202.5 A38 38 0 0 1 116,277.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M104,277.5 A38 38 0 0 1 104,202.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M129,187 A56 56 0 0 1 160,215\" stroke-width=\"1.5\" marker-end=\"url(#u3f)\"/><rect x=\"91\" y=\"196.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><polygon points=\"124,195 118,205 130,205\" fill=\"var(--c5)\"/><polygon points=\"96,275 90,285 102,285\" fill=\"var(--c5)\"/><rect x=\"119\" y=\"276.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><text x=\"130\" y=\"244\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>T</text><text x=\"90\" y=\"244\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>T</text><text x=\"330\" y=\"176\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >d  duo-servo</text><circle cx=\"330\" cy=\"240\" r=\"48\"/><path d=\"M336,202.5 A38 38 0 0 1 336,277.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M324,277.5 A38 38 0 0 1 324,202.5\" stroke=\"var(--c2)\" stroke-width=\"7\"/><path d=\"M349,187 A56 56 0 0 1 380,215\" stroke-width=\"1.5\" marker-end=\"url(#u3f)\"/><rect x=\"325\" y=\"196.5\" width=\"10\" height=\"7\" fill=\"var(--c4)\"/><polygon points=\"330,183 324,193 336,193\" fill=\"var(--c5)\"/><rect x=\"315\" y=\"278\" width=\"30\" height=\"4\" fill=\"var(--c3)\"/><text x=\"350\" y=\"244\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>P</text><text x=\"310\" y=\"244\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-weight='bold'>S</text><text x=\"220\" y=\"322\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >square = wheel cylinder, triangle = anchor, thick arc = shoe, drum turns clockwise</text></svg>",
+   "alt": "Four small schematic drum brakes: leading-trailing with one cylinder and one anchor, both leading with two cylinders, both trailing with two cylinders, and duo-servo with a floating link",
+   "caption": "Schematics of the four drum arrangements asked in 2024 and 2025 (drum turns clockwise).",
+   "explain": [
+    "a Leading-trailing: one wheel cylinder at the top pushes both shoe tops apart; both shoe bottoms bear on one anchor. Right shoe leads (L), left shoe trails (T).",
+    "b Both leading: two cylinders, one per shoe, each shoe anchored at the opposite end; both shoes lead (L, L) in forward rotation.",
+    "c Both trailing: the same hardware turned round so both shoes trail (T, T).",
+    "d Duo-servo: one cylinder at the top, one anchor at the top, and the floating link at the bottom joins the two shoes. Primary shoe (P) pushes the secondary shoe (S) through the link.",
+    "Leading and trailing depend on the drum rotation. Reverse the arrow and every L becomes T."
+   ],
+   "source": "own schematic after Heisler p452-455 fig 11.2-11.3 and the lab journal Exp 4"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Brake drum, two shoes with friction lining, wheel cylinder (expander), anchor pin(s), return springs, adjuster.",
+   "Duo-servo adds a floating adjuster/link between the shoe ends; one upper anchor takes the final reaction."
+  ],
+  "working": [
+   "Brake pedal pressure reaches the wheel cylinder; its pistons push the shoe tips apart.",
+   "The lining presses on the drum with normal force N and friction F_t = mu N acts along the drum surface.",
+   "Leading shoe: friction drags the shoe into the drum, adding to F_e. Trailing shoe: friction opposes F_e.",
+   "Duo-servo: primary shoe's friction pushes the link, which loads the secondary shoe.",
+   "Springs retract the shoes when the pressure drops."
+  ],
+  "types": [
+   {
+    "name": "Leading-trailing",
+    "desc": "One cylinder and one anchor. One leading and one trailing shoe."
+   },
+   {
+    "name": "Both leading",
+    "desc": "Two cylinders. Both shoes self-energise in the forward direction."
+   },
+   {
+    "name": "Both trailing",
+    "desc": "Both shoes de-energise in the forward direction; stable braking, more force needed."
+   },
+   {
+    "name": "Duo-servo",
+    "desc": "Floating link transfers primary-shoe force to the secondary shoe, adding self-wrapping."
+   }
+  ],
+  "functions": [
+   "Convert kinetic energy to heat in the drum.",
+   "Hold the vehicle (parking, with a lever) in many designs."
+  ],
+  "advantages": [
+   "Leading shoe gives high braking force from low input.",
+   "Enclosed, protected from dirt.",
+   "Good for parking-brake mechanism."
+  ],
+  "disadvantages": [
+   "Heat is trapped in the drum, so fade is more likely.",
+   "Self-energising makes torque sensitive to friction changes.",
+   "Wear needs adjustment."
+  ],
+  "applications": [
+   "Rear wheels of cars; commercial vehicle brakes; duo-servo on many older car and light vehicle rear brakes."
+  ],
+  "terms": [
+   "drum",
+   "shoe",
+   "lining",
+   "wheel cylinder",
+   "anchor",
+   "retraction spring",
+   "leading",
+   "trailing",
+   "self-energising",
+   "duo-servo",
+   "floating link",
+   "shoe factor"
+  ]
+ },
+ "definitions": {
+  "dense": "A drum brake is a friction brake in which an expander forces non-rotating lined shoes radially outward against the inner surface of a rotating drum; a leading shoe is wedged in by drum friction (self-energising) and a trailing shoe is pushed away (de-energising).",
+  "book": "Heisler (p452-455, fig 11.2-11.3) defines the shoe factor S as tangential drum drag divided by shoe-tip input, and the brake factor as the sum of the appropriate shoe factors. Leading and trailing are defined for a stated rotation direction.",
+  "simple": "A drum brake squeezes shoes outward against a spinning bowl. A leading shoe is dragged into the bowl by the spin and helps itself.",
+  "real": "Press a wet hand on a spinning bowl and it grabs harder as it turns: that is self-energising."
+ },
+ "formulas": [
+  {
+   "id": "u3-t6-F1",
+   "name": "Shoe factor and drum torque",
+   "latex": "$$S=\\frac{F_t}{F_e},\\qquad T_{drum}=F_t\\,r$$",
+   "symbols": [
+    {
+     "sym": "$F_t$",
+     "meaning": "tangential friction force at the drum",
+     "unit": "N"
+    },
+    {
+     "sym": "$F_e$",
+     "meaning": "expander force at the shoe tip",
+     "unit": "N"
+    },
+    {
+     "sym": "$S$",
+     "meaning": "shoe factor",
+     "unit": "dimensionless"
+    },
+    {
+     "sym": "$r$",
+     "meaning": "drum radius",
+     "unit": "m"
+    }
+   ],
+   "when": "Converting expander force into brake torque.",
+   "conditions": "Use the factor given for the force pair in the question; say if one shoe or whole brake.",
+   "mistakes": [
+    "Multiplying by mu again after the shoe factor (it is already inside S)."
+   ]
+  },
+  {
+   "id": "u3-t6-F2",
+   "name": "Lining forces",
+   "latex": "$$F_t=\\mu N,\\qquad N=\\frac{F_t}{\\mu}$$",
+   "symbols": [
+    {
+     "sym": "$\\mu$",
+     "meaning": "lining-drum friction coefficient",
+     "unit": "dimensionless"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "effective radial lining force",
+     "unit": "N"
+    }
+   ],
+   "when": "Finding the pressing force from the drag.",
+   "conditions": "Do not confuse with mu_a of the tyre.",
+   "mistakes": [
+    "Using the tyre-road mu_a here."
+   ]
+  },
+  {
+   "id": "u3-t6-F3",
+   "name": "Maximum braking torque from tyre grip",
+   "latex": "$$T_b=\\mu_a W R$$",
+   "symbols": [
+    {
+     "sym": "$\\mu_a$",
+     "meaning": "tyre-road friction coefficient",
+     "unit": "dimensionless"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "normal load on the wheel",
+     "unit": "N"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "tyre rolling radius",
+     "unit": "m"
+    }
+   ],
+   "when": "Largest torque the tyre can use before skidding.",
+   "conditions": "At incipient tyre slip.",
+   "mistakes": [
+    "Using drum radius r instead of tyre radius R."
+   ]
+  },
+  {
+   "id": "u3-t6-F4",
+   "name": "Shoe force as printed on the lab drawing",
+   "latex": "$$\\text{leading: }F_e+F_t,\\qquad \\text{trailing: }F_e-F_t$$",
+   "symbols": [
+    {
+     "sym": "$F_e$",
+     "meaning": "expander force",
+     "unit": "N"
+    },
+    {
+     "sym": "$F_t$",
+     "meaning": "friction force, = mu N",
+     "unit": "N"
+    }
+   ],
+   "when": "Explaining why a leading shoe brakes harder than a trailing shoe.",
+   "conditions": "Lab drawing's simplified notation: friction adds to the push on a leading shoe and subtracts on a trailing shoe.",
+   "mistakes": [
+    "Treating this as an exact brake-factor formula; the full factor depends on shoe geometry."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t6-e1",
+   "level": "easy",
+   "question": "A drum brake has shoe factor S = 3, expander force 500 N and drum radius 0.15 m. Find the drum drag and brake torque.",
+   "given": [
+    {
+     "sym": "$S$",
+     "val": "3",
+     "unit": ""
+    },
+    {
+     "sym": "$F_e$",
+     "val": "500",
+     "unit": "N"
+    },
+    {
+     "sym": "$r$",
+     "val": "0.15",
+     "unit": "m"
+    }
+   ],
+   "find": "F_t, T",
+   "formulaRef": "u3-t6-F1",
+   "why": "S converts input force into drag.",
+   "steps": [
+    {
+     "say": "Drag.",
+     "latex": "$$F_t=S\\,F_e=3\\times500=1500\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Torque.",
+     "latex": "$$T=F_t\\,r=1500\\times0.15=225\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "F_t = 1500 N, torque = 225 N m"
+   },
+   "interpret": "The brake multiplies the 500 N push three times.",
+   "check": [
+    {
+     "name": "Ft",
+     "py": "3*500",
+     "expect": 1500,
+     "tol": 0.01
+    },
+    {
+     "name": "T",
+     "py": "3*500*0.15",
+     "expect": 225,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t6-e2",
+   "level": "exam",
+   "question": "Determine the maximum braking force at the tip of the shoe as a function of the normal load W on the wheel. Tyre radius 400 mm, drum radius 125 mm, tyre-road mu_a = 0.8, lining mu = 0.3, shoe factor = 5 (2023 Q3(d)).",
+   "given": [
+    {
+     "sym": "$R$",
+     "val": "0.400",
+     "unit": "m"
+    },
+    {
+     "sym": "$r$",
+     "val": "0.125",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\mu_a$",
+     "val": "0.8",
+     "unit": ""
+    },
+    {
+     "sym": "$\\mu$",
+     "val": "0.3",
+     "unit": ""
+    },
+    {
+     "sym": "$S$",
+     "val": "5",
+     "unit": ""
+    }
+   ],
+   "find": "F_e as a multiple of W",
+   "formulaRef": "u3-t6-F1",
+   "why": "The wheel can brake only as hard as tyre grip allows; work back to the shoe tip.",
+   "steps": [
+    {
+     "say": "Maximum wheel torque.",
+     "latex": "$$T_b=\\mu_a W R=0.8\\,W(0.4)=0.32\\,W$$"
+    },
+    {
+     "say": "Drum drag needed.",
+     "latex": "$$F_t=\\frac{T_b}{r}=\\frac{0.32W}{0.125}=2.56\\,W$$"
+    },
+    {
+     "say": "Shoe-tip force through the shoe factor.",
+     "latex": "$$F_e=\\frac{F_t}{S}=\\frac{2.56W}{5}=0.512\\,W$$"
+    },
+    {
+     "say": "Check: lining force N = F_t/mu = 8.53 W. mu is not used again in F_e because S already contains it."
+    }
+   ],
+   "answer": {
+    "text": "F_e = 0.512 W (W in N); drum drag 2.56 W, lining force 8.53 W"
+   },
+   "interpret": "For W = 1000 N: 512 N at the shoe tip gives 2560 N of drum drag. The printed question does not say whether S = 5 is for one shoe or the whole brake: state that the answer assumes S is the effective factor for the pair.",
+   "check": [
+    {
+     "name": "Tb/W",
+     "py": "0.8*0.4",
+     "expect": 0.32,
+     "tol": 0.0001
+    },
+    {
+     "name": "Ft/W",
+     "py": "0.8*0.4/0.125",
+     "expect": 2.56,
+     "tol": 0.0001
+    },
+    {
+     "name": "Fe/W",
+     "py": "0.8*0.4/0.125/5",
+     "expect": 0.512,
+     "tol": 0.0001
+    },
+    {
+     "name": "N/W",
+     "py": "0.8*0.4/0.125/0.3",
+     "expect": 8.533,
+     "tol": 0.001
+    }
+   ],
+   "source": "2023 Q3(d); instinct-notebook s9 (Heisler p453); lab journal p15"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define leading and trailing shoe in one line each (drag helps or opposes), or label one layout with L and T.",
+   "keywords": [
+    "self-energising",
+    "drum drag",
+    "de-energising",
+    "anchor"
+   ],
+   "drawing": "One small layout from figure u3-f15."
+  },
+  "three": {
+   "format": "Compare leading-trailing and both-leading, or explain duo-servo with a labelled sketch in three points.",
+   "keywords": [
+    "floating link",
+    "primary shoe",
+    "secondary shoe",
+    "wheel cylinder"
+   ],
+   "drawing": "Duo-servo from the lab journal (u3-f13)."
+  },
+  "seven": {
+   "format": "2025: leading-trailing, both leading, both trailing, duo-servo. 2024: both leading, both trailing, leading-trailing. Draw each as a labelled schematic with wheel cylinder, anchors, shoes, drum, rotation arrow; add two lines per layout on which shoe leads or trails.",
+   "keywords": [
+    "wheel cylinder",
+    "anchor pin",
+    "leading shoe",
+    "trailing shoe",
+    "floating adjuster",
+    "retraction spring",
+    "direction of rotation"
+   ],
+   "drawing": "Four small drum schematics (u3-f15), duo-servo copied from the lab drawing (u3-f13), force diagram (u3-f14).",
+   "structure": [
+    "Intro line: drum brake and self-energising.",
+    "Four neat drum sketches with labels and rotation arrow.",
+    "One line each: which shoes lead or trail.",
+    "Shoe force diagram: Fe, N, Ft = mu N.",
+    "Closing line: duo-servo gives highest braking effect."
+   ]
+  },
+  "mistakes": [
+   "Not drawing the rotation arrow, so leading/trailing cannot be judged.",
+   "Drawing the springs and cylinder but no anchor.",
+   "Using tyre mu_a for the lining friction.",
+   "Multiplying by mu after using the shoe factor."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t6-s1",
+    "marks": 2,
+    "q": "What is a leading shoe?",
+    "a": "A shoe whose friction with the rotating drum drags it into the drum, adding to the applied force (self-energising)."
+   },
+   {
+    "id": "u3-t6-s2",
+    "marks": 3,
+    "q": "Describe a duo-servo brake.",
+    "a": "Two shoes joined by a floating link; the primary shoe, dragged by the drum, pushes the secondary shoe through the link so both self-energise; one anchor takes the final reaction."
+   },
+   {
+    "id": "u3-t6-s3",
+    "marks": 2,
+    "q": "What is shoe factor?",
+    "a": "Tangential drum drag divided by shoe-tip force, S = F_t / F_e."
+   },
+   {
+    "id": "u3-t6-s4",
+    "marks": 2,
+    "q": "Why do leading and trailing roles swap in reverse?",
+    "a": "They depend on the drum rotation direction: reversing the drag reverses whether it wedges the shoe in or pushes it away."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t6-m1",
+    "marks": 1,
+    "q": "A shoe that is self-energising is",
+    "options": [
+     "trailing",
+     "leading",
+     "always the right-hand shoe",
+     "the one with the anchor at the top"
+    ],
+    "answer": 1,
+    "why": [
+     "A trailing shoe is de-energising.",
+     "Correct: a leading shoe is dragged into the drum.",
+     "Which side depends on rotation, not on the side.",
+     "Anchor position alone does not decide it; the drum direction matters."
+    ]
+   },
+   {
+    "id": "u3-t6-m2",
+    "marks": 1,
+    "q": "In a duo-servo brake the shoes are connected by",
+    "options": [
+     "a hydraulic line",
+     "a floating adjuster link",
+     "a return spring only",
+     "a disc"
+    ],
+    "answer": 1,
+    "why": [
+     "A hydraulic line feeds the cylinder only.",
+     "Correct: the floating link transfers shoe force.",
+     "Springs only retract the shoes.",
+     "Discs belong to disc brakes."
+    ]
+   },
+   {
+    "id": "u3-t6-m3",
+    "marks": 1,
+    "q": "Shoe factor is the ratio of",
+    "options": [
+     "drum drag to shoe-tip force",
+     "pedal force to line pressure",
+     "wheel torque to tyre load",
+     "lining area to drum area"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: S = F_t / F_e.",
+     "That is pedal ratio/hydraulics.",
+     "That is related to tyre grip, not shoe factor.",
+     "Area ratio is not shoe factor."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t6-n1",
+    "marks": 4,
+    "level": "medium",
+    "question": "Tyre radius 0.35 m, drum radius 0.10 m, tyre mu_a = 0.7, lining mu = 0.35, shoe factor 4, wheel load 5000 N. Find the maximum shoe-tip force, drum drag and lining force at incipient skid.",
+    "given": [],
+    "find": "F_e, F_t, N",
+    "steps": [
+     {
+      "say": "Wheel torque.",
+      "latex": "$$T_b=\\mu_a W R=0.7(5000)(0.35)=1225\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "Drum drag.",
+      "latex": "$$F_t=\\frac{T_b}{r}=\\frac{1225}{0.10}=12250\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Shoe-tip force.",
+      "latex": "$$F_e=\\frac{F_t}{S}=\\frac{12250}{4}=3062.5\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Lining force.",
+      "latex": "$$N=\\frac{F_t}{\\mu}=\\frac{12250}{0.35}=35000\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "F_e = 3062.5 N, F_t = 12250 N, N = 35000 N"
+    },
+    "check": [
+     {
+      "name": "Tb",
+      "py": "0.7*5000*0.35",
+      "expect": 1225,
+      "tol": 0.01
+     },
+     {
+      "name": "Ft",
+      "py": "0.7*5000*0.35/0.10",
+      "expect": 12250,
+      "tol": 0.01
+     },
+     {
+      "name": "Fe",
+      "py": "0.7*5000*0.35/0.10/4",
+      "expect": 3062.5,
+      "tol": 0.01
+     },
+     {
+      "name": "N",
+      "py": "0.7*5000*0.35/0.10/0.35",
+      "expect": 35000,
+      "tol": 0.1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Drum brake from wheel torque",
+      "latex": "$$T_b=\\mu_a W R,\\quad F_t=\\frac{T_b}{r},\\quad F_e=\\frac{F_t}{S},\\quad N=\\frac{F_t}{\\mu}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t6-n2",
+    "marks": 2,
+    "level": "easy",
+    "question": "A brake has shoe factor 2.5 and drum radius 0.12 m. With 800 N at the shoe tip, find the brake torque.",
+    "given": [],
+    "find": "T",
+    "steps": [
+     {
+      "say": "Torque = S F_e r.",
+      "latex": "$$T=S\\,F_e\\,r=2.5\\times800\\times0.12=240\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "240 N m"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "2.5*800*0.12",
+      "expect": 240,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Shoe factor",
+      "latex": "$$F_t=S\\,F_e,\\quad T=F_t\\,r$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t6-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "With the same wheel (tyre radius 0.30 m, drum radius 0.10 m, mu_a = 0.8, load 4000 N) find the drum drag the brake must supply for maximum braking.",
+    "given": [],
+    "find": "F_t",
+    "steps": [
+     {
+      "say": "Torque.",
+      "latex": "$$T_b=\\mu_a W R=0.8(4000)(0.30)=960\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "Drag.",
+      "latex": "$$F_t=\\frac{T_b}{r}=\\frac{960}{0.10}=9600\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "F_t = 9600 N"
+    },
+    "check": [
+     {
+      "name": "Ft",
+      "py": "0.8*4000*0.30/0.10",
+      "expect": 9600,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Drum brake from wheel torque",
+      "latex": "$$T_b=\\mu_a W R,\\quad F_t=\\frac{T_b}{r},\\quad F_e=\\frac{F_t}{S}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A drum brake presses lined shoes outward on a rotating drum; return springs retract them.",
+   "A leading shoe is dragged into the drum by friction (self-energising); a trailing shoe is pushed away.",
+   "Leading or trailing depends on drum rotation; reverse it and the roles swap.",
+   "Layouts: leading-trailing, both leading, both trailing, duo-servo (floating link joins the shoes).",
+   "Shoe factor S = F_t / F_e; 2023 answer F_e = 0.512 W (using S = 5)."
+  ],
+  "formulas": [
+   "u3-t6-F1",
+   "u3-t6-F2",
+   "u3-t6-F3",
+   "u3-t6-F4"
+  ],
+  "mustDraw": [
+   "u3-f13",
+   "u3-f14",
+   "u3-f15"
+  ],
+  "oneMinute": "Drum + two lined shoes + wheel cylinder + anchor + springs. Drag helps a leading shoe and hurts a trailing one. Layouts: L-T (one cylinder, one anchor), both leading (two cylinders), both trailing, duo-servo (floating link). Numerical: Tb = mu_a W R, Ft = Tb/r, Fe = Ft/S."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 7 (brake theory pages) and the Exp 4 drawings in the journal",
+    "page": "p19-p20"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler drum brakes fig 11.2-11.3 (PDF = printed + 9)",
+    "page": "printed p452-455"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-3d",
+  "24-3e",
+  "25-3e"
+ ],
+ "sources": [
+  "Heisler p452-455",
+  "instinct-notebook Unit 3 s8-s9",
+  "lab journal Exp 4 p11, p15 (nb18, nb22)"
+ ],
+ "gap": "No real drawings of the both-leading, both-trailing and leading-trailing layouts were in the catalog; figure u3-f15 is an own schematic. The 2023 question does not say whether the shoe factor is per shoe or for the brake, so the solution states its assumption.",
+ "gallery": [
+  {
+   "id": "u3-t6-g1",
+   "concept": "Drum brake: shoes, springs, wheel cylinder",
+   "search": "drum brake shoes wheel cylinder return spring",
+   "items": [
+    {
+     "file": "img/web/u3/drum-brake-1950s-beetle.jpg",
+     "alt": "Drum brake backing plate with shoes",
+     "caption": "Shoes, return springs and wheel cylinder on the backing plate, drum removed.",
+     "credit": {
+      "title": "File:Drum brake 1950s Beetle.jpg",
+      "author": "Palauenc05",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Drum_brake_1950s_Beetle.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

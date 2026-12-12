@@ -1,0 +1,428 @@
+{
+ "id": "u1-t6",
+ "unit": "u1",
+ "order": 6,
+ "title": "Cabin noise and vibration control",
+ "priority": "medium",
+ "intro": {
+  "what": "Ways to keep engine, road and wind noise and shake out of the passenger cabin.",
+  "why": "The 7-mark OR in 2024 asked for the measures to control noise and vibration inside the cabin of personal vehicles.",
+  "where": "Floor, dash panel, doors, roof lining and mountings of every passenger car.",
+  "learn": [
+   "name the three jobs of acoustic material: insulation, absorption and damping",
+   "say which material goes where (Heisler Table 1.1)",
+   "list source-side and path-side measures",
+   "write a structured 7-mark list"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Noise is vibration travelling",
+   "body": [
+    "Sound is air vibrating. In a car it comes from the engine, tyres, exhaust and wind, and also from metal panels that ring like drums.",
+    "To stop it you can stop the source, block the path, or deal with it inside the cabin."
+   ],
+   "analogy": "Noisy neighbours: you can ask them to be quiet, build a thick wall or wear earplugs.",
+   "terms": [
+    {
+     "t": "NVH",
+     "d": "noise, vibration and harshness"
+    },
+    {
+     "t": "source",
+     "d": "where noise starts"
+    },
+    {
+     "t": "path",
+     "d": "route noise takes to the cabin"
+    }
+   ]
+  },
+  {
+   "h": "Three jobs of soundproofing",
+   "body": [
+    "The lab manual lists three aims: (a) insulation from noise, (b) absorption of vibrations, (c) damping of vibration.",
+    "**Insulation** is a heavy barrier that blocks noise. **Absorption** is a soft porous layer that soaks sound up. **Damping** is a sticky layer on panels that stops them ringing."
+   ],
+   "analogy": "Insulation is a thick wall, absorption is a pillow, damping is a hand on a ringing bell.",
+   "terms": [
+    {
+     "t": "insulation",
+     "d": "a non-conducting barrier between noise source and compartment"
+    },
+    {
+     "t": "absorption",
+     "d": "dissipating vibration or sound energy in soft material"
+    },
+    {
+     "t": "damping",
+     "d": "material bonded to panels that reduces ringing"
+    }
+   ]
+  },
+  {
+   "h": "Where each goes",
+   "body": [
+    "Heavy barrier layers go where noise enters: floor, bulkhead and dash. Damping pads go on big flat panels that ring: doors, side panels and the roof underside. Soft absorbers go on the roof lining, side panels and the engine compartment.",
+    "Heisler Table 1.1 gives the materials; the list below is the one to memorise."
+   ],
+   "analogy": "Peel the carpet back: dense pads and foam sit under it.",
+   "terms": [
+    {
+     "t": "bulkhead",
+     "d": "upright partition between engine and passenger compartments"
+    },
+    {
+     "t": "dash panel",
+     "d": "panel under the windscreen at the front of the cabin"
+    }
+   ]
+  },
+  {
+   "h": "Do not forget the source and the path",
+   "body": [
+    "The best noise is the noise that is never made: balance the engine, mount it on rubber, fit a silencer on flexible hangers, use low-noise tyre tread.",
+    "On the path, rubber body and subframe mounts and stiff box sections reduce what the shell passes on."
+   ],
+   "analogy": "Turning the radio down is better than putting a pillow over it.",
+   "terms": [
+    {
+     "t": "silencer",
+     "d": "exhaust box that reduces exhaust noise"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f16",
+   "kind": "img",
+   "src": "img/lab/p08.jpg",
+   "alt": "Lab manual page on soundproofing",
+   "caption": "Lab manual page 8: 'Soundproofing the interior of the passenger compartment', with three aims written as (a), (b), (c). The lower part of the page is faint writing showing through from the reverse.",
+   "explain": [
+    "Top heading: soundproofing the interior of the passenger compartment.",
+    "Text: noise from outside can be greatly reduced by layers of materials with suitable acoustic properties over floor, seat and boot pans.",
+    "(a) insulation from noise.",
+    "(b) absorption of vibrations.",
+    "(c) damping of vibration."
+   ],
+   "source": "lab manual Exp 1 p8"
+  },
+  {
+   "id": "u1-f17",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 220' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='20' y='80' width='120' height='60' fill='var(--c1)'/><rect x='200' y='80' width='120' height='60' fill='var(--c2)'/><rect x='380' y='80' width='120' height='60' fill='var(--c3)'/><line x1='140' y1='110' x2='200' y2='110'/><line x1='320' y1='110' x2='380' y2='110'/><polygon points='200,110 190,104 190,116' fill='currentColor'/><polygon points='380,110 370,104 370,116' fill='currentColor'/></g><g font-size='12' fill='currentColor' text-anchor='middle'><text x='80' y='105'>SOURCE</text><text x='80' y='122'>engine, tyres, exhaust</text><text x='260' y='105'>PATH</text><text x='260' y='122'>mounts, frame, panels</text><text x='440' y='105'>CABIN</text><text x='440' y='122'>passengers hear it</text><text x='80' y='170'>balance, rubber mounts,</text><text x='80' y='186'>silencer, tyre tread</text><text x='260' y='170'>rubber mounts, stiff sections,</text><text x='260' y='186'>damping pads</text><text x='440' y='170'>insulation, absorption,</text><text x='440' y='186'>seals</text></g></svg>",
+   "alt": "Source, path and cabin flow chart",
+   "caption": "Where each noise measure acts: on the source, in the path or inside the cabin.",
+   "explain": [
+    "Source: balanced engine, rubber mounts, silencer, low-noise tyres.",
+    "Path: rubber body and subframe mounts, stiff sections, damping pads.",
+    "Cabin: insulation, absorption, door and window seals."
+   ],
+   "source": "own flow chart"
+  },
+  {
+   "id": "u1-f18",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Car cabin: where noise and vibration treatments go</text> <g fill=\"#ccc\" stroke=\"#000\" stroke-width=\"1.5\"><circle cx=\"160\" cy=\"285\" r=\"30\"/><circle cx=\"460\" cy=\"285\" r=\"30\"/></g> <g stroke=\"#000\" stroke-width=\"2\" fill=\"#fff\"><path d=\"M80,280 L80,218 L150,200 L225,198 L262,140 L400,140 L445,198 L540,210 L540,280 Z\"/></g> <g fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"> <rect x=\"100\" y=\"215\" width=\"115\" height=\"55\" stroke-dasharray=\"5,3\"/> <rect x=\"270\" y=\"160\" width=\"150\" height=\"102\" stroke-width=\"1.2\"/> <line x1=\"270\" y1=\"205\" x2=\"420\" y2=\"205\" stroke-width=\"1\"/> <line x1=\"218\" y1=\"198\" x2=\"218\" y2=\"280\" stroke-width=\"4\"/> <line x1=\"222\" y1=\"272\" x2=\"535\" y2=\"272\" stroke-width=\"4\"/> <line x1=\"272\" y1=\"149\" x2=\"392\" y2=\"149\" stroke-width=\"4\"/> </g> <g stroke=\"#000\" stroke-width=\"1\" fill=\"none\"> <line x1=\"120\" y1=\"76\" x2=\"214\" y2=\"212\"/> <line x1=\"100\" y1=\"174\" x2=\"154\" y2=\"236\"/> <line x1=\"330\" y1=\"110\" x2=\"330\" y2=\"145\"/> <line x1=\"470\" y1=\"128\" x2=\"391\" y2=\"231\"/> <line x1=\"350\" y1=\"338\" x2=\"350\" y2=\"276\"/> </g> <circle cx=\"218\" cy=\"215\" r=\"5\"/><circle cx=\"158\" cy=\"240\" r=\"5\"/><circle cx=\"330\" cy=\"149\" r=\"5\"/><circle cx=\"388\" cy=\"235\" r=\"5\"/><circle cx=\"350\" cy=\"272\" r=\"5\"/> <text x=\"20\" y=\"70\" font-weight=\"bold\">E</text><text x=\"34\" y=\"70\">Bulkhead and dash panel: insulation</text> <text x=\"10\" y=\"170\" font-weight=\"bold\">A</text><text x=\"24\" y=\"170\">Engine compartment</text><text x=\"24\" y=\"185\" font-size=\"12\">(absorption)</text> <text x=\"262\" y=\"92\" font-weight=\"bold\">C</text><text x=\"276\" y=\"92\">Roof underside:</text><text x=\"276\" y=\"107\" font-size=\"12\">absorption and damping</text> <text x=\"436\" y=\"108\" font-weight=\"bold\">D</text><text x=\"450\" y=\"108\">Side panels and doors:</text><text x=\"450\" y=\"123\" font-size=\"12\">damping and absorption</text> <text x=\"165\" y=\"356\" font-weight=\"bold\">B</text><text x=\"179\" y=\"356\">Floor pan and central tunnel: insulation and damping</text> <text x=\"40\" y=\"385\" font-size=\"12\">Side view, front of the car on the left.</text> </svg>",
+   "alt": "Side view of a car with five labelled points: A engine compartment, B floor pan and central tunnel, C roof underside, D side panels and doors, E bulkhead and dash panel, each joined to its part by a leader line.",
+   "caption": "Car side view with the five treatment zones A to E labelled (own schematic after Heisler Table 1.1). Front of the car is on the left.",
+   "explain": [
+    "A: engine compartment (dashed box), absorption.",
+    "B: floor pan and central tunnel, insulation and damping.",
+    "C: roof underside (headlining), absorption and damping.",
+    "D: side panels and doors, damping and absorption.",
+    "E: bulkhead and dash panel between engine and cabin, insulation."
+   ],
+   "source": "own schematic after Heisler p10-11 Table 1.1"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Layers of acoustic material applied over floor, seat and boot pans, central tunnel, bulkhead, dash panel, toeboard, side panels, door insides, and the underside of roof and bonnet (Heisler p10).",
+   "Thin steel panel plus a flexible layer of large mass works well; loaded PVC is bonded to a spacing layer of PU foam or felt of about 7 mm.",
+   "Bituminous damping sheets fused on when the paint is baked; PVC-base alternative has three times the damping capacity but is harder to attach."
+  ],
+  "working": [
+   "Insulation: heavy impervious layer reflects airborne noise.",
+   "Absorption: porous foam or fibre turns sound energy into heat; PU foam at least 13 mm thick works above about 1000 Hz.",
+   "Damping: layer bonded to the panel converts bending vibration into heat so the panel stops ringing."
+  ],
+  "types": [
+   {
+    "name": "Insulation",
+    "desc": "Loaded PVC, bitumen, mineral wool; floor, bulkhead, dash panel."
+   },
+   {
+    "name": "Damping",
+    "desc": "Bitumen, mineral wool; doors, side panels, underside of roof."
+   },
+   {
+    "name": "Absorption",
+    "desc": "Polyurethane foam, mineral wool, bonded fibres; side panels, roof underside, engine compartment."
+   },
+   {
+    "name": "Source measures",
+    "desc": "Balanced engine, rubber mounts, flexible exhaust hangers, silencer, tyre tread."
+   },
+   {
+    "name": "Path measures",
+    "desc": "Rubber body and subframe mounts, stiff box and swaged sections, door and window seals."
+   }
+  ],
+  "functions": [
+   "Reduce interior noise.",
+   "Reduce panel ringing and vibration.",
+   "Improve comfort and reduce driver fatigue."
+  ],
+  "advantages": [
+   "Quieter, more comfortable cabin.",
+   "Low-cost solutions: pads and foam."
+  ],
+  "disadvantages": [
+   "Adds mass, reducing fuel economy.",
+   "PVC-base damping is hard to attach.",
+   "Layers hide panel defects and are hard to repair."
+  ],
+  "applications": [
+   "Passenger cars",
+   "Buses and coaches",
+   "Premium vehicles with active mounts"
+  ],
+  "terms": [
+   "insulation",
+   "absorption",
+   "damping",
+   "loaded PVC",
+   "bitumen",
+   "mineral wool",
+   "polyurethane foam",
+   "bulkhead",
+   "dash panel",
+   "NVH"
+  ]
+ },
+ "definitions": {
+  "dense": "Cabin noise and vibration control is the set of source, path and receiver measures, mainly acoustic insulation, absorption and damping layers, that limit transmission of engine, road and wind excitation into the passenger compartment.",
+  "book": "Heisler p10: interior noise is reduced by applying layers of acoustic materials over floor, seat and boot pans; functions are insulation from noise, absorption of vibrations and damping of vibration (lab manual p8).",
+  "simple": "Layers and mounts that keep noise and shake out of the cabin.",
+  "real": "The dense mats and foam under your car carpet and the pads inside the door skins."
+ },
+ "exam": {
+  "two": {
+   "format": "Name the three functions with one material each.",
+   "keywords": [
+    "insulation",
+    "absorption",
+    "damping"
+   ],
+   "drawing": "None"
+  },
+  "three": {
+   "format": "Three functions with materials and places, three lines.",
+   "keywords": [
+    "loaded PVC",
+    "bitumen",
+    "PU foam"
+   ],
+   "drawing": "Small table"
+  },
+  "seven": {
+   "format": "List measures under three headings: at the source, in the path, inside the cabin. End with the Table 1.1 table of function, material and location. Aim for 10 points.",
+   "keywords": [
+    "balanced engine",
+    "rubber mounts",
+    "silencer",
+    "stiff sections",
+    "insulation",
+    "damping",
+    "absorption",
+    "door seals",
+    "tyre tread"
+   ],
+   "drawing": "Flow chart (u1-f17) and treatment zones (u1-f18)",
+   "structure": [
+    "one-line meaning of NVH",
+    "source measures",
+    "path measures",
+    "cabin treatment table",
+    "closing line on mass versus comfort"
+   ]
+  },
+  "mistakes": [
+   "Writing only generic points like 'use rubber'.",
+   "Mixing damping and insulation.",
+   "Forgetting source-side measures (engine and exhaust).",
+   "Leaving out where the material goes."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t6-s1",
+    "marks": 2,
+    "q": "Name the three functions of acoustic materials in the cabin.",
+    "a": "Insulation from noise, absorption of vibrations and damping of vibration."
+   },
+   {
+    "id": "u1-t6-s2",
+    "marks": 2,
+    "q": "Which material is used for damping on door panels?",
+    "a": "Bitumen pads or mineral wool bonded to the panel (Heisler Table 1.1)."
+   },
+   {
+    "id": "u1-t6-s3",
+    "marks": 3,
+    "q": "List three source-side and three path-side noise measures.",
+    "a": "Source: balanced engine, rubber engine mounts, silencer. Path: rubber body mounts, stiff box sections, door and window seals."
+   },
+   {
+    "id": "u1-t6-s4",
+    "marks": 3,
+    "q": "Distinguish insulation and absorption.",
+    "a": "Insulation is a heavy barrier that blocks noise; absorption is a soft porous layer that dissipates sound energy."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t6-m1",
+    "marks": 1,
+    "q": "A barrier on the floor and dash panel is called",
+    "options": [
+     "damping",
+     "absorption",
+     "insulation",
+     "isolation mount"
+    ],
+    "answer": 2,
+    "why": [
+     "Damping is a bonded layer on panels.",
+     "Absorption is soft porous layer.",
+     "Correct.",
+     "A mount is for the engine."
+    ]
+   },
+   {
+    "id": "u1-t6-m2",
+    "marks": 1,
+    "q": "Door skins are treated mainly for",
+    "options": [
+     "damping",
+     "fuel economy",
+     "brake cooling",
+     "light weight only"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: stops the panel ringing.",
+     "Not a function.",
+     "Not a function.",
+     "Damping pads add mass."
+    ]
+   },
+   {
+    "id": "u1-t6-m3",
+    "marks": 1,
+    "q": "Polyurethane foam is used for",
+    "options": [
+     "absorption",
+     "a structural frame",
+     "insulation of engine",
+     "chassis welding"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: porous foam soaks sound.",
+     "Foam is not structural.",
+     "It is a soft layer, not a heavy barrier.",
+     "Not related."
+    ]
+   },
+   {
+    "id": "u1-t6-m4",
+    "marks": 1,
+    "q": "Which is a source-side measure?",
+    "options": [
+     "Floor mat",
+     "Balanced engine",
+     "Roof lining",
+     "Door seal"
+    ],
+    "answer": 1,
+    "why": [
+     "Cabin measure.",
+     "Correct.",
+     "Cabin measure.",
+     "Cabin measure."
+    ]
+   }
+  ],
+  "numerical": []
+ },
+ "summary": {
+  "takeaways": [
+   "Three jobs: insulation (barrier), absorption (soft), damping (stop ringing).",
+   "Insulation goes on floor, bulkhead and dash; damping on doors, side panels and roof; absorption on side panels, roof lining and engine bay.",
+   "Also use source measures: balanced engine, rubber mounts, silencer, tyre tread.",
+   "Path measures: rubber body mounts, stiff box sections, seals.",
+   "In the exam, group the 7-mark list into source, path and cabin."
+  ],
+  "formulas": [],
+  "mustDraw": [
+   "u1-f17"
+  ],
+  "oneMinute": "Noise has a source, a path and a cabin. Source: balanced engine, rubber mounts, silencer, tyres. Path: rubber mounts, stiff sections. Cabin: insulation (loaded PVC, bitumen) on floor and dash, damping (bitumen) on doors and roof, absorption (PU foam) on lining and engine bay, seals."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual soundproofing",
+    "page": "p8"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler soundproofing and Table 1.1",
+    "page": "p10-11 (pdf 19-20)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-1e"
+ ],
+ "sources": [
+  "lab manual p8",
+  "Heisler p10-11",
+  "instinct notebook unit 1",
+  "earlier unit1.html"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t6-g1",
+   "concept": "Exhaust muffler: reducing exhaust noise",
+   "search": "car exhaust muffler silencer",
+   "items": [
+    {
+     "file": "img/web/u1/muffler-crx.jpg",
+     "alt": "Stainless exhaust muffler under a car",
+     "caption": "A large expansion chamber hung from the underbody; rubber hangers keep its vibration out of the cabin.",
+     "credit": {
+      "title": "File:CRX OEM Muffler b.JPG",
+      "author": "CrowzRSA",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CRX_OEM_Muffler_b.JPG"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t6-g2",
+   "concept": "Sound insulation and damping material in the cabin",
+   "search": "car cabin sound deadening insulation damping",
+   "items": [],
+   "gap": "No free-licensed image found yet."
+  }
+ ]
+}

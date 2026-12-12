@@ -1,0 +1,571 @@
+{
+ "id": "u5-t3",
+ "unit": "u5",
+ "order": 3,
+ "title": "Synchromesh gearbox",
+ "priority": "medium",
+ "intro": {
+  "what": "A synchromesh gearbox is a constant-mesh box in which a friction cone and a baulk ring bring the gear and its shaft to the same speed before the dog teeth engage.",
+  "why": "It removes grinding and the need for double declutching, so any gear can be selected smoothly at any normal driving speed.",
+  "where": "Lab manual Exp 3 shows the synchromesh device; syllabus topic, no PYQ names it directly, but it supports the gear-shift and gearbox answers.",
+  "learn": [
+   "explain why a synchroniser is needed",
+   "draw the baulk-ring synchromesh in three positions",
+   "describe the engagement sequence and a five-speed layout"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The problem to solve",
+   "body": [
+    "In a constant-mesh box the free gear spins at one speed and the main shaft at another. Pushing a dog collar onto a gear with a different speed makes the teeth clash and grind.",
+    "Example: a hub turning at 1000 rpm and a free gear at 1500 rpm cannot be locked quietly straight away."
+   ],
+   "analogy": "Stepping onto a moving escalator: you first match its speed, then step on.",
+   "terms": [
+    {
+     "t": "synchronise",
+     "d": "bring two rotating parts to the same speed"
+    }
+   ]
+  },
+  {
+   "h": "The idea of a cone clutch",
+   "body": [
+    "A cone-shaped friction surface on the gear and a matching cone in a ring are pressed together by the driver's shift force. Friction drags the slower part up and the faster part down to one speed.",
+    "Only after the speeds match do the dog teeth engage. The cone synchronises; the dog teeth carry the load."
+   ],
+   "terms": [
+    {
+     "t": "cone clutch",
+     "d": "conical friction faces that equalise speeds"
+    },
+    {
+     "t": "inner hub",
+     "d": "splined to the main shaft; carries the outer sleeve"
+    }
+   ]
+  },
+  {
+   "h": "What the baulk ring adds",
+   "body": [
+    "The baulk ring is a ring with chamfered teeth that sits between the cone and the sleeve. While there is still a speed difference, friction turns it a little so its chamfers block the sleeve from moving on.",
+    "When speeds equalise the turning force disappears, the ring lets go, and the sleeve slides through to engage the gear's dog teeth. This stops clashing completely."
+   ],
+   "analogy": "A doorman who holds the gate shut until you have slowed to walking pace."
+  },
+  {
+   "h": "Five-speed layout",
+   "body": [
+    "A five-speed box needs a synchroniser unit between each pair of gears so each gear can be selected: one unit for 1 and 2, one for 3 and 4, one for 5. Reverse is often not synchronised.",
+    "The lever and fork move the sleeve of whichever unit is needed. The labelled drawing in the lab manual shows the numbered gears with units between them."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f8",
+   "kind": "img",
+   "src": "img/notebook/nb33.jpg",
+   "alt": "Hand-drawn synchromesh arrangement with five numbered gears and sliding units between them with selector rods above",
+   "caption": "Lab manual Exp 3 p8: a five-gear synchromesh layout. Gears are numbered I to V on one shaft.",
+   "explain": [
+    "Five gear wheels labelled I, II, III, IV and V stand side by side.",
+    "Between gears there are small boxed units drawn on the shaft; these are the sliding synchroniser units.",
+    "Vertical rods come down from the top line to the units; these are the selector forks that move them.",
+    "At the left an arrow marks power transfer through the shaft (text partly cut off in the scan)."
+   ],
+   "source": "lab manual Exp 3 p8"
+  },
+  {
+   "id": "u5-f9",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 480 165' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f9' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='5' y='40' width='105' height='70' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='57' y='70' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>1 Lever moves</text><text x='57' y='88' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>fork pushes sleeve</text><rect x='125' y='40' width='105' height='70' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='177' y='70' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>2 Cone touches</text><text x='177' y='88' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>friction evens speeds</text><rect x='245' y='40' width='105' height='70' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='297' y='70' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>3 Baulk ring blocks</text><text x='297' y='88' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>until speeds match</text><rect x='365' y='40' width='105' height='70' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='417' y='70' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>4 Sleeve passes</text><text x='417' y='88' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>dogs engage, drive</text><line x1='110' y1='75' x2='125' y2='75' marker-end='url(#mu5-f9)'/><line x1='230' y1='75' x2='245' y2='75' marker-end='url(#mu5-f9)'/><line x1='350' y1='75' x2='365' y2='75' marker-end='url(#mu5-f9)'/><text x='240' y='145' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Cone friction synchronises; engaged dog teeth carry the drive</text></svg>",
+   "alt": "Four boxes: lever moves sleeve, cone friction, baulk ring blocks until speeds match, sleeve passes and dogs engage",
+   "caption": "Engagement sequence of a baulk-ring synchroniser.",
+   "explain": [
+    "The driver's lever moves the fork and the outer sleeve axially.",
+    "The cone on the gear and the cone in the baulk ring touch; friction brings gear and hub to one speed.",
+    "While speeds differ, the baulk ring is turned slightly and its teeth block the sleeve.",
+    "When speeds match the blocking force vanishes, the sleeve slides over the dog teeth and locks the gear."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Inner hub splined to the main shaft with a sliding outer sleeve carried on it.",
+   "Baulk rings with internal cone faces fitted between the sleeve and each gear's cone.",
+   "Each constant-mesh gear carries a cone and external dog teeth, runs freely on the shaft on needle rollers.",
+   "Shift plates and energising springs push the baulk ring lightly against the cone."
+  ],
+  "working": [
+   "Selector fork pushes the outer sleeve toward the selected gear.",
+   "Shift plates push the baulk ring onto the gear cone; friction produces synchronising torque.",
+   "The speed difference holds the baulk ring turned so its chamfers block the sleeve.",
+   "Speeds match, blocking stops, the sleeve slides over the chamfered dog teeth and locks the gear to the shaft."
+  ],
+  "types": [
+   {
+    "name": "Positive baulk ring (shown in Heisler Fig 3.6)",
+    "desc": "baulk ring and cone, blocking until speeds match"
+   }
+  ],
+  "functions": [
+   "equalise gear and shaft speed before engagement",
+   "prevent clash and grinding",
+   "allow quick, quiet shifts without double declutching"
+  ],
+  "advantages": [
+   "smooth quiet engagement",
+   "less tooth damage and driver skill needed"
+  ],
+  "disadvantages": [
+   "more parts and cost",
+   "synchroniser rings wear and limit very fast shifts",
+   "reverse is usually not synchronised"
+  ],
+  "applications": [
+   "almost all manual cars and light trucks"
+  ],
+  "terms": [
+   "baulk ring",
+   "cone clutch",
+   "inner hub",
+   "outer sleeve",
+   "dog teeth",
+   "synchronising torque",
+   "needle roller",
+   "shift plate"
+  ]
+ },
+ "definitions": {
+  "dense": "A synchromesh gearbox is a constant-mesh box in which friction cones with baulk rings equalise the speed of a gear and the shaft before the sliding sleeve engages its dog teeth.",
+  "book": "Heisler pp62-68, Fig 3.6: a baulk-ring synchromesh unit prevents the dog teeth meeting until the cone friction has synchronised speeds (paraphrased).",
+  "simple": "A gearbox that matches the speeds of the gear and the shaft for you, so you can change gear without a crunch.",
+  "real": "Like pressing a bicycle chain to the right speed before it drops onto the new sprocket."
+ },
+ "formulas": [
+  {
+   "id": "u5-t3-F1",
+   "name": "Engine speed after a shift at fixed road speed",
+   "latex": "$$N_{after}=N_{before}\\,\\frac{i_{new}}{i_{old}}$$",
+   "symbols": [
+    {
+     "sym": "$N$",
+     "meaning": "engine speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "overall ratio of the gear (gearbox ratio is enough because the final drive is unchanged)",
+     "unit": "no unit"
+    }
+   ],
+   "when": "To see how far engine rpm drops on an upshift or rises on a downshift.",
+   "conditions": "Road speed is unchanged during the shift and the clutch is engaged again after the shift.",
+   "mistakes": [
+    "swapping new and old ratios",
+    "copying the torque from the old engine speed instead of reading it at the new rpm"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t3-e1",
+   "level": "easy",
+   "question": "A box shifts from 4.0:1 to 2.5:1 at 3000 rpm. Find the engine speed after the shift and compare with a closer step to 3.2:1.",
+   "given": [
+    {
+     "sym": "$N_b$",
+     "val": "3000",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$i_{old}$",
+     "val": "4.0",
+     "unit": ""
+    },
+    {
+     "sym": "$i_{new}$",
+     "val": "2.5",
+     "unit": ""
+    }
+   ],
+   "find": "engine speed after the shift",
+   "formulaRef": "u5-t3-F1",
+   "why": "Road speed is fixed, so engine speed is proportional to the ratio.",
+   "steps": [
+    {
+     "say": "Big step.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=3000\\times\\frac{2.5}{4.0}=1875\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Close step.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=3000\\times\\frac{3.2}{4.0}=2400\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Drop in rpm.",
+     "latex": "$$\\Delta N=N_{before}-N_{after}=3000-1875=1125\\ \\mathrm{and}\\ 3000-2400=600\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "1875 rpm (drop 1125) with the big step; 2400 rpm (drop 600) with the close step"
+   },
+   "interpret": "A closer step keeps the engine nearer its useful torque range.",
+   "check": [
+    {
+     "name": "big",
+     "py": "3000*2.5/4.0",
+     "expect": 1875.0,
+     "tol": 3.75
+    },
+    {
+     "name": "close",
+     "py": "3000*3.2/4.0",
+     "expect": 2400.0,
+     "tol": 4.8
+    }
+   ],
+   "source": "own, from the notebook example"
+  },
+  {
+   "id": "u5-t3-e2",
+   "level": "exam",
+   "question": "A five-speed box has gearbox ratios 3.8, 2.2, 1.4, 1.0 and 0.8. Upshifts are made at 4500 rpm. Find the engine speed after each upshift and the relative speed the cone must remove when the hub is at 1000 rpm and the free gear at 1500 rpm.",
+   "given": [
+    {
+     "sym": "$N$",
+     "val": "4500",
+     "unit": "rpm"
+    },
+    {
+     "sym": "ratios",
+     "val": "3.8, 2.2, 1.4, 1.0, 0.8",
+     "unit": ""
+    }
+   ],
+   "find": "rpm after 1-2, 2-3, 3-4, 4-5 shifts and the relative speed at the cone",
+   "formulaRef": "u5-t3-F1",
+   "why": "Each shift multiplies the engine speed by new over old ratio at constant road speed.",
+   "steps": [
+    {
+     "say": "1 to 2.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=4500\\times\\frac{2.2}{3.8}=2605$$"
+    },
+    {
+     "say": "2 to 3.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=4500\\times\\frac{1.4}{2.2}=2864$$"
+    },
+    {
+     "say": "3 to 4.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=4500\\times\\frac{1.0}{1.4}=3214$$"
+    },
+    {
+     "say": "4 to 5.",
+     "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=4500\\times\\frac{0.8}{1.0}=3600\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Relative speed at the cone.",
+     "latex": "$$\\Delta N=N_{free}-N_{hub}=1500-1000=500\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "2605, 2864, 3214 and 3600 rpm after the four shifts; 500 rpm to be removed by cone friction"
+   },
+   "interpret": "The rpm drop shrinks as the ratios get closer; the cone friction removes the 500 rpm difference before dog engagement.",
+   "check": [
+    {
+     "name": "s12",
+     "py": "4500*2.2/3.8",
+     "expect": 2605.263158,
+     "tol": 5.210526
+    },
+    {
+     "name": "s23",
+     "py": "4500*1.4/2.2",
+     "expect": 2863.636364,
+     "tol": 5.727273
+    },
+    {
+     "name": "s34",
+     "py": "4500*1.0/1.4",
+     "expect": 3214.285714,
+     "tol": 6.428571
+    },
+    {
+     "name": "s45",
+     "py": "4500*0.8/1.0",
+     "expect": 3600.0,
+     "tol": 7.2
+    },
+    {
+     "name": "rel",
+     "py": "1500-1000",
+     "expect": 500,
+     "tol": 1.0
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define the synchromesh gearbox and state its purpose in 2 lines, naming the baulk ring and cone.",
+   "keywords": [
+    "baulk ring",
+    "cone",
+    "synchronise"
+   ],
+   "drawing": "Small sketch of hub, sleeve, baulk ring and gear cone."
+  },
+  "three": {
+   "format": "List the four steps of engagement and the role of the baulk ring.",
+   "keywords": [
+    "cone friction",
+    "blocking",
+    "dog teeth"
+   ],
+   "drawing": "Flow chart of four steps."
+  },
+  "seven": {
+   "format": "Draw the baulk-ring synchromesh in the disengaged and engaged positions, label the parts and explain the working.",
+   "keywords": [
+    "inner hub",
+    "outer sleeve",
+    "baulk ring",
+    "cone clutch faces",
+    "dog teeth",
+    "shift plate",
+    "energising spring"
+   ],
+   "drawing": "Heisler Fig 3.6 (u5-f7) or the lab manual synchromesh section (u5-f8).",
+   "structure": [
+    "definition and purpose",
+    "labelled sketch",
+    "working in steps: cone contact, blocking, speed match, engagement",
+    "advantages",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "saying the clutch pedal alone synchronises",
+   "forgetting the baulk ring",
+   "claiming dog teeth carry the synchronising friction",
+   "saying reverse is always synchronised"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t3-s1",
+    "marks": 2,
+    "q": "Why is a baulk ring used?",
+    "a": "It blocks the sleeve from engaging the gear dogs until cone friction has equalised their speeds, preventing clash."
+   },
+   {
+    "id": "u5-t3-s2",
+    "marks": 2,
+    "q": "What does the cone do and what do the dog teeth do?",
+    "a": "The cone synchronises speeds by friction; the engaged dog teeth carry the normal drive."
+   },
+   {
+    "id": "u5-t3-s3",
+    "marks": 3,
+    "q": "Describe the engagement sequence of a baulk-ring synchroniser.",
+    "a": "Fork moves the sleeve, the cone contacts and friction evens the speeds, the baulk ring blocks while speeds differ, then the sleeve passes the baulk teeth and engages the gear dog teeth."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t3-m1",
+    "marks": 1,
+    "q": "The part that prevents dog engagement while speeds differ is the",
+    "options": [
+     "layshaft",
+     "baulk ring",
+     "idler",
+     "crown wheel"
+    ],
+    "answer": 1,
+    "why": [
+     "The layshaft carries gears.",
+     "Correct.",
+     "The idler reverses direction.",
+     "Crown wheel is in the final drive."
+    ]
+   },
+   {
+    "id": "u5-t3-m2",
+    "marks": 1,
+    "q": "The synchronising friction acts through",
+    "options": [
+     "cone clutch faces",
+     "the dog teeth",
+     "the propeller shaft",
+     "the differential"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "Dog teeth lock after speeds match.",
+     "It only carries drive.",
+     "It splits drive between wheels."
+    ]
+   },
+   {
+    "id": "u5-t3-m3",
+    "marks": 1,
+    "q": "A five-speed box (1 to 5) needs forward synchroniser units",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "answer": 2,
+    "why": [
+     "One unit serves only two gears.",
+     "Two units serve four gears, not five.",
+     "Typical: one for 1/2, one for 3/4, one for 5.",
+     "One per gear is not required, one unit serves two gears."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t3-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A shift from 3.4:1 to 2.1:1 is made at 3800 rpm. Find the rpm after the shift and the drop.",
+    "given": [],
+    "find": "N after and drop",
+    "steps": [
+     {
+      "say": "Apply the formula.",
+      "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}=3800\\times\\frac{2.1}{3.4}=2347\\ \\mathrm{rpm}$$"
+     },
+     {
+      "say": "Drop.",
+      "latex": "$$\\Delta N=N_{before}-N_{after}=3800-2347=1453\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "2347 rpm after, drop 1453 rpm"
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "3800*2.1/3.4",
+      "expect": 2347.058824,
+      "tol": 4.694118
+     },
+     {
+      "name": "drop",
+      "py": "3800-3800*2.1/3.4",
+      "expect": 1452.941176,
+      "tol": 2.905882
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Engine speed after a shift",
+      "latex": "$$N_{after}=N_{before}\\frac{i_{new}}{i_{old}}$$"
+     },
+     {
+      "name": "Drop in rpm",
+      "latex": "$$\\Delta N=N_{before}-N_{after}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Synchromesh is a constant-mesh box with a cone and baulk ring that equalise speed before engagement.",
+   "The cone synchronises by friction; the dog teeth carry the drive.",
+   "The baulk ring blocks the sleeve until speeds are equal, preventing clash.",
+   "One synchroniser unit serves two gears; a five-speed box uses three units and reverse is often unsynchronised.",
+   "After an upshift at fixed road speed the engine rpm falls in the ratio i_new/i_old."
+  ],
+  "formulas": [
+   "u5-t3-F1"
+  ],
+  "mustDraw": [
+   "u5-f8"
+  ],
+  "oneMinute": "Free gear and shaft run at different speeds. Fork pushes the sleeve, cone friction evens the speeds, the baulk ring blocks until they match, then the sleeve slides over the dog teeth. Label: inner hub, outer sleeve, baulk ring, cone faces, dog teeth, shift plate."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 4 gear types",
+    "page": "p14"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler Fig 3.6 synchromesh",
+    "page": "printed p68 (PDF p77)"
+   }
+  ],
+  "yt": []
+ },
+ "gap": "No synchromesh PYQ is recorded in 2023-2025; the lab drawing nb33 has part of its text cut off in the scan, so only the visible labels are given.",
+ "pyqRefs": [],
+ "sources": [
+  "lab manual Exp 3 p8",
+  "Heisler p62-68, Fig 3.6",
+  "instinct notebook Unit 5 section 2"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g6",
+   "concept": "Baulk (synchroniser) ring",
+   "search": "synchromesh baulk ring synchroniser ring gearbox",
+   "items": [
+    {
+     "file": "img/web/u5/baulk-ring-photos.jpg",
+     "alt": "Four photos of a toothed ring: top view, side view, and two close-ups showing the teeth and notches around the ring.",
+     "caption": "A ring with outer dog teeth and notches; compare it with the three rings on the next photo.",
+     "credit": {
+      "title": "File:Sincronizzatore.jpg",
+      "author": "A7N8X",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sincronizzatore.jpg"
+     }
+    },
+    {
+     "file": "img/web/u5/synchroniser-rings-ruler.jpg",
+     "alt": "Three brass-coloured synchroniser rings of different sizes laid on a table beside a wooden ruler.",
+     "caption": "The rings are small, roughly palm-sized against the ruler, and differ in size and tooth form.",
+     "credit": {
+      "title": "File:Syncronizer auto.jpg",
+      "author": "Tropican",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Syncronizer_auto.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g7",
+   "concept": "Synchroniser unit on a gearbox shaft",
+   "search": "synchroniser hub sleeve gearbox shaft gear",
+   "items": [
+    {
+     "file": "img/web/u5/synchroniser-hub-on-shaft.jpg",
+     "alt": "Four photos of a gearbox shaft with a toothed sleeve sitting between two helical gears, some views zoomed to the toothed rings.",
+     "caption": "The sleeve sits between two gears and slides to either side; the rings at the gear faces are what it presses against.",
+     "credit": {
+      "title": "File:Selettore.jpg",
+      "author": "A7N8X",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Selettore.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

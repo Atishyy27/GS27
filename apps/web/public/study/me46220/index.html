@@ -18,11 +18,11 @@
 <link id="katex-css" rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
 <link rel="preload" href="assets/app.js?v=gs1" as="script">
-<link rel="preload" href="data/course.js?v=20261209e" as="script">
+<link rel="preload" href="data/course.js" as="script">
 <script>
 window.ME_BASE = "";
 window.ME_PFX = (document.querySelector('meta[name="storage-prefix"]') || {}).content || "app:";
-window.ME_DATA = ["data/course.js?v=20261209e", "data/resources.js?v=20261209e", "data/mocks.js?v=20261209e", "img/dims.js"];
+window.ME_DATA = ["data/course.js", "data/resources.js", "img/dims.js", "data/mocks.js"];
 window.ME_MISSING = [];
 (function () {
   var B = window.ME_BASE;
@@ -57,7 +57,7 @@ window.ME_MISSING = [];
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/tweaks.css?v=20261209e">
+<link rel="stylesheet" href="assets/tweaks.css">
 </head>
 <body>
 <a class="skip" href="#main" data-act="skip">Skip to content</a>
@@ -74,7 +74,7 @@ window.ME_MISSING = [];
 <aside id="drawer" class="drawer" role="dialog" aria-label="Resource viewer" aria-hidden="true" hidden></aside>
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer" aria-hidden="true" hidden></div>
 <noscript><p style="padding:2rem">This study site needs JavaScript.</p></noscript>
-<script src="assets/tweaks.js?v=20261209e"></script>
+<script src="assets/tweaks.js"></script>
 <script src="assets/timer.js" defer></script>
 </body>
 </html>

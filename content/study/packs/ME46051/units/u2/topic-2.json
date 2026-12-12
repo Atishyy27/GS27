@@ -1,0 +1,406 @@
+{
+  "id": "u2-t2",
+  "unit": "u2",
+  "order": 2,
+  "title": "Rotating unbalance, support motion, transmissibility and isolation",
+  "priority": "high",
+  "intro": {
+    "what": "Three related cases: (1) a rotating unbalance (an off-centre mass m0 at eccentricity e) shakes the machine with force m0 e omega^2; (2) the support (road, floor) moves up and down; (3) transmissibility, the fraction of force or motion that gets through an isolator.",
+    "why": "Vehicle-on-road numericals (23-2e, 19-2b, 18-3a, m18b-1), the base motion question 18-2a and the force transmissibility 25-2c, 23-2b are in nearly every paper.",
+    "learn": [
+      "force transmissibility and motion transmissibility formulas",
+      "vehicle on a wavy road: omega = 2 pi v / lambda and critical speed",
+      "rotating unbalance response M r^2 form",
+      "why isolation needs r above 1.414",
+      "commercial isolators"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Support (base) motion",
+      "body": [
+        "Think of a car body on its springs and damper. The road moves the wheel up and down by y = Y sin(omega t). The body motion is x. The spring and damper see only the relative motion z = x - y.",
+        "The ratio of body amplitude to road amplitude is the displacement transmissibility X/Y = sqrt(1 + (2 zeta r)^2) / sqrt((1 - r^2)^2 + (2 zeta r)^2). The relative amplitude is Z/Y = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2)."
+      ]
+    },
+    {
+      "h": "Vehicle on a wavy road",
+      "body": [
+        "A wavy road with wavelength lambda passed at speed v gives a forcing frequency omega = 2 pi v / lambda. Critical speed is when this equals omega_n, so v_c = omega_n lambda / (2 pi).",
+        "Convert km/h to m/s by dividing by 3.6, and kgf/cm to N/m by multiplying by 9.81 x 100."
+      ]
+    },
+    {
+      "h": "Force transmissibility",
+      "body": [
+        "A machine shakes with force F0. The force that reaches the floor is the spring force plus the damper force, 90 degrees apart, so F_T = X sqrt(k^2 + (c omega)^2). Dividing by F0 gives the same formula as the displacement transmissibility.",
+        "TR is below 1 only when r is above sqrt(2) = 1.414. Below that the isolator amplifies. At r = sqrt(2) TR = 1 for every damping."
+      ]
+    },
+    {
+      "h": "Rotating unbalance",
+      "body": [
+        "The unbalance force is m0 e omega^2, which grows with speed. The response is M X / (m0 e / m) = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2) (a curve starting at 0, peaking near r = 1 and going to 1 at high speed)."
+      ]
+    },
+    {
+      "h": "Isolators in practice",
+      "body": [
+        "Commercial isolators: steel coil springs (low damping), rubber or neoprene pads and mounts (some damping), cork, felt, air springs, wire-rope isolators. For high r, light damping gives the best isolation, but some damping is needed to pass through resonance safely."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u2-t2-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 520 300' role='img'><g stroke='currentColor' fill='none' stroke-width='1.5'><line x1='55' y1='260' x2='495' y2='260'/><line x1='55' y1='260' x2='55' y2='30'/><line x1='210.6' y1='260' x2='210.6' y2='30' stroke-dasharray='3 3'/><polyline points='55.0,214.0 57.2,214.0 59.4,213.9 61.6,213.8 63.8,213.7 66.0,213.5 68.2,213.3 70.4,213.1 72.6,212.8 74.8,212.5 77.0,212.1 79.2,211.7 81.4,211.2 83.6,210.7 85.8,210.1 88.0,209.5 90.2,208.8 92.4,208.0 94.6,207.2 96.8,206.3 99.0,205.3 101.2,204.2 103.4,203.1 105.6,201.8 107.8,200.4 110.0,198.9 112.2,197.2 114.4,195.4 116.6,193.4 118.8,191.3 121.0,188.8 123.2,186.2 125.4,183.2 127.6,180.0 129.8,176.3 132.0,172.2 134.2,167.5 136.4,162.3 138.6,156.4 140.8,149.6 143.0,141.8 145.2,132.8 147.4,122.4 149.6,110.4 151.8,96.8 154.0,81.4 156.2,64.9 158.4,48.3 160.6,34.1 162.8,30.0 165.0,30.0 167.2,34.2 169.4,49.7 171.6,68.4 173.8,87.4 176.0,105.1 178.2,120.9 180.4,134.7 182.6,146.6 184.8,156.8 187.0,165.6 189.2,173.3 191.4,179.9 193.6,185.8 195.8,191.0 198.0,195.5 200.2,199.6 202.4,203.3 204.6,206.6 206.8,209.5 209.0,212.2 211.2,214.7 213.4,216.9 215.6,219.0 217.8,220.9 220.0,222.6 222.2,224.3 224.4,225.8 226.6,227.2 228.8,228.5 231.0,229.7 233.2,230.8 235.4,231.9 237.6,232.9 239.8,233.8 242.0,234.7 244.2,235.5 246.4,236.3 248.6,237.1 250.8,237.8 253.0,238.5 255.2,239.1 257.4,239.7 259.6,240.3 261.8,240.8 264.0,241.3 266.2,241.8 268.4,242.3 270.6,242.8 272.8,243.2 275.0,243.6 277.2,244.0 279.4,244.4 281.6,244.8 283.8,245.1 286.0,245.5 288.2,245.8 290.4,246.1 292.6,246.4 294.8,246.7 297.0,247.0 299.2,247.3 301.4,247.5 303.6,247.8 305.8,248.0 308.0,248.3 310.2,248.5 312.4,248.7 314.6,248.9 316.8,249.1 319.0,249.3 321.2,249.5 323.4,249.7 325.6,249.9 327.8,250.1 330.0,250.2 332.2,250.4 334.4,250.6 336.6,250.7 338.8,250.9 341.0,251.0 343.2,251.2 345.4,251.3 347.6,251.5 349.8,251.6 352.0,251.7 354.2,251.8 356.4,252.0 358.6,252.1 360.8,252.2 363.0,252.3 365.2,252.4 367.4,252.5 369.6,252.6 371.8,252.7 374.0,252.8 376.2,252.9 378.4,253.0 380.6,253.1 382.8,253.2 385.0,253.3 387.2,253.4 389.4,253.5 391.6,253.6 393.8,253.7 396.0,253.7 398.2,253.8 400.4,253.9 402.6,254.0 404.8,254.0 407.0,254.1 409.2,254.2 411.4,254.2 413.6,254.3 415.8,254.4 418.0,254.4 420.2,254.5 422.4,254.6 424.6,254.6 426.8,254.7 429.0,254.7 431.2,254.8 433.4,254.9 435.6,254.9 437.8,255.0 440.0,255.0 442.2,255.1 444.4,255.1 446.6,255.2 448.8,255.2 451.0,255.3 453.2,255.3 455.4,255.4 457.6,255.4 459.8,255.5 462.0,255.5 464.2,255.5 466.4,255.6 468.6,255.6 470.8,255.7 473.0,255.7 475.2,255.7 477.4,255.8 479.6,255.8 481.8,255.9 484.0,255.9 486.2,255.9 488.4,256.0 490.6,256.0 492.8,256.0 495.0,256.1' stroke-width='2' stroke-dasharray=''/><polyline points='55.0,214.0 57.2,214.0 59.4,213.9 61.6,213.8 63.8,213.7 66.0,213.5 68.2,213.3 70.4,213.1 72.6,212.8 74.8,212.5 77.0,212.2 79.2,211.8 81.4,211.4 83.6,210.9 85.8,210.4 88.0,209.9 90.2,209.3 92.4,208.7 94.6,208.1 96.8,207.4 99.0,206.7 101.2,206.0 103.4,205.3 105.6,204.5 107.8,203.7 110.0,202.9 112.2,202.1 114.4,201.3 116.6,200.5 118.8,199.7 121.0,198.9 123.2,198.1 125.4,197.3 127.6,196.5 129.8,195.8 132.0,195.2 134.2,194.6 136.4,194.0 138.6,193.6 140.8,193.2 143.0,192.8 145.2,192.6 147.4,192.5 149.6,192.5 151.8,192.6 154.0,192.7 156.2,193.0 158.4,193.3 160.6,193.8 162.8,194.3 165.0,194.9 167.2,195.6 169.4,196.4 171.6,197.2 173.8,198.0 176.0,198.9 178.2,199.9 180.4,200.8 182.6,201.8 184.8,202.8 187.0,203.8 189.2,204.8 191.4,205.8 193.6,206.8 195.8,207.8 198.0,208.7 200.2,209.7 202.4,210.6 204.6,211.6 206.8,212.5 209.0,213.4 211.2,214.3 213.4,215.1 215.6,215.9 217.8,216.7 220.0,217.5 222.2,218.3 224.4,219.0 226.6,219.8 228.8,220.5 231.0,221.2 233.2,221.8 235.4,222.5 237.6,223.1 239.8,223.7 242.0,224.3 244.2,224.9 246.4,225.4 248.6,226.0 250.8,226.5 253.0,227.0 255.2,227.5 257.4,228.0 259.6,228.5 261.8,229.0 264.0,229.4 266.2,229.8 268.4,230.3 270.6,230.7 272.8,231.1 275.0,231.5 277.2,231.9 279.4,232.2 281.6,232.6 283.8,232.9 286.0,233.3 288.2,233.6 290.4,233.9 292.6,234.3 294.8,234.6 297.0,234.9 299.2,235.2 301.4,235.5 303.6,235.8 305.8,236.0 308.0,236.3 310.2,236.6 312.4,236.8 314.6,237.1 316.8,237.3 319.0,237.6 321.2,237.8 323.4,238.0 325.6,238.3 327.8,238.5 330.0,238.7 332.2,238.9 334.4,239.1 336.6,239.3 338.8,239.5 341.0,239.7 343.2,239.9 345.4,240.1 347.6,240.3 349.8,240.5 352.0,240.7 354.2,240.8 356.4,241.0 358.6,241.2 360.8,241.3 363.0,241.5 365.2,241.7 367.4,241.8 369.6,242.0 371.8,242.1 374.0,242.3 376.2,242.4 378.4,242.6 380.6,242.7 382.8,242.8 385.0,243.0 387.2,243.1 389.4,243.2 391.6,243.4 393.8,243.5 396.0,243.6 398.2,243.8 400.4,243.9 402.6,244.0 404.8,244.1 407.0,244.2 409.2,244.3 411.4,244.5 413.6,244.6 415.8,244.7 418.0,244.8 420.2,244.9 422.4,245.0 424.6,245.1 426.8,245.2 429.0,245.3 431.2,245.4 433.4,245.5 435.6,245.6 437.8,245.7 440.0,245.8 442.2,245.9 444.4,246.0 446.6,246.1 448.8,246.2 451.0,246.2 453.2,246.3 455.4,246.4 457.6,246.5 459.8,246.6 462.0,246.7 464.2,246.7 466.4,246.8 468.6,246.9 470.8,247.0 473.0,247.1 475.2,247.1 477.4,247.2 479.6,247.3 481.8,247.4 484.0,247.4 486.2,247.5 488.4,247.6 490.6,247.6 492.8,247.7 495.0,247.8' stroke-width='2' stroke-dasharray='6 3'/></g><g fill='currentColor' font-size='13'><text x='55.0' y='276' text-anchor='middle'>0</text><text x='165.0' y='276' text-anchor='middle'>1</text><text x='275.0' y='276' text-anchor='middle'>2</text><text x='385.0' y='276' text-anchor='middle'>3</text><text x='495.0' y='276' text-anchor='middle'>4</text><text x='275.0' y='294' text-anchor='middle'>frequency ratio r = omega / omega_n</text><text x='8' y='145.0' transform='rotate(-90 8 145.0)' text-anchor='middle'>transmissibility TR</text><text x='150' y='40'>zeta = 0.1 (solid)</text><text x='150' y='58'>zeta = 0.5 (dashed)</text><text x='190' y='262'>r = 1.414</text></g></svg>",
+      "alt": "Transmissibility against frequency ratio for zeta = 0.1 and 0.5 with the vertical line at r = 1.414",
+      "caption": "Transmissibility TR against r. All curves cross TR = 1 at r = sqrt(2). Isolation (TR < 1) needs r above 1.414; more damping helps near resonance but hurts above 1.414.",
+      "explain": [
+        "Below r = 1.414 the isolator makes things worse or equal.",
+        "Above r = 1.414 the force transmitted is less than the force applied.",
+        "Light damping is best for isolation at high r."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Transmissibility TR = sqrt(1 + (2 zeta r)^2) / sqrt((1 - r^2)^2 + (2 zeta r)^2): the ratio of transmitted force to applied force (or of body to base amplitude). Isolation exists only for r > sqrt(2).",
+    "book": "Rao 3.6 and 3.7: force transmitted to the foundation F_T = kX sqrt(1 + (2 zeta r)^2) and the base motion response x = Y sqrt(...) sin(omega t - phi_1).",
+    "simple": "An isolator is a soft cushion: it only protects when the shaking is much faster than its own bounce.",
+    "real": "A car passes over speed bumps: slow and fast bumps feel different, and the worst is at one speed (critical speed)."
+  },
+  "formulas": [
+    {
+      "id": "u2-t2-F1",
+      "name": "Transmissibility",
+      "latex": "$$TR=\\frac{\\sqrt{1+(2\\zeta r)^2}}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$TR$",
+          "meaning": "force or motion transmissibility",
+          "unit": "-"
+        }
+      ],
+      "when": "Force on foundation or body on a moving base.",
+      "conditions": "Viscous damping.",
+      "mistakes": [
+        "forgetting the 1 in the numerator"
+      ]
+    },
+    {
+      "id": "u2-t2-F2",
+      "name": "Relative motion",
+      "latex": "$$\\frac{Z}{Y}=\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$Z$",
+          "meaning": "relative amplitude x - y",
+          "unit": "m"
+        }
+      ],
+      "when": "Spring deflection due to base motion.",
+      "conditions": "",
+      "mistakes": [
+        "using the absolute formula"
+      ]
+    },
+    {
+      "id": "u2-t2-F3",
+      "name": "Road frequency and critical speed",
+      "latex": "$$\\omega=\\frac{2\\pi v}{\\lambda},\\quad v_c=\\frac{\\omega_n\\lambda}{2\\pi}$$",
+      "symbols": [
+        {
+          "sym": "$v$",
+          "meaning": "speed",
+          "unit": "m/s"
+        },
+        {
+          "sym": "$\\lambda$",
+          "meaning": "wavelength",
+          "unit": "m"
+        }
+      ],
+      "when": "Vehicle problems.",
+      "conditions": "",
+      "mistakes": [
+        "leaving v in km/h"
+      ]
+    },
+    {
+      "id": "u2-t2-F4",
+      "name": "Rotating unbalance",
+      "latex": "$$\\frac{MX}{m_0e}=\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$M$",
+          "meaning": "total mass",
+          "unit": "kg"
+        },
+        {
+          "sym": "$m_0e$",
+          "meaning": "unbalance",
+          "unit": "kg m"
+        }
+      ],
+      "when": "Machine with an unbalanced rotor.",
+      "conditions": "",
+      "mistakes": [
+        "using F0/k as the static deflection"
+      ]
+    },
+    {
+      "id": "u2-t2-F5",
+      "name": "Undamped isolation design",
+      "latex": "$$TR=\\frac{1}{r^2-1},\\quad \\text{isolation efficiency}=1-TR$$",
+      "symbols": [
+        {
+          "sym": "$TR$",
+          "meaning": "required transmissibility",
+          "unit": "-"
+        }
+      ],
+      "when": "Choose k for a given isolation.",
+      "conditions": "r above sqrt 2.",
+      "mistakes": [
+        "using TR in percent"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u2-t2-e1",
+      "level": "easy",
+      "question": "Find the transmissibility for r = 3 and zeta = 0.1.",
+      "given": [
+        {
+          "sym": "$r$",
+          "val": "3",
+          "unit": ""
+        },
+        {
+          "sym": "$\\zeta$",
+          "val": "0.1",
+          "unit": ""
+        }
+      ],
+      "find": "TR",
+      "why": "Plug into the transmissibility formula.",
+      "steps": [
+        {
+          "say": "Damping term. WHY: 2 zeta r is in numerator and denominator.",
+          "latex": "$$2\\zeta r=0.6$$"
+        },
+        {
+          "say": "Transmissibility.",
+          "latex": "$$TR=\\frac{\\sqrt{1+0.36}}{\\sqrt{(1-9)^2+0.36}}=0.1454$$"
+        }
+      ],
+      "answer": {
+        "text": "TR = 0.1454"
+      },
+      "check": [
+        {
+          "name": "TR",
+          "py": "sqrt(1+0.6**2)/sqrt((1-9)**2+0.6**2)",
+          "expect": 0.14536553013831302,
+          "tol": 0.00029073106027662605
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    },
+    {
+      "id": "u2-t2-e2",
+      "level": "exam",
+      "question": "A 100 kg machine runs at 1200 rpm. Choose an undamped isolator so that only 20 percent of the force is transmitted. Find the stiffness and the static deflection.",
+      "given": [
+        {
+          "sym": "$m$",
+          "val": "100",
+          "unit": "kg"
+        },
+        {
+          "sym": "$N$",
+          "val": "1200",
+          "unit": "rpm"
+        },
+        {
+          "sym": "$TR$",
+          "val": "0.2",
+          "unit": ""
+        }
+      ],
+      "find": "k and the static deflection",
+      "why": "Design use of the undamped transmissibility TR = 1/(r^2 - 1).",
+      "steps": [
+        {
+          "say": "Speed in rad/s.",
+          "latex": "$$\\omega=\\frac{2\\pi(1200)}{60}=125.7\\ \\mathrm{rad/s}$$"
+        },
+        {
+          "say": "Required r. WHY: for c = 0, TR = 1/(r^2 - 1) above r = sqrt 2.",
+          "latex": "$$r^2=1+\\frac{1}{TR}=6,\\quad r=2.449$$"
+        },
+        {
+          "say": "Natural frequency and stiffness.",
+          "latex": "$$\\omega_n=\\frac{\\omega}{r}=51.3\\ \\mathrm{rad/s},\\quad k=m\\omega_n^2=2.632e+05\\ \\mathrm{N/m}$$"
+        },
+        {
+          "say": "Static deflection of the isolator.",
+          "latex": "$$\\delta_{st}=\\frac{mg}{k}=3.727\\ \\mathrm{mm}$$"
+        }
+      ],
+      "answer": {
+        "text": "k = $2.632\\times10^{5}$ N/m, static deflection = 3.727 mm"
+      },
+      "check": [
+        {
+          "name": "r",
+          "py": "sqrt(1+1/0.2)",
+          "expect": 2.449489742783178,
+          "tol": 0.004898979485566356
+        },
+        {
+          "name": "k",
+          "py": "100*(2*pi*1200/60/sqrt(1+1/0.2))**2",
+          "expect": 263189.45069571625,
+          "tol": 526.3789013914325
+        },
+        {
+          "name": "dst",
+          "py": "100*9.81/(100*(2*pi*1200/60/sqrt(1+1/0.2))**2)*1000",
+          "expect": 3.7273530432425,
+          "tol": 0.007454706086485001
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    }
+  ],
+  "exam": {
+    "two": "Write TR in terms of r and zeta (23-2b); state why isolation needs r above 1.414.",
+    "three": "Force transmissibility numerical (25-2c); magnification, relative and absolute ratio formulas with phase angles (m25a-4).",
+    "seven": "Vehicle on a sine road: critical speed and amplitudes (23-2e, 19-2b, 18-3a, m18b-1); machine on a moving base (18-2a).",
+    "mistakes": [
+      "not converting km/h or kgf/cm",
+      "using the relative-motion formula for absolute motion",
+      "taking r as the ratio of Hz to rad/s",
+      "claiming isolation for r below 1.414"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u2-t2-s1",
+        "marks": 2,
+        "q": "Give the force transmissibility.",
+        "a": "TR = sqrt(1 + (2 zeta r)^2) / sqrt((1 - r^2)^2 + (2 zeta r)^2)."
+      },
+      {
+        "id": "u2-t2-s2",
+        "marks": 2,
+        "q": "At which r is TR equal to 1 for every damping?",
+        "a": "r = sqrt(2) = 1.414."
+      },
+      {
+        "id": "u2-t2-s3",
+        "marks": 3,
+        "q": "How do you find the critical speed of a vehicle on a sine road?",
+        "a": "Road frequency 2 pi v / lambda = omega_n, so v_c = omega_n lambda / (2 pi); convert to km/h by x 3.6."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u2-t2-m1",
+        "marks": 1,
+        "q": "An isolator reduces the transmitted force only if",
+        "options": [
+          "r < 1",
+          "r = 1",
+          "r > sqrt 2",
+          "zeta = 0"
+        ],
+        "answer": 2,
+        "why": [
+          "Below resonance TR is above 1.",
+          "At resonance TR is largest.",
+          "Correct.",
+          "Zero damping alone does not decide it."
+        ]
+      },
+      {
+        "id": "u2-t2-m2",
+        "marks": 1,
+        "q": "The vehicle critical speed depends on",
+        "options": [
+          "omega_n and wavelength",
+          "damping only",
+          "amplitude of road",
+          "mass only"
+        ],
+        "answer": 0,
+        "why": [
+          "Correct: v_c = omega_n lambda/(2 pi).",
+          "Damping does not move the critical speed.",
+          "Amplitude does not change the frequency.",
+          "Mass enters through omega_n only."
+        ]
+      },
+      {
+        "id": "u2-t2-m3",
+        "marks": 1,
+        "q": "For a road amplitude Y, the body amplitude at r = 1 and zeta = 0.5 is",
+        "options": [
+          "Y",
+          "sqrt(2) Y",
+          "2 Y",
+          "0.5 Y"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the value at r = sqrt 2.",
+          "Correct: sqrt(1 + 1)/1.",
+          "That would need zeta = 0.25.",
+          "Not at resonance."
+        ]
+      },
+      {
+        "id": "u2-t2-m4",
+        "marks": 1,
+        "q": "Force and damper force add as a vector sum because they are",
+        "options": [
+          "in phase",
+          "90 degrees apart",
+          "180 degrees apart",
+          "equal in size"
+        ],
+        "answer": 1,
+        "why": [
+          "They are not in phase.",
+          "Correct: spring force is with displacement, damper force with velocity.",
+          "That would subtract them.",
+          "They are not equal in general."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "TR = sqrt(1 + (2 zeta r)^2) / sqrt((1 - r^2)^2 + (2 zeta r)^2) for force and for absolute base motion.",
+      "All curves meet at r = sqrt(2); isolation needs r above that.",
+      "Vehicle: omega = 2 pi v / lambda, critical speed v_c = omega_n lambda / (2 pi).",
+      "Relative motion Z/Y = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2).",
+      "Convert units first: km/h to m/s, kgf to N, rpm to rad/s."
+    ],
+    "oneMinute": "Base motion gives X/Y = TR. Vehicle: omega = 2 pi v / lambda, critical when equal to omega_n. Isolation only above 1.414. Undamped design: TR = 1/(r^2 - 1)."
+  },
+  "pyqRefs": [
+    "25-2c",
+    "23-2b",
+    "23-2e",
+    "19-2b",
+    "18-2a",
+    "18-3a",
+    "m18b-1",
+    "m25a-4"
+  ]
+}

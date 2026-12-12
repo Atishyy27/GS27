@@ -1,0 +1,470 @@
+{
+  "id": "u4-t1",
+  "unit": "u4",
+  "order": 1,
+  "title": "Data acquisition, sampling, FFT and vibration monitoring",
+  "priority": "high",
+  "intro": {
+    "what": "To watch a machine you measure its vibration with a sensor, clean the signal, convert it to numbers at a sampling rate fixed by the Nyquist theorem, then use the FFT to see which frequencies are present. Changes in the spectrum from a healthy baseline (the signature) show which part is failing.",
+    "why": "This topic fills most of the Q4 slot in recent papers: FFT (3 marks, 2024 and 2025), data acquisition (7 marks, 2025), Nyquist numerical (7 marks, 2024), signature analysis (7 marks, 2023 and 2019).",
+    "learn": [
+      "write the Nyquist statement and compute f_s, T, dt and df",
+      "draw the data acquisition block diagram and name each block's job",
+      "say what FFT does and why it speeds up the work",
+      "list fault frequencies (1x, 2x, gear mesh, bearing) for signature analysis"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Why measure vibration at all",
+      "body": [
+        "Every rotating machine vibrates. When a part wears, loosens or goes out of balance, the vibration changes before the machine breaks. Reading the vibration is like a doctor reading a pulse.",
+        "Condition monitoring means measuring regularly while the machine runs and acting on the changes, so repairs are planned and not forced."
+      ]
+    },
+    {
+      "h": "From motion to numbers (data acquisition)",
+      "body": [
+        "A transducer, such as an accelerometer, changes motion into a small voltage. A signal conditioner amplifies it and a low-pass filter removes the high frequencies we do not want.",
+        "An ADC (analogue to digital converter) then measures the voltage many times a second (sampling) and turns each reading into a number. The computer stores these numbers as a record."
+      ]
+    },
+    {
+      "h": "How fast to sample (Nyquist)",
+      "body": [
+        "To see a wave you need at least two samples in each of its cycles. So the sampling frequency must be at least twice the highest frequency in the signal: f_s >= 2 f_max. This is the Nyquist theorem.",
+        "If you sample too slowly, a fast wave looks like a slow one. This false picture is aliasing. A low-pass filter before the ADC prevents it. Practical engineers use 2.56 f_max.",
+        "Three numbers come from the sampling: record length T = N / f_s, time step dt = 1 / f_s, frequency resolution df = 1 / T. A long record gives fine frequency steps."
+      ]
+    },
+    {
+      "h": "FFT and signature analysis",
+      "body": [
+        "The FFT (Fast Fourier Transform) turns the time record into a spectrum: amplitude against frequency. Each peak belongs to one cause.",
+        "Unbalance gives a peak at 1 x rpm. Misalignment gives 2 x rpm. A gear gives teeth x rpm with side bands. A damaged bearing gives high-frequency peaks. The signature of the healthy machine is stored, and later spectra are compared with it.",
+        "Severity is judged against ISO 10816: measure the rms velocity (mm/s) and see which zone, A (good) to D (danger), it falls in."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u4-f1",
+      "kind": "svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 170\" width=\"100%\" role=\"img\" font-family=\"sans-serif\" font-size=\"11\"><rect width=\"750\" height=\"170\" fill=\"#fff\"/><rect x=\"10\" y=\"60\" width=\"100\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"60.0\" y=\"87.0\" text-anchor=\"middle\">Machine</text><text x=\"60.0\" y=\"101.0\" text-anchor=\"middle\">(vibrating)</text><line x1=\"110\" y1=\"90\" x2=\"130\" y2=\"90\" stroke=\"#345\" stroke-width=\"1.5\"/><polygon points=\"130,90 123,86 123,94\" fill=\"#345\"/><rect x=\"130\" y=\"60\" width=\"105\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"182.5\" y=\"80.0\" text-anchor=\"middle\">Transducer</text><text x=\"182.5\" y=\"94.0\" text-anchor=\"middle\">accelerometer</text><text x=\"182.5\" y=\"108.0\" text-anchor=\"middle\">(sensor)</text><line x1=\"235\" y1=\"90\" x2=\"260\" y2=\"90\" stroke=\"#345\" stroke-width=\"1.5\"/><polygon points=\"260,90 253,86 253,94\" fill=\"#345\"/><rect x=\"260\" y=\"60\" width=\"110\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"315.0\" y=\"80.0\" text-anchor=\"middle\">Signal conditioner</text><text x=\"315.0\" y=\"94.0\" text-anchor=\"middle\">amplifier + filter</text><text x=\"315.0\" y=\"108.0\" text-anchor=\"middle\">(anti-alias LPF)</text><line x1=\"370\" y1=\"90\" x2=\"390\" y2=\"90\" stroke=\"#345\" stroke-width=\"1.5\"/><polygon points=\"390,90 383,86 383,94\" fill=\"#345\"/><rect x=\"390\" y=\"60\" width=\"100\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"440.0\" y=\"80.0\" text-anchor=\"middle\">ADC</text><text x=\"440.0\" y=\"94.0\" text-anchor=\"middle\">sample and hold,</text><text x=\"440.0\" y=\"108.0\" text-anchor=\"middle\">quantiser</text><line x1=\"490\" y1=\"90\" x2=\"510\" y2=\"90\" stroke=\"#345\" stroke-width=\"1.5\"/><polygon points=\"510,90 503,86 503,94\" fill=\"#345\"/><rect x=\"510\" y=\"60\" width=\"105\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"562.5\" y=\"87.0\" text-anchor=\"middle\">Computer or</text><text x=\"562.5\" y=\"101.0\" text-anchor=\"middle\">FFT analyser</text><line x1=\"615\" y1=\"90\" x2=\"640\" y2=\"90\" stroke=\"#345\" stroke-width=\"1.5\"/><polygon points=\"640,90 633,86 633,94\" fill=\"#345\"/><rect x=\"640\" y=\"60\" width=\"100\" height=\"60\" rx=\"5\" fill=\"#eef3fb\" stroke=\"#345\" /><text x=\"690.0\" y=\"87.0\" text-anchor=\"middle\">Display,</text><text x=\"690.0\" y=\"101.0\" text-anchor=\"middle\">storage, report</text><text x=\"10\" y=\"30\" font-size=\"13\" font-weight=\"bold\">Vibration data acquisition system</text><text x=\"130\" y=\"150\" fill=\"#555\">physical signal to electrical</text><text x=\"390\" y=\"150\" fill=\"#555\">analogue to digital</text><text x=\"520\" y=\"150\" fill=\"#555\">spectrum, trend, decision</text></svg>",
+      "alt": "Block diagram of a vibration data acquisition system",
+      "caption": "Block diagram: machine, transducer, signal conditioner, ADC, computer or FFT analyser, display and storage. Draw this for the 5 and 7 mark data acquisition questions.",
+      "explain": [
+        "The transducer (accelerometer) turns vibration into a small electrical signal.",
+        "The signal conditioner amplifies it and a low-pass filter removes frequencies above half the sampling rate (anti-aliasing).",
+        "The ADC (analogue to digital converter) samples at fs and rounds each sample to a number.",
+        "The computer or FFT analyser turns the record into a spectrum, which is displayed and stored."
+      ]
+    },
+    {
+      "id": "u4-f2",
+      "kind": "svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 230\" width=\"100%\" role=\"img\" font-family=\"sans-serif\" font-size=\"11\"><rect width=\"750\" height=\"230\" fill=\"#fff\"/><text x=\"40\" y=\"22\" font-weight=\"bold\">Time domain: x(t) vs t</text><line x1=\"40\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#999\"/><line x1=\"40\" y1=\"45\" x2=\"40\" y2=\"175\" stroke=\"#999\"/><polyline fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\" points=\"40.0,110.0 41.0,103.0 42.0,96.1 43.0,89.5 44.0,83.4 45.0,77.9 46.0,73.1 47.0,69.0 48.0,65.9 49.0,63.6 50.0,62.2 51.0,61.6 52.0,61.9 53.0,62.9 54.0,64.5 55.0,66.6 56.0,69.2 57.0,72.0 58.0,74.9 59.0,77.7 60.0,80.4 61.0,82.8 62.0,84.8 63.0,86.3 64.0,87.2 65.0,87.5 66.0,87.2 67.0,86.3 68.0,84.8 69.0,82.8 70.0,80.4 71.0,77.7 72.0,74.9 73.0,72.0 74.0,69.2 75.0,66.6 76.0,64.5 77.0,62.9 78.0,61.9 79.0,61.6 80.0,62.2 81.0,63.6 82.0,65.9 83.0,69.0 84.0,73.1 85.0,77.9 86.0,83.4 87.0,89.5 88.0,96.1 89.0,103.0 90.0,110.0 91.0,117.0 92.0,123.9 93.0,130.5 94.0,136.6 95.0,142.1 96.0,146.9 97.0,151.0 98.0,154.1 99.0,156.4 100.0,157.8 101.0,158.4 102.0,158.1 103.0,157.1 104.0,155.5 105.0,153.4 106.0,150.8 107.0,148.0 108.0,145.1 109.0,142.3 110.0,139.6 111.0,137.2 112.0,135.2 113.0,133.7 114.0,132.8 115.0,132.5 116.0,132.8 117.0,133.7 118.0,135.2 119.0,137.2 120.0,139.6 121.0,142.3 122.0,145.1 123.0,148.0 124.0,150.8 125.0,153.4 126.0,155.5 127.0,157.1 128.0,158.1 129.0,158.4 130.0,157.8 131.0,156.4 132.0,154.1 133.0,151.0 134.0,146.9 135.0,142.1 136.0,136.6 137.0,130.5 138.0,123.9 139.0,117.0 140.0,110.0 141.0,103.0 142.0,96.1 143.0,89.5 144.0,83.4 145.0,77.9 146.0,73.1 147.0,69.0 148.0,65.9 149.0,63.6 150.0,62.2 151.0,61.6 152.0,61.9 153.0,62.9 154.0,64.5 155.0,66.6 156.0,69.2 157.0,72.0 158.0,74.9 159.0,77.7 160.0,80.4 161.0,82.8 162.0,84.8 163.0,86.3 164.0,87.2 165.0,87.5 166.0,87.2 167.0,86.3 168.0,84.8 169.0,82.8 170.0,80.4 171.0,77.7 172.0,74.9 173.0,72.0 174.0,69.2 175.0,66.6 176.0,64.5 177.0,62.9 178.0,61.9 179.0,61.6 180.0,62.2 181.0,63.6 182.0,65.9 183.0,69.0 184.0,73.1 185.0,77.9 186.0,83.4 187.0,89.5 188.0,96.1 189.0,103.0 190.0,110.0 191.0,117.0 192.0,123.9 193.0,130.5 194.0,136.6 195.0,142.1 196.0,146.9 197.0,151.0 198.0,154.1 199.0,156.4 200.0,157.8 201.0,158.4 202.0,158.1 203.0,157.1 204.0,155.5 205.0,153.4 206.0,150.8 207.0,148.0 208.0,145.1 209.0,142.3 210.0,139.6 211.0,137.2 212.0,135.2 213.0,133.7 214.0,132.8 215.0,132.5 216.0,132.8 217.0,133.7 218.0,135.2 219.0,137.2 220.0,139.6 221.0,142.3 222.0,145.1 223.0,148.0 224.0,150.8 225.0,153.4 226.0,155.5 227.0,157.1 228.0,158.1 229.0,158.4 230.0,157.8 231.0,156.4 232.0,154.1 233.0,151.0 234.0,146.9 235.0,142.1 236.0,136.6 237.0,130.5 238.0,123.9 239.0,117.0 240.0,110.0 241.0,103.0 242.0,96.1 243.0,89.5 244.0,83.4 245.0,77.9 246.0,73.1 247.0,69.0 248.0,65.9 249.0,63.6 250.0,62.2 251.0,61.6 252.0,61.9 253.0,62.9 254.0,64.5 255.0,66.6 256.0,69.2 257.0,72.0 258.0,74.9 259.0,77.7 260.0,80.4 261.0,82.8 262.0,84.8 263.0,86.3 264.0,87.2 265.0,87.5 266.0,87.2 267.0,86.3 268.0,84.8 269.0,82.8 270.0,80.4 271.0,77.7 272.0,74.9 273.0,72.0 274.0,69.2 275.0,66.6 276.0,64.5 277.0,62.9 278.0,61.9 279.0,61.6 280.0,62.2 281.0,63.6 282.0,65.9 283.0,69.0 284.0,73.1 285.0,77.9 286.0,83.4 287.0,89.5 288.0,96.1 289.0,103.0 290.0,110.0 291.0,117.0 292.0,123.9 293.0,130.5 294.0,136.6 295.0,142.1 296.0,146.9 297.0,151.0 298.0,154.1 299.0,156.4 300.0,157.8 301.0,158.4 302.0,158.1 303.0,157.1 304.0,155.5 305.0,153.4 306.0,150.8 307.0,148.0 308.0,145.1 309.0,142.3 310.0,139.6 311.0,137.2 312.0,135.2 313.0,133.7 314.0,132.8 315.0,132.5 316.0,132.8 317.0,133.7 318.0,135.2 319.0,137.2 320.0,139.6 321.0,142.3 322.0,145.1 323.0,148.0 324.0,150.8 325.0,153.4 326.0,155.5 327.0,157.1 328.0,158.1 329.0,158.4 330.0,157.8 331.0,156.4 332.0,154.1 333.0,151.0 334.0,146.9 335.0,142.1 336.0,136.6 337.0,130.5 338.0,123.9 339.0,117.0 340.0,110.0\"/><text x=\"300\" y=\"195\">time t (s)</text><text x=\"45\" y=\"42\">amplitude</text><text x=\"420\" y=\"22\" font-weight=\"bold\">Frequency domain: X(f) vs f (FFT)</text><line x1=\"420\" y1=\"175\" x2=\"735\" y2=\"175\" stroke=\"#999\"/><line x1=\"420\" y1=\"45\" x2=\"420\" y2=\"175\" stroke=\"#999\"/><line x1=\"480\" y1=\"175\" x2=\"480\" y2=\"65\" stroke=\"#1f6fb2\" stroke-width=\"4\"/><line x1=\"600\" y1=\"175\" x2=\"600\" y2=\"120\" stroke=\"#1f6fb2\" stroke-width=\"4\"/><text x=\"470\" y=\"60\">f1 (1x rpm)</text><text x=\"585\" y=\"112\">f2 (3x rpm)</text><text x=\"650\" y=\"195\">frequency f (Hz)</text><text x=\"425\" y=\"42\">amplitude</text><text x=\"40\" y=\"215\" fill=\"#555\">Two sine waves added: the waveform hides them, the spectrum shows each as one line.</text></svg>",
+      "alt": "Time domain waveform and frequency domain spectrum of the same signal",
+      "caption": "The same signal in the time domain (left) and in the frequency domain (right, after FFT).",
+      "explain": [
+        "Left: the sum of a 1x component and a 3x component looks like a messy wave.",
+        "Right: the FFT splits it into two lines, one per sine wave, with height equal to amplitude.",
+        "Time domain is good for impacts, peaks and crest factor; frequency domain tells which part of the machine is at fault."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Data acquisition: transducer, signal conditioner (with anti-aliasing filter), ADC at f_s >= 2 f_max, computer/FFT analyser, display and storage. FFT converts the time record to a spectrum in N log2 N operations. Signature analysis compares the spectrum with a healthy baseline to find faults.",
+    "book": "Nyquist theorem: a band-limited signal can be reconstructed from its samples if f_s >= 2 f_max. Aliasing occurs when f_s < 2 f_max. T = N/f_s; df = 1/T; dt = 1/f_s.",
+    "simple": "Measure, clean, convert to numbers, split into frequencies, compare with the healthy machine.",
+    "real": "A doctor takes an ECG (record), looks at its pattern (spectrum) and compares with a healthy heart (baseline)."
+  },
+  "formulas": [
+    {
+      "id": "u4-t1-F1",
+      "name": "Nyquist criterion",
+      "latex": "$$f_s\\ge2f_{max}$$",
+      "symbols": [
+        {
+          "sym": "$f_s$",
+          "meaning": "sampling frequency",
+          "unit": "Hz"
+        },
+        {
+          "sym": "$f_{max}$",
+          "meaning": "highest frequency in the signal",
+          "unit": "Hz"
+        }
+      ],
+      "when": "Choosing the sampling rate.",
+      "conditions": "Band-limited signal, anti-alias filter used.",
+      "mistakes": [
+        "using f_s = f_max",
+        "forgetting the anti-aliasing filter"
+      ]
+    },
+    {
+      "id": "u4-t1-F2",
+      "name": "Record length, time and frequency resolution",
+      "latex": "$$T=\\frac{N}{f_s},\\ \\ \\Delta t=\\frac1{f_s},\\ \\ \\Delta f=\\frac1T$$",
+      "symbols": [
+        {
+          "sym": "$N$",
+          "meaning": "number of samples",
+          "unit": "-"
+        },
+        {
+          "sym": "$T$",
+          "meaning": "record length",
+          "unit": "s"
+        },
+        {
+          "sym": "$\\Delta t$",
+          "meaning": "time between samples",
+          "unit": "s"
+        },
+        {
+          "sym": "$\\Delta f$",
+          "meaning": "frequency line spacing",
+          "unit": "Hz"
+        }
+      ],
+      "when": "Any sampling numerical.",
+      "conditions": "Uniform sampling.",
+      "mistakes": [
+        "dt = 1/T",
+        "df = 1/dt (that is f_s, not df)"
+      ]
+    },
+    {
+      "id": "u4-t1-F3",
+      "name": "Gauge factor and strain",
+      "latex": "$$GF=\\frac{\\Delta R/R}{\\varepsilon},\\ \\ \\varepsilon=\\frac{\\sigma_c-\\mu\\sigma_l}{E}$$",
+      "symbols": [
+        {
+          "sym": "$GF$",
+          "meaning": "gauge factor",
+          "unit": "-"
+        },
+        {
+          "sym": "$R$",
+          "meaning": "gauge resistance",
+          "unit": "ohm"
+        },
+        {
+          "sym": "$\\varepsilon$",
+          "meaning": "strain",
+          "unit": "-"
+        },
+        {
+          "sym": "$\\mu$",
+          "meaning": "Poisson's ratio",
+          "unit": "-"
+        }
+      ],
+      "when": "Resistance strain gauge (MST-1 2026).",
+      "conditions": "Gauge aligned with the stress direction.",
+      "mistakes": [
+        "forgetting the Poisson term"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u4-t1-e1",
+      "level": "easy",
+      "question": "Vibration up to 2 kHz is sampled with 4096 samples at the minimum Nyquist rate. Find f_s, T, dt and df. (Practice numbers, not from a paper.)",
+      "given": [
+        {
+          "sym": "$f_{max}$",
+          "val": "2000",
+          "unit": "Hz"
+        },
+        {
+          "sym": "$N$",
+          "val": "4096",
+          "unit": ""
+        }
+      ],
+      "find": "f_s, T, dt, df",
+      "why": "Same four steps as 24-4a with different numbers.",
+      "steps": [
+        {
+          "say": "Nyquist.",
+          "latex": "$$f_s=2\\times2000=4000\\ \\mathrm{Hz}$$"
+        },
+        {
+          "say": "Record length.",
+          "latex": "$$T=\\frac{4096}{4000}=1.024\\ \\mathrm{s}$$"
+        },
+        {
+          "say": "Time step.",
+          "latex": "$$\\Delta t=\\frac1{4000}=0.25\\ \\mathrm{ms}$$"
+        },
+        {
+          "say": "Frequency step.",
+          "latex": "$$\\Delta f=\\frac1{1.024}=0.9766\\ \\mathrm{Hz}$$"
+        }
+      ],
+      "answer": {
+        "text": "$f_{s}$ = 4000 Hz, T = 1.024 s, dt = 0.25 ms, df = 0.9766 Hz"
+      },
+      "check": [
+        {
+          "name": "fs",
+          "py": "2*2000",
+          "expect": 4000,
+          "tol": 1e-09
+        },
+        {
+          "name": "T",
+          "py": "4096/4000",
+          "expect": 1.024,
+          "tol": 1e-09
+        },
+        {
+          "name": "dt",
+          "py": "1/4000",
+          "expect": 0.00025,
+          "tol": 1e-09
+        },
+        {
+          "name": "df",
+          "py": "1/(4096/4000)",
+          "expect": 0.9765625,
+          "tol": 1e-06
+        }
+      ],
+      "source": "practice example"
+    },
+    {
+      "id": "u4-t1-e2",
+      "level": "exam",
+      "question": "Resolution needed: two lines 0.5 Hz apart must be separated at f_s = 2560 Hz. Find the least N. (Practice.)",
+      "given": [
+        {
+          "sym": "$\\Delta f$",
+          "val": "0.5",
+          "unit": "Hz"
+        },
+        {
+          "sym": "$f_s$",
+          "val": "2560",
+          "unit": "Hz"
+        }
+      ],
+      "find": "T and N",
+      "why": "df = 1/T gives T first, then N = T f_s.",
+      "steps": [
+        {
+          "say": "Record length.",
+          "latex": "$$T=\\frac1{\\Delta f}=2\\ \\mathrm{s}$$"
+        },
+        {
+          "say": "Samples.",
+          "latex": "$$N=Tf_s=2\\times2560=5120$$"
+        },
+        {
+          "say": "CHECK: df = f_s / N = 2560 / 5120 = 0.5 Hz."
+        }
+      ],
+      "answer": {
+        "text": "T = 2 s, N = 5120"
+      },
+      "check": [
+        {
+          "name": "T",
+          "py": "1/0.5",
+          "expect": 2.0,
+          "tol": 1e-09
+        },
+        {
+          "name": "N",
+          "py": "2*2560",
+          "expect": 5120,
+          "tol": 1e-09
+        },
+        {
+          "name": "back df",
+          "py": "2560/5120",
+          "expect": 0.5,
+          "tol": 1e-09
+        }
+      ],
+      "source": "practice example"
+    }
+  ],
+  "exam": {
+    "two": "State the Nyquist theorem, or define aliasing, or give two uses of the FFT.",
+    "three": "What is FFT analysis and how does it help machine health monitoring? (2025, 3 marks)",
+    "seven": "Explain the complete process of machine vibration data acquisition with a block diagram (2025), or state Nyquist and find f_s, T, dt, df for given f_max and N (2024), or write a note on vibration signature analysis (2023, 2019).",
+    "mistakes": [
+      "not stating the theorem before the numbers",
+      "mixing dt = 1/f_s with df = 1/T",
+      "leaving out the anti-aliasing filter in the block diagram",
+      "writing 1x for misalignment (it is 2x)",
+      "forgetting units on T, dt and df"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u4-t1-s1",
+        "marks": 2,
+        "q": "State the Nyquist theorem.",
+        "a": "The sampling frequency must be at least twice the highest frequency present: f_s >= 2 f_max, otherwise aliasing occurs."
+      },
+      {
+        "id": "u4-t1-s2",
+        "marks": 2,
+        "q": "What is aliasing and how is it prevented?",
+        "a": "A false low frequency created by sampling too slowly. Prevent with an analogue low-pass filter before the ADC and f_s of about 2.56 f_max."
+      },
+      {
+        "id": "u4-t1-s3",
+        "marks": 3,
+        "q": "What does FFT analysis do and how does it help machine health monitoring?",
+        "a": "It converts the time record to a frequency spectrum quickly (N log2 N). Peaks at 1x, 2x, mesh and bearing frequencies name the fault, and trends against a baseline show how fast it grows."
+      },
+      {
+        "id": "u4-t1-s4",
+        "marks": 3,
+        "q": "Why is a healthy-machine baseline taken?",
+        "a": "Because a fault is a change from normal. The baseline spectrum is the reference; changes in amplitude or new lines show a fault."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u4-t1-m1",
+        "marks": 1,
+        "q": "For vibration up to 5 kHz the minimum sampling frequency is",
+        "options": [
+          "5 kHz",
+          "10 kHz",
+          "2.5 kHz",
+          "20 kHz"
+        ],
+        "answer": 1,
+        "why": [
+          "Too slow: this is only one sample per cycle.",
+          "Correct: 2 x 5 kHz = 10 kHz.",
+          "Half of f_max, far too slow.",
+          "Allowed, but not the minimum."
+        ]
+      },
+      {
+        "id": "u4-t1-m2",
+        "marks": 1,
+        "q": "Frequency resolution of a record of length T is",
+        "options": [
+          "T",
+          "1/T",
+          "T squared",
+          "f_s"
+        ],
+        "answer": 1,
+        "why": [
+          "T is time, not frequency.",
+          "Correct: df = 1/T.",
+          "No such relation.",
+          "f_s is the sampling rate."
+        ]
+      },
+      {
+        "id": "u4-t1-m3",
+        "marks": 1,
+        "q": "A peak at twice the running speed (2x) mostly shows",
+        "options": [
+          "unbalance",
+          "misalignment",
+          "oil whirl",
+          "gear mesh"
+        ],
+        "answer": 1,
+        "why": [
+          "Unbalance gives 1x.",
+          "Correct: misalignment gives 2x (and axial vibration).",
+          "Oil whirl is about 0.42 to 0.48x.",
+          "Gear mesh is teeth times speed."
+        ]
+      },
+      {
+        "id": "u4-t1-m4",
+        "marks": 1,
+        "q": "The anti-aliasing filter is placed",
+        "options": [
+          "after the FFT",
+          "before the ADC",
+          "after the display",
+          "inside the sensor only"
+        ],
+        "answer": 1,
+        "why": [
+          "Too late, aliasing has already happened.",
+          "Correct: remove frequencies above f_s/2 before sampling.",
+          "Display is the end.",
+          "It is a separate low-pass stage in the conditioner."
+        ]
+      }
+    ],
+    "numerical": [
+      {
+        "id": "u4-t1-n1",
+        "marks": 3,
+        "question": "A record has N = 8192 samples at f_s = 20.48 kHz. Find T and df. (Practice.)",
+        "steps": [
+          {
+            "say": "Record length.",
+            "latex": "$$T=\\frac{8192}{20480}=0.4\\ \\mathrm{s}$$"
+          },
+          {
+            "say": "Frequency resolution.",
+            "latex": "$$\\Delta f=\\frac1{0.4}=2.5\\ \\mathrm{Hz}$$"
+          }
+        ],
+        "answer": {
+          "text": "T = 0.4 s, df = 2.5 Hz"
+        },
+        "check": [
+          {
+            "name": "T",
+            "py": "8192/20480",
+            "expect": 0.4,
+            "tol": 1e-09
+          },
+          {
+            "name": "df",
+            "py": "1/(8192/20480)",
+            "expect": 2.5,
+            "tol": 1e-09
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Chain: sensor, conditioner with anti-aliasing filter, ADC, FFT analyser, display.",
+      "Nyquist: f_s >= 2 f_max; practical f_s = 2.56 f_max.",
+      "T = N/f_s, dt = 1/f_s, df = 1/T.",
+      "FFT turns the time record into a spectrum in N log2 N operations.",
+      "Signature analysis compares spectra with a healthy baseline; 1x unbalance, 2x misalignment, mesh = Z x N."
+    ],
+    "oneMinute": "Sensor, filter, ADC at twice the top frequency, FFT. T = N/f_s, df = 1/T. Peaks at 1x and 2x name unbalance and misalignment. Compare with the healthy baseline and ISO zones.",
+    "mustDraw": [
+      "u4-f1",
+      "u4-f2"
+    ]
+  },
+  "pyqRefs": [
+    "25-4c",
+    "24-3a",
+    "25-4d",
+    "m26a-3a",
+    "24-4a",
+    "23-3a",
+    "23-4a",
+    "19-4a",
+    "m26a-3b"
+  ]
+}

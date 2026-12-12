@@ -1,0 +1,1925 @@
+{
+ "23-5a": {
+  "topic": "u5-t6",
+  "kind": "theory",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance"
+  },
+  "solution": {
+   "why": "Three different joints are asked together; for 2 marks give one function line and one identifying feature for each.",
+   "steps": [
+    {
+     "say": "**Universal joint (Hooke's joint):** two yokes joined by a cross (spider) with four needle-bearing trunnions; it transmits torque between two shafts whose axes meet at an angle that can change."
+    },
+    {
+     "say": "Its output speed fluctuates twice per revolution when the shaft angle is not zero, with extremes $N_{in}\\cos\\beta$ and $N_{in}/\\cos\\beta$. Two correctly phased joints with equal angles cancel the fluctuation."
+    },
+    {
+     "say": "**CV joint (constant-velocity, e.g. Rzeppa ball type):** balls running in matching grooves of an inner and an outer race, held in the plane that bisects the shaft angle, so the driven shaft turns at exactly the same speed as the driving shaft at every instant. Used on front-wheel-drive half shafts where the angle is large and changes."
+    },
+    {
+     "say": "**Ball joint:** a spherical pin (ball stud) in a socket that allows angular movement in all directions while carrying linkage force. It is a steering/suspension joint, not a shaft-drive joint."
+    }
+   ],
+   "answer": "Universal joint: transmits torque across a varying angle with cyclic speed variation. CV joint: transmits torque across an angle with constant output speed. Ball joint: spherical pin and socket for angular freedom in suspension and steering links.",
+   "checklist": [
+    "universal joint defined as torque transmission at an angle through yokes and cross",
+    "speed variation of a single Hooke's joint mentioned",
+    "CV joint gives constant velocity ratio, balls in bisecting plane",
+    "ball joint is a spherical pin in a socket for steering/suspension links",
+    "small identifying sketch of each"
+   ],
+   "assumptions": [
+    "Only the universal joint is drawn on this site (u5-f16); CV joint and ball joint have no drawing here, sketch them from the description."
+   ],
+   "figures": [
+    "u5-f16"
+   ],
+   "explain": [
+    "A universal joint looks like a small cross (four short arms) sitting between two U-shaped forks. One fork is welded to each shaft, and the cross lets one shaft tilt relative to the other while still turning it.",
+    "A single Hooke's joint is not smooth when bent: the driven shaft speeds up and slows down twice every turn. Two joints at the two ends of a propeller shaft, correctly aligned, cancel each other's error.",
+    "A CV joint is a ball-and-groove joint packed in grease inside a rubber boot, found at the wheel end of the driveshaft of a front-wheel-drive car (the ribbed black boot you see behind the wheel). It keeps speed constant even at a big steering angle.",
+    "A ball joint is like your shoulder: a ball on a stud sitting in a cup. It lets the wheel steer and move up and down at once; it carries load but does not transmit engine torque.",
+    "The examiner is testing whether you can separate three joints that sound alike: which one carries torque, which one fixes the speed variation, which one is only a suspension link."
+   ],
+   "examTip": "Give each joint 3 to 4 lines plus a tiny sketch (cross and two yokes; balls in grooves; ball in socket). Slip: describing the ball joint as a drive joint.",
+   "asks": "It wants three one-line definitions: a universal joint, a constant velocity (CV) joint and a ball joint, with where each is used.",
+   "terms": [
+    {
+     "t": "Universal joint",
+     "d": "A cross-type joint that transmits rotation between two shafts whose angle changes, but with fluctuating output speed."
+    },
+    {
+     "t": "CV joint",
+     "d": "Constant velocity joint that transmits rotation at an angle with uniform output speed, used on front-wheel-drive axles."
+    },
+    {
+     "t": "Ball joint",
+     "d": "A ball and socket pivot in the suspension that lets the wheel steer and move up and down."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/cardan.jpg",
+     "caption": "A real propeller (cardan) shaft: a universal joint (yoke and cross) at each end, with a splined slip section in the middle that lets the length change as the axle moves.",
+     "credit": "IP83, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cardan_Shaft.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "8dbkEtdQSmU",
+     "label": "Universal Joint Explained (YouTube)"
+    },
+    {
+     "id": "GbjtEoDylzA",
+     "label": "Universal Joint (YouTube)"
+    }
+   ],
+   "short": "(a) Universal joint: transmits torque between shafts at a varying angle; output speed fluctuates. (b) CV joint: transmits torque at an angle with constant output speed. (c) Ball joint: spherical ball-and-socket giving angular freedom in suspension and steering links."
+  }
+ },
+ "23-5b": {
+  "topic": "u5-t2",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance"
+  },
+  "solution": {
+   "why": "The gear lever moves in an H-shaped gate; the pattern shows which lever position selects which gear.",
+   "steps": [
+    {
+     "say": "Draw the H: two vertical gate lines joined by a horizontal neutral bar across the middle."
+    },
+    {
+     "say": "Left gate: 1 at the top, 2 at the bottom. Middle gate: 3 at the top, 4 at the bottom. Right gate: 5 at the top, R at the bottom."
+    },
+    {
+     "say": "Mark the neutral line (N) joining the gates; the lever passes through neutral when moving sideways, which moves the selector from one fork to the next."
+    },
+    {
+     "say": "State that this is the common five-speed H-pattern; reverse position and lockout vary between makes."
+    }
+   ],
+   "answer": "H-pattern: 1-2 left gate, 3-4 middle gate, 5-R right gate, neutral bar across the middle.",
+   "checklist": [
+    "H gate drawn with neutral line",
+    "gears 1,3,5 above and 2,4,R below",
+    "N labelled",
+    "note that reverse position varies"
+   ],
+   "assumptions": [
+    "Five-speed pattern taken because the course gearbox is a five-speed synchromesh."
+   ],
+   "figures": [
+    "u5-f6"
+   ],
+   "explain": [
+    "The gear lever is a stick that moves a small rod inside the gearbox. The H on the knob shows where the lever must go to select each gear.",
+    "Moving the lever sideways chooses which pair of gears (which selector fork) you are working with. Moving it forward or back then slides that fork and locks the gear.",
+    "The middle crossbar of the H is neutral: with the lever there, no gear is locked to the output shaft, so power does not reach the wheels.",
+    "Reverse is placed away from the forward gears (usually past 5th or behind a lock-out) so you cannot hit it by accident while driving.",
+    "The examiner is checking that you know which gear sits where in the H and that the neutral bar joins the gates."
+   ],
+   "examTip": "Draw a clear H with 1-2, 3-4, 5-R and label the neutral line. For 2 marks the drawing plus 1 to 2 lines is enough. Slip: placing 2 above 1 or leaving out neutral.",
+   "asks": "It wants a sketch of the H-pattern of the gear lever (positions of 1st to 5th and reverse) used in manual cars, not a calculation.",
+   "terms": [
+    {
+     "t": "Gear shifting pattern",
+     "d": "The map of lever positions for each gear, the familiar H layout."
+    },
+    {
+     "t": "Gear shift lever",
+     "d": "The driver's lever that selects a gear through the gearbox selector forks."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/gearbox-cm-neutral.png",
+     "caption": "Constant mesh gearbox in 3D (English numbers): gears 1 to 4 and R on the layshaft always mesh with the gears on the main shaft, and the coloured selector forks slide the sleeves. The red gate at top right is the shift pattern: 1 and 3 on the first line, 2 and 4 on the second, R at the end.",
+     "credit": "World arm lamp at English Wikipedia, modification , Public domain, https://commons.wikimedia.org/wiki/File:Manual_transmission_clutch_Neutral.PNG"
+    },
+    {
+     "src": "img/web/terms/gearbox-sliding.png",
+     "caption": "Cut-away of a sliding mesh gearbox: gears I to IV slide along the upper shaft (M) to mesh with gears 1 to 4 on the lower shaft, and R is the reverse idler.",
+     "credit": "unknown/F. A. Brockhaus (retouch Jahobr), Public domain, https://commons.wikimedia.org/wiki/File:Gearbox_retouched.png"
+    },
+    {
+     "src": "img/web/terms/synchro.jpg",
+     "caption": "A synchromesh blocker (baulk) ring from different angles: the inner cone surface rubs on the gear cone to equalise speeds, and the outer teeth are the dog teeth the sleeve slides onto.",
+     "credit": "A7N8X, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sincronizzatore.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "-cx4IGzHRjg",
+     "label": "Gearbox: Sliding mesh vs Constant mesh vs Synchromesh (YouTube)"
+    },
+    {
+     "id": "JWZ6-m-N6V4",
+     "label": "Synchromesh Manual Transmission / Gearbox - How it Works (YouTube)"
+    }
+   ],
+   "short": "Sketch: H-pattern gate with 1-2 (left), 3-4 (middle), 5-R (right) and a neutral bar across the middle. Label: gears 1 to 5, R, neutral line, gear lever."
+  }
+ },
+ "23-5c": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance of tentative acceleration"
+  },
+  "solution": {
+   "why": "With all power going to propulsion, power equals force times speed, so the ideal acceleration is $a = F/m = P/(m v)$. This is a tentative (upper-bound) value because losses, road load and rotating inertia are ignored.",
+   "steps": [
+    {
+     "say": "Convert speeds.",
+     "latex": "$$v=\\frac{V}{3.6}\\ \\Rightarrow\\ v_1=\\frac{100}{3.6}=27.78\\ \\mathrm{m/s},\\quad v_2=\\frac{60}{3.6}=16.67\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Tractive force at 100 km/h.",
+     "latex": "$$F_1 = \\frac{P}{v_1} = \\frac{100000}{27.78} = 3600\\ \\mathrm{N}$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Acceleration at 100 km/h.",
+     "latex": "$$a_1 = \\frac{F_1}{m} = \\frac{3600}{2000} = 1.80\\ \\mathrm{m/s^2}$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Assumption for 60 km/h: a lower gear lets the engine run at full-power speed, so 100 kW is again available at the wheels.",
+     "latex": "$$F_2=\\frac{P}{v_2}=\\frac{100000}{16.67}=6000\\ \\mathrm{N},\\quad a_2=\\frac{F_2}{m}=\\frac{6000}{2000}=3.00\\ \\mathrm{m/s^2}$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "If instead only 60 kW were available at 60 km/h, the result would be $a_2 = 60000/(2000\\times16.67) = 1.80\\ \\mathrm{m/s^2}$.",
+     "part": "(ii)"
+    }
+   ],
+   "answer": "(i) $a_1 = 1.80\\ \\mathrm{m/s^2}$ at 100 km/h; (ii) $a_2 = 3.00\\ \\mathrm{m/s^2}$ at 60 km/h (assuming 100 kW is available there).",
+   "checklist": [
+    "km/h converted to m/s",
+    "a = P/(m v) justified from P = F v",
+    "explicit assumption for power at 60 km/h",
+    "both accelerations with units",
+    "remark that value is tentative (no resistance, no inertia)"
+   ],
+   "assumptions": [
+    "Transmission efficiency $\\eta = 1$, mass factor $\\delta = 1$, road and air resistance neglected (tentative acceleration).",
+    "The paper leaves power at 60 km/h to the student; $100\\ \\mathrm{kW}$ is assumed (gear chosen to hold full-power rpm). $60\\ \\mathrm{kW}$ alternative shown."
+   ],
+   "formulas": [
+    {
+     "name": "Speed conversion",
+     "latex": "$$v=\\frac{V}{3.6}$$",
+     "where": "$v$ = speed (m/s); $V$ = speed (km/h); 3.6 = conversion factor from km/h to m/s"
+    },
+    {
+     "name": "Tractive force from power",
+     "latex": "$$F=\\frac{P}{v}$$",
+     "where": "$F$ = tractive force (N); $P$ = engine power (W, given 100 kW); $v$ = vehicle speed (m/s)"
+    },
+    {
+     "name": "Acceleration",
+     "latex": "$$a=\\frac{F}{m}$$",
+     "where": "$a$ = vehicle acceleration (m/s²); $F$ = net tractive force (N); $m$ = vehicle mass (kg)"
+    }
+   ],
+   "explain": [
+    "Tentative acceleration means: if the engine is delivering its full power, how hard can the car speed up? It is an upper limit, ignoring losses and rotating parts.",
+    "Power is force times speed, so force at the wheels is power divided by speed. Fast road speed means less force and so less acceleration.",
+    "Acceleration comes from Newton's second law: surplus force divided by mass. Here the surplus is the whole tractive force, because resistances are neglected.",
+    "The examiner is testing unit discipline (kW to W, km/h to m/s) and whether you divide by the right speed for each case."
+   ],
+   "examTip": "Write the formula $a = P/(mv)$ first, convert units to m/s and W, then box each answer with unit. Slip: using km/h directly or forgetting kW to W.",
+   "given": [
+    "$P = 100\\ \\mathrm{kW}$",
+    "$m = 2000\\ \\mathrm{kg}$",
+    "$V_1 = 100\\ \\mathrm{km/h}$",
+    "$V_2 = 60\\ \\mathrm{km/h}$"
+   ],
+   "find": [
+    "(i) tentative acceleration $a_1$ at 100 km/h",
+    "(ii) tentative acceleration $a_2$ at 60 km/h"
+   ],
+   "asks": "It wants the approximate acceleration at 100 km/h and at 60 km/h. Use $F = P/v$ for the tractive force at each speed, then $a = F/m$. The paper gives power only at top speed, so you assume the power at 60 km/h yourself.",
+   "terms": [
+    {
+     "t": "Tentative acceleration",
+     "d": "An approximate $a$ obtained with stated assumptions."
+    },
+    {
+     "t": "Maximum engine power",
+     "d": "The highest power the engine can deliver, here 100 kW."
+    },
+    {
+     "t": "Tractive force from power",
+     "d": "$F = P/v$, force equals power divided by speed."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "v1 m/s",
+    "py": "100/3.6",
+    "expect": 27.7778,
+    "tol": 0.01388888888888889
+   },
+   {
+    "name": "F1 N",
+    "py": "100000/(100/3.6)",
+    "expect": 3600.0,
+    "tol": 1.8
+   },
+   {
+    "name": "a1",
+    "py": "100000/(2000*(100/3.6))",
+    "expect": 1.8,
+    "tol": 0.001
+   },
+   {
+    "name": "a2",
+    "py": "100000/(2000*(60/3.6))",
+    "expect": 3.0,
+    "tol": 0.0015
+   },
+   {
+    "name": "a2 alt 60kW",
+    "py": "60000/(2000*(60/3.6))",
+    "expect": 1.8,
+    "tol": 0.001
+   }
+  ]
+ },
+ "23-5d": {
+  "topic": "u5-t8",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance of the tractive force vs speed graph"
+  },
+  "solution": {
+   "why": "Engine torque becomes tractive force at the wheels through each gear ratio. Plotting force against road speed for every gear shows which gear gives the most force at a given speed, and where it meets the resistance curve.",
+   "steps": [
+    {
+     "say": "Draw axes: vehicle speed $v$ (km/h) on the horizontal axis and tractive force $F$ (N) on the vertical axis."
+    },
+    {
+     "say": "For each gear ratio $i$ convert an engine point $(N, T)$ to a graph point.",
+     "latex": "$$v = \\frac{2\\pi r N}{60\\, i},\\qquad F = \\frac{\\eta\\, T\\, i}{r}$$"
+    },
+    {
+     "say": "Plot one curve per gear. Each curve has the shape of the engine torque curve (it rises to a peak at the maximum-torque rpm, then falls), scaled up in force by $i$ and squeezed in speed by $1/i$. First gear is highest in force but ends at the lowest speed; top gear is lowest in force and reaches the highest speed. Curves of adjacent gears overlap, so the best gear at a speed is the upper curve."
+    },
+    {
+     "say": "Draw the road-resistance curve on the same axes (rolling resistance plus a rising aerodynamic term, plus gradient term if any)."
+    },
+    {
+     "say": "Mark the intersection of the top-gear curve with the resistance curve: this is the maximum speed. The vertical gap between a gear curve and the resistance curve is the surplus force available to accelerate or climb."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Tractive effort versus speed.** $F_t = \\dfrac{T\\,i_g\\,i_o\\,\\eta}{r}$ and road speed $v = 0.377\\,\\dfrac{N\\,r}{i_g\\,i_o}$ (km/h, $r$ in m). Plotting $F_t$ against $v$ for each gear gives a set of curves under the ideal constant-power hyperbola; the road-resistance curve crosses them at the maximum speed in each gear."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Gradeability and acceleration reserve.** Tractive effort left after road resistance is the reserve: $\\sin\\theta \\approx \\dfrac{F_t - R_r - R_a}{W}$ for gradeability. Lowest gear gives the largest $F_t$, so it sets the gradeability; the top gear sets the maximum speed."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Ideal gear-ratio selection.** First gear from gradeability or starting, top gear from maximum speed; the intermediate ratios are chosen in geometric progression $\\dfrac{i_1}{i_2} = \\dfrac{i_2}{i_3} = \\dots = K$, $K = \\left(\\dfrac{i_1}{i_n}\\right)^{\\frac{1}{n-1}}$, so engine speed range is the same at each shift."
+    }
+   ],
+   "answer": "A family of humped tractive-force (wheel torque) curves, one per gear, each copying the engine torque curve: low gear high and short, top gear low and long. The road-resistance curve is drawn on the same axes; its intersection with the top-gear curve is the top speed and the vertical gap is the surplus force.",
+   "checklist": [
+    "axes labelled with units",
+    "F = eta T i / r and v = 2 pi r N /(60 i) stated",
+    "separate curve for each gear",
+    "lower gear higher force, lower speed",
+    "road resistance curve drawn",
+    "intersection and surplus force marked"
+   ],
+   "assumptions": [
+    "The paper gives no engine data, so the graph is qualitative: no numbers are needed or used."
+   ],
+   "figures": [],
+   "explain": [
+    "The tractive force curve shows how hard the engine can push the car at each road speed. One curve per gear, because each gear trades force for speed.",
+    "Low gear gives a large push but a low top speed; high gear gives a small push but a high top speed. So the curves slope downward and are shifted right for higher gears.",
+    "The resistance curve is the drag the car must beat: rolling resistance is almost flat, air drag rises with the square of speed so the curve bends upward.",
+    "Where a gear curve crosses the resistance curve the car cannot go faster in that gear; the gap between the curves is the spare push for climbing and accelerating.",
+    "The examiner is testing whether you know the shape and what the gap and the crossing point mean."
+   ],
+   "examTip": "Label both axes with units, draw 4 to 5 gear curves and the resistance curve, mark the top-speed intersection. Slip: curves that rise with speed or a resistance line that is straight.",
+   "asks": "It wants a graph (engine torque or tractive effort on the vertical axis against vehicle speed on the horizontal) with one curve for each gear, showing how lower gears give more torque at low speed.",
+   "terms": [
+    {
+     "t": "Engine torque available",
+     "d": "Torque the engine can deliver at the wheels in each gear, $T i$."
+    },
+    {
+     "t": "Speed vs load graph",
+     "d": "Plot of vehicle speed against tractive effort or load, with a curve per gear."
+    },
+    {
+     "t": "Tractive effort curve",
+     "d": "Plot of driving force at the wheel against speed."
+    }
+   ]
+  }
+ },
+ "23-5e": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance of gear-ratio design"
+  },
+  "solution": {
+   "why": "Top gear and final drive are fixed by maximum speed at maximum rpm; first gear is fixed by the largest road load (grade plus rolling) the engine torque must overcome; the middle gears are spaced geometrically between them.",
+   "steps": [
+    {
+     "say": "Top speed in m/s.",
+     "latex": "$$v_{max}=\\frac{V}{3.6}=\\frac{180}{3.6}=50\\ \\mathrm{m/s}$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Final drive from direct top gear at maximum rpm (top gear ratio 1:1).",
+     "latex": "$$i_f = \\frac{2\\pi r N}{60\\, v_{max}} = \\frac{2\\pi(0.40)(3500)}{60(50)} = 2.9322$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Maximum road load at low speed (rolling and gradient only, aerodynamic drag neglected), grade 1 in 5.",
+     "latex": "$$\\theta=\\tan^{-1}G=\\tan^{-1}(0.2)=11.310^\\circ,\\quad F=mg(\\sin\\theta+C_r\\cos\\theta)=3000(9.81)(0.1961+0.015\\times0.9806)=6204.6\\ \\mathrm{N}$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "First gear from tractive force at the wheels.",
+     "latex": "$$i_1 = \\frac{F\\, r}{T\\, i_f\\, \\eta} = \\frac{6204.6(0.40)}{250(2.9322)(0.85)} = 3.9831$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "Geometric progression with $i_4 = 1$: three steps from first to fourth.",
+     "latex": "$$K = \\left(\\frac{i_4}{i_1}\\right)^{1/3} = 0.6308,\\quad i_2 = i_1K = 2.5128,\\quad i_3 = i_1K^2 = 1.5852$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "Check: top gear at 3500 rpm must recover 180 km/h, and $i_1 i_f \\eta T / r$ must recover the road load."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Types of gearbox.** Sliding mesh: gears slide to mesh, needs double declutching, noisy. Constant mesh: gears always in mesh, dog clutches engage them. Synchromesh: cones equalise speeds before dogs engage, so shifts are smooth and quiet; used in most cars."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Geometric progression of ratios.** Once first and top ratios are fixed, the intermediate ratios follow $K = \\left(\\dfrac{i_n}{i_1}\\right)^{\\frac{1}{n-1}}$ (less than 1), $i_2 = i_1K$, $i_3 = i_1K^2$, so the engine speed drop at every shift is equal."
+    },
+    {
+     "say": "Added (related topic, may be asked): **What fixes each ratio.** Final drive ratio comes from maximum speed in top gear: $i_o = 0.377\\,\\dfrac{N\\,r}{v_{max}\\,i_{top}}$; the lowest gear ratio comes from the maximum gradient to be climbed at peak torque, with a check that the wheels do not slip."
+    }
+   ],
+   "answer": "(i) final drive $i_f = 2.93:1$; (ii) gearbox ratios $i_1 = 3.98$, $i_2 = 2.51$, $i_3 = 1.59$, $i_4 = 1.00$ (overall in first $= 11.68$).",
+   "checklist": [
+    "v max converted to m/s",
+    "final drive from direct-top speed and rpm",
+    "grade and Cr assumptions stated",
+    "first gear from F r /(T i_f eta)",
+    "geometric progression with K = (i4/i1)^(1/3)",
+    "four ratios and final drive listed"
+   ],
+   "assumptions": [
+    "The paper does not give the gradient, rolling coefficient or efficiency: grade $1$ in $5$ (rise/run), $C_r = 0.015$ and $\\eta = 0.85$ are assumed, with $g = 9.81\\ \\mathrm{m/s^2}$.",
+    "Top gear is direct ($1:1$) and the $3500\\ \\mathrm{rpm}$ maximum corresponds to $180\\ \\mathrm{km/h}$.",
+    "Peak torque $250\\ \\mathrm{N\\,m}$ is taken as the design torque for first gear.",
+    "Different assumed grade or efficiency changes the ratios; the printed data do not fix a unique answer."
+   ],
+   "formulas": [
+    {
+     "name": "Speed conversion",
+     "latex": "$$v_{max}=\\frac{V}{3.6}$$",
+     "where": "$v$ = speed (m/s); $V$ = speed (km/h); 3.6 = conversion factor from km/h to m/s"
+    },
+    {
+     "name": "Final drive from top speed",
+     "latex": "$$i_f=\\frac{2\\pi r N}{60\\,v_{max}}$$",
+     "where": "$i_f$ = final drive ratio (dimensionless); $r$ = tyre rolling radius (m); $N$ = engine speed at top speed (rpm); $v_{max}$ = top speed (m/s); $2\\pi$ = rad per revolution; 60 = s per min"
+    },
+    {
+     "name": "Road load at low speed",
+     "latex": "$$F=mg(\\sin\\theta+C_r\\cos\\theta),\\quad \\theta=\\tan^{-1}G$$",
+     "where": "$F$ = tractive force needed at first gear (N); $m$ = vehicle mass (kg); $g$ = 9.81 m/s²; $\\theta$ = gradient angle (rad); $C_r$ = rolling resistance coefficient (dimensionless)"
+    },
+    {
+     "name": "First gear from tractive force",
+     "latex": "$$i_1=\\frac{F\\,r}{T\\,i_f\\,\\eta}$$",
+     "where": "$i_1$ = first-gear ratio (dimensionless); $F$ = tractive force required (N); $r$ = tyre rolling radius (m); $T$ = engine torque (N m); $i_f$ = final drive ratio (dimensionless); $\\eta$ = transmission efficiency (dimensionless, 0 to 1)"
+    },
+    {
+     "name": "Geometric progression of ratios",
+     "latex": "$$K=\\Big(\\frac{i_4}{i_1}\\Big)^{1/3},\\quad i_2=i_1K,\\quad i_3=i_1K^2$$",
+     "where": "$K$ = common step ratio of the geometric progression (dimensionless); $i_1$ = first-gear ratio; $i_2$, $i_3$ = intermediate gear ratios; $i_4$ = top-gear ratio (dimensionless)"
+    }
+   ],
+   "explain": [
+    "A gearbox needs a first gear strong enough for the steepest hill and a top gear that lets the car reach its maximum speed at the engine's top rpm. Everything else is spaced between these two.",
+    "Top gear (1:1, direct) and the final drive together fix the maximum speed, so we solve for the final drive from speed, wheel radius and maximum rpm.",
+    "First gear is fixed by the worst road load at low speed: the steepest slope plus rolling resistance. The engine torque times the ratio must be at least that load.",
+    "Middle gears follow a geometric progression, so each gear change drops the engine rpm by the same fraction. This is why the ratios step down smoothly like a staircase.",
+    "The examiner is testing the order of calculation: top speed, final drive, first gear, then the middle ratios."
+   ],
+   "examTip": "Show the four steps in order with the formulas and a final table of ratios. Slip: using the overall ratio of top gear as the gearbox ratio, or leaving out the efficiency or gradient term.",
+   "given": [
+    "$m = 3000\\ \\mathrm{kg}$",
+    "$V_{max} = 180\\ \\mathrm{km/h}$",
+    "$N_{max} = 3500\\ \\mathrm{rpm}$",
+    "$r = 400\\ \\mathrm{mm}$",
+    "$T_{peak} = 250\\ \\mathrm{N\\,m}$",
+    "4 forward gears"
+   ],
+   "find": [
+    "(i) final drive ratio $i_f$",
+    "(ii) gearbox ratios $i_1, i_2, i_3, i_4$"
+   ],
+   "asks": "It wants the ratio of each of 4 forward gears plus the final drive. Rolling resistance plus gradient resistance only (no air drag) set the bottom gear; the max speed 180 km/h at 3500 rpm with 400 mm tyre sets the top gear and final drive; intermediate gears follow a geometric progression.",
+   "terms": [
+    {
+     "t": "Gradient load",
+     "d": "Component of weight along the slope, $W\\sin\\theta$, that the vehicle must overcome."
+    },
+    {
+     "t": "Rolling load",
+     "d": "Rolling resistance force $C_{rr} W$."
+    },
+    {
+     "t": "Final drive",
+     "d": "Fixed gear reduction at the axle, multiplied with the gearbox ratio."
+    },
+    {
+     "t": "Peak engine torque",
+     "d": "Maximum torque of the engine, here 250 N m."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "i_f",
+    "py": "(2*pi*0.4*3500/(60*(180/3.6)))",
+    "expect": 2.9322,
+    "tol": 0.0014660765716752366
+   },
+   {
+    "name": "F road N",
+    "py": "(3000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))",
+    "expect": 6204.5752,
+    "tol": 3.1022875982002565
+   },
+   {
+    "name": "i1",
+    "py": "((3000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.4/((250)*(2*pi*0.4*3500/(60*(180/3.6)))*0.85))",
+    "expect": 3.9831,
+    "tol": 0.0019915740752117833
+   },
+   {
+    "name": "K",
+    "py": "(1/((3000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.4/((250)*(2*pi*0.4*3500/(60*(180/3.6)))*0.85)))**(1/3)",
+    "expect": 0.6308,
+    "tol": 0.001
+   },
+   {
+    "name": "i2",
+    "py": "((3000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.4/((250)*(2*pi*0.4*3500/(60*(180/3.6)))*0.85))**(2/3)",
+    "expect": 2.5128,
+    "tol": 0.0012563798938508626
+   },
+   {
+    "name": "i3",
+    "py": "((3000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.4/((250)*(2*pi*0.4*3500/(60*(180/3.6)))*0.85))**(1/3)",
+    "expect": 1.5852,
+    "tol": 0.001
+   },
+   {
+    "name": "top speed back-check km/h",
+    "py": "2*pi*0.4*3500/(60*(2*pi*0.4*3500/(60*(180/3.6))))*3.6",
+    "expect": 180.0,
+    "tol": 0.09000000000000001
+   }
+  ]
+ },
+ "24-5a": {
+  "topic": "u5-t4",
+  "kind": "theory",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance"
+  },
+  "solution": {
+   "why": "Both are auxiliary two-speed gear units added to a main gearbox to increase the number of ratios; they differ in the size of the ratio change.",
+   "steps": [
+    {
+     "say": "**Splitter gear:** an auxiliary gear stage with a small ratio step (typically about 1.2 to 1.3, roughly the square root of the main gear step) placed in series with the main gearbox. Each main ratio can be used in a high or a low splitter position, giving two closely spaced ratios and smaller steps between gears, so a heavily loaded truck keeps its engine in the useful speed range after a shift."
+    },
+    {
+     "say": "**Range change gear:** an auxiliary gear stage with a large ratio step that shifts the whole set of main gearbox ratios to a low range (for hard work, steep climbs) or a high range (for road running). It extends the span of ratios rather than refining them."
+    },
+    {
+     "say": "Combination: a four-speed main box with a two-speed splitter and a two-speed range gives $4\\times2\\times2 = 16$ combinations (usable ratios depend on the design)."
+    },
+    {
+     "say": "Both are auxiliary gearboxes placed in series with the main gearbox: the splitter refines the steps, the range gear widens the total spread. The splitter is normally mounted ahead of the main gearbox (input side) and the range-change unit behind it (output side), often as an epicyclic set."
+    }
+   ],
+   "answer": "Splitter: auxiliary stage with a small step, halves the spacing of the main ratios. Range change: auxiliary stage with a large step, moves all main ratios into a low or high group.",
+   "checklist": [
+    "auxiliary two-speed unit in series with main box",
+    "splitter: small ratio step, close ratios",
+    "range change: large ratio step, low and high group",
+    "number of ratios multiplies (4x2x2=16 example)"
+   ],
+   "assumptions": [],
+   "figures": [],
+   "explain": [
+    "A splitter is an extra small gearbox bolted behind or in front of the main gearbox, usually on a truck. It has two positions and a small ratio step.",
+    "Because each main gear can be used with either position, you get twice as many gears, with smaller gaps between them. A loaded truck then never drops far out of the engine's best speed range.",
+    "A range change gear is also an extra gearbox, but with a large step: low range for steep or heavy going, high range for the road. It stretches the total spread of ratios.",
+    "The examiner wants the difference in one line: splitter makes the steps finer, range gear makes the spread wider."
+   ],
+   "examTip": "Define each in 2 lines, state the effect (finer steps versus wider spread) and give the combination count. Slip: describing both as the same thing.",
+   "asks": "It wants two short definitions: what a splitter gear is and what a range change gear is, both being ways of getting more ratios in a heavy-vehicle gearbox.",
+   "terms": [
+    {
+     "t": "Splitter gear",
+     "d": "A small-step auxiliary gear that splits each main gear ratio into two close ratios."
+    },
+    {
+     "t": "Range change gear",
+     "d": "An auxiliary gearbox that shifts the whole set of main ratios into a low or high range."
+    },
+    {
+     "t": "Auxiliary gearbox",
+     "d": "An extra two-speed unit fitted to the main gearbox to multiply the number of ratios."
+    }
+   ],
+   "videos": [
+    {
+     "id": "-cx4IGzHRjg",
+     "label": "Gearbox: Sliding mesh vs Constant mesh vs Synchromesh (YouTube)"
+    }
+   ],
+   "short": "(a) Splitter gear: auxiliary stage with a small step that halves the spacing between main-gearbox ratios. (b) Range change gear: auxiliary stage with a large step that shifts all ratios into a low or high group."
+  },
+  "check": [
+   {
+    "name": "combinations",
+    "py": "4*2*2",
+    "expect": 16,
+    "tol": 0.008
+   }
+  ]
+ },
+ "24-5b": {
+  "topic": "u5-t6",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "23-4e",
+   "note": "Asks the propeller shaft layout for a rear wheel drive vehicle; covered in 2023 Q4(e) OR (7 marks)"
+  },
+  "solution": {
+   "why": "In a rear-wheel-drive car the engine and gearbox are fixed to the body but the rear axle moves up and down with the suspension, so the propeller shaft must change both angle and length.",
+   "steps": [
+    {
+     "say": "Draw the engine, clutch and gearbox at the front as one unit fixed to the frame (side view)."
+    },
+    {
+     "say": "From the gearbox output shaft draw the first universal joint, then the propeller shaft, then the second universal joint at the rear."
+    },
+    {
+     "say": "Draw a splined slip joint (sliding sleeve) at one end of the propeller shaft: it takes up the change in length as the axle moves."
+    },
+    {
+     "say": "Connect the second joint to the pinion shaft of the final drive and differential on the rear axle, with the half shafts and wheels."
+    },
+    {
+     "say": "Show the axle moving up and down by a dotted outline to explain the angle change. For a long shaft add a two-piece shaft with a centre bearing."
+    },
+    {
+     "say": "Label: engine, clutch, gearbox, UJ1, slip joint, propeller shaft, UJ2, final drive/differential, half shafts, rear wheels."
+    }
+   ],
+   "answer": "Engine, clutch, gearbox, universal joint, slip-jointed propeller shaft, universal joint, final drive and differential, half shafts, rear wheels.",
+   "checklist": [
+    "engine, clutch and gearbox at the front",
+    "two universal joints",
+    "slip joint on the shaft",
+    "final drive and differential at the rear axle",
+    "reason: axle moves relative to the gearbox"
+   ],
+   "assumptions": [],
+   "figures": [
+    "u5-f15",
+    "u5-f1"
+   ],
+   "explain": [
+    "In a rear-wheel-drive car the engine is at the front and the driven wheels are at the back, so a long tube (propeller shaft) runs along the underside of the car to carry the power.",
+    "The rear axle moves up and down on the springs, so the angle between gearbox and axle keeps changing. A universal joint at each end of the shaft allows this angle change.",
+    "The axle also moves back and forth as it bounces, so the shaft length changes. A splined sliding sleeve (slip joint) lets the shaft get slightly longer or shorter.",
+    "The shaft is hollow steel tube because it is light and stiff against twisting and whirling; a long shaft is split in two with a centre bearing.",
+    "The examiner is testing the order of parts from engine to wheel and whether you included the slip joint."
+   ],
+   "examTip": "Draw a side view with engine, clutch, gearbox, joint, shaft, slip joint, joint, rear axle, and label each. Slip: omitting the slip joint or one of the two universal joints.",
+   "asks": "It wants a simple line sketch of the propeller shaft system of a rear-wheel-drive car: gearbox, universal joints, shaft, slip joint, differential and rear axle in order.",
+   "terms": [
+    {
+     "t": "Propeller shaft",
+     "d": "The shaft that carries torque from the gearbox to the rear axle differential."
+    },
+    {
+     "t": "Rear wheel drive",
+     "d": "Layout in which only the rear wheels receive engine power."
+    },
+    {
+     "t": "Layout",
+     "d": "The arrangement and sequence of parts, drawn schematically."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/cardan.jpg",
+     "caption": "A real propeller (cardan) shaft: a universal joint (yoke and cross) at each end, with a splined slip section in the middle that lets the length change as the axle moves.",
+     "credit": "IP83, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cardan_Shaft.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "7fpGs5RZGu8",
+     "label": "Propeller shaft: construction and working, universal joint and sliding joint (YouTube)"
+    },
+    {
+     "id": "y8QaD8NJLxM",
+     "label": "universal joint and propeller shaft (YouTube)"
+    }
+   ],
+   "short": "Sketch: engine, clutch, gearbox, universal joint, propeller shaft (with slip joint), universal joint, final drive and differential, rear wheels. Draw as a line chain from front to rear and label each block."
+  }
+ },
+ "24-5c": {
+  "topic": "u5-t8",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance of the road-load tractive force"
+  },
+  "solution": {
+   "why": "On a level road at steady speed there is no acceleration, so the tractive force equals the sum of rolling resistance and aerodynamic drag.",
+   "steps": [
+    {
+     "say": "Convert units.",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{60}{3.6}=16.67\\ \\mathrm{m/s},\\quad m=4000\\ \\mathrm{kg}$$"
+    },
+    {
+     "say": "Rolling resistance.",
+     "latex": "$$F_r = C_r\\, m g = 0.005(4000)(9.81) = 196.20\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Aerodynamic drag.",
+     "latex": "$$F_a = \\tfrac12 \\rho\\, C_d A v^2 = 0.5(0.8)(0.4)(4)(16.67)^2 = 177.78\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Tractive force.",
+     "latex": "$$F = F_r + F_a = 373.98\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Corresponding road power.",
+     "latex": "$$P = F v = 6.23\\ \\mathrm{kW}$$"
+    }
+   ],
+   "answer": "Tractive force $F \\approx 374\\ \\mathrm{N}$ (rolling $196\\ \\mathrm{N}$ + aerodynamic $178\\ \\mathrm{N}$); road power $\\approx 6.23\\ \\mathrm{kW}$.",
+   "checklist": [
+    "4 tons taken as 4000 kg and weight 39240 N",
+    "v converted to m/s",
+    "rolling term C_r W",
+    "aerodynamic term 0.5 rho Cd A v^2",
+    "level road so no gradient or inertia term",
+    "sum with unit"
+   ],
+   "assumptions": [
+    "$g = 9.81\\ \\mathrm{m/s^2}$; rolling resistance independent of speed; still air.",
+    "$C_d = 0.4$ is used as the drag coefficient in $F_a = \\tfrac12\\rho C_d A v^2$."
+   ],
+   "formulas": [
+    {
+     "name": "Speed conversion",
+     "latex": "$$v=\\frac{V}{3.6}$$",
+     "where": "$v$ = speed (m/s); $V$ = speed (km/h); 3.6 = conversion factor from km/h to m/s"
+    },
+    {
+     "name": "Rolling resistance",
+     "latex": "$$F_r=C_r\\,m g$$",
+     "where": "$F_r$ = rolling resistance force (N); $C_r$ = rolling resistance coefficient (given 0.005, dimensionless); $m$ = vehicle mass (kg, 4 t = 4000 kg); $g$ = 9.81 m/s²"
+    },
+    {
+     "name": "Aerodynamic drag",
+     "latex": "$$F_a=\\tfrac12\\rho\\,C_d A v^2$$",
+     "where": "$F_a$ = aerodynamic drag force (N); $\\rho$ = air density (kg/m³, given 0.8); $C_d$ = drag coefficient (given 0.4, dimensionless); $A$ = frontal area (m², given 4); $v$ = vehicle speed (m/s)"
+    },
+    {
+     "name": "Tractive force",
+     "latex": "$$F=F_r+F_a$$",
+     "where": "$F$ = total tractive force needed (N); $F_r$ = rolling resistance (N); $F_a$ = aerodynamic drag (N)"
+    },
+    {
+     "name": "Road power",
+     "latex": "$$P=F\\,v$$",
+     "where": "$P$ = power needed at the wheels (W); $F$ = tractive force (N); $v$ = vehicle speed (m/s)"
+    }
+   ],
+   "explain": [
+    "Road load is the total drag the car has to beat to keep moving at steady speed on a level road: tyre rolling resistance plus air drag.",
+    "Rolling resistance is roughly proportional to the weight: heavier car, more squashing of the tyre, more drag. Air drag grows with the square of the speed.",
+    "At steady speed the push from the wheels equals the road load, so tractive force equals the sum. Power needed at the road is that force multiplied by speed.",
+    "The examiner is testing whether you convert km/h to m/s and use the correct air density and frontal area."
+   ],
+   "examTip": "Compute rolling and air drag separately, add them, then multiply by speed for power. Slip: keeping speed in km/h or forgetting the half in the air drag term.",
+   "given": [
+    "$m = 4\\ \\mathrm{t}$",
+    "$A = 4\\ \\mathrm{m^2}$",
+    "$C_r = 0.005$",
+    "$C_d = 0.4$",
+    "$V = 60\\ \\mathrm{km/h}$",
+    "$\\rho = 0.8\\ \\mathrm{kg/m^3}$"
+   ],
+   "find": [
+    "tractive force $F$"
+   ],
+   "asks": "It wants the total pulling force the wheels must deliver at a steady 60 km/h on a flat road. At constant speed this equals the resistances, so add rolling resistance $C_{rr}W$ and air drag $\\tfrac12\\rho C_d A v^2$. No gradient or acceleration term.",
+   "terms": [
+    {
+     "t": "Tractive force",
+     "d": "Forward force at the tyre-road contact that drives the vehicle."
+    },
+    {
+     "t": "Coefficient of rolling resistance",
+     "d": "Ratio $C_{rr}$ of rolling resistance force to vehicle weight."
+    },
+    {
+     "t": "Coefficient of aerodynamic drag",
+     "d": "Dimensionless $C_d$ describing how much air drag the body shape produces."
+    },
+    {
+     "t": "Horizontal road",
+     "d": "Level road, so the gradient resistance is zero."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "Fr",
+    "py": "0.005*4000*9.81",
+    "expect": 196.2,
+    "tol": 0.0981
+   },
+   {
+    "name": "Fa",
+    "py": "0.5*0.8*0.4*4*(60/3.6)**2",
+    "expect": 177.7778,
+    "tol": 0.08888888888888893
+   },
+   {
+    "name": "F total",
+    "py": "0.005*4000*9.81+0.5*0.8*0.4*4*(60/3.6)**2",
+    "expect": 373.9778,
+    "tol": 0.18698888888888895
+   },
+   {
+    "name": "P kW",
+    "py": "(0.005*4000*9.81+0.5*0.8*0.4*4*(60/3.6)**2)*(60/3.6)/1000",
+    "expect": 6.233,
+    "tol": 0.0031164814814814827
+   }
+  ]
+ },
+ "24-5d": {
+  "topic": "u5-t7",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "25-5e",
+   "note": "Asks the differential assembly and how proper crown wheel and pinion tooth contact is achieved; covered in 2025 Q5(e) OR (7 marks)"
+  },
+  "solution": {
+   "why": "The differential lets the two driven wheels turn at different speeds in a turn while the final drive reduces speed; correct crown wheel and pinion contact gives quiet, durable gears.",
+   "steps": [
+    {
+     "say": "Draw the assembly (plan view): propeller shaft flange driving the bevel pinion; the crown wheel meshing with it at right angles; the differential cage bolted to the crown wheel; cross-pin (spider) carrying two planet pinions inside the cage; two side gears splined to the half shafts; bearings supporting cage and pinion; the casing."
+    },
+    {
+     "say": "Working in one line: crown wheel turns the cage and cross-pin; in straight running the planets do not spin; in a turn they spin on the cross-pin so one wheel gains the speed the other loses, $n_L + n_R = 2 n_{cage}$."
+    },
+    {
+     "say": "Tooth contact method: first set pinion depth and bearing preload with shims; set crown wheel position and backlash with the side adjusters; coat teeth with an approved marking compound; rotate under light braking in both directions and read the contact patch."
+    },
+    {
+     "say": "Read the pattern: pinion depth mainly moves the contact in tooth height (face/flank), crown wheel position moves it along the tooth length (heel/toe). Adjust until the patch is well spread, centred on the flank and away from the edges, then recheck backlash and preload."
+    },
+    {
+     "say": "Corrections: heavy face (high) contact, move the pinion in towards the crown wheel axis (deeper). Heavy flank (low) contact, move the pinion out. Heavy toe contact, move the crown wheel away from the pinion (this increases backlash). Heavy heel contact, move the crown wheel towards the pinion (this reduces backlash). After each move, recheck backlash (typically about 0.15 to 0.25 mm, see the service manual) and bearing preload."
+    },
+    {
+     "say": "Draw one tooth showing face, flank, heel and toe with the correct contact patch shaded. Exact pattern and limits come from the service manual."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Limited-slip differential.** Clutch plates or a viscous coupling inside the differential resist speed difference between the two wheels, so when one wheel is on ice or mud, torque still reaches the wheel with grip. A plain differential sends equal torque, limited by the weaker wheel."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Differential lock.** A dog clutch (manual or electric) locks the two axle shafts together so both wheels turn at the same speed, giving full traction in mud or off-road; it should be disengaged on tarmac and in turns to avoid tyre scrub and transmission wind-up."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Final drive gear types.** Spiral bevel crown wheel and pinion have axes meeting; hypoid gears offset the pinion below the crown wheel centre, giving a lower propeller shaft and floor, stronger teeth and quieter running, but they need special hypoid oil."
+    }
+   ],
+   "answer": "Assembly: bevel pinion, crown wheel, cage, cross-pin, planet pinions, side gears, half shafts, bearings. Correct tooth contact is set by pinion depth shims and crown wheel adjusters, checked with marking compound and backlash.",
+   "checklist": [
+    "pinion, crown wheel, cage, cross-pin, planets, side gears, half shafts labelled",
+    "straight running vs turning action stated",
+    "pinion depth adjusted with shims",
+    "crown wheel position and backlash adjusted",
+    "marking compound check of patch",
+    "tooth sketch with heel, toe, face, flank",
+    "recheck backlash after adjustment",
+    "correction direction stated for each wrong pattern (face, flank, toe, heel)"
+   ],
+   "assumptions": [
+    "Numerical limits for backlash and pattern are not given in the syllabus; the answer defers to the service manual."
+   ],
+   "figures": [
+    "u5-f18",
+    "u5-f20"
+   ],
+   "explain": [
+    "The differential is a round cast-iron housing in the middle of the rear axle, the lump that you see between the two rear wheels. The propeller shaft enters it from the front.",
+    "The drive turns a small gear (pinion) that meshes with a large ring gear (crown wheel) at a right angle. Fixed to the crown wheel is a cage holding small gears that let the two wheels turn at different speeds.",
+    "When you take a turn the outer wheel travels farther than the inner wheel, so it must spin faster. The planet gears inside the cage rotate and give one wheel extra speed while taking the same from the other.",
+    "Tooth contact check is like checking how a key fits a lock: paint the teeth, turn the gear and see where the paint is rubbed off. The patch should be in the middle of the tooth, not at the edge.",
+    "The examiner is testing whether the assembly drawing is labelled correctly and whether you know how the contact pattern guides the adjustment."
+   ],
+   "examTip": "Draw the assembly clearly with at least 8 labels, add one line on working and a short note on contact pattern adjustment. Slip: mixing up pinion and crown wheel or leaving out the cage.",
+   "asks": "It wants two parts: (1) a labelled sketch of the whole differential assembly, and (2) an explanation of how the crown wheel and pinion are adjusted so that the teeth mesh correctly (backlash and contact pattern).",
+   "terms": [
+    {
+     "t": "Crown wheel and pinion",
+     "d": "The final drive gear pair: a small bevel pinion driving a large ring gear."
+    },
+    {
+     "t": "Tooth contact",
+     "d": "The patch on the tooth flank where meshing gears touch; it should sit centrally on the tooth."
+    },
+    {
+     "t": "Differential assembly",
+     "d": "The crown wheel, cage, spider and side gears, bearings and axle shafts together."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/diff-1911.jpg",
+     "caption": "Top view of a rear axle (1911 training manual drawing): drive comes down from the propeller shaft at the top into the pinion, the crown wheel and the differential cage sit in the middle, and the axle half shafts run out to the two rear wheels.",
+     "credit": "Andy Dingley (scanner), Public domain, https://commons.wikimedia.org/wiki/File:Differential_gear_of_a_motor_car_rear_axle_(Army_Service_Corps_Training,_Mechanical_Transport,_1911).jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "e-VvLw7pjk0",
+     "label": "How a Differential Works (YouTube)"
+    },
+    {
+     "id": "eHA-wPjDLKE",
+     "label": "What is a Differential? (YouTube)"
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "cage 100 rpm, inner 80 -> outer",
+    "py": "2*100-80",
+    "expect": 120,
+    "tol": 0.06
+   }
+  ]
+ },
+ "24-5e": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "23-5e",
+   "note": "Same four-speed ratio design sequence with new data; own numerical answer, so shown as a separate card (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "Same method as 23-5e: direct-top final drive from speed and rpm, first gear from the largest road load, geometric spacing between. Here the torque must first be found from the rated power.",
+   "steps": [
+    {
+     "say": "Engine torque from peak power.",
+     "latex": "$$T = \\frac{P}{\\omega} = \\frac{75000}{2\\pi(4000)/60} = 179.05\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Gross mass.",
+     "latex": "$$m=m_{veh}+m_{load}=2000+4000=6000\\ \\mathrm{kg}$$"
+    },
+    {
+     "say": "Final drive from direct top gear.",
+     "latex": "$$v_{max}=\\frac{V}{3.6}=\\frac{120}{3.6}=33.33\\ \\mathrm{m/s},\\quad i_f=\\frac{2\\pi r N}{60\\,v_{max}}=\\frac{2\\pi(0.425)(4000)}{60(33.33)}=5.3407$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Road load at low speed, grade 1 in 5.",
+     "latex": "$$F=mg(\\sin\\theta+C_r\\cos\\theta),\\quad \\tan\\theta=0.2\\ \\Rightarrow\\ F=12409.2\\ \\mathrm{N}$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "First gear.",
+     "latex": "$$i_1 = \\frac{F\\, r}{T\\, i_f\\, \\eta} = \\frac{12409.2(0.425)}{179.05(5.3407)(0.85)} = 6.4884$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "Spacing with $i_4 = 1$.",
+     "latex": "$$K=\\Big(\\frac{i_4}{i_1}\\Big)^{1/3}=(1/6.4884)^{1/3}=0.5362,\\quad i_2=i_1K=3.4788,\\quad i_3=i_1K^2=1.8651$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "Added (related topic, may be asked): **Overdrive and direct top gear.** Many gearboxes use a top gear with ratio 1 (direct drive) and a fifth gear with ratio below 1 (overdrive) that lowers engine rpm at cruise, saving fuel and noise at the cost of less tractive effort for hills."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Gearbox needs and spacing.** A gearbox is needed because an IC engine gives torque only over a limited speed range and cannot reverse. Ratios should be closer at the top, widening towards low gears, so shifts feel even; the number of gears depends on vehicle type (heavy trucks use 5 to 16)."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Road load terms for the tractive-effort check.** $R_r = f\\,W$, $R_a = \\tfrac{1}{2}\\rho\\,C_d\\,A\\,v^2$, $R_g = W\\sin\\theta$; the available tractive effort must exceed their sum, and be at most $\\mu W_{drive}$ to avoid wheel slip."
+    }
+   ],
+   "answer": "(i) final drive $i_f = 5.34:1$; (ii) gearbox ratios $i_1 = 6.49$, $i_2 = 3.48$, $i_3 = 1.87$, $i_4 = 1.00$.",
+   "checklist": [
+    "torque from power and rpm",
+    "gross mass includes 4 t payload",
+    "final drive 5.34 from 120 km/h at 4000 rpm",
+    "first gear from grade plus rolling",
+    "geometric progression",
+    "assumptions stated"
+   ],
+   "assumptions": [
+    "Grade $1$ in $5$ (rise/run), $C_r = 0.015$, $\\eta = 0.85$, $g = 9.81\\ \\mathrm{m/s^2}$ are assumed; the paper gives none of them.",
+    "Top gear direct and $4000\\ \\mathrm{rpm}$ at $120\\ \\mathrm{km/h}$.",
+    "Torque at rated power ($179\\ \\mathrm{N\\,m}$) is used as the design torque; a higher peak torque would reduce $i_1$.",
+    "The data do not prove that 75 kW can actually drive 6 t at 120 km/h; aerodynamic data for that check are not given."
+   ],
+   "formulas": [
+    {
+     "name": "Engine torque from power",
+     "latex": "$$T=\\frac{P}{\\omega}=\\frac{60\\,P}{2\\pi N}$$",
+     "where": "$T$ = engine torque (N m); $P$ = engine power (W, given 75 kW); $\\omega$ = angular speed (rad/s); $N$ = engine speed (rpm, given 4000); $2\\pi$ = rad per revolution; 60 = s per min"
+    },
+    {
+     "name": "Gross mass",
+     "latex": "$$m=m_{veh}+m_{load}$$",
+     "where": "$m$ = gross vehicle mass (kg); $m_{veh}$ = unladen vehicle mass (kg, given 2000); $m_{load}$ = payload mass (kg, given 4000)"
+    },
+    {
+     "name": "Speed conversion",
+     "latex": "$$v_{max}=\\frac{V}{3.6}$$",
+     "where": "$v$ = speed (m/s); $V$ = speed (km/h); 3.6 = conversion factor from km/h to m/s"
+    },
+    {
+     "name": "Final drive from top speed",
+     "latex": "$$i_f=\\frac{2\\pi r N}{60\\,v_{max}}$$",
+     "where": "$i_f$ = final drive ratio (dimensionless); $r$ = tyre rolling radius (m); $N$ = engine speed at top speed (rpm); $v_{max}$ = top speed (m/s); $2\\pi$ = rad per revolution; 60 = s per min"
+    },
+    {
+     "name": "Road load at low speed",
+     "latex": "$$F=mg(\\sin\\theta+C_r\\cos\\theta)$$",
+     "where": "$F$ = tractive force needed at first gear (N); $m$ = vehicle mass (kg); $g$ = 9.81 m/s²; $\\theta$ = gradient angle (rad); $C_r$ = rolling resistance coefficient (dimensionless)"
+    },
+    {
+     "name": "First gear from tractive force",
+     "latex": "$$i_1=\\frac{F\\,r}{T\\,i_f\\,\\eta}$$",
+     "where": "$i_1$ = first-gear ratio (dimensionless); $F$ = tractive force required (N); $r$ = tyre rolling radius (m); $T$ = engine torque (N m); $i_f$ = final drive ratio (dimensionless); $\\eta$ = transmission efficiency (dimensionless, 0 to 1)"
+    },
+    {
+     "name": "Geometric progression of ratios",
+     "latex": "$$K=\\Big(\\frac{i_4}{i_1}\\Big)^{1/3},\\quad i_2=i_1K,\\quad i_3=i_1K^2$$",
+     "where": "$K$ = common step ratio of the geometric progression (dimensionless); $i_1$ = first-gear ratio; $i_2$, $i_3$ = intermediate gear ratios; $i_4$ = top-gear ratio (dimensionless)"
+    }
+   ],
+   "explain": [
+    "This is the same design method as before, but for a loaded truck: the highest gear is the speed gear and the lowest is the climbing gear. The middle gears are geometric steps between them.",
+    "Engine torque is not given, so it is found from power divided by angular speed. Always check units: kW to W, rpm to rad/s.",
+    "A truck has a large mass, so first gear must be very low to start on the steepest slope. This is why the first-gear ratio is much larger than in a car.",
+    "The examiner wants the same four steps: top speed, final drive, first gear, middle gears."
+   ],
+   "examTip": "Show every step with its formula and end with a table of ratios. Slip: forgetting the loaded mass in the first-gear calculation.",
+   "given": [
+    "$m_{veh} = 2000\\ \\mathrm{kg}$",
+    "$m_{load} = 4000\\ \\mathrm{kg}$",
+    "$V_{max} = 120\\ \\mathrm{km/h}$",
+    "$r = 425\\ \\mathrm{mm}$",
+    "$P = 75\\ \\mathrm{kW}$ at $N = 4000\\ \\mathrm{rpm}$",
+    "4 forward gears"
+   ],
+   "find": [
+    "(i) final drive ratio $i_f$",
+    "(ii) gearbox ratios $i_1, i_2, i_3, i_4$"
+   ],
+   "asks": "It wants the ratio of each of 4 forward gears plus the final drive. Steps: find engine torque from $T = 9549\\,P/N$ (P in kW, N in rpm; equivalently $T = 60P/(2\\pi N)$ with P in W) $= 9549\\times75/4000 = 179.05\\ \\mathrm{N\\,m}$, then final drive from top speed in top gear, bottom gear ratio from the gradeability or tractive need at full load (net weight plus 4 ton payload), and intermediate ratios in geometric progression.",
+   "terms": [
+    {
+     "t": "Final drive",
+     "d": "Last fixed gear reduction (pinion and crown wheel) between propeller shaft and axle."
+    },
+    {
+     "t": "Gross vehicle weight",
+     "d": "Net (empty) weight plus the load carried, here 2000 kg plus 4000 kg."
+    },
+    {
+     "t": "Peak engine power",
+     "d": "Maximum power the engine delivers, here 75 kW at 4000 rpm."
+    },
+    {
+     "t": "Geometric progression of ratios",
+     "d": "Choosing gear ratios so that each is a constant multiple of the next, giving equal rpm drop at every shift."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "T Nm",
+    "py": "75000/(2*pi*4000/60)",
+    "expect": 179.0493,
+    "tol": 0.08952465548919114
+   },
+   {
+    "name": "i_f",
+    "py": "(2*pi*0.425*4000/(60*(120/3.6)))",
+    "expect": 5.3407,
+    "tol": 0.0026703537555513236
+   },
+   {
+    "name": "F road N",
+    "py": "(6000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))",
+    "expect": 12409.1504,
+    "tol": 6.204575196400513
+   },
+   {
+    "name": "i1",
+    "py": "((6000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.425/((75000/(2*pi*4000/60))*(2*pi*0.425*4000/(60*(120/3.6)))*0.85))",
+    "expect": 6.4884,
+    "tol": 0.003244222324915301
+   },
+   {
+    "name": "K",
+    "py": "(1/((6000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.425/((75000/(2*pi*4000/60))*(2*pi*0.425*4000/(60*(120/3.6)))*0.85)))**(1/3)",
+    "expect": 0.5362,
+    "tol": 0.001
+   },
+   {
+    "name": "i2",
+    "py": "((6000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.425/((75000/(2*pi*4000/60))*(2*pi*0.425*4000/(60*(120/3.6)))*0.85))**(2/3)",
+    "expect": 3.4788,
+    "tol": 0.0017393904200552794
+   },
+   {
+    "name": "i3",
+    "py": "((6000*9.81*(sin(atan(0.2))+0.015*cos(atan(0.2))))*0.425/((75000/(2*pi*4000/60))*(2*pi*0.425*4000/(60*(120/3.6)))*0.85))**(1/3)",
+    "expect": 1.8651,
+    "tol": 0.001
+   }
+  ]
+ },
+ "25-5a": {
+  "topic": "u5-t7",
+  "kind": "theory",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance"
+  },
+  "solution": {
+   "why": "Backlash is the free clearance that lets gear teeth mesh without binding; it is checked on the crown wheel of the final drive.",
+   "steps": [
+    {
+     "say": "**Definition:** gear backlash is the free clearance between the non-driving flanks of meshing teeth, i.e. the amount one gear can be turned while the mating gear is held still."
+    },
+    {
+     "say": "**Measurement:** fix a dial indicator to the housing with its probe on a crown wheel tooth, at right angles to the tooth, in the measuring direction."
+    },
+    {
+     "say": "Hold the pinion stationary and rock the crown wheel gently through its free movement; the indicator travel is the backlash at that point."
+    },
+    {
+     "say": "Repeat at several positions around the crown wheel and compare with the service-manual limit."
+    },
+    {
+     "say": "Why it matters: too little backlash makes the teeth bind and wear and whine; too much gives noise and shock (clunk) when the torque direction reverses."
+    }
+   ],
+   "answer": "Backlash = free clearance between meshing tooth flanks, measured with a dial indicator on a crown wheel tooth while the pinion is held and the crown wheel is rocked.",
+   "checklist": [
+    "definition as tooth flank clearance",
+    "dial indicator on housing, probe on tooth",
+    "pinion held, crown wheel rocked",
+    "several positions checked",
+    "value compared with manual"
+   ],
+   "assumptions": [
+    "Numerical limit depends on the axle; none is quoted."
+   ],
+   "figures": [
+    "u5-f26"
+   ],
+   "explain": [
+    "Backlash is the small gap between the teeth of two meshing gears. Think of two combs with the teeth interlocked but not tight: you can wiggle one a little while the other stays still.",
+    "Some gap is needed so the teeth do not jam when the metal expands with heat and so oil can form a film. Too little gap makes the gears whine and wear; too much makes a clunk when the load reverses.",
+    "To measure it, a dial gauge is fixed on the housing with its tip on a tooth of the crown wheel. The pinion is held still and the crown wheel is rocked, and the gauge reading is the backlash.",
+    "The examiner is testing whether you know both the meaning and the practical method with the dial indicator."
+   ],
+   "examTip": "Define in one line, then give 3 to 4 steps for dial-indicator measurement and the reason for repeating around the wheel. Slip: measuring with the pinion free to turn.",
+   "asks": "It wants a definition of gear backlash (what it is) and then the method used to measure it. Two short parts: 'what' and 'how measured'.",
+   "terms": [
+    {
+     "t": "Gear backlash",
+     "d": "The small clearance between the teeth of two meshing gears; the amount one gear can turn while the mating gear is held still."
+    },
+    {
+     "t": "Measured",
+     "d": "Backlash is read as the free movement at the pitch circle, usually with a dial indicator or feeler gauge while one gear is locked."
+    }
+   ],
+   "short": "Backlash: free clearance between meshing tooth flanks (crown wheel and pinion). Measured with a dial indicator on a crown wheel tooth, holding the pinion fixed and rocking the crown wheel."
+  }
+ },
+ "25-5b": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance of the output rpm calculation"
+  },
+  "solution": {
+   "why": "With ratio $i = N_{in}/N_{out}$, output speed is engine speed divided by the ratio; a ratio below 1 is an overdrive.",
+   "steps": [
+    {
+     "say": "Ratio convention.",
+     "latex": "$$N_{out} = \\frac{N_{engine}}{i}$$"
+    },
+    {
+     "say": "First gear, 3:1.",
+     "latex": "$$N_{out}=\\frac{N_{engine}}{i}=\\frac{3500}{3}=1166.7\\ \\mathrm{rpm}$$",
+     "part": "(a)"
+    },
+    {
+     "say": "Fifth gear, 0.8:1 (the paper's \"Vth\").",
+     "latex": "$$N_{out}=\\frac{N_{engine}}{i}=\\frac{3500}{0.8}=4375\\ \\mathrm{rpm}$$",
+     "part": "(b)"
+    },
+    {
+     "say": "The fifth gear output turns faster than the engine, so it is an overdrive. These are gearbox output speeds, not wheel speeds (the final drive reduces them further).",
+     "part": "(b)"
+    }
+   ],
+   "answer": "(a) $N_{out,1} = 1166.7\\ \\mathrm{rpm}$; (b) $N_{out,5} = 4375\\ \\mathrm{rpm}$.",
+   "checklist": [
+    "ratio convention input/output stated",
+    "N_out = N_in / i",
+    "first gear 1166.7 rpm",
+    "fifth gear 4375 rpm",
+    "overdrive remark"
+   ],
+   "assumptions": [
+    "\"Vth gear\" is read as fifth gear; clutch fully engaged, no slip."
+   ],
+   "formulas": [
+    {
+     "name": "Output speed",
+     "latex": "$$N_{out}=\\frac{N_{engine}}{i}$$",
+     "where": "$N_{out}$ = gearbox output speed (rpm); $N_{engine}$ = engine speed (rpm, given 3500); $i$ = gear ratio (dimensionless, 3 for first gear, 0.8 for fifth)"
+    }
+   ],
+   "explain": [
+    "Gear ratio tells how many times the engine turns for one turn of the output. A 3:1 ratio means the output turns at one third of the engine speed.",
+    "A ratio below 1, such as 0.8:1, is an overdrive: the output turns faster than the engine, which saves fuel at highway speed.",
+    "The formula is just output speed = input speed divided by the ratio. The examiner is checking that you apply it in the right direction."
+   ],
+   "examTip": "Write $N_{out} = N_{in}/i$, substitute with units and box the answers. Slip: multiplying by the ratio instead of dividing.",
+   "given": [
+    "$N_{engine} = 3500\\ \\mathrm{rpm}$",
+    "$i_1 = 3:1$",
+    "$i_5 = 0.8:1$"
+   ],
+   "find": [
+    "(a) output shaft speed in first gear $N_{out,1}$",
+    "(b) output shaft speed in fifth gear $N_{out,5}$"
+   ],
+   "asks": "It wants the gearbox output shaft speed for two cases: 1st gear (ratio 3:1) and the Vth gear (Roman numeral V = 5th gear, ratio 0.8:1). Use $N_{out} = N_{engine}/\\text{ratio}$ for each.",
+   "terms": [
+    {
+     "t": "Gear ratio",
+     "d": "Input shaft speed divided by output shaft speed, $i = N_{in}/N_{out}$."
+    },
+    {
+     "t": "Output shaft rpm",
+     "d": "Rotational speed of the gearbox shaft that drives the propeller shaft."
+    },
+    {
+     "t": "Vth gear",
+     "d": "Roman numeral V, i.e. 5th gear; here an overdrive ratio below 1."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/overdrive.jpg",
+     "caption": "Overdrive fitting (labels in German: Motor = engine, Schwungscheibe mit Kupplung = flywheel with clutch, Getriebe = gearbox, Kardanwelle = propeller shaft, Ohne = without, Mit = with). The top line has no overdrive; the bottom line puts a grey overdrive box between the gearbox and the propeller shaft.",
+     "credit": "Kassander der Minoer, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Overdrive-principle.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "mQn-UjkqNq4",
+     "label": "Overdrive working explained with epicyclic gear diagram (YouTube)"
+    },
+    {
+     "id": "waaDDHwdV9I",
+     "label": "What is overdrive? (YouTube)"
+    }
+   ],
+   "short": "$N_{out}=\\dfrac{N_{engine}}{i}$ (a) $3500/3 = 1166.7\\ \\mathrm{rpm}$ (b) $3500/0.8 = 4375\\ \\mathrm{rpm}$"
+  },
+  "check": [
+   {
+    "name": "first",
+    "py": "3500/3",
+    "expect": 1166.6667,
+    "tol": 0.5833333333333334
+   },
+   {
+    "name": "fifth",
+    "py": "3500/0.8",
+    "expect": 4375.0,
+    "tol": 2.1875
+   }
+  ]
+ },
+ "25-5c": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "23-5c",
+   "note": "Tentative acceleration from torque and ratio with new data; own numerical answer, so shown as a separate card (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "Ideal tractive force at the wheels is torque times overall ratio divided by wheel radius; dividing by mass gives the tentative acceleration. The same answer as $P/(mv)$ follows because $P = Fv$.",
+   "steps": [
+    {
+     "say": "Tractive force.",
+     "latex": "$$F = \\frac{T\\, i}{r} = \\frac{247(4)}{0.375} = 2634.7\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Acceleration with $m = 2000$ kg.",
+     "latex": "$$a = \\frac{F}{m} = \\frac{2634.7}{2000} = 1.317\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "The speed of 60 km/h is not needed in this constant-torque force form; it would be needed only for power or drag."
+    }
+   ],
+   "answer": "$a = 1.32\\ \\mathrm{m/s^2}$ (tentative).",
+   "checklist": [
+    "F = T i / r",
+    "2 ton = 2000 kg",
+    "radius in metres",
+    "a = F/m",
+    "tentative remark: no losses or resistance"
+   ],
+   "assumptions": [
+    "Efficiency $\\eta = 1$, mass factor $\\delta = 1$, no road or air resistance (tentative value).",
+    "Overall gear ratio $4:1$ includes the final drive."
+   ],
+   "formulas": [
+    {
+     "name": "Tractive force",
+     "latex": "$$F=\\frac{T\\,i}{r}$$",
+     "where": "$F$ = tractive force at the wheels (N); $T$ = engine torque (N m, given 247); $i$ = overall gear ratio (dimensionless, given 4); $r$ = tyre rolling radius (m, given 0.375)"
+    },
+    {
+     "name": "Acceleration",
+     "latex": "$$a=\\frac{F}{m}$$",
+     "where": "$a$ = vehicle acceleration (m/s²); $F$ = net tractive force (N); $m$ = vehicle mass (kg)"
+    }
+   ],
+   "explain": [
+    "This is the same tentative acceleration idea, but the force comes from torque instead of power: engine torque times total gear ratio, divided by wheel radius, gives the force at the road.",
+    "Why divide by the radius? Torque is force times distance; at the tyre the distance is the wheel radius.",
+    "Dividing the force by the mass gives acceleration. It is tentative because we ignore resistance, losses and the spin of rotating parts.",
+    "The examiner is testing that you chain the steps in the right order and keep the units in N m, m and kg."
+   ],
+   "examTip": "Write force then acceleration as two clean lines with units. Slip: using diameter in place of radius.",
+   "given": [
+    "$m = 2\\ \\mathrm{t}$",
+    "$i = 4:1$",
+    "$T = 247\\ \\mathrm{N\\,m}$",
+    "$V = 60\\ \\mathrm{km/h}$",
+    "$r = 375\\ \\mathrm{mm}$"
+   ],
+   "find": [
+    "tentative acceleration $a$"
+   ],
+   "asks": "It wants the approximate acceleration of the car at 60 km/h: find tractive force $F = T i / r$ from engine torque (no resistance data is given, so resistances are ignored or assumed small), then $a = F/m$.",
+   "terms": [
+    {
+     "t": "Tentative acceleration",
+     "d": "An approximate value of $a$ found with simplifying assumptions, not an exact figure."
+    },
+    {
+     "t": "Overall gear ratio",
+     "d": "Total speed reduction from engine to wheel, gearbox ratio times final drive ratio."
+    },
+    {
+     "t": "Engine torque",
+     "d": "Twisting moment $T$ produced at the engine crankshaft, in N m."
+    },
+    {
+     "t": "Wheel radius",
+     "d": "Effective rolling radius $r$ of the driven wheel, used to convert torque to force."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "F",
+    "py": "247*4/0.375",
+    "expect": 2634.6667,
+    "tol": 1.3173333333333332
+   },
+   {
+    "name": "a",
+    "py": "247*4/0.375/2000",
+    "expect": 1.3173,
+    "tol": 0.001
+   }
+  ]
+ },
+ "25-5d": {
+  "topic": "u5-t8",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "24-5c",
+   "note": "uses the same rolling plus aerodynamic road load, then adds engine power and power-versus-rpm (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "Engine power follows from torque and speed; the road must be matched against it. Road power is road resistance force times the road speed that each engine rpm gives through the overall ratio.",
+   "steps": [
+    {
+     "say": "Engine power at each speed.",
+     "latex": "$$P_e = \\frac{2\\pi N T}{60}$$",
+     "part": "(i)"
+    },
+    {
+     "say": "Road speed from rpm, overall ratio 11 and radius 0.325 m, no slip.",
+     "latex": "$$v = \\frac{2\\pi r N}{60\\, i}$$"
+    },
+    {
+     "say": "Road resistance with assumed values.",
+     "latex": "$$F_{road} = C_r m g + \\tfrac12\\rho C_d A v^2,\\qquad C_r m g = 0.015(3000)(9.81) = 441.45\\ \\mathrm{N}$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "Road resistance power.",
+     "latex": "$$P_{road} = F_{road}\\, v$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "At 1000 rpm: $P_e = 25.866$ kW; $v = 3.094$ m/s (11.14 km/h); $F_{road} = 450.8$ N; $P_{road} = 1.395$ kW."
+    },
+    {
+     "say": "At 2500 rpm: $P_e = 64.664$ kW; $v = 7.735$ m/s (27.85 km/h); $F_{road} = 500.1$ N; $P_{road} = 3.868$ kW."
+    },
+    {
+     "say": "At 3500 rpm: $P_e = 90.530$ kW; $v = 10.829$ m/s (38.98 km/h); $F_{road} = 556.4$ N; $P_{road} = 6.025$ kW."
+    },
+    {
+     "say": "Engine power rises linearly with rpm at constant torque, while road power rises faster (the drag term grows with $v^3$) but stays far below engine power, so surplus power is large at these low road speeds. Compare road power with $\\eta P_e$ if losses are included."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Engine power from torque and speed.** $P = \\dfrac{2\\pi N T}{60}$ (W) with $N$ in rpm and $T$ in N m; the power curve rises with speed, peaks, then falls as torque drops, while road-resistance power $P_R = R\\,v$ rises roughly with $v^3$."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Maximum speed and reserve power.** Maximum speed is where the engine power at the wheels $\\eta P$ equals road-resistance power; the difference $\\eta P - P_R$ at any speed is the reserve power available for acceleration or climbing a gradient."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Resistances that make up road load.** Rolling $R_r = f\\,W$, aerodynamic $R_a = \\tfrac{1}{2}\\rho\\,C_d\\,A\\,v^2$ and gradient $R_g = W\\sin\\theta$; aerodynamic drag dominates at high speed and rolling resistance at low speed."
+    }
+   ],
+   "answer": "(i) engine power $P_e = 25.87,\\ 64.66,\\ 90.53\\ \\mathrm{kW}$; (ii) road resistance power $P_{road} = 1.39,\\ 3.87,\\ 6.02\\ \\mathrm{kW}$ at 1000, 2500, 3500 rpm respectively.",
+   "checklist": [
+    "P = 2 pi N T / 60 at each rpm",
+    "road speed from rpm, ratio and radius 325 mm",
+    "weight 3000 kg treated as mass",
+    "values of Cr, Cd, rho stated",
+    "road power = F v at each rpm",
+    "comparison of engine and road power"
+   ],
+   "assumptions": [
+    "The paper asks for suitable values: $C_r = 0.015$, $C_d = 0.40$, $\\rho = 1.225\\ \\mathrm{kg/m^3}$, $g = 9.81\\ \\mathrm{m/s^2}$, level road, still air.",
+    "\"3000 kg\" is taken as mass; front area $4\\ \\mathrm{m^2}$.",
+    "Wheel radius $325\\ \\mathrm{mm}$ and ratio $11:1$ used; no slip, $\\eta = 1$."
+   ],
+   "figures": [
+    "u5-f23"
+   ],
+   "formulas": [
+    {
+     "name": "Engine power",
+     "latex": "$$P_e=\\frac{2\\pi N T}{60}$$",
+     "where": "$P_e$ = engine power (W); $N$ = engine speed (rpm); $T$ = engine torque (N m, given 247); $2\\pi$ = rad per revolution; 60 = s per min"
+    },
+    {
+     "name": "Road speed from rpm",
+     "latex": "$$v=\\frac{2\\pi r N}{60\\,i}$$",
+     "where": "$v$ = vehicle speed (m/s); $r$ = tyre rolling radius (m, given 0.325); $N$ = engine speed (rpm); $i$ = overall gear ratio (dimensionless, given 11); $2\\pi$ = rad per revolution; 60 = s per min"
+    },
+    {
+     "name": "Road resistance",
+     "latex": "$$F_{road}=C_r m g+\\tfrac12\\rho C_d A v^2$$",
+     "where": "$F_{road}$ = total road resistance force (N); $C_r$ = rolling resistance coefficient (dimensionless); $m$ = vehicle mass (kg, given 3000); $g$ = 9.81 m/s²; $\\rho$ = air density (kg/m³); $C_d$ = drag coefficient (dimensionless); $A$ = frontal area (m², given 4); $v$ = vehicle speed (m/s)"
+    },
+    {
+     "name": "Road power",
+     "latex": "$$P_{road}=F_{road}\\,v$$",
+     "where": "$P_{road}$ = power needed to overcome road resistance (W); $F_{road}$ = total road resistance force, rolling plus air (N); $v$ = vehicle speed (m/s)"
+    }
+   ],
+   "explain": [
+    "Here the car is checked at three engine speeds. At each rpm we find the power the engine makes, the road speed it gives, and the power the road takes at that speed.",
+    "Engine power is torque times angular speed. Road speed comes from the wheel turning at engine rpm divided by the overall ratio, times the wheel radius.",
+    "Road power is road resistance times speed. The gap between engine power and road power is the spare power for acceleration or climbing.",
+    "The examiner is testing the chain from rpm to speed to resistance and the correct unit conversions."
+   ],
+   "examTip": "Tabulate rpm, engine power, speed, resistance and road power in one table. Slip: mixing rpm and rad/s or km/h and m/s.",
+   "given": [
+    "$T = 247\\ \\mathrm{N\\,m}$",
+    "$N = 1000,\\ 2500,\\ 3500\\ \\mathrm{rpm}$",
+    "$r = 325\\ \\mathrm{mm}$",
+    "$i = 11:1$",
+    "$m = 3000\\ \\mathrm{kg}$",
+    "$A = 4\\ \\mathrm{m^2}$"
+   ],
+   "find": [
+    "(i) engine power $P_e$ at 1000, 2500, 3500 rpm",
+    "(ii) road resistance power $P_{road}$ at the same rpm"
+   ],
+   "asks": "It wants two things at 1000, 2500 and 3500 rpm: (1) engine power $P = 2\\pi N T/60$ with the given torque, and (2) the power the road demands, $P_{res} = (F_{roll}+F_{air}) v$, where speed $v$ comes from rpm, gear ratio and wheel radius. You must pick sensible $C_d$ and $C_{rr}$ yourself.",
+   "terms": [
+    {
+     "t": "Power variation",
+     "d": "How engine power changes as rpm changes at constant torque."
+    },
+    {
+     "t": "Road resistance power",
+     "d": "Power needed to overcome rolling plus aerodynamic resistance at a given speed, $P = F v$."
+    },
+    {
+     "t": "Front area",
+     "d": "Projected frontal area $A$ of the vehicle, used in the air drag force."
+    },
+    {
+     "t": "Air drag and rolling resistance",
+     "d": "$F_{air}=\\tfrac12\\rho C_d A v^2$ and $F_{roll}=C_{rr} W$; their coefficients are not given so you assume them."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "Pe 1000",
+    "py": "2*pi*1000*247/60/1000",
+    "expect": 25.8658,
+    "tol": 0.012932889757277981
+   },
+   {
+    "name": "v 1000 m/s",
+    "py": "2*pi*0.325*1000/(60*11)",
+    "expect": 3.094,
+    "tol": 0.0015469963824495192
+   },
+   {
+    "name": "Proad 1000 kW",
+    "py": "(0.015*3000*9.81+0.5*1.225*0.4*4*(2*pi*0.325*1000/(60*11))**2)*(2*pi*0.325*1000/(60*11))/1000",
+    "expect": 1.3949,
+    "tol": 0.001
+   },
+   {
+    "name": "Pe 2500",
+    "py": "2*pi*2500*247/60/1000",
+    "expect": 64.6644,
+    "tol": 0.032332224393194955
+   },
+   {
+    "name": "v 2500 m/s",
+    "py": "2*pi*0.325*2500/(60*11)",
+    "expect": 7.735,
+    "tol": 0.0038674909561237985
+   },
+   {
+    "name": "Proad 2500 kW",
+    "py": "(0.015*3000*9.81+0.5*1.225*0.4*4*(2*pi*0.325*2500/(60*11))**2)*(2*pi*0.325*2500/(60*11))/1000",
+    "expect": 3.8681,
+    "tol": 0.0019340678190427059
+   },
+   {
+    "name": "Pe 3500",
+    "py": "2*pi*3500*247/60/1000",
+    "expect": 90.5302,
+    "tol": 0.045265114150472935
+   },
+   {
+    "name": "v 3500 m/s",
+    "py": "2*pi*0.325*3500/(60*11)",
+    "expect": 10.829,
+    "tol": 0.005414487338573319
+   },
+   {
+    "name": "Proad 3500 kW",
+    "py": "(0.015*3000*9.81+0.5*1.225*0.4*4*(2*pi*0.325*3500/(60*11))**2)*(2*pi*0.325*3500/(60*11))/1000",
+    "expect": 6.0249,
+    "tol": 0.003012465677264521
+   }
+  ]
+ },
+ "25-5e": {
+  "topic": "u5-t7",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "A labelled schematic shows how drive turns through a right angle and is split between two wheels that may need different speeds.",
+   "steps": [
+    {
+     "say": "Draw the casing outline and the propeller shaft entering from the left with the flange."
+    },
+    {
+     "say": "Draw the bevel pinion on the shaft meshing with the crown wheel (ring gear)."
+    },
+    {
+     "say": "Draw the differential cage fixed to the crown wheel, supported on two bearings."
+    },
+    {
+     "say": "Inside the cage draw the cross-pin (spider) with two planet pinions and two side gears on either side, each splined to a half shaft."
+    },
+    {
+     "say": "Draw the half shafts leading to the left and right wheels. Label all parts."
+    },
+    {
+     "say": "One line of working: straight, cage and side gears turn together; in a turn the planets rotate and $n_L + n_R = 2 n_{cage}$."
+    },
+    {
+     "say": "Also asked as 2024 Q5(d) (7 marks): represent the assembly of the differential and say how proper tooth contact is achieved between crown wheel and pinion. Write:"
+    },
+    {
+     "say": "Assembly and working line exactly as in the steps above. Then the tooth-contact method:"
+    },
+    {
+     "say": "Tooth contact method: first set pinion depth and bearing preload with shims; set crown wheel position and backlash with the side adjusters; coat teeth with an approved marking compound; rotate under light braking in both directions and read the contact patch."
+    },
+    {
+     "say": "Read the pattern: pinion depth mainly moves the contact in tooth height (face/flank), crown wheel position moves it along the tooth length (heel/toe). Adjust until the patch is well spread, centred on the flank and away from the edges, then recheck backlash and preload."
+    },
+    {
+     "say": "Corrections: heavy face (high) contact, move the pinion in towards the crown wheel axis (deeper). Heavy flank (low) contact, move the pinion out. Heavy toe contact, move the crown wheel away from the pinion (this increases backlash). Heavy heel contact, move the crown wheel towards the pinion (this reduces backlash). After each move, recheck backlash (typically about 0.15 to 0.25 mm, see the service manual) and bearing preload."
+    },
+    {
+     "say": "Draw one tooth showing face, flank, heel and toe with the correct contact patch shaded. Exact pattern and limits come from the service manual."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Differential action on a turn.** The outer wheel travels further than the inner, so the shafts turn at different speeds, with the speeds adding to twice the crown wheel speed: $N_L + N_R = 2N_c$. In a straight line the spider gears do not rotate; on a turn they rotate on their pins."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Torque split and wheel-spin problem.** The plain differential gives equal torque to both wheels, so when one wheel loses grip the other receives no useful torque and the vehicle stalls. Remedies are the limited-slip differential, Torsen (worm gear) differential or differential lock."
+    },
+    {
+     "say": "Added (related topic, may be asked): **Differentials in four-wheel drive.** Front, centre and rear differentials are used, with the centre differential splitting torque between the front and rear axles; it can be locked or controlled by a viscous coupling for traction."
+    }
+   ],
+   "answer": "Labelled schematic: propeller shaft, bevel pinion, crown wheel, cage, cross-pin, planet pinions, side gears, half shafts, bearings, casing. Tooth contact (also asked 2024 Q5(d)): set by pinion depth shims and crown wheel adjusters, checked with marking compound and backlash.",
+   "checklist": [
+    "bevel pinion and crown wheel at right angles",
+    "cage fixed to crown wheel",
+    "cross-pin and planet pinions",
+    "side gears splined to half shafts",
+    "half shafts to wheels",
+    "working in one line",
+    "pinion, crown wheel, cage, cross-pin, planets, side gears, half shafts labelled",
+    "straight running vs turning action stated",
+    "pinion depth adjusted with shims",
+    "crown wheel position and backlash adjusted",
+    "marking compound check of patch",
+    "tooth sketch with heel, toe, face, flank",
+    "recheck backlash after adjustment",
+    "correction direction stated for each wrong pattern (face, flank, toe, heel)"
+   ],
+   "assumptions": [
+    "Numerical limits for backlash and pattern are not given in the syllabus; the answer defers to the service manual."
+   ],
+   "figures": [
+    "u5-f18",
+    "u5-f20"
+   ],
+   "explain": [
+    "Draw the differential as a drum in the middle of the rear axle. The drive comes in from the left through the propeller shaft, the small pinion turns the big crown wheel at a right angle.",
+    "The crown wheel carries the cage, and inside it sit the cross-pin, two planet gears and two side gears. The side gears are splined to the half shafts which go to the wheels.",
+    "Straight running: the whole cage turns as one block. In a turn the planet gears start spinning and let one wheel run faster than the other.",
+    "The examiner is checking the labels and whether the layout of gears is correct."
+   ],
+   "examTip": "Neat schematic with every part labelled and one line on the working formula. Slip: drawing the crown wheel on the wrong side of the pinion or leaving out the half shafts.",
+   "asks": "It wants a neat labelled drawing of a differential (the gear set that lets the left and right wheels turn at different speeds), with every main part named.",
+   "terms": [
+    {
+     "t": "Differential",
+     "d": "Gear train in the rear axle that splits drive between the two wheels and lets them rotate at different speeds in a turn."
+    },
+    {
+     "t": "Schematic",
+     "d": "A simplified line diagram showing parts and their arrangement, not a detailed drawing."
+    },
+    {
+     "t": "Labelling",
+     "d": "Naming each component: pinion, crown wheel, differential cage, spider (planet) gears, side gears, axle shafts."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/diff-1911.jpg",
+     "caption": "Top view of a rear axle (1911 training manual drawing): drive comes down from the propeller shaft at the top into the pinion, the crown wheel and the differential cage sit in the middle, and the axle half shafts run out to the two rear wheels.",
+     "credit": "Andy Dingley (scanner), Public domain, https://commons.wikimedia.org/wiki/File:Differential_gear_of_a_motor_car_rear_axle_(Army_Service_Corps_Training,_Mechanical_Transport,_1911).jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "e-VvLw7pjk0",
+     "label": "How a Differential Works (YouTube)"
+    },
+    {
+     "id": "eHA-wPjDLKE",
+     "label": "What is a Differential? (YouTube)"
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "cage 100 rpm, inner 80 -> outer",
+    "py": "2*100-80",
+    "expect": 120,
+    "tol": 0.06
+   }
+  ]
+ },
+ "m24b-2": {
+  "topic": "u5-t9",
+  "kind": "theory",
+  "repeat": {
+   "type": "concept",
+   "of": "23-5c",
+   "note": "adds the rotational inertia (mass factor) to the tentative acceleration idea (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "Accelerating the vehicle also accelerates the engine and wheels. Their rotational energy is accounted for by an equivalent extra mass, so the usual $F - R = m a$ becomes $F - R = \\delta m a$.",
+   "steps": [
+    {
+     "say": "Rotating parts: engine and flywheel inertia $I_e$ spinning at $\\omega_e = i\\, v/r$ (overall ratio $i$), wheels and axle inertia $I_w$ at $\\omega_w = v/r$."
+    },
+    {
+     "say": "Total kinetic energy.",
+     "latex": "$$E = \\tfrac12 m v^2 + \\tfrac12 I_e \\omega_e^2 + \\tfrac12 I_w \\omega_w^2 = \\tfrac12\\left[m + \\frac{I_e i^2 + I_w}{r^2}\\right]v^2$$"
+    },
+    {
+     "say": "Equivalent mass and mass factor.",
+     "latex": "$$m_{eq} = \\delta\\, m,\\qquad \\delta = 1 + \\frac{I_e\\, i^2 + I_w}{m\\, r^2}$$"
+    },
+    {
+     "say": "Work-energy: the net tractive force does work $(F - R)\\,ds = d E$, so differentiating with $v = ds/dt$ gives the equation of motion.",
+     "latex": "$$(F - R) = \\delta\\, m\\, a \\;\\Rightarrow\\; a = \\frac{F - R}{\\delta\\, m}$$"
+    },
+    {
+     "say": "Tractive force from the engine.",
+     "latex": "$$F = \\frac{\\eta\\, T\\, i}{r},\\qquad a = \\frac{\\eta T i / r - R}{\\delta\\, m}$$"
+    },
+    {
+     "say": "$\\delta$ is larger in low gear (large $i$) because the engine inertia is multiplied by $i^2$; with $\\delta = 1$ the expression reduces to the tentative acceleration."
+    }
+   ],
+   "answer": "$a = (F - R)/(\\delta m)$, with $\\delta = 1 + (I_e i^2 + I_w)/(m r^2)$, $F = \\eta T i / r$.",
+   "checklist": [
+    "kinetic energy including rotating parts",
+    "angular speed expressed through v/r and gear ratio",
+    "mass factor delta defined",
+    "a = (F-R)/(delta m)",
+    "delta larger in low gear"
+   ],
+   "assumptions": [
+    "Mid-sem question is condensed in the source; the derivation follows the standard method, with transmission efficiency applied only to the tractive force."
+   ],
+   "explain": [
+    "In first gear the engine spins many times for one wheel turn, so its flywheel carries a lot of rotational energy. Part of the tractive force is spent spinning it up, not just pushing the car.",
+    "We handle this by adding an equivalent mass: the car behaves as if it were heavier by the mass factor $\\delta$. So acceleration is surplus force divided by $\\delta m$.",
+    "The engine inertia is multiplied by the gear ratio squared, so $\\delta$ is largest in low gear and close to 1 in top gear.",
+    "The derivation uses work-energy: the net force times distance equals the change in total kinetic energy, including the rotating parts.",
+    "The examiner is testing whether you can derive the expression step by step and explain why low gear is worse."
+   ],
+   "examTip": "Write kinetic energy of the three parts, define $\\delta$, apply work-energy and state the final formula. Slip: forgetting the $i^2$ on the engine inertia.",
+   "asks": "It wants a derivation (a formula built step by step) of $a$ that includes both the mass being pushed forward and the energy needed to spin the engine and wheels faster. The result has the form $a = F/(\\delta m)$ where $\\delta$ is the mass factor.",
+   "terms": [
+    {
+     "t": "Translational inertia",
+     "d": "Resistance of the vehicle mass $m$ to a change in straight-line speed."
+    },
+    {
+     "t": "Rotational inertia",
+     "d": "Resistance of engine, flywheel, gears and wheels to a change in spin speed, measured by moment of inertia $I$."
+    },
+    {
+     "t": "Mass factor",
+     "d": "Factor $\\delta > 1$ that scales the mass to account for rotating parts, $\\delta = 1 + (I_w + I_e i^2)/(m r^2)$."
+    }
+   ]
+  }
+ },
+ "m25-1": {
+  "topic": "u5-t9",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "m24b-2",
+   "note": "applies the mass factor from the derivation numerically for two gears (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "The mass factor changes with the gear, so $a = F/(\\delta m)$ is evaluated separately for first and fourth gear.",
+   "steps": [
+    {
+     "say": "Assumed reading (the paper copy does not state it): first-gear ratio 4.2, final drive 2.92, fourth gear direct (1:1). Overall ratios:",
+     "latex": "$$i=i_g\\times i_f:\\quad i_1=4.2\\times 2.92=12.264,\\qquad i_4=1\\times 2.92=2.92$$"
+    },
+    {
+     "say": "Tractive force at the wheel, $F = T i / r$ ($r = 0.4\\ \\mathrm{m}$, $\\eta = 1$).",
+     "latex": "$$F=\\frac{T\\,i}{r}:\\quad F_1=\\frac{247\\times 12.264}{0.4}=7573\\ \\mathrm{N},\\qquad F_4=\\frac{247\\times 2.92}{0.4}=1803\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Acceleration with the mass factor (rotating parts), m = 3000 kg.",
+     "latex": "$$a=\\frac{F}{\\delta\\,m}:\\quad a_1=\\frac{7573}{1.50\\times 3000}=1.683\\ \\mathrm{m/s^2},\\qquad a_4=\\frac{1803}{1.11\\times 3000}=0.541\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "Why first gear accelerates much harder: the overall ratio is 4.2 times bigger, even though the mass factor is larger."
+    }
+   ],
+   "answer": "(i) $a_1 = 1.68\\ \\mathrm{m/s^2}$ in first gear (overall ratio $4.2 \\times 2.92 = 12.264$); (ii) $a_4 = 0.541\\ \\mathrm{m/s^2}$ in fourth gear (direct, overall $2.92$).",
+   "checklist": [
+    "F = T i / r for each gear",
+    "mass factor of the correct gear",
+    "3 tons = 3000 kg",
+    "radius 400 mm in metres",
+    "two accelerations with units"
+   ],
+   "assumptions": [
+    "The retained copy of the paper does not say which ratio is the gearbox and which is the final drive. Assumed reading: $4.2$ = first-gear gearbox ratio, $2.92$ = final drive, fourth gear direct ($1:1$). It is chosen because it gives realistic engine speeds (about 1630 rpm at 20 km/h in first, 1160 rpm at 60 km/h in fourth).",
+    "Alternative reading (4.2 and 2.92 both overall ratios): $a_1 = 247\\times4.2/(0.4\\times1.50\\times3000) = 0.576\\ \\mathrm{m/s^2}$, $a_4 = 0.541\\ \\mathrm{m/s^2}$ unchanged; but it puts the engine at only about 560 rpm at 20 km/h in first, below idle, so it is unlikely. State your reading in the exam.",
+    "Efficiency $\\eta = 1$, no road or air resistance (none given).",
+    "The $20\\ \\mathrm{km/h}$ and $60\\ \\mathrm{km/h}$ speeds in the question are not needed for the accelerations; they only show which gear is in use."
+   ],
+   "formulas": [
+    {
+     "name": "Overall ratio",
+     "latex": "$$i=i_g\\times i_f$$",
+     "where": "$i$ = overall transmission ratio (dimensionless); $i_g$ = gearbox ratio (given 4.2 in first gear); $i_f$ = final drive ratio (given 2.92)"
+    },
+    {
+     "name": "Tractive force",
+     "latex": "$$F=\\frac{T\\,i}{r}$$",
+     "where": "$F$ = tractive force at the wheels (N); $T$ = engine torque (N m, given 247); $i$ = overall gear ratio (dimensionless); $r$ = tyre rolling radius (m, given 0.4)"
+    },
+    {
+     "name": "Acceleration with rotating mass",
+     "latex": "$$a=\\frac{F}{\\delta\\,m}$$",
+     "where": "$a$ = vehicle acceleration (m/s²); $F$ = tractive force (N); $\\delta$ = mass factor accounting for rotating inertia (dimensionless, given 1.50 in first, 1.11 in fourth); $m$ = vehicle mass (kg, given 3000)"
+    }
+   ],
+   "explain": [
+    "This question applies the mass factor from the derivation. The same car accelerates less in first gear than the simple formula says, because the engine and flywheel also have to be spun up.",
+    "First compute the overall ratio for the gear (gearbox times final drive), then the tractive force, then take that gear's given mass factor $\\delta$, then acceleration.",
+    "In first gear the engine inertia is multiplied by a large $i^2$, so $\\delta$ is big and the acceleration is lower than $F/m$ would give. First gear still accelerates hardest, because its tractive force is 4.2 times larger. In fourth gear $\\delta$ is close to 1.",
+    "The examiner is checking that you compute $\\delta$ separately for each gear and do not reuse the first-gear value."
+   ],
+   "examTip": "Show ratio, force, $\\delta$ and acceleration for each gear in a small table. Slip: using the first-gear $\\delta = 1.50$ for fourth gear.",
+   "given": [
+    "$m = 3\\ \\mathrm{t}$",
+    "$T = 247\\ \\mathrm{N\\,m}$",
+    "$\\delta_1 = 1.50,\\ \\delta_4 = 1.11$",
+    "$r = 400\\ \\mathrm{mm}$",
+    "$V = 20,\\ 60\\ \\mathrm{km/h}$",
+    "$i_{g1} = 4.2,\\ i_f = 2.92$"
+   ],
+   "find": [
+    "(i) acceleration $a_1$ in first gear",
+    "(ii) acceleration $a_4$ in fourth gear"
+   ],
+   "asks": "It wants the acceleration in 1st and in 4th gear: find tractive force $F = T i / r$ for each gear, then $a = F/(\\delta m)$ with that gear's mass factor (1.50 for 1st, 1.11 for 4th). Read 4.2 as the first-gear gearbox ratio and 2.92 as the final drive (fourth gear direct), so $i_1 = 4.2\\times2.92 = 12.264$ and $i_4 = 2.92$. This reading gives about 1630 rpm at 20 km/h in first and 1160 rpm at 60 km/h in fourth, which is realistic.",
+   "terms": [
+    {
+     "t": "Mass factor",
+     "d": "Factor $\\delta$ that increases effective mass to include rotating parts, bigger in low gears."
+    },
+    {
+     "t": "Tractive force",
+     "d": "Driving force at the wheel, $F = T i / r$."
+    },
+    {
+     "t": "Overall gear ratio",
+     "d": "Gearbox ratio times final drive ratio."
+    },
+    {
+     "t": "Wheel radius",
+     "d": "Rolling radius $r$ converting wheel torque to force."
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "i1",
+    "py": "4.2*2.92",
+    "expect": 12.264,
+    "tol": 0.001
+   },
+   {
+    "name": "a1",
+    "py": "247*4.2*2.92/0.4/(1.5*3000)",
+    "expect": 1.683,
+    "tol": 0.002
+   },
+   {
+    "name": "a4",
+    "py": "247*2.92/0.4/(1.11*3000)",
+    "expect": 0.5415,
+    "tol": 0.002
+   },
+   {
+    "name": "a1 alt overall",
+    "py": "247*4.2/0.4/(1.5*3000)",
+    "expect": 0.5764,
+    "tol": 0.001
+   },
+   {
+    "name": "rpm 1st 20kmh",
+    "py": "(20/3.6)/0.4*60/(2*pi)*4.2*2.92",
+    "expect": 1626.6,
+    "tol": 2
+   }
+  ]
+ }
+}

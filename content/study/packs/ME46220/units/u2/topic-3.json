@@ -1,0 +1,382 @@
+{
+ "id": "u2-t3",
+ "unit": "u2",
+ "order": 3,
+ "title": "Unsteady 1-D conduction by FDM",
+ "priority": "high",
+ "intro": {
+  "what": "The 1-D heat equation dT/dt = alpha d2T/dx2 is solved by marching in time. The theta scheme blends the old and new time levels: theta = 0 is fully explicit, theta = 1 is fully implicit, theta = 0.5 is Crank-Nicolson. The Fourier number Fo = alpha dt / dx^2 controls stability.",
+  "why": "The 7-mark numerical (c) of April 2025 and MST-1 Q4 are both fully implicit with an insulated end, and Assignment 1 Q3 asks explicit and implicit together.",
+  "learn": [
+   "compute alpha and Fo first",
+   "write the explicit and implicit equations",
+   "write the insulated and fixed rows",
+   "state the stability result of each scheme",
+   "pick dt from Fo when the paper gives none"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Time marching",
+   "body": [
+    "You know the temperatures at time level n (the initial condition at n = 0). The aim is the temperatures at n+1, one time step dt later. Repeat for as many steps as asked.",
+    "Alpha = k / (rho c) is the thermal diffusivity. Fo = alpha dt / dx^2 is a dimensionless time step: how far heat diffuses in one step compared with the grid size."
+   ]
+  },
+  {
+   "h": "The theta scheme",
+   "body": [
+    "Write T_i^(n+1) - T_i^n = Fo { theta (T_(i+1)^(n+1) - 2T_i^(n+1) + T_(i-1)^(n+1)) + (1 - theta)(T_(i+1)^n - 2T_i^n + T_(i-1)^n) }.",
+    "theta = 0: the right side uses only old values. Fully explicit: T_i^(n+1) = Fo T_(i-1)^n + (1 - 2Fo) T_i^n + Fo T_(i+1)^n. No matrix; each new value is computed directly.",
+    "theta = 1: the right side uses only new values. Fully implicit: -Fo T_(i-1)^(n+1) + (1 + 2Fo) T_i^(n+1) - Fo T_(i+1)^(n+1) = T_i^n. A tridiagonal matrix must be solved at every time step (Gauss elimination).",
+    "theta = 0.5: Crank-Nicolson. -(Fo/2) T_(i-1)^(n+1) + (1 + Fo) T_i^(n+1) - (Fo/2) T_(i+1)^(n+1) = (Fo/2) T_(i-1)^n + (1 - Fo) T_i^n + (Fo/2) T_(i+1)^n."
+   ]
+  },
+  {
+   "h": "Stability",
+   "body": [
+    "Explicit: the coefficient of T_i^n is (1 - 2Fo). If Fo > 1/2 it turns negative and errors grow with each step. So dt <= dx^2 / (2 alpha): conditionally stable.",
+    "Implicit: stable for any Fo (unconditionally stable), but each step costs a matrix solution. Sir picks Fo = 1 so the diagonal is exactly 3.",
+    "Crank-Nicolson: sir's slide prints Fo <= 1 (it keeps the old-value coefficient 1 - Fo non-negative, a test against oscillation) and then calls the scheme unconditionally stable. Quote both as printed, but Fo <= 1 is not a stability limit."
+   ]
+  },
+  {
+   "h": "Boundary rows and dt",
+   "body": [
+    "Fixed temperature: T_i^(n+1) = given value. Insulated left end: T_1^(n+1) - T_2^(n+1) = 0. Insulated right end: -T_(N-1)^(n+1) + T_N^(n+1) = 0.",
+    "If the paper gives no dt, take it from the Fourier number: dt = Fo dx^2 / alpha, with Fo = 0.5 for the explicit scheme (its limit) and the same dt for the implicit scheme.",
+    "Sir's April 2025 solution writes the implicit equation for Fo = 0.5 as -0.5 T_(i-1) + 2 T_i - 0.5 T_(i+1) = T_i^0, and multiplies by 2 to get -T_(i-1) + 4 T_i - T_(i+1) = 2 T_i^0."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-t3-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 210' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='60' y1='50' x2='460' y2='50'/><line x1='60' y1='150' x2='460' y2='150'/><circle cx='110' cy='50' r='7' fill='currentColor'/><circle cx='110' cy='150' r='7' fill='currentColor'/><circle cx='260' cy='50' r='7' fill='currentColor'/><circle cx='260' cy='150' r='7' fill='currentColor'/><circle cx='410' cy='50' r='7' fill='currentColor'/><circle cx='410' cy='150' r='7' fill='currentColor'/><line x1='110' y1='57' x2='260' y2='143' stroke-dasharray='4 3'/><line x1='260' y1='57' x2='260' y2='143' stroke-dasharray='4 3'/><line x1='410' y1='57' x2='260' y2='143' stroke-dasharray='4 3'/></g><g fill='currentColor' font-size='14' text-anchor='middle'><text x='110' y='35'>i-1</text><text x='260' y='35'>i</text><text x='410' y='35'>i+1</text><text x='30' y='55'>n+1</text><text x='30' y='155'>n</text><text x='260' y='185'>implicit: the three new values at n+1 are tied to the one old value at n</text></g></svg>",
+   "alt": "Two rows of three nodes, time n below and n+1 above, with dashed lines joining the implicit unknowns to one old value",
+   "caption": "Space-time stencil of the fully implicit scheme: three unknown values at n+1 depend on one known value at n.",
+   "explain": [
+    "Bottom row is the known time level n.",
+    "Top row is the unknown level n+1.",
+    "Explicit scheme: lines go from the three old values to one new value. Implicit: the three new values are linked together, so a matrix must be solved."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "The theta scheme T_i^(n+1) - T_i^n = Fo {theta delta^2 T^(n+1) + (1 - theta) delta^2 T^n} with Fo = alpha dt / dx^2 gives the fully explicit scheme (theta = 0, stable for Fo <= 1/2), the fully implicit scheme (theta = 1, unconditionally stable, tridiagonal solve each step) and Crank-Nicolson (theta = 0.5).",
+  "book": "FTCS: forward difference in time, central difference in space.",
+  "simple": "Explicit: new value from old neighbours directly. Implicit: new values are tied together, so solve them all at once.",
+  "real": "Cooling of a plate: step the clock forward and update every point from the last picture."
+ },
+ "formulas": [
+  {
+   "id": "u2-t3-F1",
+   "name": "Fully explicit",
+   "latex": "$$T_i^{n+1}=Fo\\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\\,T_{i+1}^n$$",
+   "symbols": [
+    {
+     "sym": "$Fo$",
+     "meaning": "alpha dt / dx^2",
+     "unit": "-"
+    }
+   ],
+   "when": "theta = 0",
+   "conditions": "Fo <= 1/2",
+   "mistakes": [
+    "using Fo > 0.5"
+   ]
+  },
+  {
+   "id": "u2-t3-F2",
+   "name": "Fully implicit",
+   "latex": "$$-Fo\\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\\,T_{i+1}^{n+1}=T_i^n$$",
+   "symbols": [
+    {
+     "sym": "$T_i^n$",
+     "meaning": "old value",
+     "unit": "same as T"
+    }
+   ],
+   "when": "theta = 1",
+   "conditions": "stable for all Fo",
+   "mistakes": [
+    "old value on the left side"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t3-e1",
+   "level": "easy",
+   "question": "m26-4 data: k = 0.25, rho = 1300, c = 2000, dx = 1.25 mm, dt = 16.25 s. Find alpha and Fo.",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "0.25",
+     "unit": "W/mK"
+    },
+    {
+     "sym": "$\\Delta t$",
+     "val": "16.25",
+     "unit": "s"
+    }
+   ],
+   "find": "alpha, Fo",
+   "why": "Fo decides the coefficients of every row.",
+   "steps": [
+    {
+     "say": "Diffusivity.",
+     "latex": "$$\\alpha=\\frac{k}{\\rho c}=\\frac{0.25}{1300(2000)}=9.6154\\times10^{-8}\\ \\mathrm{m^2/s}$$"
+    },
+    {
+     "say": "Fourier number.",
+     "latex": "$$Fo=\\frac{\\alpha\\Delta t}{\\Delta x^2}=\\frac{9.6154\\times10^{-8}(16.25)}{(1.25\\times10^{-3})^2}=1.00$$"
+    }
+   ],
+   "answer": {
+    "text": "alpha = 9.6154e-8 m^2/s, Fo = 1.00"
+   },
+   "check": [
+    {
+     "name": "alpha",
+     "py": "0.25/(1300*2000)*1e8",
+     "expect": 9.615384615,
+     "tol": 1e-06
+    },
+    {
+     "name": "Fo",
+     "py": "0.25/(1300*2000)*16.25/(1.25e-3)**2",
+     "expect": 1.0,
+     "tol": 1e-09
+    }
+   ],
+   "source": "MST-1 Q4 data"
+  },
+  {
+   "id": "u2-t3-e2",
+   "level": "exam",
+   "question": "a1-03 data: dx = 2.5 mm, alpha = 9.6154e-8 m^2/s. Find the largest stable explicit dt.",
+   "given": [
+    {
+     "sym": "$\\Delta x$",
+     "val": "2.5",
+     "unit": "mm"
+    }
+   ],
+   "find": "dt for Fo = 0.5",
+   "why": "The paper gives no dt, so the stability limit is the usual pick.",
+   "steps": [
+    {
+     "say": "From Fo = 1/2.",
+     "latex": "$$\\Delta t=\\frac{Fo\\,\\Delta x^2}{\\alpha}=\\frac{0.5(2.5\\times10^{-3})^2}{9.6154\\times10^{-8}}=32.5\\ \\mathrm{s}$$"
+    }
+   ],
+   "answer": {
+    "text": "dt = 32.5 s"
+   },
+   "check": [
+    {
+     "name": "dt",
+     "py": "0.5*(2.5e-3)**2/(0.25/(1300*2000))",
+     "expect": 32.5,
+     "tol": 1e-06
+    }
+   ],
+   "source": "Assignment 1 Q3 data"
+  },
+  {
+   "id": "u2-t3-e3",
+   "level": "easy",
+   "question": "Explicit scheme with Fo = 0.5: a node at 30 has neighbours 250 and 30 at time n. Find T^(n+1).",
+   "given": [
+    {
+     "sym": "$Fo$",
+     "val": "0.5",
+     "unit": ""
+    }
+   ],
+   "find": "T_i^(n+1)",
+   "why": "With Fo = 1/2 the middle coefficient 1 - 2Fo vanishes, so the new value is the average of the two neighbours.",
+   "steps": [
+    {
+     "say": "Average.",
+     "latex": "$$T_i^{n+1}=0.5(250)+0(30)+0.5(30)=140$$"
+    }
+   ],
+   "answer": {
+    "text": "140"
+   },
+   "check": [
+    {
+     "name": "new T",
+     "py": "0.5*250+(1-2*0.5)*30+0.5*30",
+     "expect": 140.0,
+     "tol": 1e-06
+    }
+   ],
+   "source": "Assignment 1 Q3 first step"
+  }
+ ],
+ "exam": {
+  "two": "State the explicit stability limit Fo <= 1/2 and what Fo is.",
+  "three": "Write the fully explicit and the fully implicit equations and say which is stable for any Fo.",
+  "seven": "Steps I to V with alpha, Fo, the implicit row, the insulated row, Gauss elimination for the first step, and the table of the later steps.",
+  "mistakes": [
+   "old temperature on the left side of the implicit equation",
+   "forgetting the 2 on the right side when multiplying by 2 for Fo = 0.5",
+   "insulated row written as T1 = 0",
+   "using Fo > 0.5 for the explicit scheme"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t3-s1",
+    "marks": 2,
+    "q": "Define the Fourier number and write the explicit stability limit.",
+    "a": "Fo = alpha dt/dx^2; explicit scheme is stable for Fo <= 1/2, that is dt <= dx^2/(2 alpha)."
+   },
+   {
+    "id": "u2-t3-s2",
+    "marks": 2,
+    "q": "Which value of theta gives fully explicit, fully implicit and Crank-Nicolson?",
+    "a": "theta = 0 explicit, theta = 1 fully implicit, theta = 0.5 Crank-Nicolson."
+   },
+   {
+    "id": "u2-t3-s3",
+    "marks": 3,
+    "q": "Why does the implicit scheme need a matrix but the explicit one does not?",
+    "a": "In the implicit scheme the three unknown new values appear in one equation, so all nodes must be solved together. In the explicit scheme only old (known) values are on the right, so each new value is computed directly."
+   },
+   {
+    "id": "u2-t3-s4",
+    "marks": 2,
+    "q": "Write the insulated left-end row for the implicit scheme.",
+    "a": "T_1^(n+1) - T_2^(n+1) = 0, from dT/dx = 0 with a one-sided difference."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t3-m1",
+    "marks": 1,
+    "q": "The fully explicit scheme is stable when",
+    "options": [
+     "Fo >= 1/2",
+     "Fo <= 1/2",
+     "Fo = 2",
+     "for any Fo"
+    ],
+    "answer": 1,
+    "why": [
+     "Large Fo makes the coefficient 1 - 2Fo negative.",
+     "Correct.",
+     "Fo = 2 gives 1 - 4 = -3.",
+     "That is the implicit scheme."
+    ]
+   },
+   {
+    "id": "u2-t3-m2",
+    "marks": 1,
+    "q": "For the implicit scheme with Fo = 1 the interior row is",
+    "options": [
+     "-T(i-1) + 3 T(i) - T(i+1) = T(i)^n",
+     "-T(i-1) + T(i) - T(i+1) = T(i)^n",
+     "T(i-1) + 3 T(i) + T(i+1) = T(i)^n",
+     "-T(i-1) + 2 T(i) - T(i+1) = T(i)^n"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 1 + 2Fo = 3.",
+     "The diagonal 1 + 2Fo is 3 at Fo = 1, not 1.",
+     "The off-diagonals must be -Fo = -1 here, not +1.",
+     "A diagonal of 2 would need Fo = 0.5, but then the off-diagonals are -0.5, not -1."
+    ]
+   },
+   {
+    "id": "u2-t3-m3",
+    "marks": 1,
+    "q": "theta = 0.5 is called",
+    "options": [
+     "fully explicit",
+     "fully implicit",
+     "Crank-Nicolson",
+     "upwind"
+    ],
+    "answer": 2,
+    "why": [
+     "theta = 0 is explicit.",
+     "theta = 1 is implicit.",
+     "Correct.",
+     "Upwind is a convection scheme."
+    ]
+   },
+   {
+    "id": "u2-t3-m4",
+    "marks": 1,
+    "q": "With Fo = 0.5 the implicit row -0.5 T(i-1) + 2 T(i) - 0.5 T(i+1) = T(i)^n becomes, after multiplying by 2,",
+    "options": [
+     "-T(i-1) + 4T(i) - T(i+1) = 2 T(i)^n",
+     "-T(i-1) + 2T(i) - T(i+1) = T(i)^n",
+     "-T(i-1) + 4T(i) - T(i+1) = T(i)^n",
+     "T(i-1) + 4T(i) + T(i+1) = 2 T(i)^n"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the right side is also multiplied by 2.",
+     "That does not multiply the diagonal.",
+     "The right side must be doubled too.",
+     "The off-diagonals keep the minus sign."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t3-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Implicit scheme, Fo = 1, interior node with old value 30. Write the row. (Practice.)",
+    "given": [
+     {
+      "sym": "$Fo$",
+      "val": "1",
+      "unit": ""
+     }
+    ],
+    "find": "row",
+    "steps": [
+     {
+      "say": "1 + 2Fo = 3.",
+      "latex": "$$-T_{i-1}+3T_i-T_{i+1}=30$$"
+     }
+    ],
+    "answer": {
+     "text": "-T(i-1) + 3T(i) - T(i+1) = 30"
+    },
+    "check": [
+     {
+      "name": "diagonal",
+      "py": "1+2*1",
+      "expect": 3.0,
+      "tol": 1e-06
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "alpha = k/(rho c) and Fo = alpha dt/dx^2 come first in every transient answer.",
+   "theta = 0 explicit, 1 implicit, 0.5 Crank-Nicolson; the theta scheme blends old and new levels.",
+   "Explicit: no matrix, but Fo <= 1/2. Implicit: a tridiagonal solve each step, stable for any Fo.",
+   "Insulated end row: T_1 - T_2 = 0; fixed end: T = value; old temperatures go on the right side.",
+   "If dt is not given, take dt = Fo dx^2/alpha with Fo = 0.5 (explicit limit) or Fo = 1 (implicit)."
+  ],
+  "oneMinute": "Fo = alpha dt/dx^2. Explicit: T_new = Fo T_(i-1) + (1-2Fo) T_i + Fo T_(i+1), Fo <= 0.5. Implicit: -Fo, (1+2Fo), -Fo on the left, T_old on the right, unconditionally stable. CN: theta = 0.5."
+ },
+ "pyqRefs": [
+  "25-2c",
+  "m26-4",
+  "a1-03"
+ ]
+}

@@ -1,0 +1,550 @@
+{
+ "id": "u2-t1",
+ "unit": "u2",
+ "order": 1,
+ "title": "Steering system layout, knuckle and ball joints",
+ "priority": "high",
+ "intro": {
+  "what": "The steering system is the set of parts that carries the driver's hand movement at the steering wheel all the way to the front tyres, so that the tyres point where the driver wants to go.",
+  "why": "A 7-mark question on the steering layout or steering linkages has appeared in 2023, 2024 and 2025, and a 2-mark knuckle joint with kingpin sketch in 2025. The faculty said these layouts come from the lab journal, so the drawing is worth full marks if you can reproduce and label it.",
+  "where": "Every wheeled vehicle that steers with its front wheels: trucks and buses use a steering box with a drag link, most cars use rack and pinion.",
+  "learn": [
+   "name the parts from steering wheel to stub axle in the correct order",
+   "draw and label the steering layout from the lab journal",
+   "draw the knuckle joint and show the kingpin",
+   "explain the difference between steering about the kingpin and the wheel spinning on the stub axle",
+   "explain what a ball joint does and what a worn one feels like"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What problem does steering solve?",
+   "body": [
+    "A car has to turn left and right. To do that the two front tyres must swing to point in a new direction, while still being carried by the axle.",
+    "Your hands are weak and the tyres are heavy, so the steering system also reduces effort: a big, easy hand movement becomes a small, strong tyre movement."
+   ],
+   "analogy": "Like turning a door handle: a small turn of the handle slides a heavy bolt.",
+   "terms": [
+    {
+     "t": "steering",
+     "d": "making the front wheels point in a chosen direction"
+    },
+    {
+     "t": "linkage",
+     "d": "a set of rods and levers that pass motion from one place to another"
+    }
+   ]
+  },
+  {
+   "h": "The chain of parts, in order",
+   "body": [
+    "Think of a relay race. Each part hands the movement to the next. In the conventional layout of the lab journal the order is: steering wheel, steering column, steering box, drop arm, drag link, steering arm, stub axle.",
+    "A tie rod joins the steering arms of the two front wheels, so when one wheel turns, the other turns with it."
+   ],
+   "analogy": "A relay race baton: wheel, column, box, arm, rod, arm, wheel.",
+   "terms": [
+    {
+     "t": "steering column",
+     "d": "the shaft from the steering wheel down to the steering box"
+    },
+    {
+     "t": "steering box (gearbox)",
+     "d": "gears that slow the rotation down and multiply the torque"
+    },
+    {
+     "t": "drop arm (Pitman arm)",
+     "d": "the lever on the output of the steering box; it swings through a small arc"
+    },
+    {
+     "t": "drag link",
+     "d": "the rod from the drop arm to the steering arm; it is pushed or pulled along its length"
+    },
+    {
+     "t": "steering arm",
+     "d": "the lever fixed to the knuckle that turns the wheel when the drag link moves it"
+    },
+    {
+     "t": "tie rod",
+     "d": "the cross rod joining the two steering arms so both wheels turn together"
+    }
+   ]
+  },
+  {
+   "h": "Two rotations students always mix up",
+   "body": [
+    "The wheel rotates about the stub axle when the car moves forward. That is rolling.",
+    "The whole stub axle and wheel assembly also swings about the kingpin when you steer. That is steering.",
+    "They are two different axes at nearly right angles. In an exam sketch, label the kingpin beside the knuckle, never on the column."
+   ],
+   "analogy": "A shopping trolley wheel spins on its axle, and the whole fork also pivots about a vertical pin.",
+   "terms": [
+    {
+     "t": "stub axle",
+     "d": "the short axle stub on which one front wheel spins"
+    },
+    {
+     "t": "kingpin",
+     "d": "the pin (or the line through the upper and lower swivel joints) about which the stub axle turns when steering"
+    },
+    {
+     "t": "knuckle",
+     "d": "the forged block that holds the stub axle and turns on the kingpin"
+    }
+   ]
+  },
+  {
+   "h": "Ball joints and the knuckle joint",
+   "body": [
+    "A rod that is pushing a lever cannot be welded to it, because the angle between them keeps changing as you steer and as the suspension moves. So the ends of the rods carry joints that let them swivel.",
+    "A ball joint is a steel ball on a stem sitting in a socket. It carries the push and pull but lets the rod swivel in any direction. A rubber boot keeps water and grit out. A little preload takes up slack.",
+    "A worn ball joint gives lost motion: you move the steering wheel a little before the road wheels respond, and the car feels vague. Heisler also links slack joints to wheel shimmy and uneven tyre wear."
+   ],
+   "analogy": "Your shoulder joint: the arm can point anywhere while the bone ball stays in its socket.",
+   "terms": [
+    {
+     "t": "ball joint",
+     "d": "ball-and-socket joint that lets a rod swivel in all directions while carrying load"
+    },
+    {
+     "t": "lost motion (free play)",
+     "d": "steering wheel movement that produces no wheel movement, caused by wear"
+    }
+   ]
+  },
+  {
+   "h": "Car or truck: rack and pinion or box and drag link",
+   "body": [
+    "In a car with independent front suspension, a rack and pinion is common. A small gear (pinion) on the column meshes with a toothed bar (rack) and slides it sideways. Tie rods from the rack ends go straight to the knuckles. There is no drop arm and no drag link.",
+    "A truck with a beam axle uses a steering box, a drop arm and a drag link. The axle moves up and down relative to the body-mounted box, so the drag link with ball joints at each end absorbs that movement."
+   ],
+   "analogy": "Rack and pinion is a sliding door pulled by a gear. Box and drag link is a hand pushing a long rod through a lever.",
+   "terms": [
+    {
+     "t": "rack",
+     "d": "a toothed bar that slides sideways"
+    },
+    {
+     "t": "pinion",
+     "d": "the small gear that turns and drives the rack"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f1",
+   "kind": "img",
+   "src": "img/notebook/nb10.jpg",
+   "alt": "Hand-drawn plan view of a steering system from steering wheel at the bottom to the two front wheels at the top with every part labelled",
+   "caption": "Steering layout from the lab journal: the drawing to reproduce for the 7-mark question.",
+   "explain": [
+    "Steering wheel at the bottom, joined by the steering column to the steering box (the small square).",
+    "A drag arm comes out of the steering box and carries the drag link ball joint at its end.",
+    "The link rod (drag link) runs from that ball joint up to the steering arm. The double arrow on it shows it moves back and forth along its length.",
+    "On the right wheel the drawing labels the steering arm, a ball joint, the tie rod arm, the tie rod end joint, the knuckle and the king pin.",
+    "The tie-rod runs across to the left wheel. A box in it marked adjuster, with arrows, shows the length of the tie rod can be adjusted.",
+    "The axle beam runs across the top with a stub axle labelled at the left end. Wheels are drawn at both ends."
+   ],
+   "source": "lab journal drawing, steering systems (lab manual Exp 3 theory p11-12)"
+  },
+  {
+   "id": "u2-f2",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial, sans-serif\" font-size=\"13\"><rect width=\"640\" height=\"400\" fill=\"#ffffff\"/><text x=\"320\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111\">Stub axle knuckle joint (Elliot type), front view of left front wheel</text><line x1=\"20\" y1=\"360\" x2=\"620\" y2=\"360\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"560\" y=\"378\" fill=\"#555\">road</text><rect x=\"30\" y=\"185\" width=\"190\" height=\"34\" fill=\"#cfd8e3\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"70\" y=\"207\" fill=\"#111\">AXLE BEAM</text><path d=\"M220 120 H300 V150 H250 V255 H300 V285 H220 Z\" fill=\"#9fb3c8\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"255\" y=\"155\" width=\"70\" height=\"95\" fill=\"#f5c26b\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"255\" y=\"250\" width=\"45\" height=\"6\" fill=\"#444\"/><line x1=\"277\" y1=\"96\" x2=\"277\" y2=\"310\" stroke=\"#c0392b\" stroke-width=\"7\"/><rect x=\"268\" y=\"92\" width=\"18\" height=\"8\" fill=\"#c0392b\"/><rect x=\"268\" y=\"306\" width=\"18\" height=\"8\" fill=\"#c0392b\"/><line x1=\"277\" y1=\"70\" x2=\"277\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"277\" y1=\"314\" x2=\"277\" y2=\"352\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M325 190 L470 193 L470 212 L325 215 Z\" fill=\"#7f8c8d\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"325\" y1=\"202\" x2=\"610\" y2=\"202\" stroke=\"#2c3e50\" stroke-width=\"1.2\" stroke-dasharray=\"6 4\"/><rect x=\"470\" y=\"80\" width=\"48\" height=\"280\" rx=\"10\" fill=\"#333\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"462\" y=\"170\" width=\"64\" height=\"64\" fill=\"#bbb\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"300\" y1=\"250\" x2=\"360\" y2=\"330\" stroke=\"#16a085\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"362\" cy=\"333\" r=\"8\" fill=\"#16a085\" stroke=\"#111\" stroke-width=\"1.5\"/><g fill=\"#111\"><line x1=\"232\" y1=\"120\" x2=\"160\" y2=\"80\" stroke=\"#111\"/><text x=\"40\" y=\"74\">YOKE (fork at beam end)</text><text x=\"40\" y=\"90\" font-size=\"11\" fill=\"#444\">upper and lower jaws</text><line x1=\"318\" y1=\"168\" x2=\"343\" y2=\"152\" stroke=\"#111\"/><text x=\"346\" y=\"150\">KNUCKLE</text><text x=\"346\" y=\"165\" font-size=\"11\" fill=\"#444\">between the jaws</text><line x1=\"277\" y1=\"70\" x2=\"230\" y2=\"48\" stroke=\"#111\"/><text x=\"60\" y=\"46\">KINGPIN (king pin)</text><text x=\"285\" y=\"66\" font-size=\"11\" fill=\"#c0392b\">kingpin axis = steering axis</text><line x1=\"400\" y1=\"214\" x2=\"380\" y2=\"236\" stroke=\"#111\"/><text x=\"346\" y=\"250\">STUB AXLE</text><text x=\"346\" y=\"264\" font-size=\"11\" fill=\"#444\">wheel spins on it</text><line x1=\"494\" y1=\"80\" x2=\"560\" y2=\"55\" stroke=\"#111\"/><text x=\"540\" y=\"50\">WHEEL</text><line x1=\"526\" y1=\"215\" x2=\"560\" y2=\"235\" stroke=\"#111\"/><text x=\"545\" y=\"250\">HUB +</text><text x=\"545\" y=\"264\">bearings</text><line x1=\"262\" y1=\"256\" x2=\"150\" y2=\"290\" stroke=\"#111\"/><text x=\"40\" y=\"296\">THRUST BEARING</text><text x=\"40\" y=\"310\" font-size=\"11\" fill=\"#444\">takes the vehicle weight</text><line x1=\"352\" y1=\"336\" x2=\"300\" y2=\"345\" stroke=\"#111\"/><text x=\"120\" y=\"342\">STEERING ARM</text><text x=\"120\" y=\"355\" font-size=\"11\" fill=\"#444\">goes to the track rod</text></g></svg>",
+   "alt": "Front view of an axle beam end with a yoke, a knuckle between the jaws, a vertical kingpin and a wheel on the stub axle",
+   "caption": "Stub axle knuckle joint (Elliot type), front view: the knuckle turns on the kingpin for steering, the wheel spins on the stub axle for rolling.",
+   "explain": [
+    "Axle beam: the solid front axle. Its end is shaped like a fork (the yoke) with an upper and a lower jaw.",
+    "Knuckle: a block that fits between the two jaws. The stub axle sticks out of it sideways, toward the wheel.",
+    "Kingpin: a vertical pin pushed through the upper jaw, the knuckle and the lower jaw, like the pin of a door hinge. Steering = the knuckle turning about this pin.",
+    "Thrust bearing between knuckle and lower jaw carries the car's weight while still letting the knuckle turn easily.",
+    "Steering arm is bolted to the knuckle; the track rod pulls it, which swings the knuckle and so the wheel.",
+    "Two axes to remember: kingpin axis (vertical, for steering) and stub-axle axis (horizontal, the wheel rolls about it).",
+    "Elliot type (this sketch): fork on the axle beam, plain eye on the knuckle. Reversed Elliot: fork on the knuckle, plain eye on the axle beam end. Lemoine type: the stub axle sits under an L-shaped axle end, no fork."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f3",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='25' y='50' width='26' height='60' fill='var(--c4)'/><rect x='349' y='50' width='26' height='60' fill='var(--c4)'/><rect x='90' y='92' width='220' height='16' fill='var(--c2)'/><line x1='90' y1='100' x2='45' y2='75' stroke-width='3'/><line x1='310' y1='100' x2='355' y2='75' stroke-width='3'/><circle cx='90' cy='100' r='4' fill='currentColor'/><circle cx='310' cy='100' r='4' fill='currentColor'/><circle cx='45' cy='75' r='4' fill='currentColor'/><circle cx='355' cy='75' r='4' fill='currentColor'/><circle cx='200' cy='116' r='14' fill='var(--c3)'/><line x1='200' y1='130' x2='200' y2='205' stroke-width='3'/><ellipse cx='200' cy='222' rx='38' ry='14' fill='var(--c1)'/><text x='215' y='160' stroke='none' fill='currentColor'>steering column</text><text x='150' y='82' stroke='none' fill='currentColor'>rack</text><text x='214' y='128' stroke='none' fill='currentColor'>pinion</text><text x='60' y='132' stroke='none' fill='currentColor'>tie rod</text><text x='315' y='132' stroke='none' fill='currentColor'>tie rod</text><text x='246' y='226' stroke='none' fill='currentColor'>steering wheel</text><text x='20' y='40' stroke='none' fill='currentColor'>steering arm and knuckle at each wheel</text></svg>",
+   "alt": "Plan view of a rack and pinion steering layout: pinion on the column, rack across the car, tie rods to both front wheels",
+   "caption": "Rack and pinion layout in plan view (car front at the top).",
+   "explain": [
+    "The steering wheel turns the column, and the column turns the small pinion gear.",
+    "The pinion meshes with the rack, a toothed bar lying across the car. Rotation of the pinion becomes sideways sliding of the rack.",
+    "A tie rod with ball joints at both ends joins each end of the rack to the steering arm of that wheel.",
+    "Sliding the rack pushes one wheel out and pulls the other in, so both wheels turn about their kingpins. No drop arm or drag link is needed."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Steering wheel and column: the column carries the rotation of the steering wheel to the steering box.",
+   "Steering box: gears (worm and sector, screw and nut, recirculating ball, or a rack and pinion) that reduce the rotation and multiply the torque.",
+   "Drop arm (drag arm) on the output shaft of the box, and the drag link joining it to the steering arm with ball joints at both ends.",
+   "Steering arm bolted to the knuckle; tie rod with an adjuster joining the steering arms of the two wheels, with ball joints at its ends.",
+   "Knuckle and stub axle carried on the kingpin in the axle beam yoke; the kingpin has bushes and a thrust bearing so the knuckle turns freely under load."
+  ],
+  "working": [
+   "The driver turns the steering wheel; the column turns the input of the steering box.",
+   "The box reduces the rotation and swings the drop arm through a small angle.",
+   "The drop arm pushes or pulls the drag link, which moves the steering arm of one wheel.",
+   "That knuckle swings about its kingpin, turning the stub axle and the wheel.",
+   "The tie rod transfers the movement to the other steering arm, so the second wheel turns as well."
+  ],
+  "types": [
+   {
+    "name": "Steering box with drag link",
+    "desc": "Box, drop arm, drag link, tie rod. Used on trucks and buses with beam axles; the drag link absorbs the axle's vertical movement."
+   },
+   {
+    "name": "Rack and pinion",
+    "desc": "Pinion and rack across the car, tie rods to the knuckles. Compact and direct; common on cars with independent front suspension."
+   },
+   {
+    "name": "Power assisted",
+    "desc": "Either layout plus a hydraulic pump, control valve and power cylinder that add force to the driver's input (see the next topic)."
+   }
+  ],
+  "functions": [
+   "Change the direction of the vehicle by pointing the front wheels.",
+   "Multiply the driver's torque so steering is light.",
+   "Keep both wheels turning together so tyres roll rather than scrub.",
+   "Allow suspension movement without disturbing the steering.",
+   "Give the driver feedback and help the wheels return to straight ahead."
+  ],
+  "advantages": [
+   "Rack and pinion: few parts, direct feel, easy to fit.",
+   "Box with drag link: strong, tolerates the vertical axle movement of a beam axle, large ratio is possible."
+  ],
+  "disadvantages": [
+   "Rack and pinion: transmits more road shock back to the wheel and is less suited to a beam axle.",
+   "Box with drag link: more joints, so more wear and more free play."
+  ],
+  "applications": [
+   "Cars and light vehicles: rack and pinion.",
+   "Trucks, buses and tractors: steering box with drag link and tie rod."
+  ],
+  "terms": [
+   "steering wheel",
+   "column",
+   "steering box",
+   "drop arm",
+   "drag link",
+   "steering arm",
+   "tie rod",
+   "stub axle",
+   "kingpin",
+   "knuckle",
+   "ball joint",
+   "adjuster"
+  ]
+ },
+ "definitions": {
+  "dense": "A mechanism that converts steering wheel rotation, through a reduction gearbox and linkage, into angular movement of the stub axles about their kingpin axes.",
+  "book": "Heisler: steering wheel to column to steering box to drop arm to drag link to steering arm to stub axle, with a track rod joining the two steering arms (printed p311).",
+  "simple": "The driver turns a wheel, a gearbox swings an arm, and rods push the front wheels left or right.",
+  "real": "Rock the steering wheel of a parked truck gently and watch: the drop arm swings, the drag link moves, both wheels pivot. A gap before they move means worn joints."
+ },
+ "exam": {
+  "two": {
+   "format": "Knuckle joint (2 marks): a neat labelled sketch with one line of caption. Draw the axle beam end with a yoke, the knuckle between the jaws, the kingpin through all three, the stub axle and the wheel. Label the kingpin.",
+   "keywords": [
+    "knuckle",
+    "kingpin",
+    "yoke",
+    "stub axle",
+    "axle beam",
+    "bush"
+   ],
+   "drawing": "u2-f2 (own schematic)"
+  },
+  "three": {
+   "format": "Explain the steering chain in 3 to 4 lines in order, then add the ball joint and the tie rod in one line each. A small block diagram of the chain is enough.",
+   "keywords": [
+    "column",
+    "steering box",
+    "drop arm",
+    "drag link",
+    "steering arm",
+    "tie rod",
+    "ball joint"
+   ],
+   "drawing": "block diagram: wheel, column, box, drop arm, drag link, steering arm, stub axle"
+  },
+  "seven": {
+   "format": "Draw the full layout from the lab journal in plan view, label every part, then give 4 to 5 lines on working. For the linkages question add a second sketch of a rack and pinion. For the 2025 version also add the Ackermann sketch from the next topic.",
+   "keywords": [
+    "steering wheel",
+    "column",
+    "steering box",
+    "drop arm",
+    "drag link",
+    "steering arm",
+    "tie rod",
+    "adjuster",
+    "king pin",
+    "knuckle",
+    "stub axle",
+    "axle beam",
+    "ball joint"
+   ],
+   "drawing": "u2-f1 (lab journal drawing) and u2-f3 for rack and pinion",
+   "structure": [
+    "one-line definition of the steering system",
+    "large labelled plan-view sketch of the layout",
+    "working in 4 to 5 numbered steps from wheel to stub axle",
+    "second sketch: rack and pinion, with tie rods",
+    "closing line: ball joints at every link end, tie rod adjusted for toe"
+   ]
+  },
+  "mistakes": [
+   "Labelling the kingpin on the steering column instead of beside the knuckle.",
+   "Leaving out the tie rod or the ball joints.",
+   "Confusing the drop arm (on the box) with the steering arm (on the knuckle).",
+   "Drawing the wheel axis and the kingpin axis as if they were the same line."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t1-s1",
+    "marks": 2,
+    "q": "Name the parts from steering wheel to stub axle in order.",
+    "a": "Steering wheel, column, steering box, drop arm, drag link, steering arm, stub axle. A tie rod joins the two steering arms."
+   },
+   {
+    "id": "u2-t1-s2",
+    "marks": 2,
+    "q": "What is the difference between the kingpin axis and the stub axle axis?",
+    "a": "The stub axle turns about the kingpin when steering. The wheel spins about the stub axle when rolling. They are different axes."
+   },
+   {
+    "id": "u2-t1-s3",
+    "marks": 2,
+    "q": "Why do trucks keep a drag link while many cars use rack and pinion?",
+    "a": "On a beam axle the axle moves up and down relative to the box fixed on the body, and the drag link with ball joints absorbs that. Rack and pinion suits independent front suspension."
+   },
+   {
+    "id": "u2-t1-s4",
+    "marks": 3,
+    "q": "A driver feels free play before the wheels respond. Give two causes and one effect.",
+    "a": "Worn ball joints, worn kingpin bushes or play in the box. Effect: vague steering, shimmy and uneven tyre wear (Heisler)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t1-m1",
+    "marks": 1,
+    "q": "The part that joins the drop arm to the steering arm is the",
+    "options": [
+     "tie rod",
+     "drag link",
+     "kingpin",
+     "stub axle"
+    ],
+    "answer": 1,
+    "why": [
+     "The tie rod joins the two steering arms to each other.",
+     "Correct: the drag link runs from drop arm to steering arm.",
+     "The kingpin is the swivel pin of the knuckle.",
+     "The stub axle carries the wheel."
+    ]
+   },
+   {
+    "id": "u2-t1-m2",
+    "marks": 1,
+    "q": "When you steer, the knuckle turns about the",
+    "options": [
+     "stub axle",
+     "tie rod",
+     "kingpin",
+     "steering column"
+    ],
+    "answer": 2,
+    "why": [
+     "The wheel spins about the stub axle, which is rolling, not steering.",
+     "The tie rod is a link, not an axis of rotation.",
+     "Correct: the kingpin is the steering pivot.",
+     "The column turns the gearbox input, not the knuckle."
+    ]
+   },
+   {
+    "id": "u2-t1-m3",
+    "marks": 1,
+    "q": "In a rack and pinion system the part that converts rotation to sideways movement is the",
+    "options": [
+     "pinion meshing with the rack",
+     "drag link",
+     "kingpin bush",
+     "shackle"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the pinion turns, the rack slides.",
+     "A rack and pinion layout has no drag link.",
+     "The bush supports the kingpin; it does not convert motion.",
+     "The shackle belongs to a leaf spring."
+    ]
+   },
+   {
+    "id": "u2-t1-m4",
+    "marks": 1,
+    "q": "A ball joint is used at link ends because",
+    "options": [
+     "it makes the rod longer",
+     "angles between the rod and the lever keep changing",
+     "it removes the need for a tie rod",
+     "it increases the steering ratio"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not change length.",
+     "Correct: the angle changes with steering and suspension movement, so the joint must swivel.",
+     "The tie rod is still needed.",
+     "Ratio is set by the steering box gears."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Order of parts: steering wheel, column, steering box, drop arm, drag link, steering arm, stub axle, with a tie rod between the two steering arms.",
+   "The knuckle swings about the kingpin for steering; the wheel spins about the stub axle for rolling.",
+   "Ball joints let each rod swivel as the steering angle and suspension position change; wear causes free play.",
+   "Cars with independent front suspension commonly use rack and pinion; beam-axle trucks use box and drag link.",
+   "For 7 marks draw the lab journal layout with every part labelled, add the working, and add a rack and pinion sketch."
+  ],
+  "formulas": [],
+  "mustDraw": [
+   "u2-f1",
+   "u2-f2",
+   "u2-f3"
+  ],
+  "oneMinute": "Steering wheel to column to steering box to drop arm to drag link to steering arm to stub axle. A tie rod joins both steering arms. The knuckle turns on the kingpin; the wheel spins on the stub axle. Ball joints at every link end swivel and wear into free play. Cars: rack and pinion. Trucks: box with drag link."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 3 steering",
+    "page": "p11-p12"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler steering layout and joints",
+    "page": "printed pp311-318, 337-339 (PDF pages 320-327, 346-348)"
+   }
+  ],
+  "yt": [
+   {
+    "id": "VrBeL9pp0lg",
+    "label": "Steering basics"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "25-2a",
+  "25-2d",
+  "24-2d",
+  "23-2d"
+ ],
+ "sources": [
+  "lab journal steering drawing",
+  "lab manual Exp 3 p11-12",
+  "Heisler printed pp311-318, 337-339",
+  "unit2.html topic 1",
+  "instinct-notebook.txt Unit 2 topic 1"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g1",
+   "concept": "Rack and pinion steering: pinion, rack, track rods and knuckle arms",
+   "search": "rack and pinion steering system diagram",
+   "items": [
+    {
+     "file": "img/web/u2/rack-pinion-cutaway.jpg",
+     "alt": "3D drawing of a rack and pinion system: steering wheel, column, pinion on the rack, track rods and a knuckle at each wheel, with French labels",
+     "caption": "Labels are French: volant = steering wheel, colonne de direction = column, pignon = pinion, crémaillère = rack, biellette = track rod, porte-fusée = knuckle. Follow the motion from wheel to knuckle.",
+     "credit": {
+      "title": "File:Direction cre.jpg",
+      "author": "Pantoine",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Direction_cre.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/ackermann-linkage-diagram.png",
+     "alt": "Front axle drawing with steering wheel, column, a red rack-type steering gear, track rods, coil springs and wheel knuckles, parts numbered 1 to 8",
+     "caption": "Shows the rack sitting across the axle with a track rod on each side going out to the knuckle arms. The numbers have no legend in the image.",
+     "credit": {
+      "title": "File:Ackermann steering linkage.png",
+      "author": "KVDP",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ackermann_steering_linkage.png"
+     }
+    },
+    {
+     "file": "img/web/u2/steering-rack-track-rods.jpg",
+     "alt": "Car front end on stands with a grey steering rack housing across the frame, a rubber boot, and a track rod end sticking out each side",
+     "caption": "Real rack: a long housing across the car with a rubber boot and one track rod with its end on each side.",
+     "credit": {
+      "title": "File:Car with clearly visible steering rack with inner track rod and track rod ends.jpg",
+      "author": "vipdesilva",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Car_with_clearly_visible_steering_rack_with_inner_track_rod_and_track_rod_ends.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g2",
+   "concept": "Steering box with pitman arm (recirculating ball box)",
+   "search": "steering box pitman arm drag link diagram",
+   "items": [
+    {
+     "file": "img/web/u2/recirculating-ball-diagram.png",
+     "alt": "Cutaway diagram of a recirculating ball steering box labelled worm gear, ball nut rack, recirculating ball bearings, sector gear and pitman arm",
+     "caption": "Shaft from the steering wheel turns the worm; the ball nut slides along it and drives the sector gear and pitman arm. The pitman arm is where a drag link would attach.",
+     "credit": {
+      "title": "File:Recirculating Ball Diagram.svg",
+      "author": "LBuwBsCY15V",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Recirculating_Ball_Diagram.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g3",
+   "concept": "Steering knuckle, ball joint and tie rod end",
+   "search": "steering knuckle ball joint tie rod end",
+   "items": [
+    {
+     "file": "img/web/u2/steering-knuckle-photo.jpg",
+     "alt": "Car front hub with brake disc, the steering knuckle, a rubber dust boot and the ball joint stud pointing down with the arm removed",
+     "caption": "Look at the knuckle carrying the disc and the threaded ball joint stud at its lower end that fits into the control arm. Cluttered workshop photo, spray bottles in view.",
+     "credit": {
+      "title": "File:Steering knuckle.jpg",
+      "author": "So9q",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Steering_knuckle.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/tie-rod-end.jpg",
+     "alt": "Close-up of a tie rod end ball joint with rubber boot, threaded stud and castle nut, attached to a steering arm",
+     "caption": "A tie rod end is a ball joint: the stud and nut on top clamp into the steering arm, the black rubber boot keeps grease in and dirt out.",
+     "credit": {
+      "title": "File:Tie rod end.jpeg",
+      "author": "Craig Howell",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tie_rod_end.jpeg"
+     }
+    }
+   ]
+  }
+ ]
+}

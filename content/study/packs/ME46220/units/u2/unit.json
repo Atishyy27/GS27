@@ -1,0 +1,212 @@
+{
+ "id": "u2",
+ "no": 2,
+ "title": "Finite difference method",
+ "syllabus": "FD derivation, accuracy, elliptic and parabolic problems, explicit and implicit",
+ "blurb": "Replace derivatives by differences between grid values, then solve the resulting set of equations by Gauss elimination, for steady and for unsteady 1-D conduction.",
+ "weight": "One of five end-semester questions: 14 of 70 marks. In April 2025 it was (a) accuracy of FD solutions, 7 marks theory, then (b) steady FDM OR (c) transient FDM, 7 marks each. MST-1 asked both numericals at 10 marks.",
+ "topicOrder": [
+  "u2-t1",
+  "u2-t2",
+  "u2-t3",
+  "u2-t4"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Steady 1-D conduction with heat source, fixed / flux / insulated ends",
+   "formula": "$-T_{i-1}+(2+\\epsilon)T_i-T_{i+1}=S_u,\\quad S_u=\\dfrac{q_G\\,\\Delta x^2}{k}$",
+   "asked": [
+    "25-2b",
+    "m26-3",
+    "a1-02"
+   ],
+   "how": "Steps I to V: GDE, BCs, N nodes and dx, one equation per interior node (CDS), boundary rows (T fixed, or T_N - T_(N-1) = q dx/k for a flux end), then Gauss elimination and back-substitution."
+  },
+  {
+   "id": "N2",
+   "name": "Transient 1-D conduction, fully implicit, one or more steps",
+   "formula": "$-Fo\\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\\,T_{i+1}^{n+1}=T_i^n,\\quad Fo=\\dfrac{\\alpha\\,\\Delta t}{\\Delta x^2}$",
+   "asked": [
+    "25-2c",
+    "m26-4",
+    "a1-03"
+   ],
+   "how": "Find alpha and Fo first. Write the coefficient row, the insulated row T_1 - T_2 = 0 or T_6 - T_5 = 0, the fixed rows, then Gauss elimination for each time step. The old values go on the right side."
+  },
+  {
+   "id": "N3",
+   "name": "Transient 1-D conduction, fully explicit (FTCS)",
+   "formula": "$T_i^{n+1}=Fo\\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\\,T_{i+1}^n,\\quad Fo\\le\\tfrac12$",
+   "asked": [
+    "a1-03"
+   ],
+   "how": "Pick dt from Fo = 0.5 when none is given. Then every new value is a direct average of old values, no matrix. Boundary nodes keep their fixed value."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Central difference, second derivative",
+    "latex": "$\\dfrac{d^2T}{dx^2}\\Big|_i=\\dfrac{T_{i+1}-2T_i+T_{i-1}}{\\Delta x^2}$",
+    "symbols": "T_i value at node i; dx node spacing"
+   },
+   {
+    "name": "Steady interior equation with source",
+    "latex": "$-T_{i-1}+2T_i-T_{i+1}=S_u,\\ \\ S_u=\\dfrac{q_G\\Delta x^2}{k}$",
+    "symbols": "q_G heat generation W/m^3; k conductivity; for q_G = q0 + beta T the diagonal becomes 2 - beta dx^2/k"
+   },
+   {
+    "name": "Flux end (one-sided)",
+    "latex": "$T_N-T_{N-1}=\\dfrac{q\\,\\Delta x}{k}$",
+    "symbols": "q heat flux into the slab at the right end; insulated is q = 0"
+   },
+   {
+    "name": "Fourier number",
+    "latex": "$Fo=\\dfrac{\\alpha\\,\\Delta t}{\\Delta x^2},\\ \\ \\alpha=\\dfrac{k}{\\rho c}$",
+    "symbols": "alpha diffusivity m^2/s; dt time step s"
+   },
+   {
+    "name": "Theta scheme",
+    "latex": "$T_i^{n+1}-T_i^n=Fo\\{\\theta\\,\\delta^2T^{n+1}+(1-\\theta)\\,\\delta^2T^n\\}$",
+    "symbols": "theta 0 explicit, 1 implicit, 0.5 Crank-Nicolson; delta^2 T = T_(i+1) - 2T_i + T_(i-1)"
+   },
+   {
+    "name": "Explicit stability",
+    "latex": "$Fo\\le\\tfrac12\\ \\Leftrightarrow\\ \\Delta t\\le\\dfrac{\\Delta x^2}{2\\alpha}$",
+    "symbols": "implicit is unconditionally stable"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Finite difference method",
+    "def": "Replace each derivative in the governing equation by a difference of nodal values (from the Taylor series), giving one algebraic equation per node."
+   },
+   {
+    "term": "Consistency",
+    "def": "The FDE becomes the PDE as dx and dt tend to zero, so the truncation error goes to zero."
+   },
+   {
+    "term": "Stability",
+    "def": "A scheme is stable if round-off errors are not amplified as the calculation proceeds."
+   },
+   {
+    "term": "Convergence",
+    "def": "The FD solution approaches the PDE solution as dx and dt tend to zero. Consistency + stability gives convergence (Lax)."
+   },
+   {
+    "term": "Fourier number",
+    "def": "Dimensionless time step Fo = alpha dt / dx^2."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "1-D grid with N nodes and dx",
+    "hint": "boundary nodes on x = 0 and x = L, label node numbers 1..N and one dx"
+   },
+   {
+    "title": "Space-time stencil for the theta scheme",
+    "hint": "nodes i-1, i, i+1 at time n and n+1; mark which are known and unknown"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Write the central difference for the second derivative.",
+    "a": "(T_(i+1) - 2 T_i + T_(i-1)) / dx^2."
+   },
+   {
+    "q": "State the stability limit of the fully explicit scheme.",
+    "a": "Fo <= 1/2, that is dt <= dx^2 / (2 alpha)."
+   },
+   {
+    "q": "What is the insulated-end row at node 1?",
+    "a": "T_1 - T_2 = 0, from dT/dx = 0 with a one-sided difference."
+   },
+   {
+    "q": "State the Lax equivalence theorem.",
+    "a": "For a linear problem, consistency plus stability gives convergence."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Steady 1-D FDM (heat source, fixed or flux ends)",
+    "steps": [
+     "Step I: GDE k T'' + q_G = 0",
+     "Step II: boundary conditions",
+     "Step III: N nodes, dx; central difference gives -T(i-1) + 2T(i) - T(i+1) = Su",
+     "Step IV: boundary rows",
+     "Step V: matrix, forward elimination, back-substitution, final table"
+    ],
+    "keywords": [
+     "GDE",
+     "CDS",
+     "Su = q dx^2 / k",
+     "Gauss elimination",
+     "backward substitution"
+    ]
+   },
+   {
+    "title": "Transient 1-D FDM, fully implicit",
+    "steps": [
+     "Step I: dT/dt = alpha d2T/dx2",
+     "Step II: IC and BCs",
+     "Step III: grid, alpha, Fo, implicit equation",
+     "Step IV: discretise IC and BCs",
+     "Step V: Gauss elimination for each time step"
+    ],
+    "keywords": [
+     "Fo",
+     "(1 + 2Fo)",
+     "unconditionally stable",
+     "insulated T1 = T2",
+     "time marching"
+    ]
+   },
+   {
+    "title": "Accuracy of FD solutions",
+    "steps": [
+     "consistency: FDE to PDE, truncation error to 0",
+     "stability: round-off not amplified",
+     "convergence: FD solution to PDE solution",
+     "Lax: consistency + stability gives convergence"
+    ],
+    "keywords": [
+     "truncation error",
+     "round-off",
+     "Lax equivalence"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write Steps I to V in order with the headings",
+   "Nodes on the boundaries: N divisions give N+1 nodes, dx = L/N",
+   "Do not round coefficients (2.0125, 2.01)",
+   "Flux or insulated end uses the one-sided row, not a ghost node",
+   "Write alpha and Fo before the transient matrix",
+   "Show forward elimination rows and then back-substitution",
+   "Finish with a table of node, x or t, and T with units"
+  ]
+ },
+ "map": [
+  {
+   "h": "Steady FDM with source: 3 times (25-2b, m26-3, a1-02)",
+   "sub": [
+    "25-2b: uniform 1000 W/m^3, fixed ends, 5 nodes, Su = 0.05",
+    "m26-3 and a1-02: source depends on T and a heater flux end: T_N - T_(N-1) = q dx/k"
+   ]
+  },
+  {
+   "h": "Transient FDM, fully implicit: 3 times (25-2c, m26-4, a1-03)",
+   "sub": [
+    "25-2c and m26-4: insulated end, one row T1 = T2 style, Fo = 0.5 and Fo = 1",
+    "a1-03: both ends fixed, explicit AND implicit, 4 steps each"
+   ]
+  },
+  {
+   "h": "Accuracy theory: consistency, stability, convergence (25-2a, 7 marks)",
+   "sub": [
+    "sir's three definitions plus Lax; written word for word in the exam"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "id": "u5",
+ "no": 5,
+ "title": "Classification and clustering",
+ "syllabus": "Board list (sir, Unit V): logistic regression, confusion matrix, classification performance measures, KNN; plus PCA, LDA and some theory. Unit words: classification and clustering; KNN; confusion matrix and ROC; artificial neuron (AND, OR); binary cross-entropy; K-means.",
+ "blurb": "KNN by distance and vote; confusion matrix, every performance measure and ROC; the artificial neuron (AND, OR) with binary cross-entropy; and K-means by hand.",
+ "weight": "One of five end-semester questions: 14 of 70 marks, (a) or (b). MST: 10 marks, any two of three.",
+ "topicOrder": [
+  "u5-t1",
+  "u5-t2",
+  "u5-t3",
+  "u5-t4"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "KNN distance table and vote",
+   "formula": "$d=\\sqrt{\\sum(x_i-y_i)^2}$",
+   "asked": [
+    "2024 Q5(a)"
+   ],
+   "how": "square each difference, sum, root; sort; take K; vote"
+  },
+  {
+   "id": "N2",
+   "name": "Confusion matrix measures",
+   "formula": "$P=\\frac{TP}{TP+FP},\\ R=\\frac{TP}{TP+FN}$",
+   "asked": [
+    "2025 Q5(a)",
+    "2024 Q5(b)"
+   ],
+   "how": "label samples TP/FN/FP/TN; fill the matrix; divide by column (precision) or row (recall) totals"
+  },
+  {
+   "id": "N3",
+   "name": "Neuron truth table (AND, OR)",
+   "formula": "$y=\\text{step}(w_1x_1+w_2x_2+b)$",
+   "asked": [
+    "2025 Q5(b)",
+    "MST-2 2025 Q2"
+   ],
+   "how": "compute z for the 4 inputs; y = 1 if z >= 0"
+  },
+  {
+   "id": "N4",
+   "name": "K-means one iteration",
+   "formula": "$\\mu_k=\\frac{1}{|C_k|}\\sum_{x\\in C_k}x$",
+   "asked": [
+    "2023 Q5(b)"
+   ],
+   "how": "distance table to both centroids; assign; mean of each cluster; repeat until no change"
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Euclidean distance (KNN)",
+    "latex": "$$d=\\sqrt{\\sum_i(x_i-y_i)^2}$$",
+    "symbols": "x, y points; i feature index"
+   },
+   {
+    "name": "Accuracy, precision, recall, specificity, F1",
+    "latex": "$$\\text{Acc}=\\frac{TP+TN}{N},\\ P=\\frac{TP}{TP+FP},\\ R=\\frac{TP}{TP+FN},\\ \\text{Spec}=\\frac{TN}{TN+FP},\\ F_1=\\frac{2PR}{P+R}$$",
+    "symbols": "counts from the 2x2 matrix"
+   },
+   {
+    "name": "TPR and FPR",
+    "latex": "$$\\text{TPR}=\\frac{TP}{TP+FN},\\qquad \\text{FPR}=\\frac{FP}{FP+TN}$$",
+    "symbols": "ROC plots TPR against FPR"
+   },
+   {
+    "name": "Neuron and step",
+    "latex": "$$z=w_1x_1+w_2x_2+b,\\qquad y=\\begin{cases}1 & z\\ge0\\\\0 & z<0\\end{cases}$$",
+    "symbols": "AND: w=1,1, b=-1.5; OR: w=1,1, b=-0.5"
+   },
+   {
+    "name": "Binary cross-entropy",
+    "latex": "$$L=-\\left[y\\log p+(1-y)\\log(1-p)\\right]$$",
+    "symbols": "p = sigmoid(z); average over samples"
+   },
+   {
+    "name": "K-means centroid",
+    "latex": "$$\\mu_k=\\frac{1}{|C_k|}\\sum_{x\\in C_k}x$$",
+    "symbols": "C_k = points in cluster k"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "KNN",
+    "def": "Lazy, instance-based classifier: majority vote of the K nearest training points."
+   },
+   {
+    "term": "Confusion matrix",
+    "def": "2x2 table of actual vs predicted: TP, FN, FP, TN."
+   },
+   {
+    "term": "ROC curve",
+    "def": "Plot of TPR against FPR over all thresholds; AUC is the area under it."
+   },
+   {
+    "term": "Binary cross-entropy",
+    "def": "Log loss for a 0/1 label and a predicted probability; always >= 0."
+   },
+   {
+    "term": "K-means",
+    "def": "Unsupervised clustering: assign to nearest centroid, move centroids to cluster means, repeat."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "2x2 confusion matrix with TP, FN, FP, TN",
+    "hint": "rows actual, columns predicted"
+   },
+   {
+    "title": "ROC curve",
+    "hint": "x = FPR, y = TPR, diagonal = random, corner (0,1) = perfect"
+   },
+   {
+    "title": "Neuron diagram with step function",
+    "hint": "inputs, weights, bias, sum, step output"
+   },
+   {
+    "title": "K-means scatter with two centroids",
+    "hint": "8 points, initial centroids, final centroids"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What is a lazy learner?",
+    "a": "It stores the training data and does all the work at prediction time (KNN)."
+   },
+   {
+    "q": "Why use an odd K in KNN?",
+    "a": "An odd K cannot tie in a two-class vote."
+   },
+   {
+    "q": "Precision or recall?",
+    "a": "Precision = TP/(TP+FP); recall = TP/(TP+FN)."
+   },
+   {
+    "q": "What bias makes AND?",
+    "a": "w1 = w2 = 1, b = -1.5."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "KNN classification",
+    "steps": [
+     "state K and distance",
+     "distance to each training point (squared, then root)",
+     "rank; take K nearest",
+     "majority vote",
+     "state class"
+    ],
+    "keywords": [
+     "lazy",
+     "K nearest",
+     "Euclidean",
+     "majority vote"
+    ]
+   },
+   {
+    "title": "Confusion matrix metrics",
+    "steps": [
+     "label each sample TP/FN/FP/TN",
+     "fill the matrix; count totals",
+     "accuracy, precision, recall, specificity, F1",
+     "TPR, FPR for ROC"
+    ],
+    "keywords": [
+     "TP",
+     "FN",
+     "FP",
+     "TN",
+     "F1"
+    ]
+   },
+   {
+    "title": "K-means iteration",
+    "steps": [
+     "initial centroids",
+     "distance table to each centroid",
+     "assign nearest",
+     "new centroid = mean",
+     "repeat until no change"
+    ],
+    "keywords": [
+     "centroid",
+     "assignment",
+     "convergence"
+    ]
+   }
+  ],
+  "checklist": [
+   "Label TP, TN, FP, FN before any metric",
+   "Write the formula, then the substitution, then the value",
+   "Neuron: show z for every input, then the step",
+   "K-means: state the initial centroids and stop rule",
+   "Round to 4 decimals and say so"
+  ]
+ },
+ "map": [
+  {
+   "h": "KNN: 2024 Q5(a) numerical with K = 3, plus 2022 Q5(a) theory (2 papers)",
+   "sub": [
+    "distance table, rank, vote; theory of K choice, pros and cons"
+   ]
+  },
+  {
+   "h": "Confusion matrix and metrics: 5 items (2025 Q5(a), 2023 Q5(a), 2022 Q5(b), 2024 Q5(b), MST-2 Q3)",
+   "sub": [
+    "2x2 with counts; 3-class per-class P, R, F1; ROC and TPR/FPR theory"
+   ]
+  },
+  {
+   "h": "Artificial neuron AND / OR with binary cross-entropy: 2 items (2025 Q5(b), MST-2 Q2)",
+   "sub": [
+    "truth table with z for 4 inputs; BCE formula, 2 numeric values, properties"
+   ]
+  },
+  {
+   "h": "K-means by hand: 1 item (2023 Q5(b))",
+   "sub": [
+    "iteration table to 2 centroids; new centroids; iteration 2 no change"
+   ]
+  }
+ ]
+}

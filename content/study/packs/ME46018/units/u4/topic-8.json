@@ -1,0 +1,621 @@
+{
+ "id": "u4-t8",
+ "unit": "u4",
+ "order": 8,
+ "title": "Air conditioning, vehicle inspection and the Motor Vehicles Act",
+ "priority": "low",
+ "intro": {
+  "what": "Three syllabus items in one: how a car's air conditioner moves heat out of the cabin with a refrigerant, how a vehicle is inspected, and what the Motor Vehicles Act 1988 requires of driver and vehicle.",
+  "why": "None of these appeared as a direct question in 2023-2025, so treat it as a low-priority backup. The A/C cycle is still a classic 3-mark sketch.",
+  "where": "A/C: compressor, condenser, evaporator in the engine bay and dashboard. Inspection: workshop or test station. Act: licence, registration, fitness, insurance.",
+  "learn": [
+   "draw the five-part A/C cycle with arrows",
+   "say what each A/C part does",
+   "name the checks in a vehicle inspection",
+   "separate licence, registration, fitness, permit and insurance"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "A/C moves heat, it does not make cold",
+   "body": [
+    "An air conditioner picks up heat from the cabin air and dumps it outside, using a refrigerant that circulates in a closed loop.",
+    "A liquid that boils at a low pressure absorbs a lot of heat (like sweat drying on skin). Then a compressor squeezes the vapour so it can be cooled back to liquid outside."
+   ],
+   "analogy": "Like a sponge that soaks heat up in the cabin and gets wrung out outside.",
+   "terms": [
+    {
+     "t": "refrigerant",
+     "d": "fluid that circulates, boiling to absorb heat and condensing to release it"
+    },
+    {
+     "t": "COP",
+     "d": "coefficient of performance = heat removed from cabin divided by compressor work"
+    }
+   ]
+  },
+  {
+   "h": "The five parts in order",
+   "body": [
+    "Compressor: draws low-pressure vapour from the evaporator and pushes out high-pressure hot vapour.",
+    "Condenser: outside air removes heat, so the vapour condenses to liquid.",
+    "Receiver-drier: stores liquid and removes moisture.",
+    "Expansion valve: throttles the liquid to low pressure, making a cold liquid-vapour mixture.",
+    "Evaporator: the mixture absorbs heat from cabin air blown over it and boils to vapour, which returns to the compressor."
+   ],
+   "terms": [
+    {
+     "t": "condenser",
+     "d": "outside heat exchanger where refrigerant gives heat away and turns to liquid"
+    },
+    {
+     "t": "evaporator",
+     "d": "cabin heat exchanger where refrigerant takes heat and turns to vapour"
+    }
+   ]
+  },
+  {
+   "h": "Inspection and the law",
+   "body": [
+    "An inspection checks identity, visible condition, operation and measured performance. A passing visual check does not prove performance: a brake pedal can feel firm while one wheel brakes weakly.",
+    "The Motor Vehicles Act 1988 is the legal framework. It sets who may drive (licence), how the vehicle is identified (registration), whether a transport vehicle is fit (fitness certificate), how it may be used (permit), and third-party insurance cover."
+   ],
+   "terms": [
+    {
+     "t": "fitness certificate",
+     "d": "certification that a transport vehicle is roadworthy (section 56)"
+    },
+    {
+     "t": "registration",
+     "d": "official record and mark that identifies a vehicle (section 39)"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f18",
+   "kind": "svg",
+   "svg": "<svg viewBox='-60 0 560 215' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='30' y='15' width='120' height='44' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='90.0' y='41.0' text-anchor='middle' fill='currentColor' stroke='none'>Compressor</text><rect x='300' y='15' width='120' height='44' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='360.0' y='41.0' text-anchor='middle' fill='currentColor' stroke='none'>Condenser</text><rect x='300' y='130' width='120' height='44' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='360.0' y='156.0' text-anchor='middle' fill='currentColor' stroke='none'>Receiver-drier</text><rect x='165' y='130' width='100' height='44' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='215.0' y='149.5' text-anchor='middle' fill='currentColor' stroke='none'>Expansion</text><text x='215.0' y='162.5' text-anchor='middle' fill='currentColor' stroke='none'>valve</text><rect x='30' y='130' width='120' height='44' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='90.0' y='156.0' text-anchor='middle' fill='currentColor' stroke='none'>Evaporator</text><line x1='150' y1='37' x2='300' y2='37' marker-end='url(#ah)'/><line x1='360' y1='59' x2='360' y2='130' marker-end='url(#ah)'/><line x1='300' y1='152' x2='265' y2='152' marker-end='url(#ah)'/><line x1='165' y1='152' x2='150' y2='152' marker-end='url(#ah)'/><line x1='90' y1='130' x2='90' y2='59' marker-end='url(#ah)'/><text x='225' y='30' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>high-pressure hot vapour</text><text x='430' y='100' text-anchor='start' font-size='10' fill='currentColor' stroke='none'>high-pressure</text><text x='430' y='113' text-anchor='start' font-size='10' fill='currentColor' stroke='none'>liquid</text><text x='225' y='190' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>low-pressure cold mixture</text><text x='30' y='100' text-anchor='end' font-size='10' fill='currentColor' stroke='none'>low-pressure</text><text x='30' y='113' text-anchor='end' font-size='10' fill='currentColor' stroke='none'>vapour</text><text x='360' y='8' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>outside air removes heat (arrow in)</text><text x='90' y='205' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>cabin blower: warm air in, cool air out</text></svg>",
+   "alt": "Vapour compression cycle of a car air conditioner",
+   "caption": "A/C vapour-compression cycle with the five components and arrows.",
+   "explain": [
+    "Compressor outlet: high-pressure hot vapour to condenser.",
+    "Condenser: outside air removes heat, vapour becomes liquid.",
+    "Receiver-drier stores liquid and removes moisture.",
+    "Expansion valve: throttles to a cold low-pressure mixture.",
+    "Evaporator: absorbs cabin heat, returns low-pressure vapour to the compressor."
+   ],
+   "source": "own schematic after DENSO A/C pages and Heisler printed pp573-576 (principle only)"
+  },
+  {
+   "id": "u4-f19",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 525 145' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><text x='55' y='13' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Component</text><text x='190' y='13' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Method</text><text x='330' y='13' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Defect sought</text><text x='450' y='13' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Follow-up</text><rect x='2' y='20' width='520' height='26' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='55' y='37' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Steering</text><text x='190' y='37' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>visual and play check</text><text x='330' y='37' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>loose, leaking, worn joints</text><text x='460' y='37' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>assisted-steering check</text><rect x='2' y='50' width='520' height='26' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='55' y='67' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Brakes</text><text x='190' y='67' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>pedal, pipes, linings</text><text x='330' y='67' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>leaks, wear, warnings</text><text x='460' y='67' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>performance test</text><rect x='2' y='80' width='520' height='26' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='55' y='97' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Wheels, tyres</text><text x='190' y='97' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>security, tread, damage</text><text x='330' y='97' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>cracks, bulges, loose nuts</text><text x='460' y='97' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>pressure, balance</text><rect x='2' y='110' width='520' height='26' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='55' y='127' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Suspension</text><text x='190' y='127' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>springs, joints, bushes</text><text x='330' y='127' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>damaged, worn, leaking damper</text><text x='460' y='127' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>bounce / damper check</text></svg>",
+   "alt": "Inspection table with component, method, defect sought, follow-up",
+   "caption": "How to answer an inspection question: component, method, defect, follow-up test.",
+   "explain": [
+    "Steering, brakes, wheels and tyres, suspension are the four rows.",
+    "Each row names a method, what defect it looks for and a follow-up measurement.",
+    "These are study notes, not instructions for working under an unsupported vehicle."
+   ],
+   "source": "own table from instinct-notebook Unit 4 s12 (UK DVSA manual principles)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "A/C: compressor, condenser, receiver-drier, expansion valve, evaporator, blower.",
+   "Refrigerant circuit is separate from the cabin air stream; the blower moves air over the evaporator fins, not refrigerant into the cabin."
+  ],
+  "working": [
+   "Compressor raises pressure and temperature of vapour.",
+   "Condenser rejects heat to outside air; condensation.",
+   "Expansion valve drops pressure.",
+   "Evaporator absorbs cabin heat; evaporation; vapour returns."
+  ],
+  "types": [
+   {
+    "name": "Expansion-valve layout",
+    "desc": "uses a receiver-drier after the condenser"
+   },
+   {
+    "name": "Other layouts",
+    "desc": "can use an accumulator elsewhere in the line; do not draw both in the same line"
+   },
+   {
+    "name": "MV Act topics",
+    "desc": "section 3 licence; 39 registration; 56 fitness of transport vehicles; 66 permits; 109-110 construction, maintenance and equipment rules; 146 third-party insurance"
+   }
+  ],
+  "functions": [
+   "A/C: remove heat, lower cabin temperature and humidity.",
+   "Inspection: confirm roadworthiness.",
+   "Act: legal framework for drivers and vehicles."
+  ],
+  "advantages": [
+   "Comfort and driver alertness."
+  ],
+  "disadvantages": [
+   "A/C draws engine power and fuel."
+  ],
+  "applications": [
+   "Passenger cars, buses, refrigerated transport (Heisler's example)."
+  ],
+  "terms": [
+   "compressor",
+   "condenser",
+   "receiver-drier",
+   "expansion valve",
+   "evaporator",
+   "refrigerant",
+   "fitness",
+   "registration",
+   "permit",
+   "third-party insurance"
+  ]
+ },
+ "definitions": {
+  "dense": "A vehicle air-conditioning system is a closed vapour-compression refrigeration circuit that absorbs heat from cabin air in an evaporator and rejects it to outside air in a condenser, using compressor work.",
+  "book": "Air conditioning removes heat from the passenger air and rejects it to outside air using a circulating refrigerant and compressor work (DENSO and Heisler pp573-576, via instinct-notebook s9).",
+  "simple": "A loop of refrigerant that picks up heat inside the car and drops it outside.",
+  "real": "Like a fridge whose back is the outside of the car and whose inside is your cabin."
+ },
+ "formulas": [
+  {
+   "id": "u4-t8-F1",
+   "name": "A/C energy balance and COP",
+   "latex": "$$Q_{cond}=Q_{evap}+W,\\qquad COP=\\frac{Q_{evap}}{W}$$",
+   "symbols": [
+    {
+     "sym": "$Q_{evap}$",
+     "meaning": "heat removed from cabin",
+     "unit": "kW"
+    },
+    {
+     "sym": "$Q_{cond}$",
+     "meaning": "heat rejected outside",
+     "unit": "kW"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "compressor power input",
+     "unit": "kW"
+    },
+    {
+     "sym": "$COP$",
+     "meaning": "cooling coefficient of performance",
+     "unit": "-"
+    }
+   ],
+   "when": "Steady-state energy accounting of the A/C.",
+   "conditions": "Ideal steady state, other heat transfers neglected.",
+   "mistakes": [
+    "Thinking COP is a percentage below 1: it is usually above 1.",
+    "Forgetting that condenser heat = evaporator heat + work."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t8-e1",
+   "level": "easy",
+   "question": "The evaporator removes 3 kW from the cabin and compressor input is 1 kW. Find condenser heat and COP.",
+   "given": [
+    {
+     "sym": "$Q_{evap}$",
+     "val": "3",
+     "unit": "kW"
+    },
+    {
+     "sym": "$W$",
+     "val": "1",
+     "unit": "kW"
+    }
+   ],
+   "find": "Q_cond, COP",
+   "formulaRef": "u4-t8-F1",
+   "why": "Energy balance of the loop.",
+   "steps": [
+    {
+     "say": "Condenser heat.",
+     "latex": "$$Q_{cond}=Q_{evap}+W_c=3+1=4\\ \\mathrm{kW}$$"
+    },
+    {
+     "say": "COP.",
+     "latex": "$$COP=\\frac{Q_{evap}}{W_c}=3/1=3$$"
+    }
+   ],
+   "answer": {
+    "text": "4 kW and COP 3"
+   },
+   "interpret": "The system moves heat; it does not destroy it. Four units leave for every unit of work.",
+   "check": [
+    {
+     "name": "Qc",
+     "py": "3+1",
+     "expect": 4,
+     "tol": 0.001
+    },
+    {
+     "name": "COP",
+     "py": "3/1",
+     "expect": 3,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s9"
+  },
+  {
+   "id": "u4-t8-e2",
+   "level": "exam",
+   "question": "An A/C removes 3.5 kW with 1.25 kW compressor power. Find condenser heat, COP and the heat rejected per kW of cooling.",
+   "given": [
+    {
+     "sym": "$Q_{evap}$",
+     "val": "3.5",
+     "unit": "kW"
+    },
+    {
+     "sym": "$W$",
+     "val": "1.25",
+     "unit": "kW"
+    }
+   ],
+   "find": "Q_cond, COP, ratio",
+   "formulaRef": "u4-t8-F1",
+   "why": "Same balance; ratio is Q_cond / Q_evap.",
+   "steps": [
+    {
+     "say": "Condenser heat.",
+     "latex": "$$Q_{cond}=Q_{evap}+W_c=3.5+1.25=4.75\\ \\mathrm{kW}$$"
+    },
+    {
+     "say": "COP.",
+     "latex": "$$COP=\\frac{Q_{evap}}{W_c}=3.5/1.25=2.8$$"
+    },
+    {
+     "say": "Ratio.",
+     "latex": "$$\\frac{Q_{cond}}{Q_{evap}}=4.75/3.5\\approx1.36$$"
+    }
+   ],
+   "answer": {
+    "text": "Qcond 4.75 kW, COP 2.8, ratio 1.36"
+   },
+   "interpret": "The condenser must reject more heat than the evaporator absorbs, so it needs good airflow.",
+   "check": [
+    {
+     "name": "Qc",
+     "py": "3.5+1.25",
+     "expect": 4.75,
+     "tol": 0.001
+    },
+    {
+     "name": "COP",
+     "py": "3.5/1.25",
+     "expect": 2.8,
+     "tol": 0.001
+    },
+    {
+     "name": "ratio",
+     "py": "4.75/3.5",
+     "expect": 1.357,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Name the five parts in order with arrows, or two lines on what an inspection checks.",
+   "keywords": [
+    "compressor",
+    "condenser",
+    "expansion valve",
+    "evaporator",
+    "refrigerant"
+   ],
+   "drawing": "u4-f18 simplified"
+  },
+  "three": {
+   "format": "A/C cycle sketch plus one line on each of the five components, with high-pressure and low-pressure sides marked.",
+   "keywords": [
+    "high-pressure vapour",
+    "liquid",
+    "cold mixture",
+    "receiver-drier"
+   ],
+   "drawing": "u4-f18"
+  },
+  "seven": {
+   "format": "A/C diagram, each component's function, then the inspection table or MV Act points if asked.",
+   "keywords": [
+    "compressor",
+    "condenser",
+    "evaporator",
+    "inspection",
+    "registration",
+    "fitness",
+    "insurance"
+   ],
+   "drawing": "u4-f18 plus u4-f19",
+   "structure": [
+    "Intro",
+    "A/C diagram",
+    "Components",
+    "Inspection method",
+    "MV Act framework"
+   ]
+  },
+  "mistakes": [
+   "Calling the expansion valve a turbine.",
+   "Placing the condenser inside the cabin.",
+   "Listing a licence as proof of registration or insurance.",
+   "Quoting fine amounts: they change; do not invent them."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t8-s1",
+    "marks": 3,
+    "q": "Draw the A/C vapour-compression cycle.",
+    "a": "Compressor, condenser, receiver-drier, expansion valve, evaporator, back to compressor, with high and low pressure sides marked."
+   },
+   {
+    "id": "u4-t8-s2",
+    "marks": 2,
+    "q": "What does the expansion valve do?",
+    "a": "Throttles the liquid to low pressure, producing a cold liquid-vapour mixture."
+   },
+   {
+    "id": "u4-t8-s3",
+    "marks": 2,
+    "q": "What are the objectives of a vehicle inspection?",
+    "a": "Compare identity, condition, operation and performance with the specification; a visual check does not prove performance."
+   },
+   {
+    "id": "u4-t8-s4",
+    "marks": 2,
+    "q": "Name two MV Act 1988 sections and their subject.",
+    "a": "Section 3: driving licence. Section 39: registration. (Also 56 fitness, 66 permits, 146 third-party insurance.)"
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t8-m1",
+    "marks": 1,
+    "q": "In which part does the refrigerant absorb cabin heat?",
+    "options": [
+     "condenser",
+     "evaporator",
+     "compressor",
+     "expansion valve"
+    ],
+    "answer": 1,
+    "why": [
+     "Condenser rejects heat.",
+     "Correct.",
+     "Compressor raises pressure.",
+     "Valve drops pressure."
+    ]
+   },
+   {
+    "id": "u4-t8-m2",
+    "marks": 1,
+    "q": "Fitness certification of transport vehicles is under section:",
+    "options": [
+     "3",
+     "39",
+     "56",
+     "146"
+    ],
+    "answer": 2,
+    "why": [
+     "Section 3 is the driving licence.",
+     "Section 39 is registration.",
+     "Correct.",
+     "Section 146 is third-party insurance."
+    ]
+   },
+   {
+    "id": "u4-t8-m3",
+    "marks": 1,
+    "q": "COP of cooling is:",
+    "options": [
+     "W / Q",
+     "Q_evap / W",
+     "Q_cond / Q_evap",
+     "1 - W"
+    ],
+    "answer": 1,
+    "why": [
+     "Inverted.",
+     "Correct.",
+     "That is a ratio of heats.",
+     "Not a definition."
+    ]
+   },
+   {
+    "id": "u4-t8-m4",
+    "marks": 1,
+    "q": "The blower moves:",
+    "options": [
+     "refrigerant into the cabin",
+     "cabin air over the evaporator",
+     "oil over the compressor",
+     "fuel to the engine"
+    ],
+    "answer": 1,
+    "why": [
+     "Refrigerant stays in its loop.",
+     "Correct.",
+     "Unrelated.",
+     "Unrelated."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t8-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "Q_evap = 4 kW, W = 1.6 kW. Find COP and Q_cond.",
+    "given": [],
+    "find": "COP, Qc",
+    "steps": [
+     {
+      "say": "COP.",
+      "latex": "$$COP=\\frac{Q_{evap}}{W_c}=4/1.6=2.5$$"
+     },
+     {
+      "say": "Condenser.",
+      "latex": "$$Q_{cond}=Q_{evap}+W_c=4+1.6=5.6\\ \\mathrm{kW}$$"
+     }
+    ],
+    "answer": {
+     "text": "COP 2.5, Qcond 5.6 kW"
+    },
+    "check": [
+     {
+      "name": "COP",
+      "py": "4/1.6",
+      "expect": 2.5,
+      "tol": 0.001
+     },
+     {
+      "name": "Qc",
+      "py": "4+1.6",
+      "expect": 5.6,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "COP",
+      "latex": "$$COP=\\frac{Q_{evap}}{W_c}$$"
+     },
+     {
+      "name": "Condenser heat",
+      "latex": "$$Q_{cond}=Q_{evap}+W_c$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t8-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Condenser rejects 6.0 kW with compressor power 1.5 kW. Find Q_evap and COP.",
+    "given": [],
+    "find": "Qe, COP",
+    "steps": [
+     {
+      "say": "Cabin heat.",
+      "latex": "$$Q_{evap}=Q_{cond}-W_c=6.0-1.5=4.5\\ \\mathrm{kW}$$"
+     },
+     {
+      "say": "COP.",
+      "latex": "$$COP=\\frac{Q_{evap}}{W_c}=4.5/1.5=3$$"
+     }
+    ],
+    "answer": {
+     "text": "Qevap 4.5 kW, COP 3"
+    },
+    "check": [
+     {
+      "name": "Qe",
+      "py": "6.0-1.5",
+      "expect": 4.5,
+      "tol": 0.001
+     },
+     {
+      "name": "COP",
+      "py": "4.5/1.5",
+      "expect": 3,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Condenser heat",
+      "latex": "$$Q_{cond}=Q_{evap}+W_c$$"
+     },
+     {
+      "name": "COP",
+      "latex": "$$COP=\\frac{Q_{evap}}{W_c}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A/C loop: compressor, condenser, receiver-drier, expansion valve, evaporator.",
+   "The evaporator absorbs cabin heat, the condenser rejects it outside.",
+   "Q_cond = Q_evap + W and COP = Q_evap / W.",
+   "Inspection: visual, operational and performance checks; one does not prove the others.",
+   "MV Act sections: 3 licence, 39 registration, 56 fitness, 66 permit, 146 third-party insurance."
+  ],
+  "formulas": [
+   "u4-t8-F1"
+  ],
+  "mustDraw": [
+   "u4-f18"
+  ],
+  "oneMinute": "Compressor (high-pressure hot vapour), condenser (outside air, liquid), receiver-drier, expansion valve (cold mixture), evaporator (absorbs cabin heat). Q_cond = Q_evap + W. Inspect condition, operation and performance. MV Act: licence, registration, fitness, permit, insurance."
+ },
+ "gap": "No direct A/C, inspection or MV Act question was recorded in 2023-2025. Current fines, state rules and later amendments of the MV Act are not covered; only the 1988 Act section map from the notebook is given. Heisler's A/C example is refrigerated transport, not the car cabin layout.",
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler ch 13 vapour compression, printed pp570-578",
+    "page": "PDF 579-587"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "instinct-notebook Unit 4 s9, s12, s13",
+  "Heisler pp570-578"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g18",
+   "concept": "Thermostatic expansion valve",
+   "search": "thermostatic expansion valve diagram automotive",
+   "items": [
+    {
+     "file": "img/web/u4/thermostatic-expansion-valve-diagram.png",
+     "alt": "Spanish-labelled section of an expansion valve with a flexible diaphragm, sensing bulb, seat valve and adjusting spring, arrows from condenser to evaporator",
+     "caption": "Labels in Spanish: diafragma flexible, bombilla de deteccion, valvula de asiento, muelle de ajuste, del condensador, al evaporador.",
+     "credit": {
+      "title": "File:Thermostatic expansion valve-es.png",
+      "author": "MasterTriangle12",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thermostatic_expansion_valve-es.png"
+     }
+    },
+    {
+     "file": "img/web/u4/automotive-ac-layout.jpg",
+     "alt": "Colour-coded car air-conditioning loop with compressor, condenser with fan, filter drier, expansion valve, evaporator and blower, Portuguese labels",
+     "caption": "Follow the arrows round the loop; the colour key separates high pressure gas and liquid from low pressure liquid and gas.",
+     "credit": {
+      "title": "File:Climatizacao-automotiva-air-conditioning.jpg",
+      "author": "Elilopes",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Climatizacao-automotiva-air-conditioning.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g19",
+   "concept": "Air conditioning compressor and condenser hardware",
+   "search": "car air conditioning compressor condenser",
+   "items": [],
+   "gap": "No clear free-licence image found on Wikimedia Commons; use the Google Images link."
+  }
+ ]
+}

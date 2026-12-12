@@ -1,0 +1,618 @@
+{
+ "id": "u4-t7",
+ "unit": "u4",
+ "order": 7,
+ "title": "Hybrid vehicle concepts",
+ "priority": "high",
+ "intro": {
+  "what": "A hybrid vehicle combines an engine with an electric motor and a battery so the two share the work and wasted braking energy is saved.",
+  "why": "2023 Q4(c) asked 'Describe in brief hybrid power drive' (3 marks) and 2024 Q4(d) asked 'Schematically explain the various concepts of hybrid vehicles'. Both need small block diagrams.",
+  "where": "Cars such as hybrid hatchbacks and plug-in hybrids.",
+  "learn": [
+   "draw series, parallel and series-parallel block diagrams",
+   "tell mild, full and plug-in apart",
+   "explain regenerative braking",
+   "compute the kinetic energy saved by regeneration"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why combine two power sources?",
+   "body": [
+    "An engine is efficient when loaded steadily but wasteful in stop-start traffic. An electric motor is great at low speed and can also run backwards as a generator.",
+    "A hybrid uses each where it is best and stores energy in a battery."
+   ],
+   "analogy": "Like a team of a marathon runner (engine) and a sprinter (motor) sharing a relay.",
+   "terms": [
+    {
+     "t": "hybrid electric vehicle (HEV)",
+     "d": "vehicle with an engine, one or more electric machines and an energy store"
+    },
+    {
+     "t": "traction motor",
+     "d": "the electric motor that drives the wheels"
+    }
+   ]
+  },
+  {
+   "h": "Three layouts: series, parallel, series-parallel",
+   "body": [
+    "Series: engine runs a generator only; electricity goes to the battery and the motor, and only the motor drives the wheels.",
+    "Parallel: both engine and motor are mechanically joined to the wheels through a coupling or transmission; they can drive together or alone.",
+    "Series-parallel (power split): part of engine power goes mechanically and part electrically; needs a labelled power-split device to draw it properly."
+   ],
+   "terms": [
+    {
+     "t": "power split",
+     "d": "device that divides engine power between mechanical and electrical paths"
+    }
+   ]
+  },
+  {
+   "h": "How much electric: mild, full, plug-in",
+   "body": [
+    "This is a different classification from series or parallel. Mild: the motor only assists the engine and cannot propel the car on its own. Full: it can move the car on electricity alone for limited conditions. Plug-in (PHEV): also charged from a wall socket.",
+    "A normal hybrid is not plug-in: it charges from engine and regenerative braking only."
+   ],
+   "terms": [
+    {
+     "t": "regenerative braking",
+     "d": "the motor acts as a generator while slowing the car, turning some kinetic energy into stored electrical energy"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f15",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 515 140' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='5' y='20' width='80' height='40' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='45.0' y='44.0' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><rect x='110' y='20' width='80' height='40' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='150.0' y='44.0' text-anchor='middle' fill='currentColor' stroke='none'>Generator</text><rect x='215' y='20' width='90' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='260.0' y='37.5' text-anchor='middle' fill='currentColor' stroke='none'>Battery /</text><text x='260.0' y='50.5' text-anchor='middle' fill='currentColor' stroke='none'>power electronics</text><rect x='330' y='20' width='80' height='40' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='370.0' y='37.5' text-anchor='middle' fill='currentColor' stroke='none'>Traction</text><text x='370.0' y='50.5' text-anchor='middle' fill='currentColor' stroke='none'>motor</text><rect x='435' y='20' width='70' height='40' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='470.0' y='44.0' text-anchor='middle' fill='currentColor' stroke='none'>Wheels</text><line x1='85' y1='40' x2='110' y2='40' marker-end='url(#ah)'/><line x1='190' y1='40' x2='215' y2='40' marker-end='url(#ah)'/><line x1='305' y1='40' x2='330' y2='40' marker-end='url(#ah)'/><line x1='410' y1='40' x2='435' y2='40' marker-end='url(#ah)'/><path d='M470 62 C470 100 275 100 275 62' marker-end='url(#ah)' stroke-dasharray='4 3'/><text x='372' y='108' text-anchor='middle' fill='currentColor' stroke='none'>regenerative braking: motor acts as generator</text><text x='255' y='130' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Only the motor is mechanically joined to the wheels</text></svg>",
+   "alt": "Series hybrid block diagram",
+   "caption": "Series hybrid: engine, generator, battery, motor, wheels, with regeneration.",
+   "explain": [
+    "Engine turns a generator, not the wheels.",
+    "Electricity goes to the battery and the traction motor.",
+    "Only the motor drives the wheels; dashed arrow shows regeneration."
+   ],
+   "source": "own schematic after instinct-notebook Unit 4 s8"
+  },
+  {
+   "id": "u4-f16",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 480 190' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='5' y='10' width='80' height='40' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='45.0' y='34.0' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><rect x='5' y='80' width='80' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='45.0' y='104.0' text-anchor='middle' fill='currentColor' stroke='none'>Battery</text><rect x='110' y='80' width='90' height='40' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='155.0' y='97.5' text-anchor='middle' fill='currentColor' stroke='none'>Motor /</text><text x='155.0' y='110.5' text-anchor='middle' fill='currentColor' stroke='none'>generator</text><rect x='250' y='45' width='90' height='40' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='295.0' y='62.5' text-anchor='middle' fill='currentColor' stroke='none'>Coupling +</text><text x='295.0' y='75.5' text-anchor='middle' fill='currentColor' stroke='none'>transmission</text><rect x='380' y='45' width='80' height='40' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='420.0' y='69.0' text-anchor='middle' fill='currentColor' stroke='none'>Wheels</text><line x1='85' y1='30' x2='250' y2='55' marker-end='url(#ah)'/><line x1='200' y1='100' x2='250' y2='75' marker-end='url(#ah)'/><line x1='340' y1='65' x2='380' y2='65' marker-end='url(#ah)'/><line x1='85' y1='100' x2='110' y2='100' marker-end='url(#ah)'/><path d='M420 87 C420 150 155 150 155 122' marker-end='url(#ah)' stroke-dasharray='4 3'/><text x='290' y='158' text-anchor='middle' fill='currentColor' stroke='none'>regeneration: wheels turn motor, battery charges</text><text x='255' y='178' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Engine and motor both reach the wheels mechanically</text></svg>",
+   "alt": "Parallel hybrid block diagram",
+   "caption": "Parallel hybrid: both engine and motor connect to the wheels.",
+   "explain": [
+    "Engine and motor feed a coupling or transmission.",
+    "Both reach the wheels mechanically, together or alone.",
+    "Dashed arrow: wheels turn the motor-generator to charge the battery."
+   ],
+   "source": "own schematic after instinct-notebook Unit 4 s8"
+  },
+  {
+   "id": "u4-f17",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 160' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='5' y='10' width='80' height='40' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='45.0' y='34.0' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><rect x='130' y='10' width='100' height='40' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='180.0' y='27.5' text-anchor='middle' fill='currentColor' stroke='none'>Power-split</text><text x='180.0' y='40.5' text-anchor='middle' fill='currentColor' stroke='none'>device</text><rect x='130' y='90' width='100' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='180.0' y='114.0' text-anchor='middle' fill='currentColor' stroke='none'>Generator</text><rect x='270' y='90' width='100' height='40' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='320.0' y='114.0' text-anchor='middle' fill='currentColor' stroke='none'>Motor</text><rect x='270' y='10' width='90' height='40' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='315.0' y='27.5' text-anchor='middle' fill='currentColor' stroke='none'>Final drive</text><text x='315.0' y='40.5' text-anchor='middle' fill='currentColor' stroke='none'>and wheels</text><rect x='5' y='90' width='80' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='45.0' y='114.0' text-anchor='middle' fill='currentColor' stroke='none'>Battery</text><line x1='85' y1='30' x2='130' y2='30' marker-end='url(#ah)'/><line x1='230' y1='30' x2='270' y2='30' marker-end='url(#ah)'/><line x1='180' y1='50' x2='180' y2='90' marker-end='url(#ah)'/><line x1='130' y1='110' x2='85' y2='110' marker-end='url(#ah)'/><line x1='85' y1='120' x2='130' y2='120' marker-end='url(#ah)'/><line x1='270' y1='110' x2='230' y2='110' marker-end='url(#ah)'/><line x1='320' y1='90' x2='320' y2='50' marker-end='url(#ah)'/><text x='245' y='150' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Part of engine power goes direct (mechanical) and part via the electric path</text></svg>",
+   "alt": "Series-parallel power split hybrid block diagram",
+   "caption": "Series-parallel (power split) layout.",
+   "explain": [
+    "Power-split device divides engine power.",
+    "One share goes mechanically to the final drive and wheels.",
+    "The other goes to the generator, battery and motor.",
+    "Exact arrangement differs by vehicle; draw labels, not just the words."
+   ],
+   "source": "own schematic, basic architecture only (instinct-notebook states it is not a checked class-note drawing)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Engine, one or two electric machines, battery, power electronics, transmission or power-split device, controller."
+  ],
+  "working": [
+   "Launch: motor (battery) moves the car, engine off or helping.",
+   "Cruise: engine drives, perhaps charging the battery.",
+   "Hard acceleration: engine and motor together.",
+   "Braking: motor becomes generator, charges battery (regeneration)."
+  ],
+  "types": [
+   {
+    "name": "Series",
+    "desc": "engine to generator to battery and motor; only motor drives wheels"
+   },
+   {
+    "name": "Parallel",
+    "desc": "engine and motor both mechanically drive wheels"
+   },
+   {
+    "name": "Series-parallel",
+    "desc": "power split between mechanical and electrical paths"
+   },
+   {
+    "name": "Mild hybrid",
+    "desc": "assist only, no electric-only drive"
+   },
+   {
+    "name": "Full hybrid",
+    "desc": "can run on electric alone for limited conditions"
+   },
+   {
+    "name": "Plug-in hybrid",
+    "desc": "also charges from external supply"
+   }
+  ],
+  "functions": [
+   "Save fuel.",
+   "Recover braking energy.",
+   "Run engine at efficient points."
+  ],
+  "advantages": [
+   "Lower fuel use and tail-pipe emissions.",
+   "Quiet electric-only running in town."
+  ],
+  "disadvantages": [
+   "More cost, weight and complexity.",
+   "Regeneration recovers only part of braking energy.",
+   "Electric-only running has no combustion exhaust at that moment but electricity production and manufacture still have emissions."
+  ],
+  "applications": [
+   "Passenger cars, buses."
+  ],
+  "terms": [
+   "series",
+   "parallel",
+   "power split",
+   "mild",
+   "full",
+   "plug-in",
+   "regenerative braking",
+   "traction motor",
+   "generator"
+  ]
+ },
+ "definitions": {
+  "dense": "A hybrid electric vehicle combines an internal combustion engine with one or more electric machines and an energy store, using series, parallel or power-split architectures and regenerative braking to reduce fuel use.",
+  "book": "A hybrid electric vehicle combines an internal combustion engine with one or more electric machines and an energy store; in regenerative braking the electric machine acts as a generator, converting part of kinetic energy to stored electrical energy (US DOE AFDC, via instinct-notebook s8).",
+  "simple": "A car with both an engine and an electric motor that share the work.",
+  "real": "Like a bicycle with an electric assist that also charges itself on downhill braking."
+ },
+ "formulas": [
+  {
+   "id": "u4-t7-F1",
+   "name": "Energy recovered in regenerative braking",
+   "latex": "$$E_{rec}=\\eta\\,\\tfrac{1}{2}\\,m\\,v^{2}$$",
+   "symbols": [
+    {
+     "sym": "$E_{rec}$",
+     "meaning": "energy returned to battery",
+     "unit": "J"
+    },
+    {
+     "sym": "$\\eta$",
+     "meaning": "regeneration efficiency (fraction)",
+     "unit": "-"
+    },
+    {
+     "sym": "$m$",
+     "meaning": "vehicle mass",
+     "unit": "kg"
+    },
+    {
+     "sym": "$v$",
+     "meaning": "speed",
+     "unit": "m/s"
+    }
+   ],
+   "when": "How much energy regeneration stores when stopping from speed v.",
+   "conditions": "Stop to rest on level road; air and rolling resistance neglected; eta is assumed.",
+   "mistakes": [
+    "Using km/h without dividing by 3.6.",
+    "Assuming eta = 1: regeneration never recovers all."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t7-e1",
+   "level": "easy",
+   "question": "A 1000 kg car at 20 m/s stops. What is its kinetic energy?",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$v$",
+     "val": "20",
+     "unit": "m/s"
+    }
+   ],
+   "find": "KE",
+   "formulaRef": "u4-t7-F1",
+   "why": "Energy to be removed when stopping.",
+   "steps": [
+    {
+     "say": "Kinetic energy.",
+     "latex": "$$E=\\tfrac12mv^2=\\tfrac12\\times1000\\times20^2=200000\\ \\mathrm{J}=200\\ \\mathrm{kJ}$$"
+    }
+   ],
+   "answer": {
+    "text": "200 kJ"
+   },
+   "interpret": "A regenerative system can store only a part of this.",
+   "check": [
+    {
+     "name": "E",
+     "py": "0.5*1000*20**2",
+     "expect": 200000,
+     "tol": 1
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u4-t7-e2",
+   "level": "exam",
+   "question": "A 1500 kg hybrid slows from 72 km/h to rest. Regeneration efficiency is assumed 60%. Find the energy stored in kJ and kWh.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1500",
+     "unit": "kg"
+    },
+    {
+     "sym": "$v$",
+     "val": "72",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$\\eta$",
+     "val": "0.60",
+     "unit": "-"
+    }
+   ],
+   "find": "E_rec",
+   "formulaRef": "u4-t7-F1",
+   "why": "Convert speed, find kinetic energy, multiply by efficiency.",
+   "steps": [
+    {
+     "say": "Speed.",
+     "latex": "$$v=\\frac{V}{3.6}=72/3.6=20\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Kinetic energy.",
+     "latex": "$$E=\\tfrac12mv^2=\\tfrac12\\times1500\\times20^2=300\\ \\mathrm{kJ}$$"
+    },
+    {
+     "say": "Recovered.",
+     "latex": "$$E_{rec}=\\eta E=0.60\\times300=180\\ \\mathrm{kJ}$$"
+    },
+    {
+     "say": "In kWh.",
+     "latex": "$$\\mathrm{kWh}=\\frac{E}{3.6\\times10^{6}}=\\frac{180000}{3.6\\times10^{6}}=0.05\\ \\mathrm{kWh}$$"
+    }
+   ],
+   "answer": {
+    "text": "180 kJ = 0.05 kWh"
+   },
+   "interpret": "Only 0.05 kWh from a full stop: regeneration helps over many stops, it does not give free energy.",
+   "check": [
+    {
+     "name": "KE",
+     "py": "0.5*1500*(72/3.6)**2",
+     "expect": 300000,
+     "tol": 1
+    },
+    {
+     "name": "Erec",
+     "py": "0.6*0.5*1500*(72/3.6)**2",
+     "expect": 180000,
+     "tol": 1
+    },
+    {
+     "name": "kWh",
+     "py": "180000/3.6e6",
+     "expect": 0.05,
+     "tol": 0.0001
+    }
+   ],
+   "source": "own; efficiency is an assumed value"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Two lines: define a hybrid and name the three layouts. Or draw the series block diagram.",
+   "keywords": [
+    "engine",
+    "electric motor",
+    "battery",
+    "regenerative braking"
+   ],
+   "drawing": "u4-f15 or u4-f16"
+  },
+  "three": {
+   "format": "Three small block diagrams (series, parallel, series-parallel) with one line each and the regeneration arrow.",
+   "keywords": [
+    "series",
+    "parallel",
+    "power split",
+    "regeneration"
+   ],
+   "drawing": "u4-f15, f15, f16"
+  },
+  "seven": {
+   "format": "Not asked as 7 marks so far; draw all three, add mild/full/plug-in classification and the energy formula.",
+   "keywords": [
+    "series",
+    "parallel",
+    "power split",
+    "mild",
+    "full",
+    "plug-in"
+   ],
+   "drawing": "u4-f15 to f16",
+   "structure": [
+    "Definition",
+    "Three diagrams",
+    "Working in launch, cruise, braking",
+    "Classification",
+    "Advantages"
+   ]
+  },
+  "mistakes": [
+   "Mixing mild/full with series/parallel.",
+   "Calling every hybrid plug-in.",
+   "Writing both words beside one motor for series-parallel with no labelled split device."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t7-s1",
+    "marks": 2,
+    "q": "What is regenerative braking?",
+    "a": "The electric machine works as a generator during braking, converting part of kinetic energy into stored electrical energy."
+   },
+   {
+    "id": "u4-t7-s2",
+    "marks": 3,
+    "q": "Distinguish series and parallel hybrid.",
+    "a": "Series: engine drives a generator, only the motor drives the wheels. Parallel: engine and motor both drive the wheels mechanically."
+   },
+   {
+    "id": "u4-t7-s3",
+    "marks": 2,
+    "q": "What is a plug-in hybrid?",
+    "a": "A hybrid whose battery can also be charged from an external supply."
+   },
+   {
+    "id": "u4-t7-s4",
+    "marks": 2,
+    "q": "What is a mild hybrid?",
+    "a": "A hybrid where the motor only assists the engine and cannot propel the car alone."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t7-m1",
+    "marks": 1,
+    "q": "In a series hybrid, the wheels are driven by:",
+    "options": [
+     "the engine directly",
+     "the traction motor only",
+     "the generator",
+     "the battery directly"
+    ],
+    "answer": 1,
+    "why": [
+     "That is parallel.",
+     "Correct.",
+     "Generator is driven by engine.",
+     "Battery stores only."
+    ]
+   },
+   {
+    "id": "u4-t7-m2",
+    "marks": 1,
+    "q": "Mild versus full describes:",
+    "options": [
+     "layout of engine and motor",
+     "electric capability",
+     "braking system",
+     "fuel type"
+    ],
+    "answer": 1,
+    "why": [
+     "That is series or parallel.",
+     "Correct.",
+     "Unrelated.",
+     "Unrelated."
+    ]
+   },
+   {
+    "id": "u4-t7-m3",
+    "marks": 1,
+    "q": "Regeneration recovers:",
+    "options": [
+     "all braking energy",
+     "none",
+     "part of braking energy",
+     "more than kinetic energy"
+    ],
+    "answer": 2,
+    "why": [
+     "Never all.",
+     "It does recover some.",
+     "Correct.",
+     "Impossible."
+    ]
+   },
+   {
+    "id": "u4-t7-m4",
+    "marks": 1,
+    "q": "A plug-in hybrid is charged by:",
+    "options": [
+     "only engine and braking",
+     "external charging too",
+     "only a generator",
+     "solar only"
+    ],
+    "answer": 1,
+    "why": [
+     "That is a normal hybrid.",
+     "Correct.",
+     "Not specific.",
+     "Not defined."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t7-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "A 1200 kg car at 54 km/h stops; regeneration efficiency 50%. Energy stored?",
+    "given": [],
+    "find": "E",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=\\frac{V}{3.6}=54/3.6=15\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Energy.",
+      "latex": "$$E=\\eta\\,\\tfrac12mv^2=0.5\\times\\tfrac12\\times1200\\times15^2=67500\\ \\mathrm{J}$$"
+     }
+    ],
+    "answer": {
+     "text": "67.5 kJ"
+    },
+    "check": [
+     {
+      "name": "E",
+      "py": "0.5*0.5*1200*15**2",
+      "expect": 67500,
+      "tol": 1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Kinetic energy",
+      "latex": "$$E=\\tfrac12 mv^2$$"
+     },
+     {
+      "name": "Recovered energy",
+      "latex": "$$E_{rec}=\\eta E$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t7-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "1800 kg at 90 km/h stops; efficiency 70%. Energy in kWh?",
+    "given": [],
+    "find": "E",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=25\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Energy.",
+      "latex": "$$E=\\eta\\,\\tfrac12mv^2=0.7\\times\\tfrac12\\times1800\\times25^2=393750\\ \\mathrm{J}$$"
+     },
+     {
+      "say": "kWh.",
+      "latex": "$$\\mathrm{kWh}=\\frac{E}{3.6\\times10^{6}}=\\frac{393750}{3.6\\times10^{6}}\\approx0.109\\ \\mathrm{kWh}$$"
+     }
+    ],
+    "answer": {
+     "text": "about 0.109 kWh"
+    },
+    "check": [
+     {
+      "name": "E",
+      "py": "0.7*0.5*1800*25**2/3.6e6",
+      "expect": 0.109375,
+      "tol": 0.0005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Kinetic energy",
+      "latex": "$$E=\\tfrac12 mv^2$$"
+     },
+     {
+      "name": "Recovered energy",
+      "latex": "$$E_{rec}=\\eta E$$"
+     },
+     {
+      "name": "Joules to kWh",
+      "latex": "$$\\mathrm{kWh}=\\frac{E}{3.6\\times10^{6}}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Hybrid = engine + electric machine + energy store.",
+   "Series: only the motor drives the wheels; parallel: both do; series-parallel splits power.",
+   "Mild, full and plug-in describe electric capability, not layout.",
+   "Regenerative braking turns part of kinetic energy into stored electricity.",
+   "Always draw labelled block diagrams with the regeneration arrow."
+  ],
+  "formulas": [
+   "u4-t7-F1"
+  ],
+  "mustDraw": [
+   "u4-f15",
+   "u4-f16"
+  ],
+  "oneMinute": "Series: engine to generator to battery to motor to wheels. Parallel: engine and motor both mechanical to wheels. Series-parallel: power split device. Mild assists, full can run electric, plug-in charges from the grid. Regeneration stores part of kinetic energy."
+ },
+ "gap": "The series-parallel diagram is a basic architecture, not a checked class-note drawing; no hybrid chapter in Heisler. Compare with your class notes before the exam.",
+ "resources": {
+  "pdf": [],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-4c",
+  "24-4d"
+ ],
+ "sources": [
+  "instinct-notebook Unit 4 s8 (DOE AFDC, National Academies)"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g16",
+   "concept": "Series versus parallel hybrid layout",
+   "search": "series hybrid vs parallel hybrid diagram",
+   "items": [
+    {
+     "file": "img/web/u4/series-parallel-hybrid-diagram.jpg",
+     "alt": "Two block diagrams, Series Hybrid and Parallel Hybrid, with Engine, Generator, Controller, Battery Pack, Motor and bus wheels",
+     "caption": "Series: the engine only drives a generator and the motor turns the wheels. Parallel: the engine also reaches the wheels through a transmission.",
+     "credit": {
+      "title": "File:Parallel and Series Hybrid Diagram.jpg",
+      "author": "Nesse069",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Parallel_and_Series_Hybrid_Diagram.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g17",
+   "concept": "Plug-in hybrid and series-parallel power split",
+   "search": "plug-in hybrid power split device diagram",
+   "items": [],
+   "gap": "No clear free-licence image found on Wikimedia Commons; use the Google Images link."
+  }
+ ]
+}

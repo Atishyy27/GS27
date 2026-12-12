@@ -1,0 +1,872 @@
+{
+ "id": "u5-t8",
+ "unit": "u5",
+ "order": 8,
+ "title": "Resistances, tractive effort and power vs speed",
+ "priority": "high",
+ "intro": {
+  "what": "A moving vehicle must overcome rolling resistance, aerodynamic drag and, on a slope, the gradient resistance. Tractive effort is the push the driven wheels give on the road. Comparing engine power at the wheels with road power shows how fast the vehicle can go.",
+  "why": "These forces decide how much power a vehicle needs at each speed, its top speed and how much is left over for acceleration or climbing.",
+  "where": "2024 Q5c (tractive force with rolling and air resistance, 3 marks), 2025 Q5d (power variation and road-resistance power, 7 marks) and 2023 Q5d (torque against gears on a speed-load graph, 7 marks).",
+  "learn": [
+   "write the three resistances with their units",
+   "compute the tractive force needed at a given speed and the road power",
+   "read a tractive-effort against speed graph and draw the power comparison"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What holds a car back",
+   "body": [
+    "Three things resist motion. Rolling resistance: the tyres squash and recover on the road, losing energy. Air drag: pushing air out of the way. Gradient resistance: on a slope part of the weight pulls the car back down.",
+    "The engine's job is to supply a driving force at the wheels at least equal to the sum of these (and more if you want to accelerate)."
+   ],
+   "terms": [
+    {
+     "t": "tractive effort (tractive force)",
+     "d": "forward force the driven wheels exert on the road"
+    },
+    {
+     "t": "rolling resistance",
+     "d": "force opposing rolling because the tyre deforms"
+    }
+   ]
+  },
+  {
+   "h": "Rolling resistance",
+   "body": [
+    "It is proportional to the weight pressing on the road. Rolling resistance force = Cr x m x g (times cos of the slope angle). Cr is the rolling resistance coefficient, about 0.01 to 0.02 for a car on a good road; the problems give it.",
+    "It hardly changes with speed in these problems, so it is a constant force."
+   ]
+  },
+  {
+   "h": "Air drag",
+   "body": [
+    "Drag force = half x air density x drag coefficient Cd x frontal area A x speed squared. Double the speed and drag becomes four times larger. The power it takes (force times speed) becomes eight times larger.",
+    "So air drag is small at city speed and the largest resistance at motorway speed."
+   ],
+   "analogy": "Put your hand out of a car window: it is gentle at 20 km/h and pushes hard at 100 km/h.",
+   "terms": [
+    {
+     "t": "Cd",
+     "d": "drag coefficient: how streamlined a shape is; saloon cars about 0.22 to 0.4"
+    },
+    {
+     "t": "frontal area A",
+     "d": "area of the vehicle seen from the front, m squared"
+    }
+   ]
+  },
+  {
+   "h": "Gradient and the total",
+   "body": [
+    "On a slope of angle theta the weight component pulling back is m g sin(theta). A '1 in G' grade means rise over horizontal run is 1/G, so tan(theta) = 1/G; for small grades sin(theta) is about 1/G.",
+    "Total road load R = rolling + air + gradient. Power needed at the wheels = R x v, with v in m/s and force in N giving watts."
+   ]
+  },
+  {
+   "h": "Tractive force and the power graph",
+   "body": [
+    "The engine gives torque T; the gearbox and final drive multiply it by the overall ratio i and the wheel radius r turns it into a force: F = eta T i / r.",
+    "At full power the force falls as speed rises, F is about P/v. On a graph of tractive effort against speed, each gear gives a hump and the road resistance rises with speed. Where available effort equals road load the car cannot go faster."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f22",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 360 185' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f22' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><polygon points='20,150 340,150 340,60' fill='var(--c1)' fill-opacity='0.15'/><g transform='rotate(-10.7 180 110)'><rect x='130' y='95' width='100' height='35' rx='5' fill='var(--c2)' fill-opacity='0.5'/></g><line x1='180' y1='110' x2='230' y2='92' marker-end='url(#mu5-f22)'/><text x='250' y='86' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>F (drive)</text><line x1='180' y1='110' x2='130' y2='128' marker-end='url(#mu5-f22)'/><text x='60' y='134' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>R_roll + R_air</text><line x1='180' y1='112' x2='180' y2='160' marker-end='url(#mu5-f22)'/><text x='185' y='172' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>W = m g (down)</text><line x1='180' y1='112' x2='158' y2='160' marker-end='url(#mu5-f22)'/><text x='70' y='172' text-anchor='start' fill='currentColor' stroke='none' font-size='9'>W sin(theta) along slope</text><text x='60' y='145' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>theta</text><text x='180' y='22' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>Forces along the road: F = R_roll + R_air + W sin(theta) + (extra for acceleration)</text></svg>",
+   "alt": "Vehicle on a slope with drive force up the slope, rolling and aerodynamic resistance and weight component down the slope",
+   "caption": "Force picture of a vehicle on a slope (schematic free-body diagram).",
+   "explain": [
+    "The road rises at angle theta to the horizontal.",
+    "Drive force F acts up the slope at the tyre contact.",
+    "Rolling resistance and air drag oppose motion, so they point down the slope.",
+    "The weight component W sin(theta) also pulls the vehicle down the slope; W cos(theta) presses on the road and sets rolling resistance."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u5-f23",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 340 190' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f23' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><line x1='40' y1='160' x2='40' y2='20' marker-end='url(#mu5-f23)'/><line x1='40' y1='160' x2='300' y2='160' marker-end='url(#mu5-f23)'/><path d='M50 150 C110 90 160 55 270 60' stroke='var(--c2)' stroke-width='2'/><path d='M50 148 C130 140 190 110 270 20' stroke='var(--c3)' stroke-width='2'/><text x='280' y='62' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>wheel power</text><text x='280' y='22' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>road power</text><text x='170' y='178' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>vehicle speed</text><text x='18' y='90' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>power</text><circle cx='248' cy='50' r='4' fill='var(--c4)'/><text x='236' y='40' text-anchor='end' fill='currentColor' stroke='none' font-size='10'>max speed</text></svg>",
+   "alt": "Schematic of engine power at the wheels and road resistance power against vehicle speed, crossing at the maximum speed",
+   "caption": "Power against speed: the crossing point is the top speed (schematic, not to scale).",
+   "explain": [
+    "Horizontal axis: vehicle speed. Vertical axis: power.",
+    "The first curve is the engine power reaching the wheels (eta x engine power), rising and then flattening.",
+    "The second curve is road resistance power, P = R v, which climbs steeply because air drag grows with v squared and power with v cubed.",
+    "Where they cross the surplus power is zero; that speed is the maximum speed in that gear. The gap before it is power available to accelerate or climb."
+   ],
+   "source": "own schematic of wheel power vs road power"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Rolling resistance: depends on tyre, pressure and surface (coefficient Cr).",
+   "Air resistance: depends on shape (Cd), frontal area A, air density and speed.",
+   "Gradient resistance: depends on mass and slope angle.",
+   "Tractive force: engine torque via overall ratio, reduced by efficiency, divided by wheel radius."
+  ],
+  "working": [
+   "Engine torque T is multiplied by the overall ratio i and efficiency eta, giving wheel torque.",
+   "Dividing by the wheel radius gives the drive force at the road.",
+   "Compare with the total resistance; the surplus is available for acceleration or hill climbing.",
+   "Maximum speed is where drive force equals total resistance, which is also where power at the wheels equals road power."
+  ],
+  "types": [
+   {
+    "name": "Rolling resistance",
+    "desc": "Cr m g cos(theta); nearly constant with speed"
+   },
+   {
+    "name": "Aerodynamic resistance",
+    "desc": "1/2 rho Cd A v^2; grows with speed squared"
+   },
+   {
+    "name": "Gradient resistance",
+    "desc": "m g sin(theta); constant on a given slope"
+   }
+  ],
+  "functions": [
+   "tell how much driving force and power is needed at each speed",
+   "decide maximum speed and gradeability",
+   "give input to gear ratio design"
+  ],
+  "advantages": [
+   "simple force balance gives quick estimates"
+  ],
+  "disadvantages": [
+   "constant Cr and still air are approximations; real values vary with speed, tyre and wind"
+  ],
+  "applications": [
+   "power and gearbox sizing, top speed and gradeability estimates"
+  ],
+  "terms": [
+   "rolling resistance",
+   "aerodynamic drag",
+   "gradient resistance",
+   "tractive effort",
+   "road load",
+   "drag coefficient",
+   "frontal area",
+   "road power",
+   "wheel power",
+   "gradeability"
+  ]
+ },
+ "definitions": {
+  "dense": "Tractive effort is the propulsive force developed at the tyre-road contact by the driven wheels; total road load is the sum of rolling, aerodynamic and gradient resistances, and the road power is road load times speed.",
+  "book": "Heisler pp60-62 and 93-97: F drive = eta T i / r, F air = 1/2 rho Cd A v^2, rolling resistance about Cr m g cos(theta), grade resistance m g sin(theta); drag coefficient table saloon 0.22-0.4 (p593) (paraphrased).",
+  "simple": "Tractive effort is the push the wheels give the road. The resistances are what push back.",
+  "real": "Cycling uphill into a headwind: rolling, wind and slope all push back and you have to push forward harder."
+ },
+ "formulas": [
+  {
+   "id": "u5-t8-F1",
+   "name": "Resistances",
+   "latex": "$$R_{roll}=C_r m g\\cos\\theta,\\quad R_{air}=\\tfrac12\\rho C_d A v^2,\\quad R_{grade}=m g\\sin\\theta$$",
+   "symbols": [
+    {
+     "sym": "$C_r$",
+     "meaning": "rolling resistance coefficient",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$m$",
+     "meaning": "vehicle mass",
+     "unit": "kg"
+    },
+    {
+     "sym": "$g$",
+     "meaning": "9.81",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$\\rho$",
+     "meaning": "air density",
+     "unit": "kg/m^3"
+    },
+    {
+     "sym": "$C_d$",
+     "meaning": "drag coefficient",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$A$",
+     "meaning": "frontal area",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$v$",
+     "meaning": "speed relative to air",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\theta$",
+     "meaning": "slope angle",
+     "unit": "degree"
+    }
+   ],
+   "when": "Level road: theta = 0 so R = R_roll + R_air.",
+   "conditions": "Still air; v in m/s (km/h divided by 3.6). Slope 1 in G: tan(theta) = 1/G.",
+   "mistakes": [
+    "using km/h in the drag formula",
+    "using weight in tonnes as mass in kg",
+    "forgetting that a 'ton' here means 1000 kg of mass (weight 9810 N)"
+   ]
+  },
+  {
+   "id": "u5-t8-F2",
+   "name": "Tractive force and power",
+   "latex": "$$F=\\frac{\\eta\\,T\\,i}{r},\\qquad P_{eng}=\\frac{2\\pi N T}{60},\\qquad P_{road}=R\\,v$$",
+   "symbols": [
+    {
+     "sym": "$F$",
+     "meaning": "tractive force at the wheels",
+     "unit": "N"
+    },
+    {
+     "sym": "$T$",
+     "meaning": "engine torque",
+     "unit": "N m"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "overall gear ratio",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$r$",
+     "meaning": "wheel rolling radius",
+     "unit": "m"
+    },
+    {
+     "sym": "$P$",
+     "meaning": "power",
+     "unit": "W (divide by 1000 for kW)"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "engine speed",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Available force and power versus the road load.",
+   "conditions": "Compare wheel power eta x P_eng with P_road, not the full engine power.",
+   "mistakes": [
+    "mixing torque from one rpm with power at another",
+    "comparing engine power with road power while ignoring losses"
+   ]
+  },
+  {
+   "id": "u5-t8-F3",
+   "name": "Vehicle speed from engine speed",
+   "latex": "$$v=\\frac{2\\pi r N}{60\\,i}\\ \\mathrm{(m/s)}$$",
+   "symbols": [
+    {
+     "sym": "$r$",
+     "meaning": "wheel radius",
+     "unit": "m"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "engine rpm",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "overall ratio",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Convert engine rpm to road speed for a gear.",
+   "conditions": "No slip.",
+   "mistakes": [
+    "forgetting to divide by the overall ratio"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t8-e1",
+   "level": "easy",
+   "question": "A car of mass 1200 kg runs on a level road at 72 km/h. Cr = 0.015, Cd = 0.35, A = 2 m squared, air density 1.2 kg/m3. Find the tractive force and the road power.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1200",
+     "unit": "kg"
+    },
+    {
+     "sym": "$C_r$",
+     "val": "0.015",
+     "unit": ""
+    },
+    {
+     "sym": "$C_d$",
+     "val": "0.35",
+     "unit": ""
+    },
+    {
+     "sym": "$A$",
+     "val": "2",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$\\rho$",
+     "val": "1.2",
+     "unit": "kg/m^3"
+    },
+    {
+     "sym": "$v$",
+     "val": "72",
+     "unit": "km/h"
+    }
+   ],
+   "find": "R and P road",
+   "formulaRef": "u5-t8-F1",
+   "why": "On a level road at steady speed the drive force equals the sum of rolling and air resistance.",
+   "steps": [
+    {
+     "say": "Speed in SI.",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{72}{3.6}=20\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Rolling.",
+     "latex": "$$R_{roll}=C_r m g=0.015\\times 1200\\times 9.81=176.58\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Air drag.",
+     "latex": "$$R_{air}=\\tfrac12\\rho C_d A v^2=0.5\\times 1.2\\times 0.35\\times 2\\times 20^2=168.00\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Total and power.",
+     "latex": "$$R=R_{roll}+R_{air}=344.58\\ \\mathrm{N},\\quad P=Rv=6.89\\ \\mathrm{kW}$$"
+    }
+   ],
+   "answer": {
+    "text": "Tractive force 344.6 N, road power 6.89 kW"
+   },
+   "interpret": "About half the force is rolling and half is air at 72 km/h; at higher speed air dominates.",
+   "check": [
+    {
+     "name": "Rroll",
+     "py": "0.015*1200*9.81",
+     "expect": 176.58,
+     "tol": 0.35316
+    },
+    {
+     "name": "Rair",
+     "py": "0.5*1.2*0.35*2*20**2",
+     "expect": 168.0,
+     "tol": 0.336
+    },
+    {
+     "name": "P kW",
+     "py": "(0.015*1200*9.81+0.5*1.2*0.35*2*20**2)*20/1000",
+     "expect": 6.8916,
+     "tol": 0.013783
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u5-t8-e2",
+   "level": "exam",
+   "question": "Find the tractive force for a vehicle of 4 tons mass, front area 4 m squared, rolling coefficient 0.005, drag coefficient 0.4, running at 60 km/h on a horizontal road. Air density 0.8 kg/m3.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "4000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$A$",
+     "val": "4",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$C_r$",
+     "val": "0.005",
+     "unit": ""
+    },
+    {
+     "sym": "$C_d$",
+     "val": "0.4",
+     "unit": ""
+    },
+    {
+     "sym": "$v$",
+     "val": "60",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$\\rho$",
+     "val": "0.8",
+     "unit": "kg/m^3"
+    }
+   ],
+   "find": "tractive force and road power",
+   "formulaRef": "u5-t8-F1",
+   "why": "Level road at steady speed: F = R_roll + R_air; the 4 tons is taken as mass 4000 kg.",
+   "steps": [
+    {
+     "say": "Speed.",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{60}{3.6}=16.6667\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Rolling.",
+     "latex": "$$R_{roll}=C_r m g=0.005\\times 4000\\times 9.81=196.20\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Air.",
+     "latex": "$$R_{air}=\\tfrac12\\rho C_d A v^2=0.5\\times 0.8\\times 0.4\\times 4\\times 16.6667^2=177.78\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Total and power.",
+     "latex": "$$F=R_{roll}+R_{air}=373.98\\ \\mathrm{N},\\quad P=Fv=6.233\\ \\mathrm{kW}$$"
+    }
+   ],
+   "answer": {
+    "text": "F = 374.0 N; road power = 6.23 kW"
+   },
+   "interpret": "This is only steady-speed road load; any acceleration needs an extra force of delta m a on top.",
+   "check": [
+    {
+     "name": "Rroll",
+     "py": "0.005*4000*9.81",
+     "expect": 196.2,
+     "tol": 0.3924
+    },
+    {
+     "name": "Rair",
+     "py": "0.5*0.8*0.4*4*(60/3.6)**2",
+     "expect": 177.777778,
+     "tol": 0.355556
+    },
+    {
+     "name": "F",
+     "py": "0.005*4000*9.81+0.5*0.8*0.4*4*(60/3.6)**2",
+     "expect": 373.977778,
+     "tol": 0.747956
+    },
+    {
+     "name": "P",
+     "py": "(0.005*4000*9.81+0.5*0.8*0.4*4*(60/3.6)**2)*(60/3.6)/1000",
+     "expect": 6.232963,
+     "tol": 0.012466
+    }
+   ],
+   "source": "data of PYQ 24-5c, own solution"
+  },
+  {
+   "id": "u5-t8-e3",
+   "level": "exam",
+   "question": "An engine delivers 247 N m at 1000, 2500 and 3500 rpm. The vehicle (3000 kg, A = 4 m squared) has wheel radius 0.325 m and overall ratio 11. Assume Cr = 0.015, Cd = 0.40, air density 1.225 kg/m3, level road, still air, efficiency 1. Find engine power and road power at each rpm.",
+   "given": [
+    {
+     "sym": "$T$",
+     "val": "247",
+     "unit": "N m"
+    },
+    {
+     "sym": "$r$",
+     "val": "0.325",
+     "unit": "m"
+    },
+    {
+     "sym": "$i$",
+     "val": "11",
+     "unit": ""
+    },
+    {
+     "sym": "$m$",
+     "val": "3000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$A$",
+     "val": "4",
+     "unit": "m^2"
+    }
+   ],
+   "find": "P engine, v, P road at each rpm",
+   "formulaRef": "u5-t8-F2",
+   "why": "Power from torque and rpm; speed from rpm and ratio; road power from the resistances at that speed. The question allows assumed values, which are stated.",
+   "steps": [
+    {
+     "say": "Engine power P = 2 pi N T / 60000 (kW).",
+     "latex": "$$P_{eng}=\\frac{2\\pi N T}{60000}\\ \\Rightarrow\\ 25.87,\\ 64.66,\\ 90.53\\ \\mathrm{kW}$$"
+    },
+    {
+     "say": "Speed v = 2 pi r N / (60 i).",
+     "latex": "$$v=\\frac{2\\pi r N}{60\\,i}\\ \\Rightarrow\\ 3.094,\\ 7.735,\\ 10.829\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Rolling force.",
+     "latex": "$$R_{roll}=C_r m g=0.015\\times 3000\\times 9.81=441.45\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Road power = (R_roll + 1/2 rho Cd A v^2) v.",
+     "latex": "$$P_{road}=\\big(R_{roll}+\\tfrac12\\rho C_d A v^2\\big)v\\ \\Rightarrow\\ 1.395,\\ 3.868,\\ 6.025\\ \\mathrm{kW}$$"
+    }
+   ],
+   "answer": {
+    "text": "Engine power 25.87, 64.66, 90.53 kW; road power 1.39, 3.87, 6.02 kW at 11.1, 27.8, 39.0 km/h"
+   },
+   "interpret": "Engine power exceeds road power by a large margin at these low road speeds, so there is a big surplus for acceleration (limited in practice by grip and the real torque curve).",
+   "check": [
+    {
+     "name": "Pe1",
+     "py": "2*pi*1000*247/60000",
+     "expect": 25.86578,
+     "tol": 0.051732
+    },
+    {
+     "name": "Pe2",
+     "py": "2*pi*2500*247/60000",
+     "expect": 64.664449,
+     "tol": 0.129329
+    },
+    {
+     "name": "Pe3",
+     "py": "2*pi*3500*247/60000",
+     "expect": 90.530228,
+     "tol": 0.18106
+    },
+    {
+     "name": "Pr1",
+     "py": "(0.015*3000*9.81+0.5*1.225*0.4*4*(2*pi*0.325*1000/(60*11))**2)*(2*pi*0.325*1000/(60*11))/1000",
+     "expect": 1.394869,
+     "tol": 0.00279
+    },
+    {
+     "name": "Pr3",
+     "py": "(0.015*3000*9.81+0.5*1.225*0.4*4*(2*pi*0.325*3500/(60*11))**2)*(2*pi*0.325*3500/(60*11))/1000",
+     "expect": 6.024931,
+     "tol": 0.01205
+    }
+   ],
+   "source": "PYQ 25-5d data; Cr, Cd, rho are assumed values"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Give the formula for the resistance asked with every symbol and unit, and the numerical value if data are given.",
+   "keywords": [
+    "rolling resistance",
+    "aerodynamic drag",
+    "Cd",
+    "frontal area"
+   ],
+   "drawing": "Optional force diagram."
+  },
+  "three": {
+   "format": "Compute R_roll, R_air (and R_grade), add them, convert km/h to m/s first, give tractive force and road power.",
+   "keywords": [
+    "tractive force",
+    "road load",
+    "steady speed"
+   ],
+   "drawing": "Simple force diagram on the level road."
+  },
+  "seven": {
+   "format": "Draw tractive effort (or power) against speed for each gear with the road-resistance curve; label the intersection as the maximum speed in that gear and compute the data points shown.",
+   "keywords": [
+    "tractive effort",
+    "speed",
+    "gear curve",
+    "road resistance",
+    "maximum speed",
+    "surplus force"
+   ],
+   "drawing": "Tractive effort against speed (u5-f21) and the power against speed sketch (u5-f23).",
+   "structure": [
+    "state axes and units",
+    "list conversion v = 2 pi r N / (60 i) and F = eta T i / r",
+    "plot one curve per gear",
+    "draw the road resistance curve",
+    "mark intersections and surplus",
+    "closing line: gap = force for acceleration"
+   ]
+  },
+  "mistakes": [
+   "using km/h in R_air",
+   "omitting the efficiency or conversion of rpm",
+   "putting torque and force on the same unconverted axis",
+   "assuming a straight-line road load when it rises with speed squared"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t8-s1",
+    "marks": 2,
+    "q": "Write the formula for aerodynamic resistance and define each symbol.",
+    "a": "R_air = 1/2 rho Cd A v^2: rho air density (kg/m^3), Cd drag coefficient, A frontal area (m^2), v speed relative to air (m/s)."
+   },
+   {
+    "id": "u5-t8-s2",
+    "marks": 2,
+    "q": "What is tractive effort?",
+    "a": "The forward force developed by the driven wheels at the road, F = eta T i / r."
+   },
+   {
+    "id": "u5-t8-s3",
+    "marks": 3,
+    "q": "How does air drag power vary with speed?",
+    "a": "Drag force varies with v squared, so drag power (force times speed) varies with v cubed."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t8-m1",
+    "marks": 1,
+    "q": "Doubling speed makes air drag force",
+    "options": [
+     "2 times",
+     "4 times",
+     "8 times",
+     "unchanged"
+    ],
+    "answer": 1,
+    "why": [
+     "That is linear.",
+     "Correct: v squared.",
+     "That is the power.",
+     "Drag depends on speed."
+    ]
+   },
+   {
+    "id": "u5-t8-m2",
+    "marks": 1,
+    "q": "The gradient resistance on a slope of angle theta is",
+    "options": [
+     "m g cos theta",
+     "m g sin theta",
+     "m g tan theta only",
+     "Cr m g"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the normal load.",
+     "Correct.",
+     "Only for small slopes approximately, and tan is not the definition.",
+     "That is rolling resistance on a level road."
+    ]
+   },
+   {
+    "id": "u5-t8-m3",
+    "marks": 1,
+    "q": "Maximum speed in a gear occurs where",
+    "options": [
+     "engine torque is maximum",
+     "tractive force equals total resistance",
+     "engine rpm is minimum",
+     "power is zero"
+    ],
+    "answer": 1,
+    "why": [
+     "Torque peak is lower than the speed limit.",
+     "Correct: no surplus force.",
+     "The engine runs at its higher rpm limit.",
+     "Road power is not zero."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t8-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 1500 kg car climbs a 1 in 10 slope (tan theta = 0.1) at 36 km/h. Cr = 0.012, Cd = 0.32, A = 2.1 m squared, rho = 1.2 kg/m3. Find the total resistance and the power at the wheels.",
+    "given": [],
+    "find": "R and P",
+    "steps": [
+     {
+      "say": "Slope angle.",
+      "latex": "$$\\theta=\\arctan G=\\arctan 0.1=5.711^\\circ$$"
+     },
+     {
+      "say": "Rolling, grade, air.",
+      "latex": "$$R_{roll}=C_r m g\\cos\\theta=175.7,\\quad R_{grade}=m g\\sin\\theta=1464.2,\\quad R_{air}=\\tfrac12\\rho C_d A v^2=40.3\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Total and power at v = 10 m/s.",
+      "latex": "$$R=R_{roll}+R_{grade}+R_{air}=1680.2\\ \\mathrm{N},\\quad P=R\\,v=1680.2\\times 10=16.80\\ \\mathrm{kW}$$"
+     }
+    ],
+    "answer": {
+     "text": "R = 1680.2 N, P = 16.80 kW"
+    },
+    "check": [
+     {
+      "name": "R",
+      "py": "0.012*1500*9.81*cos(atan(0.1))+1500*9.81*sin(atan(0.1))+0.5*1.2*0.32*2.1*10**2",
+      "expect": 1680.220892,
+      "tol": 3.360442
+     },
+     {
+      "name": "P",
+      "py": "(0.012*1500*9.81*cos(atan(0.1))+1500*9.81*sin(atan(0.1))+0.5*1.2*0.32*2.1*10**2)*10/1000",
+      "expect": 16.802209,
+      "tol": 0.033604
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Slope angle",
+      "latex": "$$\\theta=\\arctan G$$"
+     },
+     {
+      "name": "Rolling resistance",
+      "latex": "$$R_{roll}=C_r m g\\cos\\theta$$"
+     },
+     {
+      "name": "Grade resistance",
+      "latex": "$$R_{grade}=m g\\sin\\theta$$"
+     },
+     {
+      "name": "Air resistance",
+      "latex": "$$R_{air}=\\tfrac12\\rho C_d A v^2$$"
+     },
+     {
+      "name": "Total resistance and power",
+      "latex": "$$R=R_{roll}+R_{grade}+R_{air},\\quad P=R\\,v$$"
+     }
+    ]
+   },
+   {
+    "id": "u5-t8-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "An engine gives 200 N m at 3000 rpm. Overall ratio 8, wheel radius 0.30 m, efficiency 0.9. Find the tractive force and the speed in km/h.",
+    "given": [],
+    "find": "F, v",
+    "steps": [
+     {
+      "say": "Force.",
+      "latex": "$$F=\\frac{\\eta\\,T\\,i}{r}=\\frac{0.9\\times 200\\times 8}{0.30}=4800\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Speed.",
+      "latex": "$$v=\\frac{2\\pi(0.30)(3000)}{60\\times8}=11.781\\ \\mathrm{m/s}=42.4\\ \\mathrm{km/h}$$"
+     }
+    ],
+    "answer": {
+     "text": "F = 4800 N, v = 42.4 km/h"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "0.9*200*8/0.30",
+      "expect": 4800.0,
+      "tol": 9.6
+     },
+     {
+      "name": "v",
+      "py": "3.6*2*pi*0.3*3000/(60*8)",
+      "expect": 42.411501,
+      "tol": 0.084823
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Tractive force",
+      "latex": "$$F=\\frac{\\eta\\,T\\,i}{r}$$"
+     },
+     {
+      "name": "Vehicle speed",
+      "latex": "$$v=\\frac{2\\pi r N}{60\\,i}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Road load = rolling (Cr m g cos theta) + air (1/2 rho Cd A v^2) + gradient (m g sin theta).",
+   "Convert km/h to m/s before using the drag formula; air drag grows with v squared and its power with v cubed.",
+   "Tractive force F = eta T i / r; compare it with the road load.",
+   "Wheel power eta P_eng against road power R v shows the surplus and the maximum speed (where they cross).",
+   "On a tractive effort-speed graph each gear is a hump, and the gap to the resistance curve is the force available for acceleration."
+  ],
+  "formulas": [
+   "u5-t8-F1",
+   "u5-t8-F2",
+   "u5-t8-F3"
+  ],
+  "mustDraw": [
+   "u5-f23"
+  ],
+  "oneMinute": "R = Cr m g cos(theta) + 1/2 rho Cd A v^2 + m g sin(theta). Convert v to m/s. P_road = R v. F = eta T i / r. P_eng = 2 pi N T / 60. Draw force against speed per gear and the resistance curve; their crossing is the maximum speed."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler tractive effort and resistances",
+    "page": "printed p60-62, 76-77, 93-97, 584-595 (PDF p69-71, 85-86, 102-106, 593-604)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-5d",
+  "24-5c",
+  "25-5d"
+ ],
+ "sources": [
+  "Heisler p60-62, 76-77, 93-97, 584-595",
+  "instinct notebook Unit 5 sections 9, 10, 10A"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g18",
+   "concept": "Aerodynamic resistance: airflow around a car",
+   "search": "car wind tunnel airflow streamlines drag",
+   "items": [
+    {
+     "file": "img/web/u5/wind-tunnel-streamlined-body.jpg",
+     "alt": "Photo in a dark wind tunnel with green light lines of airflow curving over a low streamlined car body.",
+     "caption": "Streamlines bend smoothly over a rounded body; sharper shapes disturb the flow more.",
+     "credit": {
+      "title": "File:Schlörwagen Windkanal Modell.jpg",
+      "author": "Deutsches Zentrum für Luft und Raumfahrt",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Schl%C3%B6rwagen_Windkanal_Modell.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g19",
+   "concept": "Rolling resistance and tyre inflation pressure",
+   "search": "rolling resistance tyre inflation pressure graph",
+   "items": [
+    {
+     "file": "img/web/u5/rolling-resistance-vs-inflation.png",
+     "alt": "Line graph of rolling resistance (RR) against inflation pressure from 25 to 40 psi, falling as pressure rises, with a note of 13% per 5 psi.",
+     "caption": "Higher inflation pressure gives lower rolling resistance on this graph; the marked step is 13% for 5 psi.",
+     "credit": {
+      "title": "File:Rolling resistance vs inflation -- NHTSA The Pneumatic Tire.png",
+      "author": "Employee of the U.S. Department of Transportation",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Rolling_resistance_vs_inflation_--_NHTSA_The_Pneumatic_Tire.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g20",
+   "concept": "Gradient resistance on a slope",
+   "search": "vehicle on slope gradient resistance weight component diagram",
+   "items": [],
+   "gap": "No good free-licensed image found on Wikimedia Commons for this concept."
+  }
+ ]
+}

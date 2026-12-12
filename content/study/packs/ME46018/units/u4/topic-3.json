@@ -1,0 +1,650 @@
+{
+ "id": "u4-t3",
+ "unit": "u4",
+ "order": 3,
+ "title": "Starting system",
+ "priority": "high",
+ "intro": {
+  "what": "A petrol or diesel engine cannot start itself from rest: it needs an outside push to turn the crankshaft until it fires. The starting system is an electric motor, a switch and a gear that spin the engine for a moment.",
+  "why": "2025 Q4(b) asked you to represent the mounting of the starter motor around the flywheel (2 marks) and 2024 Q4(b) asked for the torque and speed requirement of a starter (2 marks).",
+  "where": "A small motor bolted to the side of the engine or the bell housing, with a gear that meshes with the ring gear on the flywheel.",
+  "learn": [
+   "draw how the starter sits beside the flywheel",
+   "explain pinion and ring gear reduction",
+   "say why a starter needs high torque but low crank speed",
+   "explain the overrunning clutch and the Bendix idea"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why the engine needs help",
+   "body": [
+    "An engine makes its own power only after combustion starts. To start combustion the crankshaft must first be turned over: pistons must compress air and the engine must overcome its own friction.",
+    "That first push comes from the battery, via an electric motor called the starter."
+   ],
+   "analogy": "Like pushing a stalled bike to jump-start it: you do the first turn, then the engine takes over.",
+   "terms": [
+    {
+     "t": "starter motor",
+     "d": "electric motor that cranks the engine until it can run by itself"
+    },
+    {
+     "t": "cranking",
+     "d": "turning the engine over with the starter"
+    },
+    {
+     "t": "ring gear",
+     "d": "large toothed ring around the flywheel rim"
+    }
+   ]
+  },
+  {
+   "h": "Why a small motor can turn a big engine: gear reduction",
+   "body": [
+    "The starter has a small gear (pinion) that meshes with the big ring gear. Many ring teeth for few pinion teeth means the crankshaft turns slowly but with much more torque.",
+    "A pinion with 10 teeth driving a ring with 120 teeth turns the crankshaft 12 times slower and gives 12 times the torque (ideal, before losses)."
+   ],
+   "analogy": "Like a low gear on a bicycle: slower pedalling of the wheel but easier uphill.",
+   "terms": [
+    {
+     "t": "pinion",
+     "d": "the small gear on the starter shaft"
+    },
+    {
+     "t": "reduction ratio i",
+     "d": "ring-gear teeth divided by pinion teeth"
+    }
+   ]
+  },
+  {
+   "h": "The problem after the engine fires",
+   "body": [
+    "Once the engine starts, it spins far faster than the starter ever could. If the pinion stayed locked in the ring gear, the starter would be spun to destruction.",
+    "So the pinion must disengage, or slip freely: this is done by an overrunning clutch, or by the Bendix inertia drive in older starters."
+   ],
+   "terms": [
+    {
+     "t": "overrunning clutch",
+     "d": "one-way clutch that drives the ring gear when cranking but slips when the ring gear drives the pinion"
+    },
+    {
+     "t": "solenoid",
+     "d": "an electromagnet used as a heavy-current switch; it also pushes the pinion into mesh"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f7",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Starter motor circuit and pinion engagement</text> <g fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"> <rect x=\"60\" y=\"100\" width=\"60\" height=\"60\" fill=\"#fff\"/> <line x1=\"60\" y1=\"115\" x2=\"120\" y2=\"115\"/><line x1=\"60\" y1=\"130\" x2=\"120\" y2=\"130\"/><line x1=\"60\" y1=\"145\" x2=\"120\" y2=\"145\"/> <polyline points=\"75,100 75,70 150,70\"/> <line x1=\"150\" y1=\"70\" x2=\"178\" y2=\"56\"/> <polyline points=\"190,70 310,70 310,140\"/> <polyline points=\"75,85 225,85 225,140\" stroke-width=\"4\"/> <line x1=\"105\" y1=\"160\" x2=\"105\" y2=\"186\"/> <line x1=\"95\" y1=\"186\" x2=\"115\" y2=\"186\"/><line x1=\"98\" y1=\"191\" x2=\"112\" y2=\"191\"/><line x1=\"101\" y1=\"196\" x2=\"109\" y2=\"196\"/> <polyline points=\"200,165 160,165 160,245\" stroke-width=\"3\"/> <rect x=\"200\" y=\"140\" width=\"130\" height=\"50\" fill=\"#f4f4f4\"/> <rect x=\"232\" y=\"156\" width=\"98\" height=\"18\" fill=\"#cfcfcf\"/> <line x1=\"330\" y1=\"165\" x2=\"345\" y2=\"165\" stroke-width=\"3\"/> <line x1=\"345\" y1=\"165\" x2=\"290\" y2=\"268\" stroke-width=\"3\"/> <rect x=\"40\" y=\"245\" width=\"175\" height=\"80\" fill=\"#f4f4f4\"/> <line x1=\"60\" y1=\"290\" x2=\"385\" y2=\"290\" stroke-width=\"4\"/> <rect x=\"245\" y=\"272\" width=\"62\" height=\"36\" fill=\"#cfcfcf\"/> <rect x=\"350\" y=\"274\" width=\"24\" height=\"32\" fill=\"#cfcfcf\"/> <rect x=\"384\" y=\"228\" width=\"18\" height=\"124\" fill=\"#cfcfcf\"/> <rect x=\"402\" y=\"228\" width=\"68\" height=\"124\" fill=\"#f4f4f4\"/> <line x1=\"470\" y1=\"290\" x2=\"520\" y2=\"290\" stroke-width=\"4\"/> <line x1=\"300\" y1=\"332\" x2=\"345\" y2=\"332\" stroke-width=\"2\"/> <path d=\"M345,332 l-8,-4 v8 z\" fill=\"#000\"/> </g> <circle cx=\"75\" cy=\"85\" r=\"3.5\"/> <circle cx=\"190\" cy=\"70\" r=\"3\"/><circle cx=\"150\" cy=\"70\" r=\"3\"/> <circle cx=\"317\" cy=\"216\" r=\"5\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"2\"/> <path d=\"M317,221 l-8,12 h16 z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.5\"/> <circle cx=\"345\" cy=\"165\" r=\"3.5\"/> <text x=\"84\" y=\"154\" font-weight=\"bold\" font-size=\"12\">+</text> <text x=\"105\" y=\"214\" text-anchor=\"middle\" font-size=\"12\">Earth</text> <rect x=\"378\" y=\"232\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"242\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"252\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"262\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"272\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"282\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"292\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"302\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"312\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"322\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"332\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"378\" y=\"342\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"374\" y=\"277\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"374\" y=\"287\" width=\"6\" height=\"5\" fill=\"#000\"/><rect x=\"374\" y=\"297\" width=\"6\" height=\"5\" fill=\"#000\"/> <text x=\"150\" y=\"272\" font-size=\"13\" font-weight=\"bold\" transform=\"translate(0,0)\">Starter motor</text> <text x=\"150\" y=\"304\" font-size=\"12\">armature</text> <g stroke=\"#000\" stroke-width=\"1\" fill=\"none\"> <line x1=\"55\" y1=\"130\" x2=\"60\" y2=\"130\"/> <line x1=\"165\" y1=\"52\" x2=\"170\" y2=\"62\"/> <line x1=\"160\" y1=\"101\" x2=\"160\" y2=\"87\"/> <line x1=\"320\" y1=\"106\" x2=\"311\" y2=\"106\"/> <line x1=\"168\" y1=\"219\" x2=\"161\" y2=\"219\"/> <line x1=\"395\" y1=\"150\" x2=\"330\" y2=\"150\"/> <line x1=\"395\" y1=\"180\" x2=\"342\" y2=\"168\"/> <line x1=\"395\" y1=\"206\" x2=\"324\" y2=\"204\"/> <line x1=\"262\" y1=\"236\" x2=\"311\" y2=\"226\"/> <line x1=\"235\" y1=\"347\" x2=\"235\" y2=\"291\"/> <line x1=\"275\" y1=\"362\" x2=\"275\" y2=\"309\"/> <line x1=\"358\" y1=\"258\" x2=\"362\" y2=\"274\"/> <line x1=\"393\" y1=\"368\" x2=\"393\" y2=\"352\"/> <line x1=\"486\" y1=\"326\" x2=\"468\" y2=\"318\"/> </g> <text x=\"52\" y=\"134\" text-anchor=\"end\">Battery</text> <text x=\"160\" y=\"45\" text-anchor=\"middle\">Ignition switch</text> <text x=\"132\" y=\"116\" font-size=\"12\">Heavy cable</text> <text x=\"324\" y=\"110\" font-size=\"12\">Control wire</text> <text x=\"170\" y=\"231\" font-size=\"12\">Motor lead</text> <text x=\"400\" y=\"154\">Solenoid</text> <text x=\"400\" y=\"184\">Plunger</text> <text x=\"400\" y=\"210\">Lever (shift fork)</text> <text x=\"258\" y=\"240\" text-anchor=\"end\" font-size=\"12\">Pivot</text> <text x=\"200\" y=\"360\" text-anchor=\"middle\">Armature shaft</text> <text x=\"158\" y=\"358\" display=\"none\">.</text> <text x=\"190\" y=\"358\" font-size=\"12\" display=\"none\">.</text> <text x=\"235\" y=\"358\" text-anchor=\"middle\" display=\"none\">.</text> <text x=\"262\" y=\"378\">Overrunning clutch</text> <text x=\"300\" y=\"248\" font-size=\"12\" display=\"none\"></text> <text x=\"342\" y=\"254\" font-size=\"12\">Pinion</text> <text x=\"390\" y=\"380\">Ring gear</text> <text x=\"490\" y=\"330\">Flywheel</text> <text x=\"350\" y=\"350\" font-size=\"12\" display=\"none\"></text> <text x=\"300\" y=\"352\" font-size=\"12\" display=\"none\"></text> </svg>",
+   "alt": "Schematic of a starter: battery connected through an ignition switch and heavy cable to a solenoid, a lever from the plunger shifting the pinion along the armature shaft through an overrunning clutch to mesh with the flywheel ring gear.",
+   "caption": "Starter motor circuit: battery, ignition switch, solenoid with plunger and lever, motor, and the pinion meshing with the flywheel ring gear. Schematic.",
+   "explain": [
+    "Turning the ignition key closes the switch. A thin control wire energises the solenoid coil; the heavy cable from the battery waits at the solenoid main contacts.",
+    "The solenoid pulls its plunger in. The plunger moves the lever (shift fork), which pivots and pushes the overrunning clutch and pinion along the armature shaft until the pinion meshes with the ring gear on the flywheel.",
+    "At the end of plunger travel the main contacts close and the heavy current flows through the motor lead to the starter motor, which spins the armature shaft.",
+    "The armature turns the pinion through the overrunning clutch, which turns the ring gear and flywheel and so cranks the engine. The ring gear has far more teeth than the pinion, so the engine turns slowly with high torque.",
+    "Once the engine fires, the overrunning clutch slips so the engine cannot spin the armature. Releasing the key lets the spring return the plunger and lever, and the pinion slides back out of mesh. The battery returns through the chassis earth."
+   ],
+   "source": "own schematic from instinct-notebook Unit 4 s5 (DENSO starter description)"
+  },
+  {
+   "id": "u4-f8",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 380 250' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='20' width='80' height='44' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='50.0' y='39.5' text-anchor='middle' fill='currentColor' stroke='none'>Battery</text><text x='50.0' y='52.5' text-anchor='middle' fill='currentColor' stroke='none'>12 V</text><rect x='120' y='20' width='80' height='44' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='160.0' y='39.5' text-anchor='middle' fill='currentColor' stroke='none'>Ignition</text><text x='160.0' y='52.5' text-anchor='middle' fill='currentColor' stroke='none'>switch</text><rect x='230' y='20' width='90' height='44' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='275.0' y='39.5' text-anchor='middle' fill='currentColor' stroke='none'>Solenoid</text><text x='275.0' y='52.5' text-anchor='middle' fill='currentColor' stroke='none'>(magnetic switch)</text><line x1='90' y1='42' x2='120' y2='42' marker-end='url(#ah)'/><line x1='200' y1='42' x2='230' y2='42' marker-end='url(#ah)'/><rect x='230' y='110' width='90' height='44' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='275.0' y='129.5' text-anchor='middle' fill='currentColor' stroke='none'>Heavy contacts</text><text x='275.0' y='142.5' text-anchor='middle' fill='currentColor' stroke='none'>close</text><line x1='275' y1='64' x2='275' y2='110' marker-end='url(#ah)'/><rect x='120' y='110' width='80' height='44' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='160.0' y='129.5' text-anchor='middle' fill='currentColor' stroke='none'>Starter</text><text x='160.0' y='142.5' text-anchor='middle' fill='currentColor' stroke='none'>motor</text><line x1='230' y1='132' x2='200' y2='132' marker-end='url(#ah)'/><rect x='10' y='110' width='90' height='44' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='55.0' y='129.5' text-anchor='middle' fill='currentColor' stroke='none'>Overrunning</text><text x='55.0' y='142.5' text-anchor='middle' fill='currentColor' stroke='none'>clutch + pinion</text><line x1='120' y1='132' x2='100' y2='132' marker-end='url(#ah)'/><rect x='10' y='190' width='90' height='44' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='55.0' y='209.5' text-anchor='middle' fill='currentColor' stroke='none'>Ring gear</text><text x='55.0' y='222.5' text-anchor='middle' fill='currentColor' stroke='none'>on flywheel</text><line x1='55' y1='154' x2='55' y2='190' marker-end='url(#ah)'/><rect x='120' y='190' width='200' height='44' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='220.0' y='209.5' text-anchor='middle' fill='currentColor' stroke='none'>Lever moves pinion in; after start</text><text x='220.0' y='222.5' text-anchor='middle' fill='currentColor' stroke='none'>return spring withdraws it</text><line x1='275' y1='64' x2='340' y2='64' /><line x1='340' y1='64' x2='340' y2='212' /><line x1='340' y1='212' x2='320' y2='212' marker-end='url(#ah)'/></svg>",
+   "alt": "Block diagram of starter circuit and pinion engagement",
+   "caption": "How pressing the key moves the pinion and spins the motor.",
+   "explain": [
+    "Battery to ignition switch to solenoid: a small control current.",
+    "Solenoid closes heavy contacts and also moves the lever that pushes the pinion into mesh.",
+    "Motor torque goes through the overrunning clutch and pinion to the ring gear.",
+    "On release, a return spring withdraws the pinion."
+   ],
+   "source": "own block diagram from instinct-notebook Unit 4 s5"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Series-wound DC motor with armature and field (general knowledge, not in supplied sources).",
+   "Solenoid (magnetic switch) with plunger, heavy contacts and shift lever.",
+   "Pinion on the shaft, usually with an overrunning clutch.",
+   "Housing bolted to the engine or bell housing so the pinion aligns with the ring gear."
+  ],
+  "working": [
+   "Key turned: small current energises the solenoid.",
+   "Plunger moves the shift lever and slides the pinion into mesh with the ring gear.",
+   "Plunger also closes the heavy contacts: battery current flows to the motor.",
+   "Motor turns pinion, ring gear and crankshaft; engine fires.",
+   "Overrunning clutch lets the pinion free-wheel as engine speeds up; releasing key withdraws the pinion."
+  ],
+  "types": [
+   {
+    "name": "Pre-engaged (solenoid) drive",
+    "desc": "solenoid pushes pinion into mesh before the motor spins"
+   },
+   {
+    "name": "Bendix (inertia) drive",
+    "desc": "pinion rides on a screwed sleeve; the motor spins up and inertia of the pinion drives it along the screw into mesh; when the engine fires the pinion is thrown back out (general knowledge, not in supplied sources)"
+   }
+  ],
+  "functions": [
+   "Crank the engine at enough speed and torque to start.",
+   "Disengage safely once started."
+  ],
+  "advantages": [
+   "Compact and quick.",
+   "Pre-engaged drive reduces gear clash."
+  ],
+  "disadvantages": [
+   "Draws heavy battery current.",
+   "Short duty only: overheats if cranked for long."
+  ],
+  "applications": [
+   "All petrol and diesel cars and trucks."
+  ],
+  "terms": [
+   "pinion",
+   "ring gear",
+   "solenoid",
+   "overrunning clutch",
+   "bell housing",
+   "Bendix"
+  ]
+ },
+ "definitions": {
+  "dense": "The starting system is an electric motor drive in which a battery-fed starter turns a small pinion into mesh with the flywheel ring gear, cranking the engine through a speed-reducing, torque-multiplying gear pair until combustion sustains it, after which an overrunning device releases the pinion.",
+  "book": "A starter uses battery electrical energy to crank the engine until it can run under its own combustion power; it needs enough torque to overcome compression and mechanical drag, and enough cranking speed for starting (DENSO starter manual, via instinct-notebook s5).",
+  "simple": "An electric motor with a small gear spins a big gear on the flywheel to turn the engine over until it fires.",
+  "real": "Like a toy car's wind-up motor: a few quick turns of a small gear give a slow, strong turn of a big one."
+ },
+ "formulas": [
+  {
+   "id": "u4-t3-F1",
+   "name": "Starter reduction",
+   "latex": "$$i=\\frac{Z_{ring}}{Z_{pinion}},\\quad N_{crank}=\\frac{N_{pinion}}{i},\\quad T_{crank}=i\\,T_{pinion}$$",
+   "symbols": [
+    {
+     "sym": "$i$",
+     "meaning": "reduction ratio",
+     "unit": "-"
+    },
+    {
+     "sym": "$Z_{ring}, Z_{pinion}$",
+     "meaning": "tooth counts",
+     "unit": "-"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$T$",
+     "meaning": "torque",
+     "unit": "N m"
+    }
+   ],
+   "when": "To relate starter pinion speed and torque to crankshaft speed and torque.",
+   "conditions": "Ideal gear pair: no friction losses. Any internal starter reduction is separate.",
+   "mistakes": [
+    "Multiplying speed by i instead of dividing.",
+    "Dividing torque by i.",
+    "Forgetting losses make real crank torque a little lower."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t3-e1",
+   "level": "easy",
+   "question": "A 10-tooth pinion drives a 120-tooth ring gear. Pinion runs at 2400 rpm with 10 N m. Find crank speed and torque (ideal).",
+   "given": [
+    {
+     "sym": "$Z_p$",
+     "val": "10",
+     "unit": "-"
+    },
+    {
+     "sym": "$Z_r$",
+     "val": "120",
+     "unit": "-"
+    },
+    {
+     "sym": "$N_p$",
+     "val": "2400",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$T_p$",
+     "val": "10",
+     "unit": "N m"
+    }
+   ],
+   "find": "N, T",
+   "formulaRef": "u4-t3-F1",
+   "why": "Gear pair: speed drops by i and torque rises by i.",
+   "steps": [
+    {
+     "say": "Ratio.",
+     "latex": "$$i=\\frac{Z_g}{Z_p}=120/10=12$$"
+    },
+    {
+     "say": "Speed.",
+     "latex": "$$N=\\frac{N_{in}}{i}=2400/12=200\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Torque.",
+     "latex": "$$T=iT_{in}=12\\times10=120\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "200 rpm and 120 N m"
+   },
+   "interpret": "The crank turns slowly (a typical cranking speed is around 200-250 rpm in a DENSO test context) with much more torque.",
+   "check": [
+    {
+     "name": "N",
+     "py": "2400/12",
+     "expect": 200,
+     "tol": 0.01
+    },
+    {
+     "name": "T",
+     "py": "12*10",
+     "expect": 120,
+     "tol": 0.01
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s5"
+  },
+  {
+   "id": "u4-t3-e2",
+   "level": "exam",
+   "question": "A ring gear has 132 teeth and the pinion 11. The engine needs 80 N m at the crank at 200 rpm. Find pinion speed, pinion torque and the mechanical power at the crank.",
+   "given": [
+    {
+     "sym": "$Z_r$",
+     "val": "132",
+     "unit": "-"
+    },
+    {
+     "sym": "$Z_p$",
+     "val": "11",
+     "unit": "-"
+    },
+    {
+     "sym": "$T_{crank}$",
+     "val": "80",
+     "unit": "N m"
+    },
+    {
+     "sym": "$N_{crank}$",
+     "val": "200",
+     "unit": "rpm"
+    }
+   ],
+   "find": "N_p, T_p, P",
+   "formulaRef": "u4-t3-F1",
+   "why": "Use the ratio to refer crank values back to the pinion, then P = T w.",
+   "steps": [
+    {
+     "say": "Ratio.",
+     "latex": "$$i=\\frac{Z_g}{Z_p}=132/11=12$$"
+    },
+    {
+     "say": "Pinion speed.",
+     "latex": "$$N_p=iN=12\\times200=2400\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Pinion torque.",
+     "latex": "$$T_p=\\frac{T}{i}=80/12\\approx6.67\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Crank power.",
+     "latex": "$$P=T\\omega=80\\times\\frac{2\\pi\\times200}{60}\\approx1676\\ \\mathrm{W}$$"
+    }
+   ],
+   "answer": {
+    "text": "Np = 2400 rpm, Tp = 6.67 N m, P about 1.68 kW"
+   },
+   "interpret": "Only about 1.7 kW is needed at the crank; the starter delivers this briefly from a 12 V battery.",
+   "check": [
+    {
+     "name": "Np",
+     "py": "12*200",
+     "expect": 2400,
+     "tol": 0.01
+    },
+    {
+     "name": "Tp",
+     "py": "80/12",
+     "expect": 6.667,
+     "tol": 0.01
+    },
+    {
+     "name": "P",
+     "py": "80*2*pi*200/60",
+     "expect": 1675.5,
+     "tol": 0.5
+    }
+   ],
+   "source": "own; engine requirement values are assumed, real values depend on the engine"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "For 'torque and speed requirement': state it needs high torque to overcome compression and friction, and enough cranking speed (about 200-250 rpm is a typical cranking test context, engine dependent). For 'mounting': sketch flywheel with ring gear and the pinion meshing beside it.",
+   "keywords": [
+    "pinion",
+    "ring gear",
+    "high torque",
+    "low crank speed",
+    "solenoid",
+    "bell housing"
+   ],
+   "drawing": "u4-f7 with labels"
+  },
+  "three": {
+   "format": "Sketch plus the working in 4 numbered steps and the reduction ratio.",
+   "keywords": [
+    "solenoid",
+    "pinion",
+    "overrunning clutch",
+    "ring gear"
+   ],
+   "drawing": "u4-f7 or u4-f8"
+  },
+  "seven": {
+   "format": "Not asked as 7 marks so far; if asked, draw u4-f7 and u4-f8, give construction, working, Bendix vs pre-engaged and the ratio formula.",
+   "keywords": [
+    "solenoid",
+    "pinion",
+    "overrunning clutch",
+    "Bendix",
+    "ring gear",
+    "reduction"
+   ],
+   "drawing": "u4-f7 plus u4-f8",
+   "structure": [
+    "Purpose",
+    "Mounting sketch",
+    "Parts",
+    "Working steps",
+    "Overrun protection and ratio"
+   ]
+  },
+  "mistakes": [
+   "Drawing the starter shaft in line with the crankshaft.",
+   "Pinion bigger than the ring gear.",
+   "Saying starter speed is the crank speed."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t3-s1",
+    "marks": 2,
+    "q": "What is the function of the starter motor?",
+    "a": "To crank the engine from rest, using battery energy, until combustion keeps it running."
+   },
+   {
+    "id": "u4-t3-s2",
+    "marks": 2,
+    "q": "Why does the starter pinion have few teeth and the ring gear many?",
+    "a": "To get a speed reduction and a torque multiplication, so a small motor can turn a big engine."
+   },
+   {
+    "id": "u4-t3-s3",
+    "marks": 3,
+    "q": "Why is an overrunning clutch fitted?",
+    "a": "After the engine fires, the ring gear tries to spin the pinion much faster; the overrunning clutch lets it slip so the starter armature is not over-sped."
+   },
+   {
+    "id": "u4-t3-s4",
+    "marks": 2,
+    "q": "What does the solenoid do?",
+    "a": "It closes the heavy-current contacts and moves the lever that pushes the pinion into mesh."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t3-m1",
+    "marks": 1,
+    "q": "Ring gear is on the:",
+    "options": [
+     "gearbox input shaft",
+     "flywheel rim",
+     "starter shaft",
+     "camshaft"
+    ],
+    "answer": 1,
+    "why": [
+     "It is not on the gearbox.",
+     "Correct.",
+     "The pinion is on the starter shaft.",
+     "Camshaft has no ring gear."
+    ]
+   },
+   {
+    "id": "u4-t3-m2",
+    "marks": 1,
+    "q": "Pinion 9 teeth, ring 126 teeth, pinion at 2800 rpm. Crank speed:",
+    "options": [
+     "20 rpm",
+     "200 rpm",
+     "400 rpm",
+     "2800 rpm"
+    ],
+    "answer": 1,
+    "why": [
+     "Too low.",
+     "Correct: i = 14, 2800/14.",
+     "Too high.",
+     "That is pinion speed."
+    ]
+   },
+   {
+    "id": "u4-t3-m3",
+    "marks": 1,
+    "q": "The Bendix drive uses:",
+    "options": [
+     "inertia of the pinion on a screwed sleeve",
+     "a hydraulic pump",
+     "centrifugal shoes",
+     "a diaphragm spring"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "No hydraulics.",
+     "That is a clutch type.",
+     "That is a clutch spring."
+    ]
+   },
+   {
+    "id": "u4-t3-m4",
+    "marks": 1,
+    "q": "A starter must give the crankshaft:",
+    "options": [
+     "high torque and low speed",
+     "low torque and high speed",
+     "high torque and high speed",
+     "zero torque"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "Engine needs the opposite.",
+     "Not required; crank speed is low.",
+     "It must overcome compression."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t3-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "Pinion 9 teeth, ring gear 126 teeth. Pinion at 2800 rpm. Find crank speed.",
+    "given": [],
+    "find": "N",
+    "steps": [
+     {
+      "say": "Ratio.",
+      "latex": "$$i=\\frac{Z_g}{Z_p}=126/9=14$$"
+     },
+     {
+      "say": "Speed.",
+      "latex": "$$N=\\frac{N_{in}}{i}=2800/14=200\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "200 rpm"
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "2800/(126/9)",
+      "expect": 200,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Gear ratio",
+      "latex": "$$i=\\frac{Z_g}{Z_p}$$"
+     },
+     {
+      "name": "Output speed",
+      "latex": "$$N=\\frac{N_{in}}{i}$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t3-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Ratio i = 12. The engine needs 70 N m at the crank. Find the pinion torque.",
+    "given": [],
+    "find": "Tp",
+    "steps": [
+     {
+      "say": "Rearrange.",
+      "latex": "$$T_p=T_{crank}/i=70/12$$"
+     },
+     {
+      "say": "Evaluate.",
+      "latex": "$$T_p\\approx5.83\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "Tp about 5.83 N m"
+    },
+    "check": [
+     {
+      "name": "Tp",
+      "py": "70/12",
+      "expect": 5.8333,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Pinion torque",
+      "latex": "$$T_p=\\frac{T_{crank}}{i}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The starter cranks the engine until combustion keeps it going.",
+   "Small pinion on big ring gear: speed divided by i, torque multiplied by i.",
+   "The starter shaft is parallel to the crankshaft; starter is bolted to engine or bell housing.",
+   "The solenoid shifts the pinion in and closes the heavy contacts.",
+   "The overrunning clutch protects the starter after the engine fires; Bendix does it by inertia."
+  ],
+  "formulas": [
+   "u4-t3-F1"
+  ],
+  "mustDraw": [
+   "u4-f7"
+  ],
+  "oneMinute": "Battery to switch to solenoid. Solenoid pushes pinion into the flywheel ring gear and closes the contacts. Ratio i = ring teeth over pinion teeth gives low crank speed, high torque. After start the overrunning clutch lets the pinion slip."
+ },
+ "gap": "Required cranking torque and speed depend on the engine; only a 200-250 rpm test context is given in the source. Bendix drive and series motor construction are general knowledge, not in the supplied sources.",
+ "resources": {
+  "pdf": [],
+  "yt": []
+ },
+ "pyqRefs": [
+  "25-4b",
+  "24-4b"
+ ],
+ "sources": [
+  "instinct-notebook Unit 4 s5 (DENSO starter manual)"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g7",
+   "concept": "Pre-engaged (solenoid) starter motor",
+   "search": "pre-engaged starter motor solenoid cutaway",
+   "items": [
+    {
+     "file": "img/web/u4/automobile-starter-motor.jpg",
+     "alt": "Car starter motor with a solenoid mounted on top of the motor body and the drive pinion at the nose",
+     "caption": "The solenoid sits on top of the motor; the pinion at the right end is the part that meshes with the flywheel.",
+     "credit": {
+      "title": "File:Automobile starter.JPG",
+      "author": "Willdre 00:20, 8 February 2007 (UTC)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG"
+     }
+    },
+    {
+     "file": "img/web/u4/starter-motor-diagram.png",
+     "alt": "Sectional diagram of a starter labelled Plunger, Solenoid, Return Spring, Shift Fork, Starter Drive Gear, Armature, Field Coils and Brush",
+     "caption": "The solenoid plunger pulls the shift fork, which pushes the drive gear into mesh; read the labels for the parts.",
+     "credit": {
+      "title": "File:Starter motor diagram.png",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Starter_motor_diagram.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g8",
+   "concept": "Bendix (inertia) drive",
+   "search": "Bendix drive starter pinion spring inertia",
+   "items": [
+    {
+     "file": "img/web/u4/bendix-drive-starter.jpg",
+     "alt": "Bendix drive assembly with a heavy coiled spring, a pinion gear and a clamp, off the starter",
+     "caption": "The spring and pinion assembly is what throws the pinion forward by inertia when the shaft spins.",
+     "credit": {
+      "title": "File:BendixDrive.jpg",
+      "author": "Bgroicahn",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BendixDrive.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/starter-with-bendix-drive.jpg",
+     "alt": "Photo of a starting motor and its Bendix assembly pulled apart, labelled Terminal, Armature Shaft, Key-Way, Drive Shaft, Pinion, Spring, Lock Washer, Set Screw, Bendix Cover",
+     "caption": "Labelled exploded view: the pinion and spring ride on the drive shaft inside the Bendix cover.",
+     "credit": {
+      "title": "File:Starter-bandix.jpg",
+      "author": "Ford Motor Company",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Starter-bandix.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

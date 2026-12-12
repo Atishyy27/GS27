@@ -1,0 +1,364 @@
+{
+ "id": "u2-t2",
+ "unit": "u2",
+ "order": 2,
+ "title": "Steady 1-D conduction by FDM",
+ "priority": "high",
+ "intro": {
+  "what": "Steady 1-D conduction with heat generation is k d2T/dx2 + q_G = 0. The finite difference method turns this into one algebraic equation per node, then boundary rows for fixed, flux and insulated ends, and solves the matrix by Gauss elimination.",
+  "why": "This is the 7-mark numerical (b) of the April 2025 end-sem and the 10-mark Q3 of MST-1, and it comes back in Assignment 1. Same steps every time.",
+  "learn": [
+   "write Steps I to V in sir's layout",
+   "get the interior equation including a source that depends on T",
+   "write the fixed, flux and insulated end rows",
+   "count nodes correctly: N divisions give N+1 nodes"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Sir's five steps",
+   "body": [
+    "Step I: write the governing equation (GDE). Step II: write the boundary conditions. Step III: discretise the domain (N nodes, dx) and the equation (one equation for each interior node). Step IV: discretise the boundary conditions (one row each end). Step V: solve the matrix by Gauss elimination and give the final table.",
+    "Nodes sit on the boundaries. If the paper gives dx, then N = L/dx + 1 nodes. If it says 'N divisions', there are N+1 nodes and dx = L/N."
+   ]
+  },
+  {
+   "h": "The interior equation",
+   "body": [
+    "Put the central second difference into k T'' + q_G = 0: k (T_(i+1) - 2T_i + T_(i-1))/dx^2 + q_G = 0. Rearranged: -T_(i-1) + 2 T_i - T_(i+1) = q_G dx^2 / k.",
+    "The right side is called S_u. For q_G = 1000 W/m^3, k = 0.5 and dx = 0.005 m, S_u = 1000 (0.005)^2 / 0.5 = 0.05.",
+    "If the source depends on temperature, q_G = q_0 + beta T, the beta T term moves to the left and the diagonal changes: -T_(i-1) + (2 - beta dx^2/k) T_i - T_(i+1) = q_0 dx^2 / k. For 1273 - T (beta = -1) and dx = 0.1, k = 1 this is 2.01 T_i and S_u = 12.73. For 1000 - 5T and dx = 0.05, k = 1 the diagonal is 2.0125 and S_u = 2.5."
+   ]
+  },
+  {
+   "h": "Boundary rows",
+   "body": [
+    "Fixed temperature: the row just says T_1 = given value (a 1 on the diagonal, the value on the right side).",
+    "Flux q entering the slab at the right end (a heater): use the one-sided difference k (T_N - T_(N-1))/dx = q, so T_N - T_(N-1) = q dx / k, written as -T_(N-1) + T_N = q dx/k. For q = 1000, dx = 0.1, k = 1 the right side is 100.",
+    "Insulated end: q = 0, so T_N - T_(N-1) = 0 (or T_1 - T_2 = 0 on the left). Sir uses this first-order one-sided row, so the last node is a little off the exact answer. That is the method, not a slip.",
+    "A flux that flows out of the slab would change the sign of the right side. The paper says heater, so heat enters."
+   ]
+  },
+  {
+   "h": "Solving",
+   "body": [
+    "The matrix has 1 in the first row (fixed end), the pattern -1, d, -1 in the middle rows, and the flux row at the end. Do forward elimination (multiply the lower row by the pivot and add the upper row; for an entry of -c add c times the upper row) and back-substitute from the last node up.",
+    "Always check one node by putting the answer back into its equation."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-t2-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 170' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='40' y1='70' x2='480' y2='70'/><circle cx='40' cy='70' r='7' fill='currentColor'/><circle cx='150' cy='70' r='7' fill='currentColor'/><circle cx='260' cy='70' r='7' fill='currentColor'/><circle cx='370' cy='70' r='7' fill='currentColor'/><circle cx='480' cy='70' r='7' fill='currentColor'/><line x1='150' y1='100' x2='260' y2='100'/><line x1='150' y1='94' x2='150' y2='106'/><line x1='260' y1='94' x2='260' y2='106'/><line x1='40' y1='28' x2='40' y2='62' stroke-dasharray='4 3'/><line x1='480' y1='28' x2='480' y2='62' stroke-dasharray='4 3'/></g><g fill='currentColor' font-size='14' text-anchor='middle'><text x='40' y='52'>1</text><text x='150' y='52'>2</text><text x='260' y='52'>3</text><text x='370' y='52'>4</text><text x='480' y='52'>5</text><text x='205' y='122'>dx</text><text x='40' y='20'>x = 0 (boundary node)</text><text x='480' y='20'>x = L (boundary node)</text><text x='260' y='155'>N = 5 nodes, 4 divisions, dx = L/4</text></g></svg>",
+   "alt": "A line with 5 nodes numbered 1 to 5 and the spacing dx between node 2 and node 3",
+   "caption": "FDM grid: nodes sit on the two boundaries; N = 5 nodes give 4 divisions and dx = L/4.",
+   "explain": [
+    "Node 1 is at x = 0 and node 5 is at x = L: nodes are ON the boundaries.",
+    "dx is the same between every pair of nodes.",
+    "A boundary node carries the boundary condition in its row; interior nodes carry the governing equation."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "Steady 1-D conduction by FDM: replace d2T/dx2 in k T'' + q_G = 0 by the central difference at each interior node to get -T_(i-1) + 2T_i - T_(i+1) = q_G dx^2 / k, write boundary rows (fixed T, flux T_N - T_(N-1) = q dx / k, insulated T_N = T_(N-1)), and solve the tridiagonal system by Gauss elimination.",
+  "book": "Nodes on the boundaries; dx = L/(N-1); central scheme; one-sided first-order flux condition.",
+  "simple": "Every node becomes the average of its neighbours plus a source bump; the ends tell the system where to start.",
+  "real": "Temperature along a heated rod whose ends are held or heated, found by balancing each small piece with its neighbours."
+ },
+ "formulas": [
+  {
+   "id": "u2-t2-F1",
+   "name": "Interior node equation",
+   "latex": "$$-T_{i-1}+\\Big(2-\\frac{\\beta\\,\\Delta x^2}{k}\\Big)T_i-T_{i+1}=\\frac{q_0\\,\\Delta x^2}{k},\\quad q_G=q_0+\\beta T$$",
+   "symbols": [
+    {
+     "sym": "$q_0,\\beta$",
+     "meaning": "constant and T-dependent parts of the source",
+     "unit": "W/m^3, W/m^3 K"
+    },
+    {
+     "sym": "$k$",
+     "meaning": "conductivity",
+     "unit": "W/mK"
+    }
+   ],
+   "when": "Every interior node.",
+   "conditions": "Uniform grid, CDS.",
+   "mistakes": [
+    "forgetting dx squared",
+    "wrong sign of beta"
+   ]
+  },
+  {
+   "id": "u2-t2-F2",
+   "name": "Flux end",
+   "latex": "$$T_N-T_{N-1}=\\frac{q\\,\\Delta x}{k}$$",
+   "symbols": [
+    {
+     "sym": "$q$",
+     "meaning": "heat flux into the slab",
+     "unit": "W/m^2"
+    }
+   ],
+   "when": "Heater or given-flux boundary.",
+   "conditions": "First-order one-sided difference.",
+   "mistakes": [
+    "sign for heat leaving"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t2-e1",
+   "level": "easy",
+   "question": "Find S_u for k = 0.5 W/mK, q_G = 1000 W/m^3, dx = 0.005 m, and the flux-row right side for q = 1000 W/m^2, k = 1, dx = 0.1 m.",
+   "given": [
+    {
+     "sym": "$q_G$",
+     "val": "1000",
+     "unit": "W/m^3"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.005",
+     "unit": "m"
+    }
+   ],
+   "find": "$S_u$ and $q\\Delta x/k$",
+   "why": "These two numbers decide the right-hand side of every steady FDM answer.",
+   "steps": [
+    {
+     "say": "Source term.",
+     "latex": "$$S_u=\\frac{q_G\\Delta x^2}{k}=\\frac{1000(0.005)^2}{0.5}=0.05$$"
+    },
+    {
+     "say": "Flux row.",
+     "latex": "$$\\frac{q\\Delta x}{k}=\\frac{1000(0.1)}{1}=100$$"
+    }
+   ],
+   "answer": {
+    "text": "S_u = 0.05; flux row right side = 100"
+   },
+   "check": [
+    {
+     "name": "Su",
+     "py": "(1000*0.005**2)/0.5",
+     "expect": 0.05,
+     "tol": 1e-06
+    },
+    {
+     "name": "flux row",
+     "py": "1000*0.1/1",
+     "expect": 100.0,
+     "tol": 1e-06
+    }
+   ],
+   "source": "sir's slides S60 and April 2025 Q2(b)"
+  },
+  {
+   "id": "u2-t2-e2",
+   "level": "exam",
+   "question": "Source 1273 - T, k = 1, dx = 0.1 m: write the interior equation.",
+   "given": [
+    {
+     "sym": "$q_G$",
+     "val": "1273 - T",
+     "unit": "W/m^3"
+    }
+   ],
+   "find": "diagonal and S_u",
+   "why": "The -T in the source adds dx^2/k to the diagonal.",
+   "steps": [
+    {
+     "say": "GDE.",
+     "latex": "$$\\frac{d^2T}{dx^2}+\\frac{1273-T}{k}=0$$"
+    },
+    {
+     "say": "Central difference and collect T_i.",
+     "latex": "$$-T_{i-1}+(2+\\Delta x^2)T_i-T_{i+1}=1273\\,\\Delta x^2\\ \\Rightarrow\\ -T_{i-1}+2.01\\,T_i-T_{i+1}=12.73$$"
+    }
+   ],
+   "answer": {
+    "text": "-T(i-1) + 2.01 T(i) - T(i+1) = 12.73"
+   },
+   "check": [
+    {
+     "name": "diagonal",
+     "py": "2+0.1**2",
+     "expect": 2.01,
+     "tol": 1e-06
+    },
+    {
+     "name": "Su",
+     "py": "1273*0.1**2",
+     "expect": 12.73,
+     "tol": 1e-06
+    }
+   ],
+   "source": "sir's slides S58 to S60 (MST-1 Q3)"
+  }
+ ],
+ "exam": {
+  "two": "Write the interior equation -T(i-1) + 2T(i) - T(i+1) = q_G dx^2/k with the meaning of S_u.",
+  "three": "Write the three boundary rows: fixed T, flux T_N - T_(N-1) = q dx/k, insulated T_N = T_(N-1).",
+  "seven": "Steps I to V with the grid sketch, interior equation, boundary rows, matrix, forward elimination, back-substitution and the final table.",
+  "mistakes": [
+   "wrong node count (5 equally spaced node points: sir uses 5 divisions, 6 nodes)",
+   "dx^2 missing in S_u",
+   "heater flux sign",
+   "rounding the coefficient 2.0125 to 2"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t2-s1",
+    "marks": 2,
+    "q": "Write the interior node equation for steady conduction with uniform generation.",
+    "a": "-T_(i-1) + 2 T_i - T_(i+1) = q_G dx^2 / k."
+   },
+   {
+    "id": "u2-t2-s2",
+    "marks": 2,
+    "q": "Write the discretised boundary row for a heater flux q at the last node.",
+    "a": "T_N - T_(N-1) = q dx / k, from the one-sided difference k (T_N - T_(N-1))/dx = q."
+   },
+   {
+    "id": "u2-t2-s3",
+    "marks": 2,
+    "q": "How many nodes for L = 0.5 m and dx = 0.1 m?",
+    "a": "N = L/dx + 1 = 6 nodes, because the nodes sit on both boundaries."
+   },
+   {
+    "id": "u2-t2-s4",
+    "marks": 3,
+    "q": "Why is the flux-end temperature slightly off in sir's method?",
+    "a": "The one-sided difference is only first order accurate, so the end node carries a larger error than the interior nodes. It is the method, not an arithmetic mistake."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t2-m1",
+    "marks": 1,
+    "q": "For q_G = 1000 W/m^3, k = 0.5 W/mK and dx = 0.005 m, S_u equals",
+    "options": [
+     "0.05",
+     "0.5",
+     "5",
+     "0.0025"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 1000 x 0.005^2 / 0.5 = 0.05.",
+     "Not the formula S_u = q dx^2 / k: 0.5 comes from a slip such as dividing by 0.05 instead of k.",
+     "That uses dx instead of dx squared and no k.",
+     "That is dx^2 times 100 without k."
+    ]
+   },
+   {
+    "id": "u2-t2-m2",
+    "marks": 1,
+    "q": "An insulated left end at node 1 gives the row",
+    "options": [
+     "T_1 = 0",
+     "T_1 - T_2 = 0",
+     "T_1 + T_2 = 0",
+     "2T_1 - T_2 = 0"
+    ],
+    "answer": 1,
+    "why": [
+     "That is a fixed temperature of zero.",
+     "Correct: dT/dx = 0 with a one-sided difference.",
+     "That would force T_2 = -T_1.",
+     "No such row comes from dT/dx = 0."
+    ]
+   },
+   {
+    "id": "u2-t2-m3",
+    "marks": 1,
+    "q": "A source q_G = 1000 - 5T with k = 1 and dx = 0.05 gives diagonal",
+    "options": [
+     "2",
+     "2.0125",
+     "1.9875",
+     "2.025"
+    ],
+    "answer": 1,
+    "why": [
+     "That ignores the T-dependent part.",
+     "Correct: 2 + 5 (0.05)^2 = 2.0125.",
+     "The sign is wrong: -5T on the source adds to the diagonal.",
+     "That doubles the 5T coefficient: 2 + 10 (0.05)^2 = 2.025."
+    ]
+   },
+   {
+    "id": "u2-t2-m4",
+    "marks": 1,
+    "q": "Five divisions on a slab give",
+    "options": [
+     "5 nodes",
+     "6 nodes",
+     "4 nodes",
+     "10 nodes"
+    ],
+    "answer": 1,
+    "why": [
+     "Five nodes give 4 divisions.",
+     "Correct: N divisions give N+1 nodes when the nodes sit on the boundaries.",
+     "That would be 3 divisions.",
+     "No such rule."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t2-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "A slab has k = 1, dx = 0.1 and a heater flux of 500 W/m^2 at the last node. Write the flux row. (Practice numbers.)",
+    "given": [
+     {
+      "sym": "$q$",
+      "val": "500",
+      "unit": "W/m^2"
+     }
+    ],
+    "find": "right side of the row",
+    "steps": [
+     {
+      "say": "One-sided difference.",
+      "latex": "$$-T_{N-1}+T_N=\\frac{q\\Delta x}{k}=\\frac{500(0.1)}{1}=50$$"
+     }
+    ],
+    "answer": {
+     "text": "-T(N-1) + T(N) = 50"
+    },
+    "check": [
+     {
+      "name": "rhs",
+      "py": "500*0.1/1",
+      "expect": 50.0,
+      "tol": 1e-06
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Write Steps I to V: GDE, BCs, grid and interior equation, boundary rows, Gauss elimination.",
+   "Interior equation: -T(i-1) + 2T(i) - T(i+1) = q_G dx^2 / k; a source in T changes the diagonal.",
+   "Nodes sit on the boundaries: N divisions give N+1 nodes and dx = L/N.",
+   "Fixed end: T = value. Flux end: T_N - T_(N-1) = q dx/k. Insulated end: T_N = T_(N-1).",
+   "Do not round coefficients; forward-eliminate, back-substitute, then check one node in its own equation."
+  ],
+  "oneMinute": "k T'' + q_G = 0 becomes -T(i-1) + (2 - beta dx^2/k) T(i) - T(i+1) = q0 dx^2/k at every interior node. Ends: fixed T, flux q dx/k, or insulated zero. Matrix, Gauss elimination, back-substitute, table."
+ },
+ "pyqRefs": [
+  "25-2b",
+  "m26-3",
+  "a1-02"
+ ]
+}

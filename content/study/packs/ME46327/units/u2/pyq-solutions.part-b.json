@@ -1,0 +1,1343 @@
+{
+ "25-3b": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first/newest appearance; repeats point here"
+  },
+  "solution": {
+   "asks": "Name the three types of missing data with an example each, then the ways to handle missing values, with a suitable example for each.",
+   "terms": [
+    {
+     "t": "Missing value",
+     "d": "A cell with no recorded value (NaN, blank, or a code such as -999)."
+    },
+    {
+     "t": "Imputation",
+     "d": "Filling a missing cell with an estimated value."
+    },
+    {
+     "t": "Listwise deletion",
+     "d": "Dropping every row that has at least one missing cell."
+    }
+   ],
+   "given": [
+    "Ages 25, NaN, 30, 35 (one column, one missing cell)",
+    "Incomes 10, NaN, 12, 100",
+    "Temperatures 20, NaN, 24 (in time order)"
+   ],
+   "find": [
+    "the three types with an example each",
+    "the fill value for each example",
+    "which method fits which situation"
+   ],
+   "formulas": [
+    {
+     "name": "Mean imputation",
+     "latex": "$$\\hat{x}=\\frac{1}{m}\\sum_{i=1}^{m}x_i$$",
+     "where": "sum over the m observed (non-NaN) values only"
+    },
+    {
+     "name": "Median imputation",
+     "latex": "$$\\hat{x}=\\text{middle value of the sorted observed data}$$",
+     "where": "average of the two middle values if m is even"
+    },
+    {
+     "name": "Linear interpolation",
+     "latex": "$$\\hat{x}=\\frac{x_{\\text{before}}+x_{\\text{after}}}{2}$$",
+     "where": "equal time gap on both sides of the NaN"
+    }
+   ],
+   "why": "Most models cannot take NaN, and the right fix depends on WHY the value is missing. Deleting is simplest but loses data and biases results when the missingness is not random. Filling keeps the rows, but a filled value is a guess, so the method must match the pattern in the data.",
+   "steps": [
+    {
+     "say": "Define: missing values are cells with no value (NaN, blank, or a placeholder such as -999). Most ML models cannot use NaN, so they must be handled first."
+    },
+    {
+     "say": "Type 1, MCAR (missing completely at random): the chance a value is missing is unrelated to any data. Example: a sensor loses a few readings because of a random power dip."
+    },
+    {
+     "say": "Type 2, MAR (missing at random): missingness depends on OTHER observed columns, not on the missing value itself. Example: older people skip the income question more often, and age is recorded for everyone."
+    },
+    {
+     "say": "Type 3, MNAR (missing not at random): missingness depends on the missing value itself. Example: people with high income skip the income question, so the missing incomes are mostly large."
+    },
+    {
+     "say": "Detect: df.isnull().sum() gives the NaN count per column; df.isnull().mean() * 100 gives the % missing; df.info() shows non-null counts; sns.heatmap(df.isnull()) or missingno.matrix(df) shows where and how the gaps cluster."
+    },
+    {
+     "say": "Deletion (simple, loses data): listwise deletion df.dropna() removes any row with a NaN. Use it when only a small % of rows is missing and the data is MCAR. Pairwise deletion uses, for each calculation, only the rows complete for that pair (pandas df.corr() does this). Drop a column with df.drop(columns=['c']) when most of it is missing (rule of thumb: more than about half) or it is useless."
+    },
+    {
+     "say": "Simple imputation: MEAN for numeric data without outliers; MEDIAN for numeric data with outliers or skew; MODE (most frequent value) for categories; CONSTANT (0, or 'unknown') when the fact of missingness means something."
+    },
+    {
+     "say": "Table of the example column:",
+     "latex": "$$\\begin{array}{|c|} \\hline \\text{Age} \\\\ \\hline 25 \\\\ \\text{NaN} \\\\ 30 \\\\ 35 \\\\ \\hline \\end{array}$$"
+    },
+    {
+     "say": "Mean fill: the mean of the observed ages is (25+30+35)/3 = 30, so NaN becomes 30.",
+     "latex": "$$\\hat{x}=\\frac{25+30+35}{3}=30$$"
+    },
+    {
+     "say": "Why median for skewed data: incomes 10, NaN, 12, 100. Mean of observed = (10+12+100)/3 = 40.67, pulled up by 100. Median of 10, 12, 100 = 12, the safer fill.",
+     "latex": "$$\\text{mean}=\\frac{10+12+100}{3}=40.67,\\qquad \\text{median}=12$$"
+    },
+    {
+     "say": "Code: df['age'] = df['age'].fillna(df['age'].mean()); df = df.fillna(df.mean(numeric_only=True)); sklearn: SimpleImputer(strategy='mean' | 'median' | 'most_frequent' | 'constant')."
+    },
+    {
+     "say": "Time series (order matters): forward fill df.ffill() copies the last seen value down; backward fill df.bfill() copies the next value up; linear interpolation df.interpolate(method='linear') draws a straight line between the neighbours. Temperatures 20, NaN, 24 give (20+24)/2 = 22.",
+     "latex": "$$\\hat{x}=\\frac{20+24}{2}=22$$"
+    },
+    {
+     "say": "Model-based imputation: (a) regression imputation: fit the column with gaps on the other columns using complete rows, then predict the missing cells. (b) KNN imputation: find the k nearest rows on the other features (scale them first) and fill with their mean; sklearn KNNImputer(n_neighbors=5). (c) MICE / iterative imputation: model each column with gaps from the others and cycle round the columns until the values settle; sklearn IterativeImputer (needs from sklearn.experimental import enable_iterative_imputer)."
+    },
+    {
+     "say": "Missing-indicator flag: before filling, add is_missing = df['age'].isnull().astype(int) (1 = was missing). The model can then learn that missingness itself carries information, which matters for MNAR. sklearn: SimpleImputer(add_indicator=True)."
+    },
+    {
+     "say": "Algorithms that handle NaN: XGBoost, LightGBM and sklearn HistGradientBoosting learn a default branch for NaN at each split, so no imputation is needed. Linear and logistic regression, KNN, SVM and neural nets need imputation first."
+    },
+    {
+     "say": "Practice rule: fit the imputer on the training split only, then transform the test split. Fitting on all the data leaks test information into training."
+    }
+   ],
+   "answer": "Types: MCAR (random), MAR (depends on observed columns), MNAR (depends on the missing value itself), each with an example. Detect with isnull().sum() and a heatmap. Handle by deletion (small and MCAR only), simple fill (mean, median, mode, constant), time-series fill (ffill, bfill, interpolation: 22 for 20 and 24), model-based fill (regression, KNN, MICE), a missing-indicator flag, or NaN-native tree models. Worked: mean of 25, 30, 35 = 30.",
+   "checklist": [
+    "MCAR, MAR and MNAR each defined, each with its own example",
+    "detection named: isnull counts and a heatmap",
+    "deletion: listwise, pairwise, drop column, each with WHEN to use it",
+    "mean, median, mode, constant with the worked 25, NaN, 30, 35 -> 30",
+    "ffill, bfill, interpolation with the 22 example",
+    "regression, KNN and MICE named as model-based imputation",
+    "missing-indicator flag and NaN-native tree algorithms"
+   ],
+   "assumptions": [
+    "Mean and median fills use only the observed values; NaN is not counted.",
+    "Dropping a column above about half missing is a rule of thumb, not a fixed law; say so in the exam.",
+    "The example ages, incomes and temperatures are illustrative; the question asks for examples."
+   ],
+   "explain": [
+    "Missing data has a cause. The type (MCAR, MAR, MNAR) tells you whether a simple fill is safe.",
+    "Mean is the centre of symmetric data. One outlier such as 100 drags it up, so the median is safer for skewed data.",
+    "Time-series data has an order, so use the neighbours (ffill, interpolation), not the column mean.",
+    "A missing-indicator flag keeps the fact that a value was missing, which can itself predict the target."
+   ],
+   "examTip": "Write the three types as headings with one named example each: the examples earn the marks. Slips: dividing the mean by 4 (the NaN row counted) instead of 3; calling one fill 'the best' without saying when.",
+   "figureHint": "Draw the table 25 | NaN | 30 | 35, circle the NaN, arrow to 30, label 'mean of observed = (25+30+35)/3 = 30'."
+  },
+  "check": [
+   {
+    "name": "mean of observed ages",
+    "py": "(25+30+35)/3",
+    "expect": 30,
+    "tol": 0.0001
+   },
+   {
+    "name": "mean of incomes 10, 12, 100",
+    "py": "(10+12+100)/3",
+    "expect": 40.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "interpolated temperature",
+    "py": "(20+24)/2",
+    "expect": 22,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "23-2b": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "exact",
+   "of": "25-3b",
+   "note": "Same question as Q2(b) 2023. Full answer copied from 25-3b; write the same steps."
+  },
+  "solution": {
+   "asks": "Name the three types of missing data with an example each, then the ways to handle missing values, with a suitable example for each.",
+   "terms": [
+    {
+     "t": "Missing value",
+     "d": "A cell with no recorded value (NaN, blank, or a code such as -999)."
+    },
+    {
+     "t": "Imputation",
+     "d": "Filling a missing cell with an estimated value."
+    },
+    {
+     "t": "Listwise deletion",
+     "d": "Dropping every row that has at least one missing cell."
+    }
+   ],
+   "given": [
+    "Ages 25, NaN, 30, 35 (one column, one missing cell)",
+    "Incomes 10, NaN, 12, 100",
+    "Temperatures 20, NaN, 24 (in time order)"
+   ],
+   "find": [
+    "the three types with an example each",
+    "the fill value for each example",
+    "which method fits which situation"
+   ],
+   "formulas": [
+    {
+     "name": "Mean imputation",
+     "latex": "$$\\hat{x}=\\frac{1}{m}\\sum_{i=1}^{m}x_i$$",
+     "where": "sum over the m observed (non-NaN) values only"
+    },
+    {
+     "name": "Median imputation",
+     "latex": "$$\\hat{x}=\\text{middle value of the sorted observed data}$$",
+     "where": "average of the two middle values if m is even"
+    },
+    {
+     "name": "Linear interpolation",
+     "latex": "$$\\hat{x}=\\frac{x_{\\text{before}}+x_{\\text{after}}}{2}$$",
+     "where": "equal time gap on both sides of the NaN"
+    }
+   ],
+   "why": "Most models cannot take NaN, and the right fix depends on WHY the value is missing. Deleting is simplest but loses data and biases results when the missingness is not random. Filling keeps the rows, but a filled value is a guess, so the method must match the pattern in the data.",
+   "steps": [
+    {
+     "say": "Define: missing values are cells with no value (NaN, blank, or a placeholder such as -999). Most ML models cannot use NaN, so they must be handled first."
+    },
+    {
+     "say": "Type 1, MCAR (missing completely at random): the chance a value is missing is unrelated to any data. Example: a sensor loses a few readings because of a random power dip."
+    },
+    {
+     "say": "Type 2, MAR (missing at random): missingness depends on OTHER observed columns, not on the missing value itself. Example: older people skip the income question more often, and age is recorded for everyone."
+    },
+    {
+     "say": "Type 3, MNAR (missing not at random): missingness depends on the missing value itself. Example: people with high income skip the income question, so the missing incomes are mostly large."
+    },
+    {
+     "say": "Detect: df.isnull().sum() gives the NaN count per column; df.isnull().mean() * 100 gives the % missing; df.info() shows non-null counts; sns.heatmap(df.isnull()) or missingno.matrix(df) shows where and how the gaps cluster."
+    },
+    {
+     "say": "Deletion (simple, loses data): listwise deletion df.dropna() removes any row with a NaN. Use it when only a small % of rows is missing and the data is MCAR. Pairwise deletion uses, for each calculation, only the rows complete for that pair (pandas df.corr() does this). Drop a column with df.drop(columns=['c']) when most of it is missing (rule of thumb: more than about half) or it is useless."
+    },
+    {
+     "say": "Simple imputation: MEAN for numeric data without outliers; MEDIAN for numeric data with outliers or skew; MODE (most frequent value) for categories; CONSTANT (0, or 'unknown') when the fact of missingness means something."
+    },
+    {
+     "say": "Table of the example column:",
+     "latex": "$$\\begin{array}{|c|} \\hline \\text{Age} \\\\ \\hline 25 \\\\ \\text{NaN} \\\\ 30 \\\\ 35 \\\\ \\hline \\end{array}$$"
+    },
+    {
+     "say": "Mean fill: the mean of the observed ages is (25+30+35)/3 = 30, so NaN becomes 30.",
+     "latex": "$$\\hat{x}=\\frac{25+30+35}{3}=30$$"
+    },
+    {
+     "say": "Why median for skewed data: incomes 10, NaN, 12, 100. Mean of observed = (10+12+100)/3 = 40.67, pulled up by 100. Median of 10, 12, 100 = 12, the safer fill.",
+     "latex": "$$\\text{mean}=\\frac{10+12+100}{3}=40.67,\\qquad \\text{median}=12$$"
+    },
+    {
+     "say": "Code: df['age'] = df['age'].fillna(df['age'].mean()); df = df.fillna(df.mean(numeric_only=True)); sklearn: SimpleImputer(strategy='mean' | 'median' | 'most_frequent' | 'constant')."
+    },
+    {
+     "say": "Time series (order matters): forward fill df.ffill() copies the last seen value down; backward fill df.bfill() copies the next value up; linear interpolation df.interpolate(method='linear') draws a straight line between the neighbours. Temperatures 20, NaN, 24 give (20+24)/2 = 22.",
+     "latex": "$$\\hat{x}=\\frac{20+24}{2}=22$$"
+    },
+    {
+     "say": "Model-based imputation: (a) regression imputation: fit the column with gaps on the other columns using complete rows, then predict the missing cells. (b) KNN imputation: find the k nearest rows on the other features (scale them first) and fill with their mean; sklearn KNNImputer(n_neighbors=5). (c) MICE / iterative imputation: model each column with gaps from the others and cycle round the columns until the values settle; sklearn IterativeImputer (needs from sklearn.experimental import enable_iterative_imputer)."
+    },
+    {
+     "say": "Missing-indicator flag: before filling, add is_missing = df['age'].isnull().astype(int) (1 = was missing). The model can then learn that missingness itself carries information, which matters for MNAR. sklearn: SimpleImputer(add_indicator=True)."
+    },
+    {
+     "say": "Algorithms that handle NaN: XGBoost, LightGBM and sklearn HistGradientBoosting learn a default branch for NaN at each split, so no imputation is needed. Linear and logistic regression, KNN, SVM and neural nets need imputation first."
+    },
+    {
+     "say": "Practice rule: fit the imputer on the training split only, then transform the test split. Fitting on all the data leaks test information into training."
+    }
+   ],
+   "answer": "Types: MCAR (random), MAR (depends on observed columns), MNAR (depends on the missing value itself), each with an example. Detect with isnull().sum() and a heatmap. Handle by deletion (small and MCAR only), simple fill (mean, median, mode, constant), time-series fill (ffill, bfill, interpolation: 22 for 20 and 24), model-based fill (regression, KNN, MICE), a missing-indicator flag, or NaN-native tree models. Worked: mean of 25, 30, 35 = 30.",
+   "checklist": [
+    "MCAR, MAR and MNAR each defined, each with its own example",
+    "detection named: isnull counts and a heatmap",
+    "deletion: listwise, pairwise, drop column, each with WHEN to use it",
+    "mean, median, mode, constant with the worked 25, NaN, 30, 35 -> 30",
+    "ffill, bfill, interpolation with the 22 example",
+    "regression, KNN and MICE named as model-based imputation",
+    "missing-indicator flag and NaN-native tree algorithms"
+   ],
+   "assumptions": [
+    "Mean and median fills use only the observed values; NaN is not counted.",
+    "Dropping a column above about half missing is a rule of thumb, not a fixed law; say so in the exam.",
+    "The example ages, incomes and temperatures are illustrative; the question asks for examples."
+   ],
+   "explain": [
+    "Missing data has a cause. The type (MCAR, MAR, MNAR) tells you whether a simple fill is safe.",
+    "Mean is the centre of symmetric data. One outlier such as 100 drags it up, so the median is safer for skewed data.",
+    "Time-series data has an order, so use the neighbours (ffill, interpolation), not the column mean.",
+    "A missing-indicator flag keeps the fact that a value was missing, which can itself predict the target."
+   ],
+   "examTip": "Write the three types as headings with one named example each: the examples earn the marks. Slips: dividing the mean by 4 (the NaN row counted) instead of 3; calling one fill 'the best' without saying when.",
+   "figureHint": "Draw the table 25 | NaN | 30 | 35, circle the NaN, arrow to 30, label 'mean of observed = (25+30+35)/3 = 30'."
+  },
+  "check": [
+   {
+    "name": "mean of observed ages",
+    "py": "(25+30+35)/3",
+    "expect": 30,
+    "tol": 0.0001
+   },
+   {
+    "name": "mean of incomes 10, 12, 100",
+    "py": "(10+12+100)/3",
+    "expect": 40.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "interpolated temperature",
+    "py": "(20+24)/2",
+    "expect": 22,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "24-2b": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "exact",
+   "of": "25-3b",
+   "note": "Same question as Q2(b) 2024. Full answer copied from 25-3b; write the same steps."
+  },
+  "solution": {
+   "asks": "Name the three types of missing data with an example each, then the ways to handle missing values, with a suitable example for each.",
+   "terms": [
+    {
+     "t": "Missing value",
+     "d": "A cell with no recorded value (NaN, blank, or a code such as -999)."
+    },
+    {
+     "t": "Imputation",
+     "d": "Filling a missing cell with an estimated value."
+    },
+    {
+     "t": "Listwise deletion",
+     "d": "Dropping every row that has at least one missing cell."
+    }
+   ],
+   "given": [
+    "Ages 25, NaN, 30, 35 (one column, one missing cell)",
+    "Incomes 10, NaN, 12, 100",
+    "Temperatures 20, NaN, 24 (in time order)"
+   ],
+   "find": [
+    "the three types with an example each",
+    "the fill value for each example",
+    "which method fits which situation"
+   ],
+   "formulas": [
+    {
+     "name": "Mean imputation",
+     "latex": "$$\\hat{x}=\\frac{1}{m}\\sum_{i=1}^{m}x_i$$",
+     "where": "sum over the m observed (non-NaN) values only"
+    },
+    {
+     "name": "Median imputation",
+     "latex": "$$\\hat{x}=\\text{middle value of the sorted observed data}$$",
+     "where": "average of the two middle values if m is even"
+    },
+    {
+     "name": "Linear interpolation",
+     "latex": "$$\\hat{x}=\\frac{x_{\\text{before}}+x_{\\text{after}}}{2}$$",
+     "where": "equal time gap on both sides of the NaN"
+    }
+   ],
+   "why": "Most models cannot take NaN, and the right fix depends on WHY the value is missing. Deleting is simplest but loses data and biases results when the missingness is not random. Filling keeps the rows, but a filled value is a guess, so the method must match the pattern in the data.",
+   "steps": [
+    {
+     "say": "Define: missing values are cells with no value (NaN, blank, or a placeholder such as -999). Most ML models cannot use NaN, so they must be handled first."
+    },
+    {
+     "say": "Type 1, MCAR (missing completely at random): the chance a value is missing is unrelated to any data. Example: a sensor loses a few readings because of a random power dip."
+    },
+    {
+     "say": "Type 2, MAR (missing at random): missingness depends on OTHER observed columns, not on the missing value itself. Example: older people skip the income question more often, and age is recorded for everyone."
+    },
+    {
+     "say": "Type 3, MNAR (missing not at random): missingness depends on the missing value itself. Example: people with high income skip the income question, so the missing incomes are mostly large."
+    },
+    {
+     "say": "Detect: df.isnull().sum() gives the NaN count per column; df.isnull().mean() * 100 gives the % missing; df.info() shows non-null counts; sns.heatmap(df.isnull()) or missingno.matrix(df) shows where and how the gaps cluster."
+    },
+    {
+     "say": "Deletion (simple, loses data): listwise deletion df.dropna() removes any row with a NaN. Use it when only a small % of rows is missing and the data is MCAR. Pairwise deletion uses, for each calculation, only the rows complete for that pair (pandas df.corr() does this). Drop a column with df.drop(columns=['c']) when most of it is missing (rule of thumb: more than about half) or it is useless."
+    },
+    {
+     "say": "Simple imputation: MEAN for numeric data without outliers; MEDIAN for numeric data with outliers or skew; MODE (most frequent value) for categories; CONSTANT (0, or 'unknown') when the fact of missingness means something."
+    },
+    {
+     "say": "Table of the example column:",
+     "latex": "$$\\begin{array}{|c|} \\hline \\text{Age} \\\\ \\hline 25 \\\\ \\text{NaN} \\\\ 30 \\\\ 35 \\\\ \\hline \\end{array}$$"
+    },
+    {
+     "say": "Mean fill: the mean of the observed ages is (25+30+35)/3 = 30, so NaN becomes 30.",
+     "latex": "$$\\hat{x}=\\frac{25+30+35}{3}=30$$"
+    },
+    {
+     "say": "Why median for skewed data: incomes 10, NaN, 12, 100. Mean of observed = (10+12+100)/3 = 40.67, pulled up by 100. Median of 10, 12, 100 = 12, the safer fill.",
+     "latex": "$$\\text{mean}=\\frac{10+12+100}{3}=40.67,\\qquad \\text{median}=12$$"
+    },
+    {
+     "say": "Code: df['age'] = df['age'].fillna(df['age'].mean()); df = df.fillna(df.mean(numeric_only=True)); sklearn: SimpleImputer(strategy='mean' | 'median' | 'most_frequent' | 'constant')."
+    },
+    {
+     "say": "Time series (order matters): forward fill df.ffill() copies the last seen value down; backward fill df.bfill() copies the next value up; linear interpolation df.interpolate(method='linear') draws a straight line between the neighbours. Temperatures 20, NaN, 24 give (20+24)/2 = 22.",
+     "latex": "$$\\hat{x}=\\frac{20+24}{2}=22$$"
+    },
+    {
+     "say": "Model-based imputation: (a) regression imputation: fit the column with gaps on the other columns using complete rows, then predict the missing cells. (b) KNN imputation: find the k nearest rows on the other features (scale them first) and fill with their mean; sklearn KNNImputer(n_neighbors=5). (c) MICE / iterative imputation: model each column with gaps from the others and cycle round the columns until the values settle; sklearn IterativeImputer (needs from sklearn.experimental import enable_iterative_imputer)."
+    },
+    {
+     "say": "Missing-indicator flag: before filling, add is_missing = df['age'].isnull().astype(int) (1 = was missing). The model can then learn that missingness itself carries information, which matters for MNAR. sklearn: SimpleImputer(add_indicator=True)."
+    },
+    {
+     "say": "Algorithms that handle NaN: XGBoost, LightGBM and sklearn HistGradientBoosting learn a default branch for NaN at each split, so no imputation is needed. Linear and logistic regression, KNN, SVM and neural nets need imputation first."
+    },
+    {
+     "say": "Practice rule: fit the imputer on the training split only, then transform the test split. Fitting on all the data leaks test information into training."
+    }
+   ],
+   "answer": "Types: MCAR (random), MAR (depends on observed columns), MNAR (depends on the missing value itself), each with an example. Detect with isnull().sum() and a heatmap. Handle by deletion (small and MCAR only), simple fill (mean, median, mode, constant), time-series fill (ffill, bfill, interpolation: 22 for 20 and 24), model-based fill (regression, KNN, MICE), a missing-indicator flag, or NaN-native tree models. Worked: mean of 25, 30, 35 = 30.",
+   "checklist": [
+    "MCAR, MAR and MNAR each defined, each with its own example",
+    "detection named: isnull counts and a heatmap",
+    "deletion: listwise, pairwise, drop column, each with WHEN to use it",
+    "mean, median, mode, constant with the worked 25, NaN, 30, 35 -> 30",
+    "ffill, bfill, interpolation with the 22 example",
+    "regression, KNN and MICE named as model-based imputation",
+    "missing-indicator flag and NaN-native tree algorithms"
+   ],
+   "assumptions": [
+    "Mean and median fills use only the observed values; NaN is not counted.",
+    "Dropping a column above about half missing is a rule of thumb, not a fixed law; say so in the exam.",
+    "The example ages, incomes and temperatures are illustrative; the question asks for examples."
+   ],
+   "explain": [
+    "Missing data has a cause. The type (MCAR, MAR, MNAR) tells you whether a simple fill is safe.",
+    "Mean is the centre of symmetric data. One outlier such as 100 drags it up, so the median is safer for skewed data.",
+    "Time-series data has an order, so use the neighbours (ffill, interpolation), not the column mean.",
+    "A missing-indicator flag keeps the fact that a value was missing, which can itself predict the target."
+   ],
+   "examTip": "Write the three types as headings with one named example each: the examples earn the marks. Slips: dividing the mean by 4 (the NaN row counted) instead of 3; calling one fill 'the best' without saying when.",
+   "figureHint": "Draw the table 25 | NaN | 30 | 35, circle the NaN, arrow to 30, label 'mean of observed = (25+30+35)/3 = 30'."
+  },
+  "check": [
+   {
+    "name": "mean of observed ages",
+    "py": "(25+30+35)/3",
+    "expect": 30,
+    "tol": 0.0001
+   },
+   {
+    "name": "mean of incomes 10, 12, 100",
+    "py": "(10+12+100)/3",
+    "expect": 40.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "interpolated temperature",
+    "py": "(20+24)/2",
+    "expect": 22,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "m25b-1": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "exact",
+   "of": "25-3b",
+   "note": "MST-2 Q1 (10 marks). Same content as 25-3b; the full answer is copied."
+  },
+  "solution": {
+   "asks": "Name the three types of missing data with an example each, then the ways to handle missing values, with a suitable example for each.",
+   "terms": [
+    {
+     "t": "Missing value",
+     "d": "A cell with no recorded value (NaN, blank, or a code such as -999)."
+    },
+    {
+     "t": "Imputation",
+     "d": "Filling a missing cell with an estimated value."
+    },
+    {
+     "t": "Listwise deletion",
+     "d": "Dropping every row that has at least one missing cell."
+    }
+   ],
+   "given": [
+    "Ages 25, NaN, 30, 35 (one column, one missing cell)",
+    "Incomes 10, NaN, 12, 100",
+    "Temperatures 20, NaN, 24 (in time order)"
+   ],
+   "find": [
+    "the three types with an example each",
+    "the fill value for each example",
+    "which method fits which situation"
+   ],
+   "formulas": [
+    {
+     "name": "Mean imputation",
+     "latex": "$$\\hat{x}=\\frac{1}{m}\\sum_{i=1}^{m}x_i$$",
+     "where": "sum over the m observed (non-NaN) values only"
+    },
+    {
+     "name": "Median imputation",
+     "latex": "$$\\hat{x}=\\text{middle value of the sorted observed data}$$",
+     "where": "average of the two middle values if m is even"
+    },
+    {
+     "name": "Linear interpolation",
+     "latex": "$$\\hat{x}=\\frac{x_{\\text{before}}+x_{\\text{after}}}{2}$$",
+     "where": "equal time gap on both sides of the NaN"
+    }
+   ],
+   "why": "Most models cannot take NaN, and the right fix depends on WHY the value is missing. Deleting is simplest but loses data and biases results when the missingness is not random. Filling keeps the rows, but a filled value is a guess, so the method must match the pattern in the data.",
+   "steps": [
+    {
+     "say": "Define: missing values are cells with no value (NaN, blank, or a placeholder such as -999). Most ML models cannot use NaN, so they must be handled first."
+    },
+    {
+     "say": "Type 1, MCAR (missing completely at random): the chance a value is missing is unrelated to any data. Example: a sensor loses a few readings because of a random power dip."
+    },
+    {
+     "say": "Type 2, MAR (missing at random): missingness depends on OTHER observed columns, not on the missing value itself. Example: older people skip the income question more often, and age is recorded for everyone."
+    },
+    {
+     "say": "Type 3, MNAR (missing not at random): missingness depends on the missing value itself. Example: people with high income skip the income question, so the missing incomes are mostly large."
+    },
+    {
+     "say": "Detect: df.isnull().sum() gives the NaN count per column; df.isnull().mean() * 100 gives the % missing; df.info() shows non-null counts; sns.heatmap(df.isnull()) or missingno.matrix(df) shows where and how the gaps cluster."
+    },
+    {
+     "say": "Deletion (simple, loses data): listwise deletion df.dropna() removes any row with a NaN. Use it when only a small % of rows is missing and the data is MCAR. Pairwise deletion uses, for each calculation, only the rows complete for that pair (pandas df.corr() does this). Drop a column with df.drop(columns=['c']) when most of it is missing (rule of thumb: more than about half) or it is useless."
+    },
+    {
+     "say": "Simple imputation: MEAN for numeric data without outliers; MEDIAN for numeric data with outliers or skew; MODE (most frequent value) for categories; CONSTANT (0, or 'unknown') when the fact of missingness means something."
+    },
+    {
+     "say": "Table of the example column:",
+     "latex": "$$\\begin{array}{|c|} \\hline \\text{Age} \\\\ \\hline 25 \\\\ \\text{NaN} \\\\ 30 \\\\ 35 \\\\ \\hline \\end{array}$$"
+    },
+    {
+     "say": "Mean fill: the mean of the observed ages is (25+30+35)/3 = 30, so NaN becomes 30.",
+     "latex": "$$\\hat{x}=\\frac{25+30+35}{3}=30$$"
+    },
+    {
+     "say": "Why median for skewed data: incomes 10, NaN, 12, 100. Mean of observed = (10+12+100)/3 = 40.67, pulled up by 100. Median of 10, 12, 100 = 12, the safer fill.",
+     "latex": "$$\\text{mean}=\\frac{10+12+100}{3}=40.67,\\qquad \\text{median}=12$$"
+    },
+    {
+     "say": "Code: df['age'] = df['age'].fillna(df['age'].mean()); df = df.fillna(df.mean(numeric_only=True)); sklearn: SimpleImputer(strategy='mean' | 'median' | 'most_frequent' | 'constant')."
+    },
+    {
+     "say": "Time series (order matters): forward fill df.ffill() copies the last seen value down; backward fill df.bfill() copies the next value up; linear interpolation df.interpolate(method='linear') draws a straight line between the neighbours. Temperatures 20, NaN, 24 give (20+24)/2 = 22.",
+     "latex": "$$\\hat{x}=\\frac{20+24}{2}=22$$"
+    },
+    {
+     "say": "Model-based imputation: (a) regression imputation: fit the column with gaps on the other columns using complete rows, then predict the missing cells. (b) KNN imputation: find the k nearest rows on the other features (scale them first) and fill with their mean; sklearn KNNImputer(n_neighbors=5). (c) MICE / iterative imputation: model each column with gaps from the others and cycle round the columns until the values settle; sklearn IterativeImputer (needs from sklearn.experimental import enable_iterative_imputer)."
+    },
+    {
+     "say": "Missing-indicator flag: before filling, add is_missing = df['age'].isnull().astype(int) (1 = was missing). The model can then learn that missingness itself carries information, which matters for MNAR. sklearn: SimpleImputer(add_indicator=True)."
+    },
+    {
+     "say": "Algorithms that handle NaN: XGBoost, LightGBM and sklearn HistGradientBoosting learn a default branch for NaN at each split, so no imputation is needed. Linear and logistic regression, KNN, SVM and neural nets need imputation first."
+    },
+    {
+     "say": "Practice rule: fit the imputer on the training split only, then transform the test split. Fitting on all the data leaks test information into training."
+    }
+   ],
+   "answer": "Types: MCAR (random), MAR (depends on observed columns), MNAR (depends on the missing value itself), each with an example. Detect with isnull().sum() and a heatmap. Handle by deletion (small and MCAR only), simple fill (mean, median, mode, constant), time-series fill (ffill, bfill, interpolation: 22 for 20 and 24), model-based fill (regression, KNN, MICE), a missing-indicator flag, or NaN-native tree models. Worked: mean of 25, 30, 35 = 30.",
+   "checklist": [
+    "MCAR, MAR and MNAR each defined, each with its own example",
+    "detection named: isnull counts and a heatmap",
+    "deletion: listwise, pairwise, drop column, each with WHEN to use it",
+    "mean, median, mode, constant with the worked 25, NaN, 30, 35 -> 30",
+    "ffill, bfill, interpolation with the 22 example",
+    "regression, KNN and MICE named as model-based imputation",
+    "missing-indicator flag and NaN-native tree algorithms"
+   ],
+   "assumptions": [
+    "Mean and median fills use only the observed values; NaN is not counted.",
+    "Dropping a column above about half missing is a rule of thumb, not a fixed law; say so in the exam.",
+    "The example ages, incomes and temperatures are illustrative; the question asks for examples."
+   ],
+   "explain": [
+    "Missing data has a cause. The type (MCAR, MAR, MNAR) tells you whether a simple fill is safe.",
+    "Mean is the centre of symmetric data. One outlier such as 100 drags it up, so the median is safer for skewed data.",
+    "Time-series data has an order, so use the neighbours (ffill, interpolation), not the column mean.",
+    "A missing-indicator flag keeps the fact that a value was missing, which can itself predict the target."
+   ],
+   "examTip": "MST, 10 marks: keep the three types with examples, detection, one deletion rule, mean/median/ffill with the numbers, and one model-based method. Skip the long lists if time runs short.",
+   "figureHint": "Draw the table 25 | NaN | 30 | 35, circle the NaN, arrow to 30, label 'mean of observed = (25+30+35)/3 = 30'."
+  },
+  "check": [
+   {
+    "name": "mean of observed ages",
+    "py": "(25+30+35)/3",
+    "expect": 30,
+    "tol": 0.0001
+   },
+   {
+    "name": "mean of incomes 10, 12, 100",
+    "py": "(10+12+100)/3",
+    "expect": 40.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "interpolated temperature",
+    "py": "(20+24)/2",
+    "expect": 22,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "24-4a": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first/newest appearance; repeats point here"
+  },
+  "solution": {
+   "asks": "Say what feature scaling is, why it matters, and the main methods, with a worked number for each method on one column.",
+   "terms": [
+    {
+     "t": "Feature scaling",
+     "d": "Changing the range or spread of a numeric feature so that features with large units do not dominate."
+    },
+    {
+     "t": "s (sample SD)",
+     "d": "Square root of the sum of squared deviations divided by n-1 (pack convention; see assumptions)."
+    },
+    {
+     "t": "IQR",
+     "d": "Interquartile range Q3 - Q1: the spread of the middle 50 percent."
+    }
+   ],
+   "given": [
+    "One column x = 10, 20, 30, 40, 50 (n = 5)"
+   ],
+   "find": [
+    "min-max, z-score, robust, max-abs, unit-vector and log values of x"
+   ],
+   "formulas": [
+    {
+     "name": "Min-max",
+     "latex": "$$x'=\\frac{x-x_{\\min}}{x_{\\max}-x_{\\min}}$$",
+     "where": "x' lies in [0, 1]"
+    },
+    {
+     "name": "Z-score (standardisation)",
+     "latex": "$$z=\\frac{x-\\bar{x}}{s}$$",
+     "where": "mean 0 and SD 1 after scaling"
+    },
+    {
+     "name": "Robust",
+     "latex": "$$x'=\\frac{x-\\text{median}}{Q_3-Q_1}$$",
+     "where": "median and IQR ignore outliers"
+    },
+    {
+     "name": "Max-abs",
+     "latex": "$$x'=\\frac{x}{\\max|x|}$$",
+     "where": "range [-1, 1]; zeros stay zero"
+    },
+    {
+     "name": "Unit vector (L2)",
+     "latex": "$$x'=\\frac{x}{\\|x\\|},\\qquad \\|x\\|=\\sqrt{\\textstyle\\sum x_i^2}$$",
+     "where": "divide by the length of the vector"
+    },
+    {
+     "name": "Log transform",
+     "latex": "$$x'=\\log_{10}x$$",
+     "where": "needs x > 0; squashes long right tails"
+    }
+   ],
+   "why": "Distance-based models (KNN, K-means, SVM) add up squared differences, so a feature in large units (income in rupees) swamps one in small units (height in cm). Gradient descent zig-zags when the features have very different scales, and ridge or lasso penalise a coefficient on a large-unit feature too lightly. Scaling puts every feature on a fair ruler.",
+   "steps": [
+    {
+     "say": "What: feature scaling maps each numeric column to a common range or spread. Min-max, standardisation, robust, max-abs and unit-vector scaling are the usual forms; a log transform handles skewed positive values."
+    },
+    {
+     "say": "Why (1), distance-based models: KNN, K-means and SVM use Euclidean distance. Height in cm (150 to 190) and income in rupees (20000 to 90000) give the income differences almost all the weight. After scaling, both features count."
+    },
+    {
+     "say": "Why (2), gradient descent: with unequal scales the loss contours are long thin ellipses, one learning rate fits one weight but not the other, and the path zig-zags. Scaled features give round contours and faster convergence."
+    },
+    {
+     "say": "Why (3), regularisation: ridge and lasso penalise the size of every coefficient equally. A feature with large units needs a small coefficient, so it is penalised less without reason. Scale first so the penalty is fair."
+    },
+    {
+     "say": "Worked column x = 10, 20, 30, 40, 50. Min = 10, max = 50, mean = 30, median = 30, Q1 = 20, Q3 = 40, IQR = 20. Sum of squared deviations = 400+100+0+100+400 = 1000, so the sample SD is:",
+     "latex": "$$s=\\sqrt{\\frac{1000}{5-1}}=\\sqrt{250}=15.81$$"
+    },
+    {
+     "say": "Min-max to [0, 1]: x' = (x - min)/(max - min). Example x = 20: (20-10)/(50-10) = 0.25. All values: 0, 0.25, 0.5, 0.75, 1. Use when the bounds are known (pixels 0-255, neural net inputs). Sensitive to outliers.",
+     "latex": "$$x'=\\frac{20-10}{40}=0.25 \\;\\Rightarrow\\; 0,\\ 0.25,\\ 0.5,\\ 0.75,\\ 1$$"
+    },
+    {
+     "say": "Standardisation (z-score): z = (x - mean)/s. Example x = 10: (10-30)/15.81 = -1.2649. All values: -1.2649, -0.6325, 0, 0.6325, 1.2649 (mean 0, SD 1). The default for linear, logistic, SVM and PCA.",
+     "latex": "$$z=\\frac{10-30}{15.81}=-1.2649$$"
+    },
+    {
+     "say": "Robust scaling: x' = (x - median)/IQR. Example x = 10: (10-30)/20 = -1. All values: -1, -0.5, 0, 0.5, 1. Median and IQR ignore outliers, so use it when a column has extreme values.",
+     "latex": "$$x'=\\frac{10-30}{20}=-1$$"
+    },
+    {
+     "say": "Max-abs scaling: x' = x / max|x| = x/50. Values 0.2, 0.4, 0.6, 0.8, 1.0. Keeps zeros as zeros, so it suits sparse data."
+    },
+    {
+     "say": "Unit-vector (L2) normalisation: x' = x / ||x||. ||x|| = sqrt(10^2+20^2+30^2+40^2+50^2) = sqrt(5500) = 74.16. Values 0.1348, 0.2697, 0.4045, 0.5394, 0.6742. In practice it is applied per sample (per row), e.g. for text and cosine similarity; here the whole column is treated as one vector.",
+     "latex": "$$x'=\\frac{10}{\\sqrt{5500}}=\\frac{10}{74.16}=0.1348$$"
+    },
+    {
+     "say": "Log transform: x' = log10(x). Values 1, 1.3010, 1.4771, 1.6021, 1.6990. Compresses long right tails such as income or counts; x must be positive.",
+     "latex": "$$x'=\\log_{10}20=1.3010$$"
+    },
+    {
+     "say": "Which models need scaling: YES for KNN, K-means, SVM, PCA, gradient-descent linear and logistic regression, ridge, lasso and neural nets. NO for decision trees, random forest and gradient boosting: they split one feature at a time, and a monotone scaling does not change the splits."
+    },
+    {
+     "say": "Practice: fit the scaler on the training data only, then transform the test data: scaler.fit(X_train); scaler.transform(X_test). sklearn names: MinMaxScaler, StandardScaler, RobustScaler, MaxAbsScaler, Normalizer."
+    }
+   ],
+   "answer": "Scaling makes numeric features comparable, which matters for distance-based models, gradient descent and regularisation. Methods on x = 10..50: min-max 0, 0.25, 0.5, 0.75, 1; z-score -1.2649 (x=10); robust -1 (x=10); max-abs 0.2 to 1; unit vector 0.1348 (x=10); log10 1 to 1.6990. Trees do not need scaling.",
+   "checklist": [
+    "what scaling is, in one line",
+    "why: distance (KNN, K-means), gradient descent speed, regularisation fairness",
+    "min-max formula and a number (0.25 for x = 20)",
+    "z-score formula, s, and a number (-1.2649 for x = 10)",
+    "robust with median and IQR (-1 for x = 10)",
+    "max-abs, unit-vector and log named, at least one with a number",
+    "models that need scaling and models that do not (trees)"
+   ],
+   "assumptions": [
+    "Standardisation uses the sample SD with n-1 (pack convention). sklearn StandardScaler divides by the n version: z = -1.4142 for x = 10. Say which one you use.",
+    "The example column 10, 20, 30, 40, 50 is illustrative.",
+    "Quartiles use the usual median-of-halves method: Q1 = 20, Q3 = 40."
+   ],
+   "explain": [
+    "Scaling does not change the order of values for min-max, z-score or robust scaling; it changes the units, which is what distance and penalties see.",
+    "Min-max uses the extremes, so one outlier squashes the rest near 0. Robust scaling uses the median and IQR, so it survives outliers.",
+    "Trees ask 'is x above 25?' for one feature at a time. Rescaling moves the threshold but not the split, so trees ignore scaling."
+   ],
+   "examTip": "Start with the 'why' in three named reasons, then the methods table with one formula and one number each. Slips: using the mean of the scaled column; forgetting that z-score and robust need the spread, not just the range.",
+   "figureHint": "Sketch loss contours: round (scaled) versus long thin ellipse (unscaled) with a zig-zag gradient path. Label 'scaled: direct path'."
+  },
+  "check": [
+   {
+    "name": "z of x = 10",
+    "py": "(10-30)/sqrt(250)",
+    "expect": -1.2649,
+    "tol": 0.0001
+   },
+   {
+    "name": "sample SD",
+    "py": "sqrt(1000/4)",
+    "expect": 15.8114,
+    "tol": 0.0001
+   },
+   {
+    "name": "min-max of x = 20",
+    "py": "(20-10)/(50-10)",
+    "expect": 0.25,
+    "tol": 0.0001
+   },
+   {
+    "name": "robust of x = 10",
+    "py": "(10-30)/(40-20)",
+    "expect": -1,
+    "tol": 0.0001
+   },
+   {
+    "name": "unit vector of x = 10",
+    "py": "10/sqrt(5500)",
+    "expect": 0.1348,
+    "tol": 0.0001
+   },
+   {
+    "name": "log10 of 20",
+    "py": "log10(20)",
+    "expect": 1.301,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "23-3b": {
+  "topic": "u2-t3",
+  "kind": "mixed",
+  "repeat": {
+   "type": "exact",
+   "of": "24-4a",
+   "note": "Same question as Q3(b) 2023. Full answer copied from 24-4a; write the same steps."
+  },
+  "solution": {
+   "asks": "Say what feature scaling is, why it matters, and the main methods, with a worked number for each method on one column.",
+   "terms": [
+    {
+     "t": "Feature scaling",
+     "d": "Changing the range or spread of a numeric feature so that features with large units do not dominate."
+    },
+    {
+     "t": "s (sample SD)",
+     "d": "Square root of the sum of squared deviations divided by n-1 (pack convention; see assumptions)."
+    },
+    {
+     "t": "IQR",
+     "d": "Interquartile range Q3 - Q1: the spread of the middle 50 percent."
+    }
+   ],
+   "given": [
+    "One column x = 10, 20, 30, 40, 50 (n = 5)"
+   ],
+   "find": [
+    "min-max, z-score, robust, max-abs, unit-vector and log values of x"
+   ],
+   "formulas": [
+    {
+     "name": "Min-max",
+     "latex": "$$x'=\\frac{x-x_{\\min}}{x_{\\max}-x_{\\min}}$$",
+     "where": "x' lies in [0, 1]"
+    },
+    {
+     "name": "Z-score (standardisation)",
+     "latex": "$$z=\\frac{x-\\bar{x}}{s}$$",
+     "where": "mean 0 and SD 1 after scaling"
+    },
+    {
+     "name": "Robust",
+     "latex": "$$x'=\\frac{x-\\text{median}}{Q_3-Q_1}$$",
+     "where": "median and IQR ignore outliers"
+    },
+    {
+     "name": "Max-abs",
+     "latex": "$$x'=\\frac{x}{\\max|x|}$$",
+     "where": "range [-1, 1]; zeros stay zero"
+    },
+    {
+     "name": "Unit vector (L2)",
+     "latex": "$$x'=\\frac{x}{\\|x\\|},\\qquad \\|x\\|=\\sqrt{\\textstyle\\sum x_i^2}$$",
+     "where": "divide by the length of the vector"
+    },
+    {
+     "name": "Log transform",
+     "latex": "$$x'=\\log_{10}x$$",
+     "where": "needs x > 0; squashes long right tails"
+    }
+   ],
+   "why": "Distance-based models (KNN, K-means, SVM) add up squared differences, so a feature in large units (income in rupees) swamps one in small units (height in cm). Gradient descent zig-zags when the features have very different scales, and ridge or lasso penalise a coefficient on a large-unit feature too lightly. Scaling puts every feature on a fair ruler.",
+   "steps": [
+    {
+     "say": "What: feature scaling maps each numeric column to a common range or spread. Min-max, standardisation, robust, max-abs and unit-vector scaling are the usual forms; a log transform handles skewed positive values."
+    },
+    {
+     "say": "Why (1), distance-based models: KNN, K-means and SVM use Euclidean distance. Height in cm (150 to 190) and income in rupees (20000 to 90000) give the income differences almost all the weight. After scaling, both features count."
+    },
+    {
+     "say": "Why (2), gradient descent: with unequal scales the loss contours are long thin ellipses, one learning rate fits one weight but not the other, and the path zig-zags. Scaled features give round contours and faster convergence."
+    },
+    {
+     "say": "Why (3), regularisation: ridge and lasso penalise the size of every coefficient equally. A feature with large units needs a small coefficient, so it is penalised less without reason. Scale first so the penalty is fair."
+    },
+    {
+     "say": "Worked column x = 10, 20, 30, 40, 50. Min = 10, max = 50, mean = 30, median = 30, Q1 = 20, Q3 = 40, IQR = 20. Sum of squared deviations = 400+100+0+100+400 = 1000, so the sample SD is:",
+     "latex": "$$s=\\sqrt{\\frac{1000}{5-1}}=\\sqrt{250}=15.81$$"
+    },
+    {
+     "say": "Min-max to [0, 1]: x' = (x - min)/(max - min). Example x = 20: (20-10)/(50-10) = 0.25. All values: 0, 0.25, 0.5, 0.75, 1. Use when the bounds are known (pixels 0-255, neural net inputs). Sensitive to outliers.",
+     "latex": "$$x'=\\frac{20-10}{40}=0.25 \\;\\Rightarrow\\; 0,\\ 0.25,\\ 0.5,\\ 0.75,\\ 1$$"
+    },
+    {
+     "say": "Standardisation (z-score): z = (x - mean)/s. Example x = 10: (10-30)/15.81 = -1.2649. All values: -1.2649, -0.6325, 0, 0.6325, 1.2649 (mean 0, SD 1). The default for linear, logistic, SVM and PCA.",
+     "latex": "$$z=\\frac{10-30}{15.81}=-1.2649$$"
+    },
+    {
+     "say": "Robust scaling: x' = (x - median)/IQR. Example x = 10: (10-30)/20 = -1. All values: -1, -0.5, 0, 0.5, 1. Median and IQR ignore outliers, so use it when a column has extreme values.",
+     "latex": "$$x'=\\frac{10-30}{20}=-1$$"
+    },
+    {
+     "say": "Max-abs scaling: x' = x / max|x| = x/50. Values 0.2, 0.4, 0.6, 0.8, 1.0. Keeps zeros as zeros, so it suits sparse data."
+    },
+    {
+     "say": "Unit-vector (L2) normalisation: x' = x / ||x||. ||x|| = sqrt(10^2+20^2+30^2+40^2+50^2) = sqrt(5500) = 74.16. Values 0.1348, 0.2697, 0.4045, 0.5394, 0.6742. In practice it is applied per sample (per row), e.g. for text and cosine similarity; here the whole column is treated as one vector.",
+     "latex": "$$x'=\\frac{10}{\\sqrt{5500}}=\\frac{10}{74.16}=0.1348$$"
+    },
+    {
+     "say": "Log transform: x' = log10(x). Values 1, 1.3010, 1.4771, 1.6021, 1.6990. Compresses long right tails such as income or counts; x must be positive.",
+     "latex": "$$x'=\\log_{10}20=1.3010$$"
+    },
+    {
+     "say": "Which models need scaling: YES for KNN, K-means, SVM, PCA, gradient-descent linear and logistic regression, ridge, lasso and neural nets. NO for decision trees, random forest and gradient boosting: they split one feature at a time, and a monotone scaling does not change the splits."
+    },
+    {
+     "say": "Practice: fit the scaler on the training data only, then transform the test data: scaler.fit(X_train); scaler.transform(X_test). sklearn names: MinMaxScaler, StandardScaler, RobustScaler, MaxAbsScaler, Normalizer."
+    }
+   ],
+   "answer": "Scaling makes numeric features comparable, which matters for distance-based models, gradient descent and regularisation. Methods on x = 10..50: min-max 0, 0.25, 0.5, 0.75, 1; z-score -1.2649 (x=10); robust -1 (x=10); max-abs 0.2 to 1; unit vector 0.1348 (x=10); log10 1 to 1.6990. Trees do not need scaling.",
+   "checklist": [
+    "what scaling is, in one line",
+    "why: distance (KNN, K-means), gradient descent speed, regularisation fairness",
+    "min-max formula and a number (0.25 for x = 20)",
+    "z-score formula, s, and a number (-1.2649 for x = 10)",
+    "robust with median and IQR (-1 for x = 10)",
+    "max-abs, unit-vector and log named, at least one with a number",
+    "models that need scaling and models that do not (trees)"
+   ],
+   "assumptions": [
+    "Standardisation uses the sample SD with n-1 (pack convention). sklearn StandardScaler divides by the n version: z = -1.4142 for x = 10. Say which one you use.",
+    "The example column 10, 20, 30, 40, 50 is illustrative.",
+    "Quartiles use the usual median-of-halves method: Q1 = 20, Q3 = 40."
+   ],
+   "explain": [
+    "Scaling does not change the order of values for min-max, z-score or robust scaling; it changes the units, which is what distance and penalties see.",
+    "Min-max uses the extremes, so one outlier squashes the rest near 0. Robust scaling uses the median and IQR, so it survives outliers.",
+    "Trees ask 'is x above 25?' for one feature at a time. Rescaling moves the threshold but not the split, so trees ignore scaling."
+   ],
+   "examTip": "Start with the 'why' in three named reasons, then the methods table with one formula and one number each. Slips: using the mean of the scaled column; forgetting that z-score and robust need the spread, not just the range.",
+   "figureHint": "Sketch loss contours: round (scaled) versus long thin ellipse (unscaled) with a zig-zag gradient path. Label 'scaled: direct path'."
+  },
+  "check": [
+   {
+    "name": "z of x = 10",
+    "py": "(10-30)/sqrt(250)",
+    "expect": -1.2649,
+    "tol": 0.0001
+   },
+   {
+    "name": "sample SD",
+    "py": "sqrt(1000/4)",
+    "expect": 15.8114,
+    "tol": 0.0001
+   },
+   {
+    "name": "min-max of x = 20",
+    "py": "(20-10)/(50-10)",
+    "expect": 0.25,
+    "tol": 0.0001
+   },
+   {
+    "name": "robust of x = 10",
+    "py": "(10-30)/(40-20)",
+    "expect": -1,
+    "tol": 0.0001
+   },
+   {
+    "name": "unit vector of x = 10",
+    "py": "10/sqrt(5500)",
+    "expect": 0.1348,
+    "tol": 0.0001
+   },
+   {
+    "name": "log10 of 20",
+    "py": "log10(20)",
+    "expect": 1.301,
+    "tol": 0.0001
+   }
+  ]
+ },
+ "25-2b": {
+  "topic": "u2-t4",
+  "kind": "mixed",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first/newest appearance; repeats point here"
+  },
+  "solution": {
+   "asks": "Give the goals of PCA, then reduce the 2-D data (4 samples) to 1-D with PCA: means, centred data, covariance, eigenvalues, PC1, projections, variance explained.",
+   "terms": [
+    {
+     "t": "Principal component (PC)",
+     "d": "A unit eigenvector of the covariance matrix; a new axis that the data is projected on."
+    },
+    {
+     "t": "Eigenvalue lambda",
+     "d": "The variance of the data along its PC."
+    },
+    {
+     "t": "Variance explained",
+     "d": "lambda_1 divided by the sum of all eigenvalues."
+    }
+   ],
+   "given": [
+    "X1 = 2, 3, 4, 5",
+    "X2 = 4, 6, 8, 10 (4 samples, 2 features)"
+   ],
+   "find": [
+    "goals of PCA",
+    "PC1 (unit vector)",
+    "1-D value of each sample",
+    "variance explained by PC1"
+   ],
+   "formulas": [
+    {
+     "name": "Mean",
+     "latex": "$$\\bar{X}=\\frac{1}{n}\\sum_{i=1}^{n}x_i$$",
+     "where": "n = 4"
+    },
+    {
+     "name": "Sample covariance",
+     "latex": "$$C=\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar{x})(x_i-\\bar{x})^T$$",
+     "where": "n-1 = 3"
+    },
+    {
+     "name": "Eigen equation",
+     "latex": "$$\\det(C-\\lambda I)=0,\\qquad Cv=\\lambda v$$",
+     "where": "v = eigenvector, lambda = eigenvalue"
+    },
+    {
+     "name": "Projection",
+     "latex": "$$z_i=u_1^T(x_i-\\bar{x})$$",
+     "where": "u_1 = unit PC1; z_i = 1-D value of sample i"
+    },
+    {
+     "name": "Variance explained",
+     "latex": "$$\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}$$",
+     "where": "sum over all eigenvalues"
+    }
+   ],
+   "why": "PCA rotates the axes to the directions of largest spread. The top eigenvector carries the most variance, so projecting onto it keeps most of the information with fewer features.",
+   "steps": [
+    {
+     "say": "Goals of PCA: (1) reduce the number of features while keeping most of the variance; (2) find new uncorrelated axes (principal components) ordered by variance; (3) remove redundant or noisy directions; (4) visualise high-dimensional data in 1-D or 2-D and speed up later models."
+    },
+    {
+     "say": "Means.",
+     "latex": "$$\\bar{X}_1=\\frac{2+3+4+5}{4}=3.5,\\qquad \\bar{X}_2=\\frac{4+6+8+10}{4}=7$$"
+    },
+    {
+     "say": "Centred data (value minus mean): sample 1 is (2-3.5, 4-7) = (-1.5, -3); sample 2 is (-0.5, -1); sample 3 is (0.5, 1); sample 4 is (1.5, 3).",
+     "latex": "$$\\begin{array}{c|cc} \\text{sample} & x_1-3.5 & x_2-7 \\\\ \\hline 1 & -1.5 & -3 \\\\ 2 & -0.5 & -1 \\\\ 3 & 0.5 & 1 \\\\ 4 & 1.5 & 3 \\end{array}$$"
+    },
+    {
+     "say": "Covariance matrix, n-1 = 3. Var(X1) = (2.25+0.25+0.25+2.25)/3 = 5/3 = 1.6667. Var(X2) = (9+1+1+9)/3 = 20/3 = 6.6667. Cov(X1,X2) = (4.5+0.5+0.5+4.5)/3 = 10/3 = 3.3333.",
+     "latex": "$$C=\\begin{bmatrix}1.6667 & 3.3333\\\\ 3.3333 & 6.6667\\end{bmatrix}$$"
+    },
+    {
+     "say": "Characteristic equation det(C - lambda I) = 0.",
+     "latex": "$$\\left(\\tfrac{5}{3}-\\lambda\\right)\\left(\\tfrac{20}{3}-\\lambda\\right)-\\left(\\tfrac{10}{3}\\right)^2=0 \\;\\Rightarrow\\; \\lambda^2-\\tfrac{25}{3}\\lambda=0$$"
+    },
+    {
+     "say": "Eigenvalues: lambda (lambda - 8.3333) = 0.",
+     "latex": "$$\\lambda_1=\\frac{25}{3}=8.3333,\\qquad \\lambda_2=0$$"
+    },
+    {
+     "say": "Eigenvector for lambda_1 = 8.3333: (C - 8.3333 I) v = 0 gives -6.6667 v_1 + 3.3333 v_2 = 0, so v_2 = 2 v_1. Take v = (1, 2)."
+    },
+    {
+     "say": "Unit PC1: length of (1, 2) = sqrt(5) = 2.2361.",
+     "latex": "$$u_1=\\frac{(1,2)}{\\sqrt{5}}=(0.4472,\\ 0.8944)$$"
+    },
+    {
+     "say": "1-D value of sample 1: z = 0.4472 (x1 - 3.5) + 0.8944 (x2 - 7).",
+     "latex": "$$z_1=0.4472(-1.5)+0.8944(-3)=-0.6708-2.6833=-3.3541$$"
+    },
+    {
+     "say": "Sample 2.",
+     "latex": "$$z_2=0.4472(-0.5)+0.8944(-1)=-0.2236-0.8944=-1.1180$$"
+    },
+    {
+     "say": "Sample 3.",
+     "latex": "$$z_3=0.4472(0.5)+0.8944(1)=0.2236+0.8944=1.1180$$"
+    },
+    {
+     "say": "Sample 4. The four values sum to 0, as centred data must.",
+     "latex": "$$z_4=0.4472(1.5)+0.8944(3)=3.3541$$"
+    },
+    {
+     "say": "Check: variance of z = (2 x 3.3541^2 + 2 x 1.1180^2)/3 = (22.5 + 2.5)/3 = 8.3333 = lambda_1.",
+     "latex": "$$\\frac{2(11.25)+2(1.25)}{3}=\\frac{25}{3}=8.3333$$"
+    },
+    {
+     "say": "Variance explained by PC1.",
+     "latex": "$$\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}=\\frac{8.3333}{8.3333+0}=1=100\\%$$"
+    },
+    {
+     "say": "Note: X2 = 2 X1 exactly, so the four points lie on the line X2 = 2 X1. The second eigenvalue is 0 and PC2 has no spread. Keeping PC1 alone loses no information."
+    }
+   ],
+   "answer": "Goals as listed. PC1 = (0.4472, 0.8944). 1-D values: -3.3541, -1.1180, 1.1180, 3.3541. PC1 explains 100% of the variance (lambda_2 = 0, because X2 = 2 X1).",
+   "checklist": [
+    "goals, at least three named, as a numbered list",
+    "means 3.5 and 7",
+    "centred table with the four rows",
+    "covariance with n-1: 1.6667, 3.3333, 6.6667",
+    "characteristic equation, eigenvalues 8.3333 and 0",
+    "unit eigenvector (0.4472, 0.8944)",
+    "four 1-D values with a sum-to-zero check",
+    "variance explained 100%, with the X2 = 2 X1 note"
+   ],
+   "assumptions": [
+    "Covariance divides by n-1 = 3 (pack convention). With n = 4 the eigenvalue is 6.25; PC1 and the projections do not change.",
+    "The sign of PC1 is arbitrary: (-0.4472, -0.8944) gives the same projections with the sign flipped."
+   ],
+   "explain": [
+    "PCA finds the direction where the data spreads most and measures each point by its position on that line.",
+    "The eigenvalue is the variance along that direction; the eigenvector is the direction itself.",
+    "Here every point sits exactly on the line X2 = 2 X1, so one direction holds all the information."
+   ],
+   "examTip": "Write the goals as a numbered list first, then the means and the centred table. Slip: dividing the covariance by n (4) instead of n-1 (3) without saying so.",
+   "figureHint": "Scatter of the 4 points on the line X2 = 2 X1, a PC1 arrow through them, and dotted lines dropping each point onto the arrow."
+  },
+  "check": [
+   {
+    "name": "lambda_1",
+    "py": "25/3",
+    "expect": 8.3333,
+    "tol": 0.0001
+   },
+   {
+    "name": "Var(X1)",
+    "py": "(2.25+0.25+0.25+2.25)/3",
+    "expect": 1.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "Cov(X1,X2)",
+    "py": "(4.5+0.5+0.5+4.5)/3",
+    "expect": 3.3333,
+    "tol": 0.0001
+   },
+   {
+    "name": "z of sample 1",
+    "py": "0.4472136*(-1.5)+0.8944272*(-3)",
+    "expect": -3.3541,
+    "tol": 0.0001
+   },
+   {
+    "name": "z of sample 2",
+    "py": "0.4472136*(-0.5)+0.8944272*(-1)",
+    "expect": -1.118,
+    "tol": 0.0001
+   },
+   {
+    "name": "variance of z",
+    "py": "(2*3.354102**2+2*1.118034**2)/3",
+    "expect": 8.3333,
+    "tol": 0.0001
+   },
+   {
+    "name": "variance explained",
+    "py": "(25/3)/(25/3+0)",
+    "expect": 1,
+    "tol": 1e-06
+   }
+  ]
+ },
+ "m26-2": {
+  "topic": "u2-t4",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first/newest appearance; repeats point here"
+  },
+  "solution": {
+   "asks": "Compute the Fisher LDA direction w for the two classes, project the class means and the test point (5,6), set the threshold, and classify the test point.",
+   "terms": [
+    {
+     "t": "Class mean m_k",
+     "d": "Average of the points in class k."
+    },
+    {
+     "t": "Within-class scatter Sw",
+     "d": "S1 + S2, where S_k is the sum of (x - m_k)(x - m_k)^T over class k."
+    },
+    {
+     "t": "LDA direction w",
+     "d": "w = Sw^-1 (m1 - m2); project each point with y = w^T x."
+    }
+   ],
+   "given": [
+    "Class 1: (2,3), (3,3), (4,5)",
+    "Class 2: (6,8), (7,9), (8,7)",
+    "Test point x = (5,6)"
+   ],
+   "find": [
+    "w (LDA direction)",
+    "projected class means and test point",
+    "threshold",
+    "class of (5,6)"
+   ],
+   "formulas": [
+    {
+     "name": "Scatter",
+     "latex": "$$S_k=\\sum_{x\\in C_k}(x-m_k)(x-m_k)^T,\\qquad S_w=S_1+S_2$$",
+     "where": "sums over the 3 points of each class"
+    },
+    {
+     "name": "LDA direction",
+     "latex": "$$w=S_w^{-1}(m_1-m_2)$$",
+     "where": "S_w^-1 = inverse of the 2x2 matrix"
+    },
+    {
+     "name": "Projection and threshold",
+     "latex": "$$y=w^Tx,\\qquad T=\\frac{y(m_1)+y(m_2)}{2}$$",
+     "where": "T = midpoint of the projected means"
+    }
+   ],
+   "why": "Fisher LDA wants the projected classes far apart (the difference of means) and each class tight (Sw). Sw^-1 corrects for how spread out and how correlated each class is, so the direction is the best compromise.",
+   "steps": [
+    {
+     "say": "Class means. Class 1: sums 2+3+4 = 9 and 3+3+5 = 11, divided by 3. Class 2: sums 6+7+8 = 21 and 8+9+7 = 24, divided by 3.",
+     "latex": "$$m_1=\\left(\\tfrac{9}{3},\\tfrac{11}{3}\\right)=(3,\\ 3.6667),\\qquad m_2=\\left(\\tfrac{21}{3},\\tfrac{24}{3}\\right)=(7,\\ 8)$$"
+    },
+    {
+     "say": "S1: deviations of class 1 from m1 = (3, 3.6667): (2,3) gives (-1, -0.6667); (3,3) gives (0, -0.6667); (4,5) gives (1, 1.3333). Sum of d1^2 = 1+0+1 = 2; sum of d1 d2 = 0.6667+0+1.3333 = 2; sum of d2^2 = 0.4444+0.4444+1.7778 = 2.6667.",
+     "latex": "$$S_1=\\begin{bmatrix}2 & 2\\\\ 2 & 2.6667\\end{bmatrix}$$"
+    },
+    {
+     "say": "S2: deviations of class 2 from m2 = (7, 8): (6,8) gives (-1, 0); (7,9) gives (0, 1); (8,7) gives (1, -1). Sum of d1^2 = 2; sum of d1 d2 = 0+0-1 = -1; sum of d2^2 = 0+1+1 = 2.",
+     "latex": "$$S_2=\\begin{bmatrix}2 & -1\\\\ -1 & 2\\end{bmatrix}$$"
+    },
+    {
+     "say": "Within-class scatter: add S1 and S2.",
+     "latex": "$$S_w=S_1+S_2=\\begin{bmatrix}4 & 1\\\\ 1 & 4.6667\\end{bmatrix}$$"
+    },
+    {
+     "say": "Inverse of Sw. det(Sw) = 4 x 4.6667 - 1 x 1 = 17.6667. Sw^-1 = (1/17.6667) [[4.6667, -1], [-1, 4]].",
+     "latex": "$$S_w^{-1}=\\frac{1}{17.6667}\\begin{bmatrix}4.6667 & -1\\\\ -1 & 4\\end{bmatrix}=\\begin{bmatrix}0.2642 & -0.0566\\\\ -0.0566 & 0.2264\\end{bmatrix}$$"
+    },
+    {
+     "say": "Mean difference.",
+     "latex": "$$m_1-m_2=(3-7,\\ 3.6667-8)=(-4,\\ -4.3333)$$"
+    },
+    {
+     "say": "w = Sw^-1 (m1 - m2). First entry: 0.2642(-4) + (-0.0566)(-4.3333) = -1.0566 + 0.2453 = -0.8113. Second entry: (-0.0566)(-4) + 0.2264(-4.3333) = 0.2264 - 0.9811 = -0.7547.",
+     "latex": "$$w=\\begin{bmatrix}-0.8113\\\\ -0.7547\\end{bmatrix}\\quad\\left(\\text{exact: } w=\\left(-\\tfrac{43}{53},\\,-\\tfrac{40}{53}\\right)\\right)$$"
+    },
+    {
+     "say": "Unit direction. Length of (-43, -40) = sqrt(1849+1600) = sqrt(3449) = 58.7282. Unit w:",
+     "latex": "$$w_{\\text{unit}}=\\frac{(-43,\\,-40)}{\\sqrt{3449}}=(-0.7322,\\ -0.6811)$$"
+    },
+    {
+     "say": "Project the class means. y(m1) = (-43 x 3 - 40 x 3.6667)/58.7282 = -275.6667/58.7282 = -4.6939.",
+     "latex": "$$y(m_1)=\\frac{-129-146.6667}{58.7282}=-4.6939$$"
+    },
+    {
+     "say": "y(m2) = (-43 x 7 - 40 x 8)/58.7282 = -621/58.7282 = -10.5741.",
+     "latex": "$$y(m_2)=\\frac{-301-320}{58.7282}=-10.5741$$"
+    },
+    {
+     "say": "Threshold = midpoint of the projected means (equal class sizes, 3 each).",
+     "latex": "$$T=\\frac{-4.6939+(-10.5741)}{2}=-7.6340$$"
+    },
+    {
+     "say": "Project the test point x = (5,6): y = (-43 x 5 - 40 x 6)/58.7282 = -455/58.7282.",
+     "latex": "$$y(x)=\\frac{-215-240}{58.7282}=-7.7476$$"
+    },
+    {
+     "say": "Compare with the threshold. -7.7476 is less than -7.6340, so the point is on the class 2 side. It is close to the threshold: the margin is 0.1136. Class 2 projects lower (-10.5741) and class 1 higher (-4.6939), so the lower side is class 2."
+    },
+    {
+     "say": "Distance to each projected mean. To m1: |-7.7476 - (-4.6939)| = 3.0537. To m2: |-7.7476 - (-10.5741)| = 2.8265. The point is nearer m2."
+    },
+    {
+     "say": "Decision: the test point (5,6) belongs to CLASS 2 (nearer projected mean, and below the threshold)."
+    }
+   ],
+   "answer": "w = (-0.8113, -0.7547), unit w = (-0.7322, -0.6811). Projected means: y(m1) = -4.6939, y(m2) = -10.5741. Threshold = -7.6340. Test point y = -7.7476, which is below the threshold and nearer m2 (2.8265 vs 3.0537). Decision: class 2.",
+   "checklist": [
+    "class means (3, 3.6667) and (7, 8)",
+    "S1 and S2 as 2x2 tables, then Sw = [[4,1],[1,4.6667]]",
+    "det = 17.6667 and Sw^-1 = [[0.2642, -0.0566], [-0.0566, 0.2264]]",
+    "w = (-0.8113, -0.7547) from Sw^-1 (m1 - m2)",
+    "projected means -4.6939 and -10.5741, threshold -7.6340",
+    "test point -7.7476 compared with the threshold, and the distances",
+    "final decision: class 2"
+   ],
+   "assumptions": [
+    "Equal class sizes (3 each), so the threshold is the midpoint of the two projected means (equal priors).",
+    "Scatter matrices use sums (not divided by n-1). Dividing by n-1 only scales w; any positive multiple of w gives the same decision.",
+    "The projected values use the unit w, so the threshold and the test point are on the same scale."
+   ],
+   "explain": [
+    "LDA picks the direction where the two class means are furthest apart, measured against how spread out each class is.",
+    "Sw^-1 corrects for the shape of the classes, so a direction along a tight class beats one along a loose class.",
+    "The test point projects to -7.7476. It is nearer the class 2 projection (-10.5741) than the class 1 one (-4.6939), so class 2."
+   ],
+   "examTip": "Write S1 and S2 as separate tables, then add them. Slips: using Sw instead of Sw^-1; reading the threshold side wrongly (class 1 projects HIGHER here, so lower means class 2). Always finish with the distance check.",
+   "figureHint": "Six points in two colours, the line along w through the origin, the two projected means on it, the midpoint threshold marked, and the projected test point just below the threshold."
+  },
+  "check": [
+   {
+    "name": "class 1 mean x",
+    "py": "(2+3+4)/3",
+    "expect": 3,
+    "tol": 0.0001
+   },
+   {
+    "name": "S1 yy",
+    "py": "24/9",
+    "expect": 2.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "det Sw",
+    "py": "4*(14/3)-1",
+    "expect": 17.6667,
+    "tol": 0.0001
+   },
+   {
+    "name": "w1 unnormalised",
+    "py": "-43/53",
+    "expect": -0.8113,
+    "tol": 0.0001
+   },
+   {
+    "name": "w2 unnormalised",
+    "py": "-40/53",
+    "expect": -0.7547,
+    "tol": 0.0001
+   },
+   {
+    "name": "y(m1) with unit w",
+    "py": "(-43*3-40*(11/3))/sqrt(3449)",
+    "expect": -4.6939,
+    "tol": 0.0001
+   },
+   {
+    "name": "y(m2) with unit w",
+    "py": "(-43*7-40*8)/sqrt(3449)",
+    "expect": -10.5741,
+    "tol": 0.0001
+   },
+   {
+    "name": "threshold",
+    "py": "((-43*3-40*(11/3))/sqrt(3449)+(-43*7-40*8)/sqrt(3449))/2",
+    "expect": -7.634,
+    "tol": 0.0001
+   },
+   {
+    "name": "y(test) with unit w",
+    "py": "(-43*5-40*6)/sqrt(3449)",
+    "expect": -7.7476,
+    "tol": 0.0001
+   },
+   {
+    "name": "distance to m1",
+    "py": "179.3333/sqrt(3449)",
+    "expect": 3.0537,
+    "tol": 0.0002
+   },
+   {
+    "name": "distance to m2",
+    "py": "166/sqrt(3449)",
+    "expect": 2.8265,
+    "tol": 0.0001
+   }
+  ]
+ }
+}

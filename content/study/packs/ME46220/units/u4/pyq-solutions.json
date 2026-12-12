@@ -1,0 +1,1785 @@
+{
+ "25-4a": {
+  "topic": "u4-t2",
+  "kind": "theory",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance (April 2025 only); a3-03 is the only other question on scheme properties"
+  },
+  "solution": {
+   "asks": "Assess the central differencing scheme (CDS) for convection-diffusion on three properties a good scheme must have: conservativeness, boundedness, transportiveness. Write the criterion for each, then say whether CDS passes (7 marks, sir's April 2025 pages 21 and 22).",
+   "terms": [
+    {
+     "t": "Conservativeness",
+     "d": "Flux of phi leaving one control volume through a face equals the flux entering the next control volume through the same face."
+    },
+    {
+     "t": "Boundedness",
+     "d": "Without sources, inside values of phi stay between its boundary values; no wiggles."
+    },
+    {
+     "t": "Transportiveness",
+     "d": "The scheme respects the flow direction, depending on the Peclet number Pe = F/D."
+    },
+    {
+     "t": "Scarborough criterion",
+     "d": "Sufficient condition for an iterative method to converge: sum of |neighbour coefficients| over |a_P| is at most 1 at all nodes and below 1 at one node at least."
+    }
+   ],
+   "formulas": [
+    {
+     "name": "CDS coefficients",
+     "latex": "$$C_{AW}=D_w+\\frac{F_w}{2},\\quad C_{AE}=D_e-\\frac{F_e}{2},\\quad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)$$",
+     "where": "F = rho u convection strength, D = Gamma/dx diffusion strength; F_e = F_w for continuity so C_AP = C_AE + C_AW"
+    },
+    {
+     "name": "Scarborough criterion",
+     "latex": "$$\\frac{\\sum |a_{nb}|}{|a_P|}\\begin{cases}\\le 1 & \\text{at all nodes}\\\\ <1 & \\text{at at least one node}\\end{cases}$$",
+     "where": "a_nb = neighbour coefficients (C_AW, C_AE), a_P = C_AP"
+    },
+    {
+     "name": "Peclet number",
+     "latex": "$$Pe=\\frac{F}{D}=\\frac{\\rho u}{\\Gamma/\\Delta x}$$",
+     "where": "rho density, u velocity, Gamma diffusion coefficient, dx cell width"
+    }
+   ],
+   "why": "A numerical scheme can look correct on paper and still give a wrong or wiggly answer. Conservativeness, boundedness and transportiveness are the three tests. CDS passes the first, passes the second only while Pe < 2 (neighbour coefficients stay positive), and fails the third at high Pe because it treats upstream and downstream alike.",
+   "steps": [
+    {
+     "say": "Introduction: the CDS takes the face value as the average of the two nodes, phi_e = (phi_P + phi_E)/2. A discretisation scheme is judged on three properties: (i) conservativeness, (ii) boundedness, (iii) transportiveness."
+    },
+    {
+     "say": "(i) Conservativeness: to ensure conservation of phi for the whole solution domain, the flux of phi leaving a control volume across a certain face must be equal to the flux of phi entering the adjacent control volume through the same face. Write it as the shared-face condition phi_w (of one CV) = phi_e (of the neighbour). Draw the W, P, E control volumes with the same face value drawn on both sides (fig: consistent flux of the diffusive term)."
+    },
+    {
+     "say": "Flux consistency ensures conservation of phi over the entire domain for the central difference formulation of the diffusive flux. Inconsistent flux interpolation formulae (different face values for the two neighbours, phi_w not equal to phi_e) give rise to unsuitable schemes that do not satisfy overall conservation. CDS uses one face value for both neighbours, so CDS is conservative."
+    },
+    {
+     "say": "(ii) Boundedness: according to the Scarborough criterion, the sufficient condition for a convergent iterative method is sum|a_nb| / |a_P| <= 1 at all nodes and < 1 at at least one node.",
+     "latex": "$$\\frac{\\sum |a_{nb}|}{|a_P|}\\begin{cases}\\le 1 & \\text{at all nodes}\\\\ <1 & \\text{at at least one node}\\end{cases}$$"
+    },
+    {
+     "say": "The sufficient condition to satisfy boundedness is that the coefficient matrix should be diagonally dominant. For CDS the coefficients are:",
+     "latex": "$$C_{AW}=D_w+\\frac{F_w}{2},\\qquad C_{AE}=D_e-\\frac{F_e}{2},\\qquad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)\\ \\ (F_e-F_w=0)$$"
+    },
+    {
+     "say": "Diagonal dominance is a desirable feature for satisfying the bounded criterion. It says that, in the absence of sources, the internal nodal values of the property phi should be bounded by its boundary values. If the scheme does not satisfy the boundedness criterion, the solution may not converge at all. The coefficients produced by CDS satisfy the condition of boundedness while Pe < 2: C_AE = D - F/2 is positive and sum|a_nb| / a_P = 1. For Pe > 2, C_AE turns negative and sum|a_nb| / a_P = Pe/2 > 1, so boundedness is lost (wiggles)."
+    },
+    {
+     "say": "(iii) Transportiveness: it can be illustrated by the effect of a constant source of phi at a point P. Define the Peclet number Pe = F / D = rho u / (Gamma / dx). Draw W, P, E with the flow u from left to right and two contour shapes around P.",
+     "latex": "$$Pe=\\frac{F}{D}=\\frac{\\rho u}{\\Gamma/\\Delta x}$$"
+    },
+    {
+     "say": "(a) Pure diffusion, Pe tends to 0: the influence of the source at P spreads equally in all directions (a circle around P). (b) Pure convection, Pe tends to infinity: the influence of P is felt only downstream (a thin contour towards E); in between the contour is an egg shape shifted downstream. A transportive scheme must show the same behaviour."
+    },
+    {
+     "say": "CDS does not recognise the direction of the flow or the strength of convection relative to diffusion (phi_e depends equally on phi_P and phi_E). Thus it does not possess the transportiveness property at high Peclet number (Pe > 2)."
+    },
+    {
+     "say": "Conclusion: CDS is conservative; bounded only for Pe < 2; transportive only for Pe < 2. It is second-order accurate but unsuitable at Pe > 2, where the upwind scheme (UDS) is used instead."
+    }
+   ],
+   "answer": "CDS is conservative (one shared face value), bounded only when Pe < 2 (Scarborough criterion; C_AE = D - F/2 stays positive) and not transportive for Pe > 2 (it ignores the flow direction). So use CDS only for Pe < 2.",
+   "checklist": [
+    "Definition of conservativeness with the shared face condition phi_w = phi_e and a figure of W, P, E",
+    "Flux consistency; inconsistent formulae are unsuitable",
+    "Scarborough criterion written with both inequalities (<= 1 at all nodes, < 1 at one node)",
+    "Diagonal dominance and the three CDS coefficients",
+    "Boundedness verdict tied to Pe < 2",
+    "Transportiveness with Pe = F/D, pure diffusion and pure convection",
+    "CDS does not recognise flow direction; fails for Pe > 2"
+   ],
+   "assumptions": [
+    "Sir's page states 'the coefficients that produced by the CDS satisfy the condition of boundedness' without the Pe condition; the Pe < 2 restriction is added here because C_AE = D - F/2 is negative for Pe > 2 (from sir's slide 67: C_AE >= 0, Pe <= 2).",
+    "The sentence 'CDS is conservative' is the conclusion of his flux-consistency paragraph, written out in full.",
+    "Strict inequality Pe < 2 is used (the slides print Pe <= 2 for C_AE >= 0; at Pe = 2 exactly C_AE = 0)."
+   ],
+   "explain": [
+    "Conservative means no flux is lost or created at a face: what leaves one box enters the next.",
+    "Bounded means the answer between two fixed ends cannot go above the hot end or below the cold end when there is no source.",
+    "Transportive means the scheme knows which way the wind blows; strong wind carries the effect only downstream.",
+    "CDS averages both neighbours, so it cannot tell upstream from downstream. That is fine for slow flow (Pe < 2) and wrong for fast flow."
+   ],
+   "examTip": "Write the three headings (i), (ii), (iii) with sir's definitions in order and draw the W, P, E figure once for conservativeness and the Pe contour figure for transportiveness. Slip: forgetting the Scarborough inequality pair (both <= 1 and < 1).",
+   "figureHint": "Fig 1: three CVs W, P, E with the shared faces w and e, phi_w and phi_e marked, dx/2, dx, dx/2. Fig 2: W P E on a line with u to the right; a circle around P for Pe = 0 and a long oval pointing to E for Pe tends to infinity."
+  }
+ },
+ "25-4b": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "of": null,
+   "note": "first appearance in the order April 2025, MST-1, MST-2, assignments; 25-4c is the same data with UDS, m26b-2a and a3-01 reuse the method with a source and an insulated end"
+  },
+  "solution": {
+   "asks": "Solve 1-D steady convection-diffusion of phi on 0 to 2 m with phi(0) = 1, phi(2) = 0 by the finite volume method with central differencing and dx = 0.4 m, using Gauss elimination (7 marks, sir's April 2025 pages 23 to 26).",
+   "terms": [
+    {
+     "t": "F = rho u",
+     "d": "Convection strength: how fast the flow carries phi across a face."
+    },
+    {
+     "t": "D = tau/dx",
+     "d": "Diffusion strength: how fast phi spreads by itself across one cell."
+    },
+    {
+     "t": "Pe = F/D",
+     "d": "Cell Peclet number; CDS is acceptable only for Pe < 2."
+    },
+    {
+     "t": "CDS",
+     "d": "Central differencing: the face value is the mean of the two neighbouring nodes."
+    }
+   ],
+   "given": [
+    "$\\rho=1\\ \\mathrm{kg/m^3}$",
+    "$u=2\\ \\mathrm{m/s}$",
+    "$\\tau=0.8\\ \\mathrm{kg/ms}$",
+    "$L=2\\ \\mathrm{m},\\ \\Delta x=0.4\\ \\mathrm{m}$",
+    "$\\phi(0)=1,\\ \\phi(2)=0$"
+   ],
+   "find": [
+    "$\\phi$ at the 6 nodes"
+   ],
+   "formulas": [
+    {
+     "name": "CDS coefficients",
+     "latex": "$$C_{AW}=D_w+\\frac{F_w}{2},\\ \\ C_{AE}=D_e-\\frac{F_e}{2},\\ \\ C_{AP}=D_e+\\frac{F_e}{2}+D_w-\\frac{F_w}{2},\\ \\ S_u=S\\Delta x$$",
+     "where": "F = rho u, D = tau/dx, S = source (0 here)"
+    },
+    {
+     "name": "Peclet number",
+     "latex": "$$Pe=\\frac{F}{D}$$",
+     "where": "must be less than 2 for CDS"
+    }
+   ],
+   "why": "Integrating the equation over a control volume gives F_e phi_e - F_w phi_w = D_e(phi_E - phi_P) - D_w(phi_P - phi_W). CDS replaces the unknown face values by the mean of the two nodes. Every interior node then gives one linear equation in its two neighbours; the two end nodes are fixed values; Gauss elimination solves the 6 equations.",
+   "steps": [
+    {
+     "say": "Step I: Develop the governing differential equation (steady 1-D convection-diffusion, no source).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho u\\phi\\right)=\\frac{d}{dx}\\left(\\tau\\frac{d\\phi}{dx}\\right)$$"
+    },
+    {
+     "say": "Step II: Identify the boundary conditions.",
+     "latex": "$$\\phi\\big|_{x=0\\,\\mathrm{m}}=1,\\qquad \\phi\\big|_{x=2\\,\\mathrm{m}}=0$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. dx = 0.4 m gives 5 control volumes, so N = 6 nodes (node 1 at x = 0 and node 6 at x = 2 m).",
+     "latex": "$$\\Delta x=\\frac{L}{N-1}\\ \\Rightarrow\\ N-1=\\frac{2}{0.4}=5,\\ \\ N=6$$"
+    },
+    {
+     "say": "Strength of convection and diffusion, and the Peclet check (CDS needs Pe < 2).",
+     "latex": "$$F=\\rho u=1\\times2=2,\\qquad D=\\frac{\\tau}{\\Delta x}=\\frac{0.8}{0.4}=2,\\qquad Pe=\\frac{F}{D}=\\frac{2}{2}=1<2$$"
+    },
+    {
+     "say": "Discretised equation with CDS: face values phi_e = (phi_P + phi_E)/2 and phi_w = (phi_W + phi_P)/2.",
+     "latex": "$$[C_{AP}]\\phi_P=[C_{AE}]\\phi_E+[C_{AW}]\\phi_W+S_u$$"
+    },
+    {
+     "say": "Table: calculation of coefficients (uniform grid and constant F, D, so F_e = F_w = 2 and D_e = D_w = 2).",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D_w+\\frac{F_w}{2}&C_{AE}=D_e-\\frac{F_e}{2}&C_{AP}=D_e+\\frac{F_e}{2}+D_w-\\frac{F_w}{2}&S_u\\\\\\hline 2+1=3&2-1=1&2+1+2-1=4&0\\end{array}$$"
+    },
+    {
+     "say": "Algebraic equation for the interior nodes i = 2 to N-1 = 5.",
+     "latex": "$$4\\phi_i=\\phi_{i+1}+3\\phi_{i-1}\\ \\Rightarrow\\ -3\\phi_{i-1}+4\\phi_i-\\phi_{i+1}=0$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions. Both ends are fixed values, so the end rows are just the values.",
+     "latex": "$$i=1:\\ \\phi_1=1,\\qquad i=6:\\ \\phi_6=0$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][\\phi] = [S_u].",
+     "latex": "$$\\begin{bmatrix}1&0&0&0&0&0\\\\-3&4&-1&0&0&0\\\\0&-3&4&-1&0&0\\\\0&0&-3&4&-1&0\\\\0&0&0&-3&4&-1\\\\0&0&0&0&0&1\\end{bmatrix}\\begin{bmatrix}\\phi_{1}\\\\\\phi_{2}\\\\\\phi_{3}\\\\\\phi_{4}\\\\\\phi_{5}\\\\\\phi_{6}\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\0\\\\0\\\\0\\\\0\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&1\\\\-3&4&-1&0&0&0&0\\\\0&-3&4&-1&0&0&0\\\\0&0&-3&4&-1&0&0\\\\0&0&0&-3&4&-1&0\\\\0&0&0&0&0&1&0\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 3. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow R_2+3R_1:\\quad 4\\phi_{2} - \\phi_{3}=3$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (4), add row 2 times 3. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 4R_3+3R_2:\\quad 13\\phi_{3} - 4\\phi_{4}=9$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (13), add row 3 times 3. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 13R_4+3R_3:\\quad 40\\phi_{4} - 13\\phi_{5}=27$$"
+    },
+    {
+     "say": "Forward elimination, row 5: multiply row 5 by the pivot above (40), add row 4 times 3. This removes the sub-diagonal entry.",
+     "latex": "$$R_5\\rightarrow 40R_5+3R_4:\\quad 121\\phi_{5} - 40\\phi_{6}=81$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&1\\\\0&4&-1&0&0&0&3\\\\0&0&13&-4&0&0&9\\\\0&0&0&40&-13&0&27\\\\0&0&0&0&121&-40&81\\\\0&0&0&0&0&1&0\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 6.",
+     "latex": "$$\\phi_{6}=0$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$121\\phi_{5}-40\\phi_{6}=81\\ \\Rightarrow\\ \\phi_{5}=\\frac{81+40\\times 0}{121}=0.6694$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$40\\phi_{4}-13\\phi_{5}=27\\ \\Rightarrow\\ \\phi_{4}=\\frac{27+13\\times 0.6694}{40}=0.8926$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$13\\phi_{3}-4\\phi_{4}=9\\ \\Rightarrow\\ \\phi_{3}=\\frac{9+4\\times 0.8926}{13}=0.9669$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$4\\phi_{2}-\\phi_{3}=3\\ \\Rightarrow\\ \\phi_{2}=\\frac{3+1\\times 0.9669}{4}=0.9917$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$\\phi_{1}=1$$"
+    },
+    {
+     "say": "Table of results (exact arithmetic; sir carries 3 decimals so his values differ in the last digit only).",
+     "latex": "$$\\begin{array}{c|c|c}\\text{node}&x\\ (\\mathrm{m})&\\phi\\ (-)\\\\\\hline 1&0&1\\\\2&0.4&0.9917\\\\3&0.8&0.9669\\\\4&1.2&0.8926\\\\5&1.6&0.6694\\\\6&2&0\\end{array}$$"
+    }
+   ],
+   "answer": "$\\phi_1,\\dots,\\phi_6=1,\\ 0.9917,\\ 0.9669,\\ 0.8926,\\ 0.6694,\\ 0$ (sir's 3-decimal values: 1, 0.992, 0.966, 0.892, 0.669, 0).",
+   "checklist": [
+    "Step I governing equation and Step II boundary conditions",
+    "F = 2, D = 2, Pe = 1 < 2 stated before using CDS",
+    "N = 6 nodes from dx = L/(N-1)",
+    "Coefficient table 3, 1, 4, 0 and the equation -3 phi(i-1) + 4 phi(i) - phi(i+1) = 0",
+    "Boundary rows phi1 = 1 and phi6 = 0",
+    "Matrix, forward elimination rows (R2+3R1, 4R3+3R2, 13R4+3R3, 40R5+3R4), then backward substitution",
+    "Final vector with the six values"
+   ],
+   "assumptions": [
+    "The 6-node, 5-CV reading follows from dx = 0.4 m over 2 m, as in sir's solution (N = 6).",
+    "Viscosity tau is used as the diffusion coefficient Gamma, as in the question.",
+    "Values are quoted to 4 decimals from exact arithmetic; sir rounds each substitution to 3 or 4 decimals, so the 4th decimal can differ by 1."
+   ],
+   "explain": [
+    "Pe = 1 means diffusion and convection are about equal. That is within the CDS limit (Pe < 2), so all neighbour coefficients stay positive and the answer is smooth.",
+    "The numbers fall from 1 to 0 and the drop is steeper near the outflow end because the flow drags phi downstream.",
+    "Each elimination step multiplies the lower row by the pivot above and adds the upper row, which cancels the -3 under the pivot."
+   ],
+   "examTip": "Write F, D and Pe first and say Pe < 2 so CDS is allowed. Then the table, the equation, the two boundary rows, the matrix and the elimination. Slip: forgetting that N = 6 nodes for 5 divisions.",
+   "figureHint": "Line from x = 0 to 2 m with 6 nodes, spacing 0.4 m, nodes 2 to 5 drawn as W, P, E control volumes with faces w and e; end nodes marked phi = 1 and phi = 0."
+  },
+  "check": [
+   {
+    "name": "F = rho u",
+    "py": "1*2",
+    "expect": 2,
+    "tol": 0.001
+   },
+   {
+    "name": "D = tau/dx",
+    "py": "0.8/0.4",
+    "expect": 2,
+    "tol": 0.001
+   },
+   {
+    "name": "Pe = F/D",
+    "py": "(1*2)/(0.8/0.4)",
+    "expect": 1,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AW = D + F/2",
+    "py": "2+2/2",
+    "expect": 3,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AE = D - F/2",
+    "py": "2-2/2",
+    "expect": 1,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AP = C_AW + C_AE",
+    "py": "(2+2/2)+(2-2/2)",
+    "expect": 4,
+    "tol": 0.001
+   },
+   {
+    "name": "number of nodes",
+    "py": "2/0.4+1",
+    "expect": 6,
+    "tol": 0.001
+   },
+   {
+    "name": "sir's eliminated row 5 (121 phi5 = 81) gives phi5",
+    "py": "81/121",
+    "expect": 0.6694,
+    "tol": 0.0006
+   },
+   {
+    "name": "sir's row 4 (40 phi4 = 27 + 13 phi5)",
+    "py": "(27+13*(81/121))/40",
+    "expect": 0.8926,
+    "tol": 0.0006
+   },
+   {
+    "name": "sir's row 3 (13 phi3 = 9 + 4 phi4)",
+    "py": "(9+4*((27+13*(81/121))/40))/13",
+    "expect": 0.9669,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 6",
+    "py": "0.0/1.0",
+    "expect": 0.0,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 5",
+    "py": "(81.0-(-40.0)*0.0)/121.0",
+    "expect": 0.6694,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 4",
+    "py": "(27.0-(-13.0)*0.6694)/40.0",
+    "expect": 0.8926,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 3",
+    "py": "(9.0-(-4.0)*0.8926)/13.0",
+    "expect": 0.9669,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 2",
+    "py": "(3.0-(-1.0)*0.9669)/4.0",
+    "expect": 0.9917,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b back-substitution node 1",
+    "py": "1.0/1.0",
+    "expect": 1.0,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4b substitute into equation 2",
+    "py": "(-3.0)*1.0+(4.0)*0.9917+(-1.0)*0.9669",
+    "expect": 0.0,
+    "tol": 0.003
+   },
+   {
+    "name": "25-4b substitute into equation 3",
+    "py": "(-3.0)*0.9917+(4.0)*0.9669+(-1.0)*0.8926",
+    "expect": 0.0,
+    "tol": 0.003
+   }
+  ]
+ },
+ "25-4c": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "25-4b",
+   "note": "same data and grid as 25-4b, upwind instead of central; a3-02 and m26b-2b use UDS with a heated inlet"
+  },
+  "solution": {
+   "asks": "Same problem as Q4(b) but with the upwind differencing scheme (UDS) for the convective term; find phi at the nodes by Gauss elimination (7 marks, sir's April 2025 pages 27 to 30).",
+   "terms": [
+    {
+     "t": "UDS",
+     "d": "Upwind differencing: the face value is taken from the node on the side the flow comes from."
+    },
+    {
+     "t": "F > 0",
+     "d": "Flow goes in the +x direction, so the upstream node of a face is its west neighbour."
+    }
+   ],
+   "given": [
+    "$\\rho=1,\\ u=2\\ \\mathrm{m/s},\\ \\tau=0.8$",
+    "$L=2\\ \\mathrm{m},\\ \\Delta x=0.4\\ \\mathrm{m}$",
+    "$\\phi(0)=1,\\ \\phi(2)=0$"
+   ],
+   "find": [
+    "$\\phi$ at the 6 nodes (UDS)"
+   ],
+   "formulas": [
+    {
+     "name": "UDS coefficients, F > 0",
+     "latex": "$$C_{AW}=D_w+F_w,\\quad C_{AE}=D_e,\\quad C_{AP}=D_e+F_e+D_w,\\quad S_u=S\\Delta x$$",
+     "where": "F = rho u, D = tau/dx"
+    }
+   ],
+   "why": "In UDS the face value is the value of the node upstream: phi_e = phi_P and phi_w = phi_W for flow in +x. All coefficients are then positive for any Peclet number, so the scheme is bounded and transportive; the price is first-order accuracy.",
+   "steps": [
+    {
+     "say": "Step I: Develop the governing differential equation.",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho u\\phi\\right)=\\frac{d}{dx}\\left(\\tau\\frac{d\\phi}{dx}\\right)$$"
+    },
+    {
+     "say": "Step II: Identify the boundary conditions.",
+     "latex": "$$\\phi\\big|_{x=0\\,\\mathrm{m}}=1,\\qquad \\phi\\big|_{x=2\\,\\mathrm{m}}=0$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. dx = 0.4 m gives 5 control volumes, N = 1 + 5 = 6 nodes. The flow is in the +x direction (F > 0), so upwind means phi_e = phi_P and phi_w = phi_W.",
+     "latex": "$$\\Delta x=\\frac{L}{N-1}\\ \\Rightarrow\\ N=1+5=6$$"
+    },
+    {
+     "say": "Convection and diffusion strengths.",
+     "latex": "$$F=\\rho u=2,\\qquad D=\\frac{\\tau}{\\Delta x}=\\frac{0.8}{0.4}=2,\\qquad Pe=\\frac{F}{D}=1<2$$"
+    },
+    {
+     "say": "Discretised equation with UDS.",
+     "latex": "$$[C_{AP}]\\phi_i=[C_{AE}]\\phi_{i+1}+[C_{AW}]\\phi_{i-1}+S_{u}$$"
+    },
+    {
+     "say": "Table: calculation of coefficients (UDS, flow in +x).",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D_w+F_w&C_{AE}=D_e&C_{AP}=D_e+F_e+D_w&S_u\\\\\\hline 2+2=4&2&2+2+2=6&0\\end{array}$$"
+    },
+    {
+     "say": "Algebraic equation for i = 2 to N-1 = 5, divided by 2 as in sir's solution.",
+     "latex": "$$6\\phi_i=2\\phi_{i+1}+4\\phi_{i-1}\\ \\Rightarrow\\ -2\\phi_{i-1}+3\\phi_i-\\phi_{i+1}=0$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions.",
+     "latex": "$$\\phi_1=1.0,\\qquad \\phi_6=0.0$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][\\phi] = [S_u].",
+     "latex": "$$\\begin{bmatrix}1&0&0&0&0&0\\\\-2&3&-1&0&0&0\\\\0&-2&3&-1&0&0\\\\0&0&-2&3&-1&0\\\\0&0&0&-2&3&-1\\\\0&0&0&0&0&1\\end{bmatrix}\\begin{bmatrix}\\phi_{1}\\\\\\phi_{2}\\\\\\phi_{3}\\\\\\phi_{4}\\\\\\phi_{5}\\\\\\phi_{6}\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\0\\\\0\\\\0\\\\0\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&1\\\\-2&3&-1&0&0&0&0\\\\0&-2&3&-1&0&0&0\\\\0&0&-2&3&-1&0&0\\\\0&0&0&-2&3&-1&0\\\\0&0&0&0&0&1&0\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 2. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow R_2+2R_1:\\quad 3\\phi_{2} - \\phi_{3}=2$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (3), add row 2 times 2. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 3R_3+2R_2:\\quad 7\\phi_{3} - 3\\phi_{4}=4$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (7), add row 3 times 2. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 7R_4+2R_3:\\quad 15\\phi_{4} - 7\\phi_{5}=8$$"
+    },
+    {
+     "say": "Forward elimination, row 5: multiply row 5 by the pivot above (15), add row 4 times 2. This removes the sub-diagonal entry.",
+     "latex": "$$R_5\\rightarrow 15R_5+2R_4:\\quad 31\\phi_{5} - 15\\phi_{6}=16$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&1\\\\0&3&-1&0&0&0&2\\\\0&0&7&-3&0&0&4\\\\0&0&0&15&-7&0&8\\\\0&0&0&0&31&-15&16\\\\0&0&0&0&0&1&0\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 6.",
+     "latex": "$$\\phi_{6}=0$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$31\\phi_{5}-15\\phi_{6}=16\\ \\Rightarrow\\ \\phi_{5}=\\frac{16+15\\times 0}{31}=0.5161$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$15\\phi_{4}-7\\phi_{5}=8\\ \\Rightarrow\\ \\phi_{4}=\\frac{8+7\\times 0.5161}{15}=0.7742$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$7\\phi_{3}-3\\phi_{4}=4\\ \\Rightarrow\\ \\phi_{3}=\\frac{4+3\\times 0.7742}{7}=0.9032$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$3\\phi_{2}-\\phi_{3}=2\\ \\Rightarrow\\ \\phi_{2}=\\frac{2+1\\times 0.9032}{3}=0.9677$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$\\phi_{1}=1$$"
+    },
+    {
+     "say": "Table of results (sir's 3-decimal values in the answer line).",
+     "latex": "$$\\begin{array}{c|c|c}\\text{node}&x\\ (\\mathrm{m})&\\phi\\ (-)\\\\\\hline 1&0&1\\\\2&0.4&0.9677\\\\3&0.8&0.9032\\\\4&1.2&0.7742\\\\5&1.6&0.5161\\\\6&2&0\\end{array}$$"
+    }
+   ],
+   "answer": "$\\phi_1,\\dots,\\phi_6=1,\\ 0.9677,\\ 0.9032,\\ 0.7742,\\ 0.5161,\\ 0$ (sir's 3-decimal values: 1, 0.967, 0.903, 0.775, 0.516, 0).",
+   "checklist": [
+    "Same Steps I and II as the CDS answer",
+    "UDS face values phi_e = phi_P, phi_w = phi_W for F > 0",
+    "Coefficient table 4, 2, 6, 0 and the equation -2 phi(i-1) + 3 phi(i) - phi(i+1) = 0",
+    "Boundary rows phi1 = 1, phi6 = 0",
+    "Forward elimination (R2+2R1, 3R3+2R2, 7R4+2R3, 15R5+2R4), backward substitution",
+    "Final vector"
+   ],
+   "assumptions": [
+    "Flow in +x (u = 2 m/s positive), so the F > 0 table is used.",
+    "The 3 phi_i row is the CAP = 6 equation divided by 2 (sir does the same); this does not change the solution."
+   ],
+   "explain": [
+    "UDS looks only upstream for the convective part, so the matrix has a larger diagonal (6 against 4) and is always safe.",
+    "The profile is less steep than CDS at the outflow end (phi5 = 0.5161 against 0.6694): upwind adds artificial smearing (false diffusion)."
+   ],
+   "examTip": "Say 'flow in +x, so phi_e = phi_P and phi_w = phi_W' before the table. Slip: using the CDS table (3, 1, 4) by habit.",
+   "figureHint": "Same 6-node line as 25-4b; mark the flow arrow and show phi_w taken from W and phi_e taken from P."
+  },
+  "check": [
+   {
+    "name": "D = tau/dx",
+    "py": "0.8/0.4",
+    "expect": 2,
+    "tol": 0.001
+   },
+   {
+    "name": "F = rho u",
+    "py": "1*2",
+    "expect": 2,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AW = D + F",
+    "py": "2+2",
+    "expect": 4,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AE = D",
+    "py": "2",
+    "expect": 2,
+    "tol": 0.001
+   },
+   {
+    "name": "C_AP = D + F + D",
+    "py": "2+2+2",
+    "expect": 6,
+    "tol": 0.001
+   },
+   {
+    "name": "sir's row 5: 31 phi5 = 16",
+    "py": "16/31",
+    "expect": 0.5161,
+    "tol": 0.0006
+   },
+   {
+    "name": "sir's row 4: 15 phi4 = 8 + 7 phi5",
+    "py": "(8+7*(16/31))/15",
+    "expect": 0.7742,
+    "tol": 0.0006
+   },
+   {
+    "name": "sir's row 3: 7 phi3 = 4 + 3 phi4",
+    "py": "(4+3*((8+7*(16/31))/15))/7",
+    "expect": 0.9032,
+    "tol": 0.0006
+   },
+   {
+    "name": "sir's row 2: 3 phi2 = 2 + phi3",
+    "py": "(2+(4+3*((8+7*(16/31))/15))/7)/3",
+    "expect": 0.9677,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 6",
+    "py": "0.0/1.0",
+    "expect": 0.0,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 5",
+    "py": "(16.0-(-15.0)*0.0)/31.0",
+    "expect": 0.5161,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 4",
+    "py": "(8.0-(-7.0)*0.5161)/15.0",
+    "expect": 0.7742,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 3",
+    "py": "(4.0-(-3.0)*0.7742)/7.0",
+    "expect": 0.9032,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 2",
+    "py": "(2.0-(-1.0)*0.9032)/3.0",
+    "expect": 0.9677,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c back-substitution node 1",
+    "py": "1.0/1.0",
+    "expect": 1.0,
+    "tol": 0.0006
+   },
+   {
+    "name": "25-4c substitute into equation 2",
+    "py": "(-2.0)*1.0+(3.0)*0.9677+(-1.0)*0.9032",
+    "expect": 0.0,
+    "tol": 0.003
+   },
+   {
+    "name": "25-4c substitute into equation 3",
+    "py": "(-2.0)*0.9677+(3.0)*0.9032+(-1.0)*0.7742",
+    "expect": 0.0,
+    "tol": 0.003
+   }
+  ]
+ },
+ "m26b-2a": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "25-4b",
+   "note": "same CDS method as April Q4(b), now with a heat source and an insulated end; a3-01 is the same layout with other data"
+  },
+  "solution": {
+   "asks": "Air flows over a thin-film plate of length 0.5 m at 0.4 m/s with inlet temperature 200 C, insulated far end and 40 W/m^3 heat generation. Find the steady temperature distribution by FVM with CDS and 5 equal control volumes (10 marks, sir's solved problem, slides 54 to 64).",
+   "terms": [
+    {
+     "t": "Insulated end",
+     "d": "dT/dx = 0, so no diffusive flux crosses that boundary."
+    },
+    {
+     "t": "Half control volume",
+     "d": "A boundary node has only half a cell (dx/2) inside the domain."
+    },
+    {
+     "t": "S_u = S dx",
+     "d": "The heat generated inside one full control volume."
+    }
+   ],
+   "given": [
+    "$L=0.5\\ \\mathrm{m},\\ u=0.4\\ \\mathrm{m/s}$",
+    "$T(0)=200\\ ^{\\circ}\\mathrm{C},\\ dT/dx|_{L}=0$",
+    "$S=40\\ \\mathrm{W/m^3}$",
+    "$\\rho=1.0,\\ \\Gamma=0.08\\ \\mathrm{kg/ms}$"
+   ],
+   "find": [
+    "T at 6 nodes (5 control volumes)"
+   ],
+   "formulas": [
+    {
+     "name": "CDS coefficients with source",
+     "latex": "$$C_{AW}=D_w+\\frac{F_w}{2},\\ C_{AE}=D_e-\\frac{F_e}{2},\\ C_{AP}=C_{AW}+C_{AE},\\ S_u=S\\Delta x$$",
+     "where": "F = rho u, D = Gamma/dx, S = source per unit volume"
+    },
+    {
+     "name": "Insulated end node",
+     "latex": "$$-\\left(D+\\frac{F}{2}\\right)T_{N-1}+\\left(D+\\frac{F}{2}\\right)T_N=\\frac{S\\Delta x}{2}$$",
+     "where": "half control volume at the last node"
+    }
+   ],
+   "why": "The FVM balance over each control volume is: convection out minus convection in equals diffusion in minus diffusion out plus the heat generated. CDS gives the face values; the insulated end removes the diffusive flux and keeps only half the heat generation (half cell).",
+   "steps": [
+    {
+     "say": "Step I: Governing equation (steady 1-D convection-diffusion with a uniform heat source S).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho uT\\right)=\\frac{d}{dx}\\left(\\Gamma\\frac{dT}{dx}\\right)+S$$"
+    },
+    {
+     "say": "Step II: Boundary conditions.",
+     "latex": "$$T\\big|_{x=0}=200\\ ^{\\circ}\\mathrm{C},\\qquad \\frac{dT}{dx}\\Big|_{x=0.5\\,\\mathrm{m}}=0,\\qquad S=40\\ \\mathrm{W/m^3}$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. 5 equal control volumes give N = 6 nodes with dx = 0.5/5 = 0.1 m. Node 1 and node 6 sit on the boundaries (half control volumes).",
+     "latex": "$$\\Delta x=\\frac{0.5}{5}=0.1\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Convection and diffusion strengths and the Peclet check.",
+     "latex": "$$F=\\rho u=1.0\\times0.4=0.4,\\qquad D=\\frac{\\Gamma}{\\Delta x}=\\frac{0.08}{0.1}=0.8,\\qquad Pe=\\frac{F}{D}=0.5<2$$"
+    },
+    {
+     "say": "Discretised equation with CDS for the interior nodes i = 2 to 5.",
+     "latex": "$$[C_{AP}]T_i=[C_{AE}]T_{i+1}+[C_{AW}]T_{i-1}+S_u$$"
+    },
+    {
+     "say": "Table: calculation of coefficients.",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D_w+\\frac{F_w}{2}&C_{AE}=D_e-\\frac{F_e}{2}&C_{AP}=C_{AW}+C_{AE}&S_u=S\\Delta x\\\\\\hline 0.8+0.2=1.0&0.8-0.2=0.6&1.6&40\\times0.1=4\\end{array}$$"
+    },
+    {
+     "say": "Algebraic equation for the interior nodes.",
+     "latex": "$$-T_{i-1}+1.6T_i-0.6T_{i+1}=4$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions. Node 1 is fixed. Node 6 is insulated: apply the balance on the half control volume (convective flux through the west face is F times the mean of T5 and T6, diffusive flux through the insulated end is 0).",
+     "latex": "$$T_1=200$$"
+    },
+    {
+     "say": "Node 6 balance over dx/2: F T6 - F (T5+T6)/2 = -D (T6 - T5) + S dx/2.",
+     "latex": "$$-\\left(D+\\frac{F}{2}\\right)T_5+\\left(D+\\frac{F}{2}\\right)T_6=\\frac{S\\Delta x}{2}\\ \\Rightarrow\\ -T_5+T_6=2$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].",
+     "latex": "$$\\begin{bmatrix}1&0&0&0&0&0\\\\-1&1.6&-0.6&0&0&0\\\\0&-1&1.6&-0.6&0&0\\\\0&0&-1&1.6&-0.6&0\\\\0&0&0&-1&1.6&-0.6\\\\0&0&0&0&-1&1\\end{bmatrix}\\begin{bmatrix}T_{1}\\\\T_{2}\\\\T_{3}\\\\T_{4}\\\\T_{5}\\\\T_{6}\\end{bmatrix}=\\begin{bmatrix}200\\\\4\\\\4\\\\4\\\\4\\\\2\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&200\\\\-1&1.6&-0.6&0&0&0&4\\\\0&-1&1.6&-0.6&0&0&4\\\\0&0&-1&1.6&-0.6&0&4\\\\0&0&0&-1&1.6&-0.6&4\\\\0&0&0&0&-1&1&2\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 1. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow R_2+R_1:\\quad 1.6T_{2} - 0.6T_{3}=204$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (1.6), add row 2 times 1. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 1.6R_3+R_2:\\quad 1.96T_{3} - 0.96T_{4}=210.4$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (1.96), add row 3 times 1. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 1.96R_4+R_3:\\quad 2.176T_{4} - 1.176T_{5}=218.24$$"
+    },
+    {
+     "say": "Forward elimination, row 5: multiply row 5 by the pivot above (2.176), add row 4 times 1. This removes the sub-diagonal entry.",
+     "latex": "$$R_5\\rightarrow 2.176R_5+R_4:\\quad 2.3056T_{5} - 1.3056T_{6}=226.944$$"
+    },
+    {
+     "say": "Forward elimination, row 6: multiply row 6 by the pivot above (2.3056), add row 5 times 1. This removes the sub-diagonal entry.",
+     "latex": "$$R_6\\rightarrow 2.3056R_6+R_5:\\quad T_{6}=231.5552$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}1&0&0&0&0&0&200\\\\0&1.6&-0.6&0&0&0&204\\\\0&0&1.96&-0.96&0&0&210.4\\\\0&0&0&2.176&-1.176&0&218.24\\\\0&0&0&0&2.3056&-1.3056&226.944\\\\0&0&0&0&0&1&231.5552\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 6.",
+     "latex": "$$T_{6}=231.56$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$2.3056T_{5}-1.3056T_{6}=226.944\\ \\Rightarrow\\ T_{5}=\\frac{226.944+1.3056\\times 231.56}{2.3056}=229.56$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$2.176T_{4}-1.176T_{5}=218.24\\ \\Rightarrow\\ T_{4}=\\frac{218.24+1.176\\times 229.56}{2.176}=224.36$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$1.96T_{3}-0.96T_{4}=210.4\\ \\Rightarrow\\ T_{3}=\\frac{210.4+0.96\\times 224.36}{1.96}=217.24$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$1.6T_{2}-0.6T_{3}=204\\ \\Rightarrow\\ T_{2}=\\frac{204+0.6\\times 217.24}{1.6}=208.96$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$T_{1}=200.00$$"
+    },
+    {
+     "say": "Table of results (exact solution of the printed equations).",
+     "latex": "$$\\begin{array}{c|c|c}\\text{node}&x\\ (\\mathrm{m})&T\\ (^{\\circ}\\mathrm{C})\\\\\\hline 1&0&200.00\\\\2&0.1&208.96\\\\3&0.2&217.24\\\\4&0.3&224.36\\\\5&0.4&229.56\\\\6&0.5&231.56\\end{array}$$"
+    }
+   ],
+   "answer": "$T_1,\\dots,T_6=200,\\ 208.96,\\ 217.24,\\ 224.36,\\ 229.56,\\ 231.56\\ ^{\\circ}\\mathrm{C}$ (exact; sir's slide prints 224.55 for $T_4$, a typo, the exact value is 224.355).",
+   "checklist": [
+    "Steps I and II with the insulated condition",
+    "F = 0.4, D = 0.8, Pe = 0.5 < 2",
+    "dx = 0.1 m, 6 nodes",
+    "Table: 1.0, 0.6, 1.6, 4 and the interior equation",
+    "Node 1: T1 = 200; node 6: -T5 + T6 = 2",
+    "Matrix and forward elimination, backward substitution",
+    "Final temperature table"
+   ],
+   "assumptions": [
+    "5 control volumes are read as 5 divisions, 6 nodes, dx = 0.1 m (sir's slides).",
+    "Sir's slide 64 prints T4 = 224.55; the exact solution of his own equations is 224.355 (his slide 103 also uses 224.3552 for the T3 line). All other nodes agree to 0.01.",
+    "Source S is constant and the half-cell at node 6 gets S dx/2."
+   ],
+   "explain": [
+    "Interior rows say: 1.6 times the node equals 0.6 of the downstream plus 1.0 of the upstream neighbour plus the heat made in the cell (4).",
+    "The last node is insulated, so the only things in its half cell are the flow coming in from node 5 and the heat made in half a cell; the equation is -T5 + T6 = 2.",
+    "The temperature rises along the plate because heat is generated and the air carries it forward."
+   ],
+   "examTip": "Write Pe = 0.5 < 2 so CDS is justified, then keep the order Step I to Step V. Slip: using S dx at the insulated node instead of S dx/2.",
+   "figureHint": "Plate of 0.5 m with 6 nodes 0.1 m apart, flow arrow, T = 200 at the left, 'insulated' at the right; half control volumes shaded at nodes 1 and 6."
+  },
+  "check": [
+   {
+    "name": "F = rho u",
+    "py": "1.0*0.4",
+    "expect": 0.4,
+    "tol": 0.0005
+   },
+   {
+    "name": "D = Gamma/dx",
+    "py": "0.08/(0.5/5)",
+    "expect": 0.8,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AW = D + F/2",
+    "py": "0.8+0.4/2",
+    "expect": 1.0,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AE = D - F/2",
+    "py": "0.8-0.4/2",
+    "expect": 0.6,
+    "tol": 0.0005
+   },
+   {
+    "name": "S_u = S dx",
+    "py": "40*0.1",
+    "expect": 4,
+    "tol": 0.0005
+   },
+   {
+    "name": "node 6 right side = S dx/2",
+    "py": "40*0.1/2",
+    "expect": 2,
+    "tol": 0.0005
+   },
+   {
+    "name": "eliminated last row: 1.0 T6 = 2.3056*2 + 226.944",
+    "py": "2.3056*2+226.944",
+    "expect": 231.555,
+    "tol": 0.002
+   },
+   {
+    "name": "node 4 exact (sir's slide prints 224.55, a typo)",
+    "py": "(218.24+1.176*229.555)/2.176",
+    "expect": 224.355,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 6",
+    "py": "231.5552/1.0",
+    "expect": 231.555,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 5",
+    "py": "(226.944-(-1.3056)*231.555)/2.3056",
+    "expect": 229.555,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 4",
+    "py": "(218.24-(-1.176)*229.555)/2.176",
+    "expect": 224.355,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 3",
+    "py": "(210.4-(-0.96)*224.355)/1.96",
+    "expect": 217.235,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 2",
+    "py": "(204.0-(-0.6)*217.235)/1.6",
+    "expect": 208.963,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a back-substitution node 1",
+    "py": "200.0/1.0",
+    "expect": 200.0,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2a substitute into equation 2",
+    "py": "(-1.0)*200.0+(1.6)*208.963+(-0.6)*217.235",
+    "expect": 4.0,
+    "tol": 0.01
+   },
+   {
+    "name": "m26b-2a substitute into equation 3",
+    "py": "(-1.0)*208.963+(1.6)*217.235+(-0.6)*224.355",
+    "expect": 4.0,
+    "tol": 0.01
+   }
+  ]
+ },
+ "m26b-2b": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "25-4c",
+   "note": "same UDS method as April Q4(c); here the inlet carries a heat flux (flux boundary row); a3-02 is the same layout with 4 CVs"
+  },
+  "solution": {
+   "asks": "Air flows over a plate 0.5 m long at 0.1 m/s, heated at x = 0 with 200 W/m^2 and held at 30 C at x = 0.5 m. Find the steady temperature by FVM with UDS and 5 CVs (10 marks, sir's solved problem, slides 65 to 75).",
+   "terms": [
+    {
+     "t": "Flux boundary at the inlet",
+     "d": "A given heat flux enters the half control volume at node 1; the convective terms cancel with UDS."
+    },
+    {
+     "t": "False diffusion",
+     "d": "Extra smearing that first-order upwind adds to the solution."
+    }
+   ],
+   "given": [
+    "$L=0.5\\ \\mathrm{m},\\ u=0.1\\ \\mathrm{m/s}$",
+    "$q=200\\ \\mathrm{W/m^2}$ at $x=0$, $T(0.5)=30\\ ^{\\circ}\\mathrm{C}$",
+    "$\\rho=1.0,\\ \\Gamma=0.02$"
+   ],
+   "find": [
+    "T at 6 nodes (UDS, 5 CVs)"
+   ],
+   "formulas": [
+    {
+     "name": "UDS coefficients, F > 0",
+     "latex": "$$C_{AW}=D_w+F_w,\\ C_{AE}=D_e,\\ C_{AP}=D_e+F_e+D_w$$",
+     "where": "F = rho u, D = Gamma/dx"
+    },
+    {
+     "name": "UDS flux row at the inlet node",
+     "latex": "$$D\\,T_1-D\\,T_2=q$$",
+     "where": "q = heat flux entering at x = 0 (W/m^2)"
+    }
+   ],
+   "why": "For flow in +x, UDS takes the face value from the upstream node. At the inlet half cell the convective flux entering through the boundary and leaving through the east face are both F T1, so they cancel and the balance is purely diffusive plus the applied heat flux.",
+   "steps": [
+    {
+     "say": "Step I: Governing equation (no source).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho uT\\right)=\\frac{d}{dx}\\left(\\Gamma\\frac{dT}{dx}\\right)$$"
+    },
+    {
+     "say": "Step II: Boundary conditions. A heat flux of 200 W/m^2 enters at x = 0 and the far end is fixed at 30 C.",
+     "latex": "$$-\\Gamma\\frac{dT}{dx}\\Big|_{x=0}=q=200\\ \\mathrm{W/m^2},\\qquad T\\big|_{x=0.5}=30\\ ^{\\circ}\\mathrm{C}$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. 5 equal control volumes give 6 nodes, dx = 0.5/5 = 0.1 m.",
+     "latex": "$$\\Delta x=0.1\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Convection and diffusion strengths. Flow is in +x, so the UDS table for F > 0 is used.",
+     "latex": "$$F=\\rho u=1\\times0.1=0.1,\\qquad D=\\frac{\\Gamma}{\\Delta x}=\\frac{0.02}{0.1}=0.2,\\qquad Pe=\\frac{F}{D}=0.5$$"
+    },
+    {
+     "say": "Table: calculation of coefficients for interior nodes (UDS, F > 0).",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D_w+F_w&C_{AE}=D_e&C_{AP}=D_e+F_e+D_w&S_u\\\\\\hline 0.2+0.1=0.3&0.2&0.2+0.1+0.2=0.5&0\\end{array}$$"
+    },
+    {
+     "say": "Algebraic equation for i = 2 to 5.",
+     "latex": "$$-0.3T_{i-1}+0.5T_i-0.2T_{i+1}=0$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions. Node 1 (inlet half CV, flux in): with UDS the convective terms cancel (phi_e = phi_w = T1), leaving only the diffusive flux plus the supplied heat flux.",
+     "latex": "$$D\\,(T_1-T_2)=q\\ \\Rightarrow\\ 0.2T_1-0.2T_2=200$$"
+    },
+    {
+     "say": "Node 6 is a fixed value.",
+     "latex": "$$T_6=30$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].",
+     "latex": "$$\\begin{bmatrix}0.2&-0.2&0&0&0&0\\\\-0.3&0.5&-0.2&0&0&0\\\\0&-0.3&0.5&-0.2&0&0\\\\0&0&-0.3&0.5&-0.2&0\\\\0&0&0&-0.3&0.5&-0.2\\\\0&0&0&0&0&1\\end{bmatrix}\\begin{bmatrix}T_{1}\\\\T_{2}\\\\T_{3}\\\\T_{4}\\\\T_{5}\\\\T_{6}\\end{bmatrix}=\\begin{bmatrix}200\\\\0\\\\0\\\\0\\\\0\\\\30\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}0.2&-0.2&0&0&0&0&200\\\\-0.3&0.5&-0.2&0&0&0&0\\\\0&-0.3&0.5&-0.2&0&0&0\\\\0&0&-0.3&0.5&-0.2&0&0\\\\0&0&0&-0.3&0.5&-0.2&0\\\\0&0&0&0&0&1&30\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (0.2), add row 1 times 0.3. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow 0.2R_2+0.3R_1:\\quad 0.04T_{2} - 0.04T_{3}=60$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (0.04), add row 2 times 0.3. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 0.04R_3+0.3R_2:\\quad 0.008T_{3} - 0.008T_{4}=18$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (0.008), add row 3 times 0.3. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 0.008R_4+0.3R_3:\\quad 0.0016T_{4} - 0.0016T_{5}=5.4$$"
+    },
+    {
+     "say": "Forward elimination, row 5: multiply row 5 by the pivot above (0.0016), add row 4 times 0.3. This removes the sub-diagonal entry.",
+     "latex": "$$R_5\\rightarrow 0.0016R_5+0.3R_4:\\quad 0.00032T_{5} - 0.00032T_{6}=1.62$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{cccccc|c}0.2&-0.2&0&0&0&0&200\\\\0&0.04&-0.04&0&0&0&60\\\\0&0&0.008&-0.008&0&0&18\\\\0&0&0&0.0016&-0.0016&0&5.4\\\\0&0&0&0&0.00032&-0.00032&1.62\\\\0&0&0&0&0&1&30\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 6.",
+     "latex": "$$T_{6}=30.0$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$0.00032T_{5}-0.00032T_{6}=1.62\\ \\Rightarrow\\ T_{5}=\\frac{1.62+0.00032\\times 30.0}{0.00032}=5092.5$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$0.0016T_{4}-0.0016T_{5}=5.4\\ \\Rightarrow\\ T_{4}=\\frac{5.4+0.0016\\times 5092.5}{0.0016}=8467.5$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$0.008T_{3}-0.008T_{4}=18\\ \\Rightarrow\\ T_{3}=\\frac{18+0.008\\times 8467.5}{0.008}=10717.5$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$0.04T_{2}-0.04T_{3}=60\\ \\Rightarrow\\ T_{2}=\\frac{60+0.04\\times 10717.5}{0.04}=12217.5$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$0.2T_{1}-0.2T_{2}=200\\ \\Rightarrow\\ T_{1}=\\frac{200+0.2\\times 12217.5}{0.2}=13217.5$$"
+    },
+    {
+     "say": "Table of results.",
+     "latex": "$$\\begin{array}{c|c|c}\\text{node}&x\\ (\\mathrm{m})&T\\ (^{\\circ}\\mathrm{C})\\\\\\hline 1&0&13217.5\\\\2&0.1&12217.5\\\\3&0.2&10717.5\\\\4&0.3&8467.5\\\\5&0.4&5092.5\\\\6&0.5&30.0\\end{array}$$"
+    }
+   ],
+   "answer": "$T_1,\\dots,T_6=13217.5,\\ 12217.5,\\ 10717.5,\\ 8467.5,\\ 5092.5,\\ 30\\ ^{\\circ}\\mathrm{C}$ (the same as sir's printed values).",
+   "checklist": [
+    "Steps I and II with the flux condition",
+    "F = 0.1, D = 0.2, Pe = 0.5",
+    "Table 0.3, 0.2, 0.5, 0 and interior equation",
+    "Node 1 flux row 0.2 T1 - 0.2 T2 = 200 and node 6 T6 = 30",
+    "Matrix and Gauss elimination",
+    "Final temperatures"
+   ],
+   "assumptions": [
+    "The very large temperatures are the paper's data (heat flux 200 W/m^2 against Gamma = 0.02); sir's printed answer is the same, so do not 'correct' them.",
+    "5 control volumes are read as 5 divisions, 6 nodes (sir's slides); the inlet flux acts on the half cell at node 1.",
+    "Sir's text prints the fixed temperature as 300 C in one place and 30 C in the figure; 30 C is used (as in the question)."
+   ],
+   "explain": [
+    "A 200 W/m^2 flux pushed into a thin diffusive stream has to be carried by a steep gradient, which is why T1 is so high.",
+    "The first row has no convection term because the incoming and outgoing convective terms cancel.",
+    "The exact solution (slide 118) is higher: 22394.99 at x = 0. UDS is first order and adds false diffusion, so the numerical values lie well below it."
+   ],
+   "examTip": "Do not forget that node 1 uses D (T1 - T2) = q and not the interior coefficients. Slip: putting F in the node 1 row.",
+   "figureHint": "Plate of 0.5 m, 6 nodes, flow arrow, 'q = 200 W/m^2' arrow at the left end, 'T = 30 C' at the right end."
+  },
+  "check": [
+   {
+    "name": "F = rho u",
+    "py": "1*0.1",
+    "expect": 0.1,
+    "tol": 0.0005
+   },
+   {
+    "name": "D = Gamma/dx",
+    "py": "0.02/(0.5/5)",
+    "expect": 0.2,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AW = D + F",
+    "py": "0.2+0.1",
+    "expect": 0.3,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AE = D",
+    "py": "0.2",
+    "expect": 0.2,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AP = 2D + F",
+    "py": "2*0.2+0.1",
+    "expect": 0.5,
+    "tol": 0.0005
+   },
+   {
+    "name": "node 1 flux row right side = q",
+    "py": "0.2*13217.5-0.2*12217.5",
+    "expect": 200,
+    "tol": 0.01
+   },
+   {
+    "name": "last eliminated row: 0.00032 T5 - 0.00032 T6 = 1.62 gives T5",
+    "py": "30+1.62/0.00032",
+    "expect": 5092.5,
+    "tol": 0.01
+   },
+   {
+    "name": "m26b-2b back-substitution node 6",
+    "py": "30.0/1.0",
+    "expect": 30.0,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b back-substitution node 5",
+    "py": "(1.62-(-0.00032)*30.0)/0.00032",
+    "expect": 5092.5,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b back-substitution node 4",
+    "py": "(5.4-(-0.0016)*5092.5)/0.0016",
+    "expect": 8467.5,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b back-substitution node 3",
+    "py": "(18.0-(-0.008)*8467.5)/0.008",
+    "expect": 10717.5,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b back-substitution node 2",
+    "py": "(60.0-(-0.04)*10717.5)/0.04",
+    "expect": 12217.5,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b back-substitution node 1",
+    "py": "(200.0-(-0.2)*12217.5)/0.2",
+    "expect": 13217.5,
+    "tol": 0.002
+   },
+   {
+    "name": "m26b-2b substitute into equation 2",
+    "py": "(-0.3)*13217.5+(0.5)*12217.5+(-0.2)*10717.5",
+    "expect": 0.0,
+    "tol": 0.05
+   },
+   {
+    "name": "m26b-2b substitute into equation 3",
+    "py": "(-0.3)*12217.5+(0.5)*10717.5+(-0.2)*8467.5",
+    "expect": 0.0,
+    "tol": 0.05
+   }
+  ]
+ },
+ "a3-01": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "m26b-2a",
+   "note": "same CDS layout as MST-2 Q2(a); here L = 0.6 m, rho = 1.1, 4 CVs, plus a comparison with the analytical solution"
+  },
+  "solution": {
+   "asks": "Same as MST-2 Q2(a) but with L = 0.6 m, rho = 1.1 and 4 equal control volumes (5 nodes); then compare the FVM temperatures with the analytical solution.",
+   "terms": [
+    {
+     "t": "Analytical solution",
+     "d": "Closed-form T(x) used to judge the numerical result."
+    },
+    {
+     "t": "CDS",
+     "d": "Face value = mean of the two neighbouring nodes."
+    }
+   ],
+   "given": [
+    "$L=0.6\\ \\mathrm{m},\\ u=0.4\\ \\mathrm{m/s}$",
+    "$T(0)=200\\ ^{\\circ}\\mathrm{C}$, insulated at $x=0.6$",
+    "$S=40\\ \\mathrm{W/m^3}$",
+    "$\\rho=1.1,\\ \\Gamma=0.08$",
+    "4 equal control volumes"
+   ],
+   "find": [
+    "T at 5 nodes and the comparison with the analytical T(x)"
+   ],
+   "formulas": [
+    {
+     "name": "CDS coefficients with source",
+     "latex": "$$C_{AW}=D+\\frac{F}{2},\\ C_{AE}=D-\\frac{F}{2},\\ C_{AP}=C_{AW}+C_{AE},\\ S_u=S\\Delta x$$",
+     "where": "F = rho u, D = Gamma/dx"
+    },
+    {
+     "name": "Insulated end",
+     "latex": "$$-\\left(D+\\frac{F}{2}\\right)T_{N-1}+\\left(D+\\frac{F}{2}\\right)T_N=\\frac{S\\Delta x}{2}$$",
+     "where": "half control volume"
+    }
+   ],
+   "why": "Same balance as in MST-2 Q2(a). Only the numbers change: a different density changes F, and 4 CVs change dx and D. The analytical comparison shows how close the first FVM answer is.",
+   "steps": [
+    {
+     "say": "Step I: Governing equation (steady 1-D convection-diffusion with a heat source).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho uT\\right)=\\frac{d}{dx}\\left(\\Gamma\\frac{dT}{dx}\\right)+S$$"
+    },
+    {
+     "say": "Step II: Boundary conditions.",
+     "latex": "$$T\\big|_{x=0}=200\\ ^{\\circ}\\mathrm{C},\\qquad \\frac{dT}{dx}\\Big|_{x=0.6}=0,\\qquad S=40\\ \\mathrm{W/m^3}$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. 4 equal control volumes give N = 5 nodes, dx = 0.6/4 = 0.15 m.",
+     "latex": "$$\\Delta x=\\frac{0.6}{4}=0.15\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Strengths and the Peclet check (here rho = 1.1).",
+     "latex": "$$F=\\rho u=1.1\\times0.4=0.44,\\quad D=\\frac{\\Gamma}{\\Delta x}=\\frac{0.08}{0.15}=0.5333,\\quad Pe=\\frac{F}{D}=0.825<2$$"
+    },
+    {
+     "say": "Table of coefficients (CDS).",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D+\\frac{F}{2}&C_{AE}=D-\\frac{F}{2}&C_{AP}=C_{AW}+C_{AE}&S_u=S\\Delta x\\\\\\hline 0.7533&0.3133&1.0667&40\\times0.15=6\\end{array}$$"
+    },
+    {
+     "say": "Interior equation (i = 2 to 4).",
+     "latex": "$$-0.7533\\,T_{i-1}+1.0667\\,T_i-0.3133\\,T_{i+1}=6$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions. Node 1 fixed; node 5 is insulated, half cell: -(D+F/2) T4 + (D+F/2) T5 = S dx/2.",
+     "latex": "$$T_1=200,\\qquad -0.7533\\,T_4+0.7533\\,T_5=\\frac{40\\times0.15}{2}=3$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].",
+     "latex": "$$\\begin{bmatrix}1&0&0&0&0\\\\-0.7533&1.0667&-0.3133&0&0\\\\0&-0.7533&1.0667&-0.3133&0\\\\0&0&-0.7533&1.0667&-0.3133\\\\0&0&0&-0.7533&0.7533\\end{bmatrix}\\begin{bmatrix}T_{1}\\\\T_{2}\\\\T_{3}\\\\T_{4}\\\\T_{5}\\end{bmatrix}=\\begin{bmatrix}200\\\\6\\\\6\\\\6\\\\3\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{ccccc|c}1&0&0&0&0&200\\\\-0.7533&1.0667&-0.3133&0&0&6\\\\0&-0.7533&1.0667&-0.3133&0&6\\\\0&0&-0.7533&1.0667&-0.3133&6\\\\0&0&0&-0.7533&0.7533&3\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 0.7533. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow R_2+0.7533R_1:\\quad 1.0667T_{2} - 0.3133T_{3}=156.6667$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (1.0667), add row 2 times 0.7533. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 1.0667R_3+0.7533R_2:\\quad 0.9017T_{3} - 0.3342T_{4}=124.4222$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (0.9017), add row 3 times 0.7533. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 0.9017R_4+0.7533R_3:\\quad 0.7101T_{4} - 0.2825T_{5}=99.1418$$"
+    },
+    {
+     "say": "Forward elimination, row 5: multiply row 5 by the pivot above (0.7101), add row 4 times 0.7533. This removes the sub-diagonal entry.",
+     "latex": "$$R_5\\rightarrow 0.7101R_5+0.7533R_4:\\quad 0.3221T_{5}=76.8170$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{ccccc|c}1&0&0&0&0&200\\\\0&1.0667&-0.3133&0&0&156.6667\\\\0&0&0.9017&-0.3342&0&124.4222\\\\0&0&0&0.7101&-0.2825&99.1418\\\\0&0&0&0&0.3221&76.8170\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$0.3221T_{5}=76.8170\\ \\Rightarrow\\ T_{5}=\\frac{76.8170}{0.3221}=238.51$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$0.7101T_{4}-0.2825T_{5}=99.1418\\ \\Rightarrow\\ T_{4}=\\frac{99.1418+0.2825\\times 238.51}{0.7101}=234.53$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$0.9017T_{3}-0.3342T_{4}=124.4222\\ \\Rightarrow\\ T_{3}=\\frac{124.4222+0.3342\\times 234.53}{0.9017}=224.91$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$1.0667T_{2}-0.3133T_{3}=156.6667\\ \\Rightarrow\\ T_{2}=\\frac{156.6667+0.3133\\times 224.91}{1.0667}=212.94$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$T_{1}=200.00$$"
+    },
+    {
+     "say": "Compare with the analytical solution T(x) = T0 + (q_G/(rho u)) x + (q_G Gamma/(rho u)^2)[exp(-rho u L/Gamma) - exp(rho u (x-L)/Gamma)].",
+     "latex": "$$\\begin{array}{c|c|c|c}\\text{node}&x\\ (\\mathrm m)&T_{analytical}&T_{FVM}\\\\\\hline 1&0&200.00&200.00\\\\2&0.15&212.85&212.94\\\\3&0.3&224.71&224.91\\\\4&0.45&234.28&234.53\\\\5&0.6&238.63&238.51\\end{array}$$"
+    }
+   ],
+   "answer": "$T_1,\\dots,T_5=200,\\ 212.94,\\ 224.91,\\ 234.53,\\ 238.51\\ ^{\\circ}\\mathrm{C}$; analytical 200, 212.86, 224.71, 234.28, 238.63 (FVM within 0.25 C of it).",
+   "checklist": [
+    "dx = 0.15 m, 5 nodes",
+    "F = 0.44, D = 0.5333, Pe = 0.825 < 2",
+    "Coefficients 0.7533, 0.3133, 1.0667 and S_u = 6",
+    "Insulated node row with S dx/2 = 3",
+    "Matrix, elimination, back-substitution",
+    "Comparison table with the analytical values"
+   ],
+   "assumptions": [
+    "The printed Table-1 lists x = 0.0, 0.5, 1.0, 1.5, 2.0, which does not fit L = 0.6 m (copy-paste from another problem). The 5 nodes at x = 0, 0.15, 0.30, 0.45, 0.60 m are used instead.",
+    "Coefficients are shown to 4 decimals; the elimination uses the exact fractions (D = 8/15, F = 11/25)."
+   ],
+   "explain": [
+    "Pe is 0.825, below 2, so CDS is accepted and the answer lies close to the exact curve.",
+    "Only 4 cells, so the numbers differ from the analytical ones by a few tenths of a degree."
+   ],
+   "examTip": "State that the printed x values in Table-1 do not fit L = 0.6 m and use the correct ones. Slip: computing D with dx = 0.1 instead of 0.15.",
+   "figureHint": "Plate of 0.6 m with 5 nodes at 0.15 m, half cells at both ends, flow arrow, T = 200 left, insulated right."
+  },
+  "check": [
+   {
+    "name": "dx = L/4",
+    "py": "0.6/4",
+    "expect": 0.15,
+    "tol": 0.0001
+   },
+   {
+    "name": "F = rho u",
+    "py": "1.1*0.4",
+    "expect": 0.44,
+    "tol": 0.0005
+   },
+   {
+    "name": "D = Gamma/dx",
+    "py": "0.08/0.15",
+    "expect": 0.5333,
+    "tol": 0.0005
+   },
+   {
+    "name": "Pe = F/D",
+    "py": "(1.1*0.4)/(0.08/0.15)",
+    "expect": 0.825,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AW = D + F/2",
+    "py": "0.08/0.15+1.1*0.4/2",
+    "expect": 0.7533,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AE = D - F/2",
+    "py": "0.08/0.15-1.1*0.4/2",
+    "expect": 0.3133,
+    "tol": 0.0005
+   },
+   {
+    "name": "S_u = S dx",
+    "py": "40*0.15",
+    "expect": 6,
+    "tol": 0.0005
+   },
+   {
+    "name": "analytical T at x = 0.6",
+    "py": "200+40/(1.1*0.4)*0.6+(40*0.08/(1.1*0.4)**2)*(exp(-1.1*0.4*0.6/0.08)-exp(0))",
+    "expect": 238.626,
+    "tol": 0.002
+   },
+   {
+    "name": "analytical T at x = 0.3",
+    "py": "200+40/(1.1*0.4)*0.3+(40*0.08/(1.1*0.4)**2)*(exp(-1.1*0.4*0.6/0.08)-exp(1.1*0.4*(0.3-0.6)/0.08))",
+    "expect": 224.708,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 back-substitution node 5",
+    "py": "76.81703269135802/0.3220688612345679",
+    "expect": 238.511,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 back-substitution node 4",
+    "py": "(99.14180740740741-(-0.28254311111111113)*238.511)/0.7100681481481481",
+    "expect": 234.529,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 back-substitution node 3",
+    "py": "(124.42222222222222-(-0.3342222222222222)*234.529)/0.9017333333333334",
+    "expect": 224.908,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 back-substitution node 2",
+    "py": "(156.66666666666666-(-0.31333333333333335)*224.908)/1.0666666666666667",
+    "expect": 212.942,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 back-substitution node 1",
+    "py": "200.0/1.0",
+    "expect": 200.0,
+    "tol": 0.002
+   },
+   {
+    "name": "a3-01 substitute into equation 2",
+    "py": "(-0.7533333333333333)*200.0+(1.0666666666666667)*212.942+(-0.31333333333333335)*224.908",
+    "expect": 6.0,
+    "tol": 0.01
+   },
+   {
+    "name": "a3-01 substitute into equation 3",
+    "py": "(-0.7533333333333333)*212.942+(1.0666666666666667)*224.908+(-0.31333333333333335)*234.529",
+    "expect": 6.0,
+    "tol": 0.01
+   }
+  ]
+ },
+ "a3-02": {
+  "topic": "u4-t1",
+  "kind": "numerical",
+  "repeat": {
+   "type": "concept",
+   "of": "m26b-2b",
+   "note": "same UDS heated-inlet layout as MST-2 Q2(b) with 4 CVs, plus the analytical comparison"
+  },
+  "solution": {
+   "asks": "Same as MST-2 Q2(b) with 4 equal control volumes (5 nodes); then compare the UDS numerical solution with the analytical solution.",
+   "terms": [
+    {
+     "t": "False diffusion",
+     "d": "The smearing error that first-order upwind adds."
+    },
+    {
+     "t": "Flux boundary",
+     "d": "Given heat flux at x = 0; written as D(T1 - T2) = q."
+    }
+   ],
+   "given": [
+    "$L=0.5\\ \\mathrm{m},\\ u=0.1\\ \\mathrm{m/s}$",
+    "$q=200\\ \\mathrm{W/m^2}$ at $x=0$, $T(0.5)=30\\ ^{\\circ}\\mathrm{C}$",
+    "$\\rho=1.0,\\ \\Gamma=0.02$",
+    "4 equal control volumes"
+   ],
+   "find": [
+    "T at 5 nodes and the comparison with the analytical T(x)"
+   ],
+   "formulas": [
+    {
+     "name": "UDS coefficients, F > 0",
+     "latex": "$$C_{AW}=D+F,\\ C_{AE}=D,\\ C_{AP}=2D+F$$",
+     "where": "F = rho u, D = Gamma/dx"
+    },
+    {
+     "name": "Inlet flux row",
+     "latex": "$$D\\,(T_1-T_2)=q$$",
+     "where": "q = 200 W/m^2"
+    }
+   ],
+   "why": "Same method as MST-2 Q2(b). UDS is only first-order accurate, and the boundary flux row is also first order, so a coarse grid gives a numerical solution that is far from the exact one when Gamma is tiny.",
+   "steps": [
+    {
+     "say": "Step I: Governing equation (no source).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho uT\\right)=\\frac{d}{dx}\\left(\\Gamma\\frac{dT}{dx}\\right)$$"
+    },
+    {
+     "say": "Step II: Boundary conditions.",
+     "latex": "$$-\\Gamma\\frac{dT}{dx}\\Big|_{x=0}=q=200\\ \\mathrm{W/m^2},\\qquad T\\big|_{x=0.5}=30\\ ^{\\circ}\\mathrm{C}$$"
+    },
+    {
+     "say": "Step III: Discretise the domain. 4 equal control volumes give N = 5 nodes, dx = 0.5/4 = 0.125 m.",
+     "latex": "$$\\Delta x=0.125\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Strengths (flow in +x, UDS).",
+     "latex": "$$F=\\rho u=0.1,\\qquad D=\\frac{\\Gamma}{\\Delta x}=\\frac{0.02}{0.125}=0.16,\\qquad Pe=\\frac{F}{D}=0.625$$"
+    },
+    {
+     "say": "Table of coefficients (UDS, F > 0).",
+     "latex": "$$\\begin{array}{c|c|c|c}C_{AW}=D+F&C_{AE}=D&C_{AP}=2D+F&S_u\\\\\\hline 0.26&0.16&0.42&0\\end{array}$$"
+    },
+    {
+     "say": "Interior equation (i = 2 to 4).",
+     "latex": "$$-0.26\\,T_{i-1}+0.42\\,T_i-0.16\\,T_{i+1}=0$$"
+    },
+    {
+     "say": "Step IV: Discretise the boundary conditions. Node 1 (inlet flux, convective terms cancel); node 5 fixed.",
+     "latex": "$$D\\,(T_1-T_2)=q\\ \\Rightarrow\\ 0.16T_1-0.16T_2=200,\\qquad T_5=30$$"
+    },
+    {
+     "say": "Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].",
+     "latex": "$$\\begin{bmatrix}0.16&-0.16&0&0&0\\\\-0.26&0.42&-0.16&0&0\\\\0&-0.26&0.42&-0.16&0\\\\0&0&-0.26&0.42&-0.16\\\\0&0&0&0&1\\end{bmatrix}\\begin{bmatrix}T_{1}\\\\T_{2}\\\\T_{3}\\\\T_{4}\\\\T_{5}\\end{bmatrix}=\\begin{bmatrix}200\\\\0\\\\0\\\\0\\\\30\\end{bmatrix}$$"
+    },
+    {
+     "say": "Augmented matrix A* = [A : S_u].",
+     "latex": "$$A^{*}=\\left[\\begin{array}{ccccc|c}0.16&-0.16&0&0&0&200\\\\-0.26&0.42&-0.16&0&0&0\\\\0&-0.26&0.42&-0.16&0&0\\\\0&0&-0.26&0.42&-0.16&0\\\\0&0&0&0&1&30\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, row 2: multiply row 2 by the pivot above (0.16), add row 1 times 0.26. This removes the sub-diagonal entry.",
+     "latex": "$$R_2\\rightarrow 0.16R_2+0.26R_1:\\quad 0.0256T_{2} - 0.0256T_{3}=52$$"
+    },
+    {
+     "say": "Forward elimination, row 3: multiply row 3 by the pivot above (0.0256), add row 2 times 0.26. This removes the sub-diagonal entry.",
+     "latex": "$$R_3\\rightarrow 0.0256R_3+0.26R_2:\\quad 0.004096T_{3} - 0.004096T_{4}=13.52$$"
+    },
+    {
+     "say": "Forward elimination, row 4: multiply row 4 by the pivot above (0.004096), add row 3 times 0.26. This removes the sub-diagonal entry.",
+     "latex": "$$R_4\\rightarrow 0.004096R_4+0.26R_3:\\quad 0.00065536T_{4} - 0.00065536T_{5}=3.5152$$"
+    },
+    {
+     "say": "After forward elimination the matrix is upper triangular (only the last row has one unknown).",
+     "latex": "$$A^{*}=\\left[\\begin{array}{ccccc|c}0.16&-0.16&0&0&0&200\\\\0&0.0256&-0.0256&0&0&52\\\\0&0&0.004096&-0.004096&0&13.52\\\\0&0&0&0.00065536&-0.00065536&3.5152\\\\0&0&0&0&1&30\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution, node 5.",
+     "latex": "$$T_{5}=30.0$$"
+    },
+    {
+     "say": "Backward substitution, node 4.",
+     "latex": "$$0.00065536T_{4}-0.00065536T_{5}=3.5152\\ \\Rightarrow\\ T_{4}=\\frac{3.5152+0.00065536\\times 30.0}{0.00065536}=5393.8$$"
+    },
+    {
+     "say": "Backward substitution, node 3.",
+     "latex": "$$0.004096T_{3}-0.004096T_{4}=13.52\\ \\Rightarrow\\ T_{3}=\\frac{13.52+0.004096\\times 5393.8}{0.004096}=8694.6$$"
+    },
+    {
+     "say": "Backward substitution, node 2.",
+     "latex": "$$0.0256T_{2}-0.0256T_{3}=52\\ \\Rightarrow\\ T_{2}=\\frac{52+0.0256\\times 8694.6}{0.0256}=10725.8$$"
+    },
+    {
+     "say": "Backward substitution, node 1.",
+     "latex": "$$0.16T_{1}-0.16T_{2}=200\\ \\Rightarrow\\ T_{1}=\\frac{200+0.16\\times 10725.8}{0.16}=11975.8$$"
+    },
+    {
+     "say": "Compare with the analytical solution T(x) = T_L + (q0/(rho u))[exp(rho u L/Gamma) - exp(rho u x/Gamma)].",
+     "latex": "$$\\begin{array}{c|c|c|c}\\text{node}&x\\ (\\mathrm m)&T_{analytical}&T_{UDS}\\\\\\hline 1&0&22395.0&11975.8\\\\2&0.125&20658.5&10725.8\\\\3&0.25&17414.3&8694.6\\\\4&0.375&11353.4&5393.8\\\\5&0.5&30.0&30.0\\end{array}$$"
+    },
+    {
+     "say": "Comment: at x = 0 the numerical value is about 46.5 per cent below the analytical one. UDS is first order (false diffusion), the flux boundary row is first order, and the grid is only 4 cells."
+    }
+   ],
+   "answer": "$T_1,\\dots,T_5=11975.8,\\ 10725.8,\\ 8694.6,\\ 5393.8,\\ 30\\ ^{\\circ}\\mathrm{C}$; analytical 22395.0, 20658.5, 17414.3, 11353.4, 30. The numerical value at $x=0$ is about 46.5 per cent below the analytical one.",
+   "checklist": [
+    "dx = 0.125, 5 nodes",
+    "F = 0.1, D = 0.16, coefficients 0.26, 0.16, 0.42",
+    "Node 1 flux row and node 5 fixed value",
+    "Matrix and Gauss elimination",
+    "Comparison table and one line on the 47 per cent gap"
+   ],
+   "assumptions": [
+    "UDS with F > 0 is used (flow in +x).",
+    "The large gap is a property of first-order UDS and the first-order flux boundary on a 4-cell grid; the numbers are correct and are not 'fixed'. Sir's own 5-CV MST answer (13217.5 against 22395) shows the same gap."
+   ],
+   "explain": [
+    "Upwind is safe (all coefficients positive) but smears the solution; this is the price of first order.",
+    "With a very small Gamma the analytical solution has a thin boundary layer at the inlet that 4 cells cannot resolve."
+   ],
+   "examTip": "Write the comparison table and one line: 'UDS is first order and adds false diffusion, so the numerical value is lower'. Slip: using the interior equation for node 1.",
+   "figureHint": "Plate of 0.5 m with 5 nodes at 0.125 m, flow arrow, q = 200 W/m^2 at the left, T = 30 C at the right."
+  },
+  "check": [
+   {
+    "name": "dx = L/4",
+    "py": "0.5/4",
+    "expect": 0.125,
+    "tol": 0.0001
+   },
+   {
+    "name": "D = Gamma/dx",
+    "py": "0.02/0.125",
+    "expect": 0.16,
+    "tol": 0.0005
+   },
+   {
+    "name": "F = rho u",
+    "py": "1*0.1",
+    "expect": 0.1,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AW = D + F",
+    "py": "0.02/0.125+0.1",
+    "expect": 0.26,
+    "tol": 0.0005
+   },
+   {
+    "name": "C_AE = D",
+    "py": "0.02/0.125",
+    "expect": 0.16,
+    "tol": 0.0005
+   },
+   {
+    "name": "analytical T(0)",
+    "py": "30+200/0.1*(exp(0.1*0.5/0.02)-1)",
+    "expect": 22394.99,
+    "tol": 0.02
+   },
+   {
+    "name": "analytical T(0.25)",
+    "py": "30+200/0.1*(exp(0.1*0.5/0.02)-exp(0.1*0.25/0.02))",
+    "expect": 17414.3,
+    "tol": 0.02
+   },
+   {
+    "name": "gap at x = 0 in per cent",
+    "py": "(22394.99-11975.8)/22394.99*100",
+    "expect": 46.5,
+    "tol": 1.0
+   },
+   {
+    "name": "a3-02 back-substitution node 5",
+    "py": "30.0/1.0",
+    "expect": 30.0,
+    "tol": 0.06
+   },
+   {
+    "name": "a3-02 back-substitution node 4",
+    "py": "(3.5152-(-0.00065536)*30.0)/0.00065536",
+    "expect": 5393.77,
+    "tol": 0.06
+   },
+   {
+    "name": "a3-02 back-substitution node 3",
+    "py": "(13.52-(-0.004096)*5393.77)/0.004096",
+    "expect": 8694.55,
+    "tol": 0.06
+   },
+   {
+    "name": "a3-02 back-substitution node 2",
+    "py": "(52.0-(-0.0256)*8694.55)/0.0256",
+    "expect": 10725.8,
+    "tol": 0.06
+   },
+   {
+    "name": "a3-02 back-substitution node 1",
+    "py": "(200.0-(-0.16)*10725.8)/0.16",
+    "expect": 11975.8,
+    "tol": 0.06
+   },
+   {
+    "name": "a3-02 substitute into equation 2",
+    "py": "(-0.26)*11975.8+(0.42)*10725.8+(-0.16)*8694.55",
+    "expect": 0.0,
+    "tol": 0.1
+   },
+   {
+    "name": "a3-02 substitute into equation 3",
+    "py": "(-0.26)*10725.8+(0.42)*8694.55+(-0.16)*5393.77",
+    "expect": 0.0,
+    "tol": 0.1
+   }
+  ]
+ },
+ "a3-03": {
+  "topic": "u4-t2",
+  "kind": "numerical",
+  "repeat": {
+   "type": "extension",
+   "of": null,
+   "note": "QUICK is not in sir's notes and not in the April 2025 paper; assignment only. Give the formulas and the coefficient table, and state that this problem is degenerate."
+  },
+  "solution": {
+   "asks": "Set up the FVM equations with the QUICK scheme for a plate of 0.2 m with 4 CVs, inlet heat flux 500 W/m^2, T = 320 K at the outlet, rho = 1, cp = 1000, k = 0.025, u = 0.05 m/s; compare with the analytical solution. Not in sir's notes.",
+   "terms": [
+    {
+     "t": "QUICK",
+     "d": "Quadratic Upstream Interpolation for Convective Kinematics: the face value uses a parabola through two upstream nodes and one downstream node."
+    },
+    {
+     "t": "Cell Peclet number",
+     "d": "F/D with F = rho u cp and D = k/dx."
+    },
+    {
+     "t": "Not in sir's notes",
+     "d": "The 119-slide deck covers only CDS and UDS; the QUICK formulas below are from the textbook (Versteeg and Malalasekera, section 5.9)."
+    }
+   ],
+   "given": [
+    "$L=0.2\\ \\mathrm{m},\\ u=0.05\\ \\mathrm{m/s}$",
+    "$q=500\\ \\mathrm{W/m^2}$ at $x=0$, $T(0.2)=320\\ \\mathrm{K}$",
+    "$\\rho=1.0,\\ c_p=1000,\\ k=0.025$",
+    "4 equal control volumes, dx = 0.05 m"
+   ],
+   "find": [
+    "QUICK face formulas and coefficient table; assess the result"
+   ],
+   "formulas": [
+    {
+     "name": "QUICK face values (flow in +x)",
+     "latex": "$$\\phi_e=\\tfrac68\\phi_P+\\tfrac38\\phi_E-\\tfrac18\\phi_W,\\qquad \\phi_w=\\tfrac68\\phi_W+\\tfrac38\\phi_P-\\tfrac18\\phi_{WW}$$",
+     "where": "WW = the node west of W"
+    },
+    {
+     "name": "QUICK coefficients",
+     "latex": "$$a_W=D_w+\\tfrac68F_w+\\tfrac18F_e,\\quad a_E=D_e-\\tfrac38F_e,\\quad a_{WW}=-\\tfrac18F_w,\\quad a_P=a_W+a_E+a_{WW}+(F_e-F_w)$$",
+     "where": "F = rho u cp (energy form), D = k/dx"
+    }
+   ],
+   "why": "QUICK fits a parabola through two upstream nodes and one downstream node to get the face value. This raises the accuracy (third order on the face value) but it can create negative coefficients, so the scheme is conditionally bounded.",
+   "steps": [
+    {
+     "say": "Step I: Governing equation, energy form (multiply the temperature equation by cp).",
+     "latex": "$$\\frac{d}{dx}\\left(\\rho u c_pT\\right)=\\frac{d}{dx}\\left(k\\frac{dT}{dx}\\right)$$"
+    },
+    {
+     "say": "Step II: Boundary conditions.",
+     "latex": "$$-k\\frac{dT}{dx}\\Big|_{x=0}=500\\ \\mathrm{W/m^2},\\qquad T\\big|_{x=0.2}=320\\ \\mathrm{K}$$"
+    },
+    {
+     "say": "Step III: Discretise the domain: 4 CVs give 5 nodes, dx = 0.2/4 = 0.05 m. Strengths:",
+     "latex": "$$F=\\rho uc_p=1.0\\times0.05\\times1000=50,\\qquad D=\\frac{k}{\\Delta x}=\\frac{0.025}{0.05}=0.5,\\qquad Pe_{cell}=\\frac{F}{D}=100$$"
+    },
+    {
+     "say": "QUICK face values for flow in +x (extension, textbook formulas):",
+     "latex": "$$\\phi_e=\\tfrac68\\phi_P+\\tfrac38\\phi_E-\\tfrac18\\phi_W,\\qquad \\phi_w=\\tfrac68\\phi_W+\\tfrac38\\phi_P-\\tfrac18\\phi_{WW}$$"
+    },
+    {
+     "say": "Substitute in F_e phi_e - F_w phi_w = D_e (phi_E - phi_P) - D_w (phi_P - phi_W) and collect. With F_e = F_w = F and D_e = D_w = D:",
+     "latex": "$$a_W=D+\\tfrac68F+\\tfrac18F,\\ \\ a_E=D-\\tfrac38F,\\ \\ a_{WW}=-\\tfrac18F,\\ \\ a_P=a_W+a_E+a_{WW}$$"
+    },
+    {
+     "say": "Table of coefficients with the numbers.",
+     "latex": "$$\\begin{array}{c|c|c|c}a_W&a_E&a_{WW}&a_P\\\\\\hline 0.5+37.5+6.25=44.25&0.5-18.75=-18.25&-6.25&44.25-18.25-6.25=19.75\\end{array}$$"
+    },
+    {
+     "say": "Equation for the nodes with two upstream neighbours (i = 3, 4):",
+     "latex": "$$19.75\\,T_i=44.25\\,T_{i-1}-18.25\\,T_{i+1}-6.25\\,T_{i-2}$$"
+    },
+    {
+     "say": "Boundary treatment (assumption): next to the inlet there is no node WW, so take phi_WW = 2 phi_W - phi_P, which turns that face into central differencing; node 1 uses the flux row D(T1 - T2) = q; node 5 is T5 = 320."
+    },
+    {
+     "say": "Assessment: a_E = -18.25 is negative, so the Scarborough sum |a_nb| / a_P is far above 1.",
+     "latex": "$$\\frac{\\sum|a_{nb}|}{a_P}=\\frac{44.25+18.25+6.25}{19.75}=3.48>1$$"
+    },
+    {
+     "say": "Conclusion: the cell Peclet number is 100, so the QUICK coefficients are unbounded and the temperature table from this set-up would oscillate and not be physical. The analytical solution contains exp(rho u L/Gamma), about exp(400) for this data, so the comparison is not meaningful either. Report the face formulas, the coefficient table and this remark, as asked."
+    }
+   ],
+   "answer": "QUICK coefficients: a_W = 44.25, a_E = -18.25, a_WW = -6.25, a_P = 19.75 (F = 50, D = 0.5, cell Pe = 100). The coefficients are negative or unbounded (sum |a_nb| / a_P = 3.48), so the full temperature solution is not physical and no table of temperatures is given.",
+   "checklist": [
+    "QUICK face formulas phi_e and phi_w with the 6/8, 3/8, 1/8 weights",
+    "F = rho u cp = 50, D = k/dx = 0.5, cell Pe = 100",
+    "Coefficients 44.25, -18.25, -6.25, 19.75",
+    "Remark on the node next to the inlet (no WW node)",
+    "Statement that the result is not physical, with the reason",
+    "Label: not in sir's notes"
+   ],
+   "assumptions": [
+    "QUICK is not in sir's notes or the April 2025 paper; the formulas are from the textbook (Versteeg and Malalasekera, section 5.9).",
+    "The problem is degenerate: with cell Pe = 100 the analytical solution has exp(400). Only the set-up and coefficients are given.",
+    "Node next to the inlet: phi_WW = 2 phi_W - phi_P (central differencing for that face) is one common choice; the paper does not say.",
+    "The inlet flux row is taken as D(T1 - T2) = q (first-order treatment)."
+   ],
+   "explain": [
+    "QUICK is a more accurate guess of the face value than the plain average or upwind; it leans upstream.",
+    "But the weights 6/8, 3/8, -1/8 include a negative one, and at very high Pe that gives a negative a_E.",
+    "That breaks the boundedness rule, so the answer wiggles. Here Pe is 100, far beyond what the scheme can handle on this grid."
+   ],
+   "examTip": "Write the two face formulas, the coefficient table and one clear sentence that the result is not physical because the cell Peclet number is 100. Do not invent a temperature table. Slip: forgetting to multiply by cp (F = 0.05 instead of 50).",
+   "figureHint": "W, P, E and WW nodes with faces w and e and the parabola through WW, W, P (or W, P, E)."
+  },
+  "check": [
+   {
+    "name": "F = rho u cp",
+    "py": "1.0*0.05*1000",
+    "expect": 50,
+    "tol": 0.001
+   },
+   {
+    "name": "D = k/dx",
+    "py": "0.025/(0.2/4)",
+    "expect": 0.5,
+    "tol": 0.0005
+   },
+   {
+    "name": "cell Pe",
+    "py": "(1.0*0.05*1000)/(0.025/(0.2/4))",
+    "expect": 100,
+    "tol": 0.001
+   },
+   {
+    "name": "a_W = D + 6/8 F + 1/8 F",
+    "py": "0.5+6/8*50+1/8*50",
+    "expect": 44.25,
+    "tol": 0.001
+   },
+   {
+    "name": "a_E = D - 3/8 F",
+    "py": "0.5-3/8*50",
+    "expect": -18.25,
+    "tol": 0.001
+   },
+   {
+    "name": "a_WW = -1/8 F",
+    "py": "-1/8*50",
+    "expect": -6.25,
+    "tol": 0.001
+   },
+   {
+    "name": "a_P = a_W + a_E + a_WW",
+    "py": "44.25-18.25-6.25",
+    "expect": 19.75,
+    "tol": 0.001
+   },
+   {
+    "name": "sum|a_nb| / a_P",
+    "py": "(44.25+18.25+6.25)/19.75",
+    "expect": 3.481012658227848,
+    "tol": 0.005
+   }
+  ]
+ }
+}

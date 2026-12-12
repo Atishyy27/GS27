@@ -1,0 +1,565 @@
+{
+ "id": "u5",
+ "no": 5,
+ "title": "Transmission & Performance",
+ "syllabus": "Transmission: gearbox need, five-speed synchromesh, synchronization/engagement, splitter/range-change, overdrive/ratios, fluid coupling/torque converter, final drive/crownwheel-pinion/differential locks, universal joints, 2WD/4WD. Performance: tractive effort, axle loads, aerodynamic forces, fuel economy.",
+ "blurb": "How engine torque reaches the wheels (gearbox, shafts, final drive, differential) and how much road force and acceleration it can produce; the numerical unit of the paper.",
+ "weight": "Q5 slot: 2+2+3 marks and one 7-mark (with OR). The 7-marks asked so far are a differential drawing, a four-speed gear-ratio design, a power-versus-rpm calculation and a tractive force graph. Nearly every Q5 has at least one numerical.",
+ "topicOrder": [
+  "u5-t1",
+  "u5-t2",
+  "u5-t3",
+  "u5-t4",
+  "u5-t5",
+  "u5-t6",
+  "u5-t7",
+  "u5-t8",
+  "u5-t9"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Gearbox output speed and overall ratio",
+   "formula": "$N_{out} = \\frac{N_{in}}{i},\\quad i_{overall} = i_{gb}\\, i_f$",
+   "asked": [
+    "25-5b"
+   ],
+   "how": "Divide engine rpm by the ratio; ratio below 1 is overdrive; multiply gearbox and final drive for the overall ratio."
+  },
+  {
+   "id": "N2",
+   "name": "Tentative acceleration (power route and torque route)",
+   "formula": "$a = \\frac{P}{m v} = \\frac{T i/r}{m}$",
+   "asked": [
+    "23-5c",
+    "25-5c"
+   ],
+   "how": "Convert km/h to m/s and tons to kg, find F = P/v or T i/r, divide by mass; state efficiency 1, no resistance."
+  },
+  {
+   "id": "N3",
+   "name": "Road-load tractive force and power",
+   "formula": "$F = C_r m g + \\tfrac12\\rho C_d A v^2,\\quad P = F v$",
+   "asked": [
+    "24-5c",
+    "25-5d"
+   ],
+   "how": "Rolling term plus drag term on a level road; for power vs rpm get v from rpm, ratio and radius at each point."
+  },
+  {
+   "id": "N4",
+   "name": "Four-speed gear ratio design",
+   "formula": "$i_f = \\frac{2\\pi r N}{60 v_{max}},\\ i_1 = \\frac{F r}{T i_f \\eta},\\ K = (i_4/i_1)^{1/3}$",
+   "asked": [
+    "23-5e",
+    "24-5e"
+   ],
+   "how": "Final drive from top speed, first gear from grade plus rolling load, then geometric progression; state assumed grade, Cr and efficiency."
+  },
+  {
+   "id": "N5",
+   "name": "Acceleration with mass factor",
+   "formula": "$a = \\frac{F - R}{\\delta\\, m},\\quad \\delta = 1 + \\frac{I_e i^2 + I_w}{m r^2}$",
+   "asked": [
+    "m24b-2",
+    "m25-1"
+   ],
+   "how": "Use the mass factor of the gear in use; divide the tractive force by delta times mass."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Gearbox output speed",
+    "latex": "$N_{out} = \\frac{N_{in}}{i}$",
+    "symbols": "i = input speed / output speed; N in rpm"
+   },
+   {
+    "name": "Overall ratio",
+    "latex": "$i_{overall} = i_{gb}\\, i_f$",
+    "symbols": "gearbox ratio times final drive ratio"
+   },
+   {
+    "name": "Output torque",
+    "latex": "$T_{out} = \\eta\\, i\\, T_{in}$",
+    "symbols": "eta = mechanical efficiency; torque in N m"
+   },
+   {
+    "name": "Engine power",
+    "latex": "$P = \\frac{2\\pi N T}{60}$",
+    "symbols": "N rpm, T N m, P W"
+   },
+   {
+    "name": "Tractive force",
+    "latex": "$F = \\frac{\\eta\\, T\\, i_{overall}}{r}$",
+    "symbols": "r = wheel (dynamic) radius in m, F in N"
+   },
+   {
+    "name": "Road speed",
+    "latex": "$v = \\frac{2\\pi r N}{60\\, i_{overall}}$",
+    "symbols": "v in m/s; multiply by 3.6 for km/h"
+   },
+   {
+    "name": "Rolling resistance",
+    "latex": "$F_r = C_r\\, m g\\cos\\theta$",
+    "symbols": "Cr rolling coefficient, m kg, g = 9.81 m/s^2"
+   },
+   {
+    "name": "Aerodynamic drag",
+    "latex": "$F_a = \\tfrac12 \\rho\\, C_d A v^2$",
+    "symbols": "rho air density kg/m^3, Cd drag coefficient, A frontal area m^2, v m/s"
+   },
+   {
+    "name": "Gradient resistance",
+    "latex": "$F_g = m g\\sin\\theta$",
+    "symbols": "grade 1 in G: tan(theta) = 1/G"
+   },
+   {
+    "name": "Road power",
+    "latex": "$P_{road} = F_{road}\\, v$",
+    "symbols": "compare with eta times engine power"
+   },
+   {
+    "name": "Acceleration",
+    "latex": "$a = \\frac{F - R}{\\delta\\, m}$",
+    "symbols": "delta = mass factor (1 for tentative values)"
+   },
+   {
+    "name": "Mass factor",
+    "latex": "$\\delta = 1 + \\frac{I_e i^2 + I_w}{m r^2}$",
+    "symbols": "I_e engine inertia, I_w wheel inertia in kg m^2"
+   },
+   {
+    "name": "First gear ratio design",
+    "latex": "$i_1 = \\frac{F r}{T\\, i_f\\, \\eta}$",
+    "symbols": "F = m g (sin theta + Cr cos theta)"
+   },
+   {
+    "name": "Geometric gear spacing",
+    "latex": "$K = \\left(\\frac{i_4}{i_1}\\right)^{1/3},\\ i_2 = i_1K,\\ i_3 = i_1K^2$",
+    "symbols": "four gears means three steps"
+   },
+   {
+    "name": "Differential speeds",
+    "latex": "$n_L + n_R = 2\\, n_{cage}$",
+    "symbols": "ideal open differential; speeds in rpm"
+   },
+   {
+    "name": "Hooke's joint output extremes",
+    "latex": "$N_{in}\\cos\\beta \\le N_{out} \\le \\frac{N_{in}}{\\cos\\beta}$",
+    "symbols": "beta = shaft angle"
+   },
+   {
+    "name": "Epicyclic (sun held, carrier input)",
+    "latex": "$N_{ring} = N_{carrier}\\left(1 + \\frac{Z_s}{Z_r}\\right)$",
+    "symbols": "Zs sun teeth, Zr ring teeth; planet teeth = (Zr - Zs)/2"
+   },
+   {
+    "name": "Fluid coupling slip",
+    "latex": "$s = \\frac{N_p - N_t}{N_p}$",
+    "symbols": "pump and turbine speeds; efficiency about 1 - s"
+   },
+   {
+    "name": "Torque converter efficiency",
+    "latex": "$\\eta = \\text{torque ratio} \\times \\text{speed ratio}$",
+    "symbols": "torque ratio = Tt/Tp, speed ratio = Nt/Np"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Gearbox ratio",
+    "def": "Input speed divided by output speed; low gear has a large ratio (more torque, less speed)."
+   },
+   {
+    "term": "Overdrive",
+    "def": "Ratio below 1: output turns faster than input, so engine speed drops at a given road speed."
+   },
+   {
+    "term": "Synchromesh",
+    "def": "A cone friction device with a baulk ring that equalises gear and hub speeds before the dog teeth engage."
+   },
+   {
+    "term": "Splitter gear",
+    "def": "Auxiliary stage with a small ratio step that splits each main gear into two close ratios."
+   },
+   {
+    "term": "Range change gear",
+    "def": "Auxiliary stage with a large ratio step that moves all gearbox ratios into a low or high range."
+   },
+   {
+    "term": "Fluid coupling",
+    "def": "Hydrokinetic drive of impeller and turbine through circulating oil; transmits torque with slip but does not multiply it."
+   },
+   {
+    "term": "Torque converter",
+    "def": "Fluid coupling with an added stator (reactor) so the turbine torque exceeds input torque at low speed ratio."
+   },
+   {
+    "term": "Universal joint",
+    "def": "Cross-and-yoke joint that transmits torque between shafts at a changing angle; output speed fluctuates."
+   },
+   {
+    "term": "CV joint",
+    "def": "Ball-and-groove joint giving constant output speed at any angle, used on drive half shafts."
+   },
+   {
+    "term": "Slip joint",
+    "def": "Splined sliding joint on the propeller shaft that absorbs length change."
+   },
+   {
+    "term": "Final drive",
+    "def": "Crown wheel and pinion giving the last speed reduction and a right-angle turn in drive."
+   },
+   {
+    "term": "Differential",
+    "def": "Gear set that lets the two driven wheels turn at different speeds while sharing drive."
+   },
+   {
+    "term": "Backlash",
+    "def": "Free clearance between meshing tooth flanks, measured with a dial indicator."
+   },
+   {
+    "term": "Differential lock / limited slip",
+    "def": "Lock couples the half shafts rigidly; limited slip resists large speed difference while still allowing some."
+   },
+   {
+    "term": "Tractive effort",
+    "def": "Propelling force at the tyre-road contact: wheel torque divided by wheel radius."
+   },
+   {
+    "term": "Mass factor",
+    "def": "Ratio of equivalent mass (including rotating inertia) to actual mass; larger in low gear."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Rear-wheel-drive power flow / propeller shaft layout",
+    "figure": "u5-f1",
+    "marks": "2-7",
+    "hint": "engine, clutch, gearbox, UJ, slip joint, propeller shaft, UJ, final drive, differential, half shafts, wheels. Propeller shaft layout: u5-f15"
+   },
+   {
+    "title": "Five-speed H gear shift pattern",
+    "figure": "u5-f6",
+    "marks": "2",
+    "hint": "H gate with N bar; 1,3,5 above, 2,4,R below"
+   },
+   {
+    "title": "Sliding-mesh / constant-mesh gearbox",
+    "figure": "u5-f4",
+    "marks": "7",
+    "hint": "input shaft, layshaft, main shaft, dog sleeve, selector fork"
+   },
+   {
+    "title": "Synchromesh unit with baulk ring",
+    "figure": "",
+    "marks": "7",
+    "hint": "hub, sleeve, baulk ring, cone, gear dog teeth, selector fork"
+   },
+   {
+    "title": "Differential assembly",
+    "figure": "u5-f18",
+    "marks": "7",
+    "hint": "bevel pinion, crown wheel, cage, cross-pin, planet pinions, side gears, half shafts"
+   },
+   {
+    "title": "Crown wheel tooth contact",
+    "figure": "u5-f20",
+    "marks": "7",
+    "hint": "face, flank, heel, toe and shaded contact patch"
+   },
+   {
+    "title": "Universal joint, CV joint, ball joint",
+    "figure": "u5-f16",
+    "marks": "2-3",
+    "hint": "cross and yokes; grooved balls; spherical pin in socket. Only the universal joint is drawn on this site; CV and ball joint are not"
+   },
+   {
+    "title": "Fluid coupling and torque converter",
+    "figure": "",
+    "marks": "7",
+    "hint": "impeller, turbine, stator with one-way clutch, oil circulation arrows. Converter schematic: u5-f14"
+   },
+   {
+    "title": "Simple epicyclic gear train",
+    "figure": "",
+    "marks": "7",
+    "hint": "sun, planets, carrier, annulus, brake and clutches"
+   },
+   {
+    "title": "Tractive force vs speed graph",
+    "figure": "",
+    "marks": "7",
+    "hint": "curve per gear plus resistance curve; intersection is top speed"
+   }
+  ],
+  "repeatedPYQs": [
+   {
+    "pyq": "24-5d",
+    "note": "differential drawn in 2024 (with tooth contact) and again in 2025 Q5(e)"
+   },
+   {
+    "pyq": "25-5e",
+    "note": "differential schematic, repeat of 2024 Q5(d)"
+   },
+   {
+    "pyq": "23-5e",
+    "note": "four-speed gear ratio design asked 2023 and 2024"
+   },
+   {
+    "pyq": "24-5e",
+    "note": "same design sequence, new data"
+   },
+   {
+    "pyq": "23-5c",
+    "note": "tentative acceleration asked 2023, 2025 and as mass-factor version in both mid-sems"
+   },
+   {
+    "pyq": "25-5c",
+    "note": "tentative acceleration, torque route"
+   },
+   {
+    "pyq": "24-5c",
+    "note": "road-load tractive force, extended in 2025 Q5(d) to power"
+   },
+   {
+    "pyq": "25-5d",
+    "note": "power vs rpm and road power"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What is gear backlash and how is it measured?",
+    "a": "Free clearance between meshing tooth flanks. Fix a dial indicator on the housing with the probe on a crown wheel tooth, hold the pinion, rock the crown wheel; the indicator travel is the backlash."
+   },
+   {
+    "q": "Splitter gear and range change gear?",
+    "a": "Auxiliary two-speed stages in series with the main box. Splitter: small step, close ratios. Range change: large step, low and high group."
+   },
+   {
+    "q": "Universal joint, CV joint, ball joint?",
+    "a": "Universal joint: cross-and-yoke, torque at an angle with speed fluctuation. CV joint: constant output speed at any angle. Ball joint: spherical pin in a socket for steering and suspension links."
+   },
+   {
+    "q": "Sketch the gear shift pattern.",
+    "a": "H gate: 1 and 2 left, 3 and 4 middle, 5 and R right, neutral bar across the middle."
+   },
+   {
+    "q": "Output rpm for engine 3500 rpm, ratio 3:1 and 0.8:1?",
+    "a": "N_out = N_in / i: 1166.7 rpm and 4375 rpm (overdrive)."
+   },
+   {
+    "q": "Why is a propeller shaft fitted with a slip joint?",
+    "a": "The axle moves with the suspension, so the distance from the gearbox changes; the splined slip joint absorbs the length change."
+   },
+   {
+    "q": "What is overdrive?",
+    "a": "A ratio below 1 so the output turns faster than the input; it lowers engine speed at cruising."
+   },
+   {
+    "q": "Fluid coupling vs torque converter?",
+    "a": "Coupling has impeller and turbine, no torque multiplication. Converter adds a stator so torque is multiplied at low speed ratio."
+   },
+   {
+    "q": "Why does a car need a differential?",
+    "a": "In a turn the outer wheel travels farther than the inner; the differential lets the two driven wheels turn at different speeds."
+   },
+   {
+    "q": "What is the mass factor?",
+    "a": "Ratio of effective mass (including rotating parts) to real mass; a = (F - R)/(delta m)."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Differential assembly and crown wheel tooth contact",
+    "steps": [
+     "Draw the assembly: pinion, crown wheel, cage, cross-pin, planets, side gears, half shafts",
+     "State the working in straight running and in a turn",
+     "Set pinion depth and bearing preload with shims",
+     "Set crown wheel position and backlash with adjusters",
+     "Apply marking compound and read the contact patch in both directions",
+     "Sketch the tooth with face, flank, heel, toe",
+     "Recheck backlash and preload"
+    ],
+    "keywords": [
+     "bevel pinion",
+     "crown wheel",
+     "cage",
+     "spider",
+     "planet pinions",
+     "side gears",
+     "backlash",
+     "marking compound",
+     "heel",
+     "toe"
+    ]
+   },
+   {
+    "title": "Four-speed gear ratio design",
+    "steps": [
+     "Convert maximum speed to m/s",
+     "Final drive from direct top gear",
+     "Road load from grade plus rolling resistance",
+     "First gear from F r /(T i_f eta)",
+     "Geometric progression K = (i4/i1)^(1/3)",
+     "State assumptions and list the four ratios"
+    ],
+    "keywords": [
+     "final drive",
+     "direct top",
+     "geometric progression",
+     "gradeability",
+     "tractive force"
+    ]
+   },
+   {
+    "title": "Engine power and road power vs rpm",
+    "steps": [
+     "P = 2 pi N T / 60 at each rpm",
+     "Road speed from rpm, ratio and radius",
+     "Rolling plus aerodynamic resistance with stated values",
+     "Road power = F v",
+     "Compare engine and road power; surplus power drives acceleration"
+    ],
+    "keywords": [
+     "power curve",
+     "rolling resistance",
+     "aerodynamic drag",
+     "surplus power"
+    ]
+   },
+   {
+    "title": "Synchromesh gearbox",
+    "steps": [
+     "Draw the mainshaft, hub, sleeve, baulk ring, cone, gear dog teeth, selector fork",
+     "Fork pushes the sleeve; cone friction equalises speeds",
+     "Baulk ring blocks the sleeve until speeds match",
+     "Sleeve passes the baulk teeth and engages the gear dogs",
+     "Mention five-speed layout and reverse idler"
+    ],
+    "keywords": [
+     "baulk ring",
+     "cone clutch",
+     "sleeve",
+     "hub",
+     "dog teeth",
+     "synchronise"
+    ]
+   },
+   {
+    "title": "Rear-wheel-drive power flow and propeller shaft",
+    "steps": [
+     "Draw engine, clutch, gearbox in line",
+     "Universal joint at each end of the propeller shaft",
+     "Slip joint for length change",
+     "Final drive, differential, half shafts, wheels",
+     "State the reason for each joint"
+    ],
+    "keywords": [
+     "universal joint",
+     "slip joint",
+     "propeller shaft",
+     "final drive"
+    ]
+   },
+   {
+    "title": "Fluid coupling and torque converter",
+    "steps": [
+     "Draw impeller, turbine and, for the converter, the stator with one-way clutch",
+     "Oil circulation path from impeller to turbine and back",
+     "Coupling transmits with slip, no torque gain",
+     "Stator redirects oil to multiply torque at low speed",
+     "Lock-up clutch removes slip at cruising"
+    ],
+    "keywords": [
+     "impeller",
+     "turbine",
+     "stator",
+     "one-way clutch",
+     "slip",
+     "torque ratio"
+    ]
+   },
+   {
+    "title": "Tractive force vs speed graph for all gears",
+    "steps": [
+     "Axes: speed and tractive force",
+     "v = 2 pi r N /(60 i), F = eta T i / r for each gear",
+     "One curve per gear",
+     "Resistance curve on the same axes",
+     "Intersection is top speed, gap is surplus force"
+    ],
+    "keywords": [
+     "tractive force",
+     "gear ratio",
+     "resistance curve",
+     "top speed",
+     "surplus force"
+    ]
+   }
+  ],
+  "numericalPatterns": [
+   {
+    "type": "N1",
+    "recipe": "N_out = N_in / i for each gear; check the ratio is input over output."
+   },
+   {
+    "type": "N2",
+    "recipe": "km/h / 3.6 = m/s, tons x 1000 = kg; a = P/(m v) or T i /(r m); state eta = 1 and delta = 1."
+   },
+   {
+    "type": "N3",
+    "recipe": "F = Cr m g + 0.5 rho Cd A v^2 on level road; P = F v; for rpm tables, v = 2 pi r N /(60 i) first."
+   },
+   {
+    "type": "N4",
+    "recipe": "i_f from top speed and rpm, F = m g (sin theta + Cr cos theta), i1 = F r /(T i_f eta), K = (1/i1)^(1/3); state assumed grade, Cr, eta."
+   },
+   {
+    "type": "N5",
+    "recipe": "Use delta for the gear in use: a = T i /(r delta m); check which ratios are overall."
+   }
+  ],
+  "checklist": [
+   "Ratio convention: input over output; overdrive below 1",
+   "km/h to m/s (divide by 3.6), tons to kg, mm to m before every formula",
+   "State every assumed value (Cr, Cd, rho, grade, efficiency, g = 9.81)",
+   "Rolling resistance uses weight, not mass times speed",
+   "Differential: draw the cage fixed to the crown wheel and the cross-pin inside it",
+   "Backlash is measured with a dial indicator while the pinion is held",
+   "Splitter is a small step, range change a large step",
+   "Gear design: four gears means three steps (cube root)",
+   "Label every drawing and give units on every answer"
+  ]
+ },
+ "crisp": [
+  {
+   "h": "Differential (7m, ×2): the bevel pinion (from the propeller shaft) drives the crown wheel, which is bolted to the cage. The cage carries the spider (planet) pinions on a cross pin, which mesh with the two side (sun) gears splined to the half shafts. Outer wheel faster on a turn: $N_L + N_R = 2N_{cage}$. Tooth contact: shift the pinion and crown wheel with shims until the contact patch is centred.",
+   "sub": []
+  },
+  {
+   "h": "Power flow and propeller shaft (7m): engine, clutch, gearbox, propeller shaft (universal joints at both ends plus a slip joint), final drive, differential, half shafts, wheels.",
+   "sub": []
+  },
+  {
+   "h": "Joints (2m):",
+   "sub": [
+    "Universal (Hooke's) joint: angled shafts, speed fluctuates.",
+    "CV joint: constant speed, used at the front-wheel-drive wheels.",
+    "Ball joint: lets suspension and steering parts swivel."
+   ]
+  },
+  {
+   "h": "Splitter / range gears (2m): a splitter halves each gear step (close ratios); a range box doubles the number of gears (high and low range).",
+   "sub": []
+  },
+  {
+   "h": "Backlash (2m): the play between meshing teeth, measured with a dial gauge on the gear while the pinion is held.",
+   "sub": []
+  },
+  {
+   "h": "Hydrokinetic (fluid) coupling (2m): an impeller on the engine side and a turbine on the gearbox side, with oil between them. It needs slip to transmit torque, and efficiency = speed ratio.",
+   "sub": []
+  }
+ ]
+}

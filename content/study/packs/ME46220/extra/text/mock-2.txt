@@ -1,0 +1,447 @@
+ME46220 CFD study site, plain-text copy of #/mocks/2 (math in LaTeX between $ signs)
+
+Mock 1 (top weight)
+Mock 2 (top weight)
+Show all solutions
+Hide all
+SHRI G. S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE
+B.Tech. VII Semester (Mechanical Engineering) End Semester Examination: MOCK 2
+ME46220 COMPUTATIONAL FLUID DYNAMICS
+Time: 3 Hours
+Max. Marks: 70
+3 questions, 14 marks each: (a) theory 7 + (b) numerical 7.
+This mock: Top weight, part 2: fin (asked 2x word for word), CDS with source (type asked 3x), SIMPLE 4-node (asked 2x). Read each solution fully, then write it once.
+Every part shows its weight (how many times that question or type has been asked). Spend time in proportion.
+Every numerical is a real April 2025 / MST / assignment question with its original values, so if it repeats the numbers will match.
+Q.1 (Unit 3)
+(a)
+State the general solution procedure of finite volume method for diffusion problem.2026 MST-2 Q1(a), exact values. Weight: FVM procedure: asked 2x (Apr 2025 Q3(a), MST-2 Q1(a))
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+State the general solution procedure of FVM for a diffusion problem (4 marks): short, one line per step.
+
+TERMS IN THE QUESTION
+Control volume
+The cell around a node over which the equation is integrated.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Algebraic equation
+$C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$
+where $C_{AW}=k_w/\Delta x_w$ , $C_{AE}=k_e/\Delta x_e$ , $C_{AP}=C_{AW}+C_{AE}-S_p\Delta x$ , $S_u=S_c\Delta x$
+BACKGROUND (HOW THE PART WORKS)
+Same story as the 7-mark answer, compressed: cut, balance, straight-line profile, solve.
+Four marks means about four lines. Do not draw the full figure.
+
+Why this method. Four marks mean four short points: discretise, integrate, assume a profile, solve. Write the equation once and name the solver.
+
+ASSUMPTIONS
+Based on sir's 2026 slides 5 to 9 (MST-2 answer key); the longer 7-mark version is 25-3a.
+
+Repeat note. same procedure in 4 marks; write the short form of 25-3a
+
+Exam answer
+WRITE
+Domain discretisation: divide the domain into finite-size control volumes, each represented by a node; $\Delta x=L/(N-1)$ for N nodes on a uniform grid.
+Integration: integrate the governing equation over a control volume from face w to face e: $\left(k\dfrac{d\phi}{dx}\right)_e-\left(k\dfrac{d\phi}{dx}\right)_w+\bar S\,\Delta x=0$ , with $\bar S=S_c+S_p\phi_P$ .
+Profile approximation: assume a piecewise linear profile between nodes, so $\left(k\dfrac{d\phi}{dx}\right)_e\approx k_e\dfrac{\phi_E-\phi_P}{\Delta x_e}$ and $\left(k\dfrac{d\phi}{dx}\right)_w\approx k_w\dfrac{\phi_P-\phi_W}{\Delta x_w}$ .
+Algebraic equations: $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$ at every node, with the coefficient formulas written. Apply the boundary conditions (a boundary node is a half control volume) and solve $[A]\{\phi\}=\{S_u\}$ by Gauss elimination.
+IN ONE LINE
+Discretise the domain, integrate over the control volume (w to e), assume a piecewise linear profile, write $C_{AP}\phi_P=C_{AE}\phi_E+C_{AW}\phi_W+S_u$ and solve the matrix by Gauss elimination.
+
+Exam tip. Four lines, one per step. Write the final algebraic equation with the four coefficients.
+
+(b)
+Consider a one-dimensional steady-state heat transfer in a rectangular fin of length 2 cm, thickness 2 mm, and breadth 20 cm is attached to a plane wall at a base temperature of 225 C. The fin is exposed to an ambient whose heat transfer coefficient is 15 W/m^2 C and is at a temperature of 25 C. Take k = 45 W/m C. Determine temperature distribution and heat loss from the surface of fin using finite volume method considering 4 equally spaced control volumes.2026 MST-2 Q1(b), exact values. Weight: Fin by FVM: asked 2x word for word (MST-2 Q1(b), A2 Q2)
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+A rectangular fin, 2 cm long, 2 mm thick, 20 cm wide, base at 225 C, ambient 25 C, h = 15, k = 45. Find the temperature distribution and heat loss by FVM with 4 equal control volumes.
+
+TERMS IN THE QUESTION
+Fin
+Extended surface that loses heat by convection along its length.
+$P$
+Perimeter of the fin cross-section exposed to the air.
+$A_c$
+Cross-sectional area of the fin, $bt$ .
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Fin equation (FVM interior)
+$\left(\tfrac{2kA_c}{\Delta x}+hP\Delta x\right)T_P=\tfrac{kA_c}{\Delta x}(T_E+T_W)+hPT_\infty\Delta x$
+where $A_c$ cross-section; $P$ perimeter; $h$ heat transfer coefficient; $T_\infty$ ambient
+Heat loss
+$Q=\sum hP\,\Delta x\,(T_i-T_\infty)$
+where sum over control volumes with half weights at the two end nodes
+BACKGROUND (HOW THE PART WORKS)
+A fin is a rod that also loses heat to the air along its length, so every control volume has a negative source, $-hP\Delta x(T-T_\infty)$ .
+That loss adds $hP\Delta x$ to $C_{AP}$ (7.23 = 7.2 + 0.03) and $hP\Delta xT_\infty$ to $S_u$ (0.75).
+The tip control volume is half size and has no neighbour on the east, so its numbers are 3.615 and 0.375.
+Temperature drops only 12.6 C along 2 cm because the fin is short and k = 45 is large; the heat loss is 23 W.
+
+Why this method. The fin is a conduction problem with a built-in sink. Convection removes $hP(T-T_\infty)$ per metre, which in the control-volume balance is a source term with $S_p=-hP$ .
+
+ASSUMPTIONS
+The question does not state the tip condition; sir's fin solution takes the tip as insulated (half control volume, no east flux).
+Perimeter $P=2b=0.4$ m as in sir's solution; the thickness edges $2t$ are ignored.
+Heat loss is not computed in sir's slides; the convection sum above (equal to the base conduction) is the standard way.
+Exam answer
+GIVEN
+$L=2$ cm, $t=2$ mm, $b=20$ cm
+$T_B=225^\circ$ C, $T_\infty=25^\circ$ C
+$h=15$ W/m $^2$ C, $k=45$ W/mC
+4 equal control volumes
+TO FIND
+Temperature distribution $T_1\dots T_5$
+Heat loss $Q$ from the fin
+SOLUTION
+Step I: Develop the GDE for the fin: conduction along the fin balanced by convection from its surface. $A_c=bt$ is the cross-section and $P$ the perimeter.
+$\frac{d}{dx}\left(kA_c\frac{dT}{dx}\right)-hP\,(T-T_\infty)=0$
+Data. As in sir's solution the perimeter is taken as $P=2b$ (the thin edges are ignored).
+$A_c=bt=0.2\times0.002=4\times10^{-4}\ \text{m}^2,\qquad P=2b=0.4\ \text{m}$
+Step II: Identify the BCs. Base at x = 0 is fixed; the tip at x = L is taken insulated.
+$T\big|_{x=0}=225^\circ\text{C},\qquad \left.\frac{dT}{dx}\right|_{x=0.02\,\text{m}}=0$
+Step III: Discretise the domain (FVM). 4 equally spaced control volumes give 5 nodes; node 1 is the base, node 5 is the tip.
+$\Delta x=\frac{L}{4}=\frac{0.02}{4}=0.005\ \text{m},\qquad N=5$
+Integrate over an interior control volume: the convection loss $-hP\Delta x\,(T_P-T_\infty)$ plays the role of a source with $S_p=-hP$ and $S_c=hPT_\infty$ .
+$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$
+Table: calculation of the coefficients. The tip node is a half control volume (width $\Delta x/2$ , insulated, so no east flux).
+$\begin{array}{c|c|c|c|c}\text{node} & C_{AW} & C_{AE} & C_{AP} & S_u \\ \hline \text{interior} & \dfrac{kA_c}{\Delta x} & \dfrac{kA_c}{\Delta x} & \dfrac{2kA_c}{\Delta x}+hP\Delta x & hPT_\infty\Delta x \\ \text{tip} & \dfrac{kA_c}{\Delta x} & 0 & \dfrac{kA_c}{\Delta x}+hP\dfrac{\Delta x}{2} & hPT_\infty\dfrac{\Delta x}{2}\end{array}$
+Numbers. $kA_c/\Delta x=45\times4\times10^{-4}/0.005=3.6$ and $hP\Delta x=15\times0.4\times0.005=0.03$ .
+$\text{interior: }C_{AP}=2(3.6)+0.03=7.23,\ S_u=0.03\times25=0.75;\qquad \text{tip: }C_{AP}=3.6+0.015=3.615,\ S_u=0.375$
+Step IV: Discretise the BCs. Base node: $T_1=225$ . Tip: $T_5$ equation above (the insulated end uses the half control volume).
+$T_1=225^\circ\text{C}$
+Step V: Solve by Gauss elimination. Matrix form $[A]\{T\}=\{S_u\}$ :
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -3.6 & 7.23 & -3.6 & 0 & 0 \\ 0 & -3.6 & 7.23 & -3.6 & 0 \\ 0 & 0 & -3.6 & 7.23 & -3.6 \\ 0 & 0 & 0 & -3.6 & 3.615\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}225 \\ 0.75 \\ 0.75 \\ 0.75 \\ 0.375\end{bmatrix}$
+Augmented matrix $A^*=[A:S_u]$ (numbers shown to 4 decimals):
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ -3.6 & 7.23 & -3.6 & 0 & 0 & 0.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{2}\to R_{2} + 3.6\,R_{1}$ removes the entry below pivot 1 (multiplier = entry / pivot, not rounded in the working).
+$R_{2}\to R_{2} + 3.6\,R_{1}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & -3.6 & 7.23 & -3.6 & 0 & 0.75 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{3}\to R_{3} + 0.4979\,R_{2}$ removes the entry below pivot 2 (multiplier = entry / pivot, not rounded in the working).
+$R_{3}\to R_{3} + 0.4979\,R_{2}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & -3.6 & 7.23 & -3.6 & 0.75 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{4}\to R_{4} + 0.6621\,R_{3}$ removes the entry below pivot 3 (multiplier = entry / pivot, not rounded in the working).
+$R_{4}\to R_{4} + 0.6621\,R_{3}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & -3.6 & 3.615 & 0.375\end{array}\right]$
+Forward elimination: $R_{5}\to R_{5} + 0.7428\,R_{4}$ removes the entry below pivot 4 (multiplier = entry / pivot, not rounded in the working).
+$R_{5}\to R_{5} + 0.7428\,R_{4}$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 225 \\ 0 & 7.23 & -3.6 & 0 & 0 & 810.75 \\ 0 & 0 & 5.4375 & -3.6 & 0 & 404.4429 \\ 0 & 0 & 0 & 4.8465 & -3.6 & 268.5207 \\ 0 & 0 & 0 & 0 & 0.9409 & 199.8317\end{array}\right]$
+Apply backward substitution (values to 3 decimals):
+$\begin{aligned}T_5=\frac{199.8317}{0.9409}=212.38 \\ T_4=\frac{268.5207+3.6\times 212.378}{4.8465}=213.16 \\ T_3=\frac{404.4429+3.6\times 213.158}{5.4375}=215.51 \\ T_2=\frac{810.75+3.6\times 215.507}{7.23}=219.44 \\ T_1=\frac{225}{1}=225\end{aligned}$
+Temperature distribution along the fin (the exact fin solution is added for comparison):
+$\begin{array}{c|c|c|c}\text{node} & x\ (\text{mm}) & T_{\text{FVM}}\ (^\circ\text{C}) & T_{\text{exact}}\ (^\circ\text{C}) \\ \hline 1 & 0 & 225.00 & 225.00 \\ 2 & 5 & 219.44 & 219.44 \\ 3 & 10 & 215.51 & 215.50 \\ 4 & 15 & 213.16 & 213.15 \\ 5 & 20 & 212.38 & 212.37\end{array}$
+Heat loss from the fin: every watt that leaves the fin surface is convected, so sum $hP\Delta x\,(T-T_\infty)$ over the control volumes (the two end control volumes are half size).
+$Q=hP\Delta x\left[\frac{T_1-T_\infty}{2}+(T_2-T_\infty)+(T_3-T_\infty)+(T_4-T_\infty)+\frac{T_5-T_\infty}{2}\right]=0.03\times766.8\ \approx 23.00\ \text{W}$
+Cross-check: heat entering at the base by conduction plus the half-CV convection at the base node gives the same value.
+$Q=\frac{kA_c}{\Delta x}(T_1-T_2)+hP\frac{\Delta x}{2}(T_1-T_\infty)=3.6(5.557)+0.015(200)=23.00\ \text{W}$
+Analytical check: $m=\sqrt{hP/(kA_c)}=18.257\ \text{m}^{-1}$ , $T=T_\infty+(T_B-T_\infty)\dfrac{\cosh m(L-x)}{\cosh mL}$ and $Q=\sqrt{hPkA_c}\,(T_B-T_\infty)\tanh mL=22.99$ W. FVM and exact agree to within 0.01 C and 0.02 W.
+$m=\sqrt{\frac{15\times0.4}{45\times4\times10^{-4}}}=18.257\ \text{m}^{-1}$
+ANSWER
+$T=225.00,\ 219.44,\ 215.51,\ 213.16,\ 212.38\ ^\circ$ C at x = 0, 5, 10, 15, 20 mm; heat loss $Q=23.00$ W (exact fin formula 22.99 W).
+
+Exam tip. Write $A_c$ and $P=2b$ first, then the two coefficient rows (interior and tip). The tip row is the one most often forgotten. Do not round $C_{AP}$ before eliminating.
+
+Q.2 (Unit 4)
+(a)
+Explain the assessment of the central differencing scheme for convection-diffusion problem on the basis of the different properties of discretization scheme: (i) Conservativeness (ii) Boundedness and (iii) Transportiveness.2025 Q4(a), exact values. Weight: Assessment of CDS: asked 1x (Apr 2025 Q4(a)); the only U4 theory ever asked
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Assess the central differencing scheme (CDS) for convection-diffusion on three properties a good scheme must have: conservativeness, boundedness, transportiveness. Write the criterion for each, then say whether CDS passes (7 marks, sir's April 2025 pages 21 and 22).
+
+TERMS IN THE QUESTION
+Conservativeness
+Flux of phi leaving one control volume through a face equals the flux entering the next control volume through the same face.
+Boundedness
+Without sources, inside values of phi stay between its boundary values; no wiggles.
+Transportiveness
+The scheme respects the flow direction, depending on the Peclet number Pe = F/D.
+Scarborough criterion
+Sufficient condition for an iterative method to converge: sum of |neighbour coefficients| over |a_P| is at most 1 at all nodes and below 1 at one node at least.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+CDS coefficients
+$C_{AW}=D_w+\frac{F_w}{2},\quad C_{AE}=D_e-\frac{F_e}{2},\quad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)$
+where F = rho u convection strength, D = Gamma/dx diffusion strength; F_e = F_w for continuity so C_AP = C_AE + C_AW
+Scarborough criterion
+$\frac{\sum |a_{nb}|}{|a_P|}\begin{cases}\le 1 & \text{at all nodes}\\ <1 & \text{at at least one node}\end{cases}$
+where a_nb = neighbour coefficients (C_AW, C_AE), a_P = C_AP
+Peclet number
+$Pe=\frac{F}{D}=\frac{\rho u}{\Gamma/\Delta x}$
+where rho density, u velocity, Gamma diffusion coefficient, dx cell width
+BACKGROUND (HOW THE PART WORKS)
+Conservative means no flux is lost or created at a face: what leaves one box enters the next.
+Bounded means the answer between two fixed ends cannot go above the hot end or below the cold end when there is no source.
+Transportive means the scheme knows which way the wind blows; strong wind carries the effect only downstream.
+CDS averages both neighbours, so it cannot tell upstream from downstream. That is fine for slow flow (Pe < 2) and wrong for fast flow.
+
+Why this method. A numerical scheme can look correct on paper and still give a wrong or wiggly answer. Conservativeness, boundedness and transportiveness are the three tests. CDS passes the first, passes the second only while Pe < 2 (neighbour coefficients stay positive), and fails the third at high Pe because it treats upstream and downstream alike.
+
+ASSUMPTIONS
+Sir's page states 'the coefficients that produced by the CDS satisfy the condition of boundedness' without the Pe condition; the Pe < 2 restriction is added here because C_AE = D - F/2 is negative for Pe > 2 (from sir's slide 67: C_AE >= 0, Pe <= 2).
+The sentence 'CDS is conservative' is the conclusion of his flux-consistency paragraph, written out in full.
+Strict inequality Pe < 2 is used (the slides print Pe <= 2 for C_AE >= 0; at Pe = 2 exactly C_AE = 0).
+Exam answer
+WRITE
+Introduction: the CDS takes the face value as the average of the two nodes, phi_e = (phi_P + phi_E)/2. A discretisation scheme is judged on three properties: (i) conservativeness, (ii) boundedness, (iii) transportiveness.
+(i) Conservativeness: to ensure conservation of phi for the whole solution domain, the flux of phi leaving a control volume across a certain face must be equal to the flux of phi entering the adjacent control volume through the same face. Write it as the shared-face condition phi_w (of one CV) = phi_e (of the neighbour). Draw the W, P, E control volumes with the same face value drawn on both sides (fig: consistent flux of the diffusive term).
+Flux consistency ensures conservation of phi over the entire domain for the central difference formulation of the diffusive flux. Inconsistent flux interpolation formulae (different face values for the two neighbours, phi_w not equal to phi_e) give rise to unsuitable schemes that do not satisfy overall conservation. CDS uses one face value for both neighbours, so CDS is conservative.
+(ii) Boundedness: according to the Scarborough criterion, the sufficient condition for a convergent iterative method is sum|a_nb| / |a_P| <= 1 at all nodes and < 1 at at least one node.
+$\frac{\sum |a_{nb}|}{|a_P|}\begin{cases}\le 1 & \text{at all nodes}\\ <1 & \text{at at least one node}\end{cases}$
+The sufficient condition to satisfy boundedness is that the coefficient matrix should be diagonally dominant. For CDS the coefficients are:
+$C_{AW}=D_w+\frac{F_w}{2},\qquad C_{AE}=D_e-\frac{F_e}{2},\qquad C_{AP}=C_{AE}+C_{AW}+(F_e-F_w)\ \ (F_e-F_w=0)$
+Diagonal dominance is a desirable feature for satisfying the bounded criterion. It says that, in the absence of sources, the internal nodal values of the property phi should be bounded by its boundary values. If the scheme does not satisfy the boundedness criterion, the solution may not converge at all. The coefficients produced by CDS satisfy the condition of boundedness while Pe < 2: C_AE = D - F/2 is positive and sum|a_nb| / a_P = 1. For Pe > 2, C_AE turns negative and sum|a_nb| / a_P = Pe/2 > 1, so boundedness is lost (wiggles).
+(iii) Transportiveness: it can be illustrated by the effect of a constant source of phi at a point P. Define the Peclet number Pe = F / D = rho u / (Gamma / dx). Draw W, P, E with the flow u from left to right and two contour shapes around P.
+$Pe=\frac{F}{D}=\frac{\rho u}{\Gamma/\Delta x}$
+(a) Pure diffusion, Pe tends to 0: the influence of the source at P spreads equally in all directions (a circle around P). (b) Pure convection, Pe tends to infinity: the influence of P is felt only downstream (a thin contour towards E); in between the contour is an egg shape shifted downstream. A transportive scheme must show the same behaviour.
+CDS does not recognise the direction of the flow or the strength of convection relative to diffusion (phi_e depends equally on phi_P and phi_E). Thus it does not possess the transportiveness property at high Peclet number (Pe > 2).
+Conclusion: CDS is conservative; bounded only for Pe < 2; transportive only for Pe < 2. It is second-order accurate but unsuitable at Pe > 2, where the upwind scheme (UDS) is used instead.
+IN ONE LINE
+CDS is conservative (one shared face value), bounded only when Pe < 2 (Scarborough criterion; C_AE = D - F/2 stays positive) and not transportive for Pe > 2 (it ignores the flow direction). So use CDS only for Pe < 2.
+
+Exam tip. Write the three headings (i), (ii), (iii) with sir's definitions in order and draw the W, P, E figure once for conservativeness and the Pe contour figure for transportiveness. Slip: forgetting the Scarborough inequality pair (both <= 1 and < 1).
+
+(b)
+Air stream flows over a thin-film electronic plate of length 0.5 m at a uniform velocity of 0.4 m/s as shown in figure. The leading edge (x = 0) is subjected to a fixed inlet temperature of 200 C while the trailing edge (x = 0.5 m) is kept at an insulated (dT/dx = 0 at x = 0.5 m). An electric current passing through the plate creates a constant internal volumetric heat generation of 40 W/m^3. Take thermophysical properties of air: rho = 1.0 kg/m^3 and Gamma = 0.08 kg/m.s. Calculate the steady-state temperature distribution in the domain using the finite volume method with the Central differencing scheme (CDS) considering 5 equally spaced control volume.2026 MST-2 Q2(a), exact values. Weight: CDS convection-diffusion: type asked 3x (MST-2 Q2(a), A3 Q1 near-identical, Apr 2025 Q4(b))
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Air flows over a thin-film plate of length 0.5 m at 0.4 m/s with inlet temperature 200 C, insulated far end and 40 W/m^3 heat generation. Find the steady temperature distribution by FVM with CDS and 5 equal control volumes (10 marks, sir's solved problem, slides 54 to 64).
+
+TERMS IN THE QUESTION
+Insulated end
+dT/dx = 0, so no diffusive flux crosses that boundary.
+Half control volume
+A boundary node has only half a cell (dx/2) inside the domain.
+S_u = S dx
+The heat generated inside one full control volume.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+CDS coefficients with source
+$C_{AW}=D_w+\frac{F_w}{2},\ C_{AE}=D_e-\frac{F_e}{2},\ C_{AP}=C_{AW}+C_{AE},\ S_u=S\Delta x$
+where F = rho u, D = Gamma/dx, S = source per unit volume
+Insulated end node
+$-\left(D+\frac{F}{2}\right)T_{N-1}+\left(D+\frac{F}{2}\right)T_N=\frac{S\Delta x}{2}$
+where half control volume at the last node
+BACKGROUND (HOW THE PART WORKS)
+Interior rows say: 1.6 times the node equals 0.6 of the downstream plus 1.0 of the upstream neighbour plus the heat made in the cell (4).
+The last node is insulated, so the only things in its half cell are the flow coming in from node 5 and the heat made in half a cell; the equation is -T5 + T6 = 2.
+The temperature rises along the plate because heat is generated and the air carries it forward.
+
+Why this method. The FVM balance over each control volume is: convection out minus convection in equals diffusion in minus diffusion out plus the heat generated. CDS gives the face values; the insulated end removes the diffusive flux and keeps only half the heat generation (half cell).
+
+ASSUMPTIONS
+5 control volumes are read as 5 divisions, 6 nodes, dx = 0.1 m (sir's slides).
+Sir's slide 64 prints T4 = 224.55; the exact solution of his own equations is 224.355 (his slide 103 also uses 224.3552 for the T3 line). All other nodes agree to 0.01.
+Source S is constant and the half-cell at node 6 gets S dx/2.
+
+Repeat note. same CDS method as April Q4(b), now with a heat source and an insulated end; a3-01 is the same layout with other data
+
+Exam answer
+GIVEN
+$L=0.5\ \mathrm{m},\ u=0.4\ \mathrm{m/s}$
+$T(0)=200\ ^{\circ}\mathrm{C},\ dT/dx|_{L}=0$
+$S=40\ \mathrm{W/m^3}$
+$\rho=1.0,\ \Gamma=0.08\ \mathrm{kg/ms}$
+TO FIND
+T at 6 nodes (5 control volumes)
+SOLUTION
+Step I: Governing equation (steady 1-D convection-diffusion with a uniform heat source S).
+$\frac{d}{dx}\left(\rho uT\right)=\frac{d}{dx}\left(\Gamma\frac{dT}{dx}\right)+S$
+Step II: Boundary conditions.
+$T\big|_{x=0}=200\ ^{\circ}\mathrm{C},\qquad \frac{dT}{dx}\Big|_{x=0.5\,\mathrm{m}}=0,\qquad S=40\ \mathrm{W/m^3}$
+Step III: Discretise the domain. 5 equal control volumes give N = 6 nodes with dx = 0.5/5 = 0.1 m. Node 1 and node 6 sit on the boundaries (half control volumes).
+$\Delta x=\frac{0.5}{5}=0.1\ \mathrm{m}$
+Convection and diffusion strengths and the Peclet check.
+$F=\rho u=1.0\times0.4=0.4,\qquad D=\frac{\Gamma}{\Delta x}=\frac{0.08}{0.1}=0.8,\qquad Pe=\frac{F}{D}=0.5<2$
+Discretised equation with CDS for the interior nodes i = 2 to 5.
+$[C_{AP}]T_i=[C_{AE}]T_{i+1}+[C_{AW}]T_{i-1}+S_u$
+Table: calculation of coefficients.
+$\begin{array}{c|c|c|c}C_{AW}=D_w+\frac{F_w}{2}&C_{AE}=D_e-\frac{F_e}{2}&C_{AP}=C_{AW}+C_{AE}&S_u=S\Delta x\\\hline 0.8+0.2=1.0&0.8-0.2=0.6&1.6&40\times0.1=4\end{array}$
+Algebraic equation for the interior nodes.
+$-T_{i-1}+1.6T_i-0.6T_{i+1}=4$
+Step IV: Discretise the boundary conditions. Node 1 is fixed. Node 6 is insulated: apply the balance on the half control volume (convective flux through the west face is F times the mean of T5 and T6, diffusive flux through the insulated end is 0).
+$T_1=200$
+Node 6 balance over dx/2: F T6 - F (T5+T6)/2 = -D (T6 - T5) + S dx/2.
+$-\left(D+\frac{F}{2}\right)T_5+\left(D+\frac{F}{2}\right)T_6=\frac{S\Delta x}{2}\ \Rightarrow\ -T_5+T_6=2$
+Step V: Solve the algebraic equations. Write the system in matrix form [A][T] = [S_u].
+$\begin{bmatrix}1&0&0&0&0&0\\-1&1.6&-0.6&0&0&0\\0&-1&1.6&-0.6&0&0\\0&0&-1&1.6&-0.6&0\\0&0&0&-1&1.6&-0.6\\0&0&0&0&-1&1\end{bmatrix}\begin{bmatrix}T_{1}\\T_{2}\\T_{3}\\T_{4}\\T_{5}\\T_{6}\end{bmatrix}=\begin{bmatrix}200\\4\\4\\4\\4\\2\end{bmatrix}$
+Augmented matrix A* = [A : S_u].
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&200\\-1&1.6&-0.6&0&0&0&4\\0&-1&1.6&-0.6&0&0&4\\0&0&-1&1.6&-0.6&0&4\\0&0&0&-1&1.6&-0.6&4\\0&0&0&0&-1&1&2\end{array}\right]$
+Forward elimination, row 2: multiply row 2 by the pivot above (1), add row 1 times 1. This removes the sub-diagonal entry.
+$R_2\rightarrow R_2+R_1:\quad 1.6T_{2} - 0.6T_{3}=204$
+Forward elimination, row 3: multiply row 3 by the pivot above (1.6), add row 2 times 1. This removes the sub-diagonal entry.
+$R_3\rightarrow 1.6R_3+R_2:\quad 1.96T_{3} - 0.96T_{4}=210.4$
+Forward elimination, row 4: multiply row 4 by the pivot above (1.96), add row 3 times 1. This removes the sub-diagonal entry.
+$R_4\rightarrow 1.96R_4+R_3:\quad 2.176T_{4} - 1.176T_{5}=218.24$
+Forward elimination, row 5: multiply row 5 by the pivot above (2.176), add row 4 times 1. This removes the sub-diagonal entry.
+$R_5\rightarrow 2.176R_5+R_4:\quad 2.3056T_{5} - 1.3056T_{6}=226.944$
+Forward elimination, row 6: multiply row 6 by the pivot above (2.3056), add row 5 times 1. This removes the sub-diagonal entry.
+$R_6\rightarrow 2.3056R_6+R_5:\quad T_{6}=231.5552$
+After forward elimination the matrix is upper triangular (only the last row has one unknown).
+$A^{*}=\left[\begin{array}{cccccc|c}1&0&0&0&0&0&200\\0&1.6&-0.6&0&0&0&204\\0&0&1.96&-0.96&0&0&210.4\\0&0&0&2.176&-1.176&0&218.24\\0&0&0&0&2.3056&-1.3056&226.944\\0&0&0&0&0&1&231.5552\end{array}\right]$
+Backward substitution, node 6.
+$T_{6}=231.56$
+Backward substitution, node 5.
+$2.3056T_{5}-1.3056T_{6}=226.944\ \Rightarrow\ T_{5}=\frac{226.944+1.3056\times 231.56}{2.3056}=229.56$
+Backward substitution, node 4.
+$2.176T_{4}-1.176T_{5}=218.24\ \Rightarrow\ T_{4}=\frac{218.24+1.176\times 229.56}{2.176}=224.36$
+Backward substitution, node 3.
+$1.96T_{3}-0.96T_{4}=210.4\ \Rightarrow\ T_{3}=\frac{210.4+0.96\times 224.36}{1.96}=217.24$
+Backward substitution, node 2.
+$1.6T_{2}-0.6T_{3}=204\ \Rightarrow\ T_{2}=\frac{204+0.6\times 217.24}{1.6}=208.96$
+Backward substitution, node 1.
+$T_{1}=200.00$
+Table of results (exact solution of the printed equations).
+$\begin{array}{c|c|c}\text{node}&x\ (\mathrm{m})&T\ (^{\circ}\mathrm{C})\\\hline 1&0&200.00\\2&0.1&208.96\\3&0.2&217.24\\4&0.3&224.36\\5&0.4&229.56\\6&0.5&231.56\end{array}$
+ANSWER
+$T_1,\dots,T_6=200,\ 208.96,\ 217.24,\ 224.36,\ 229.56,\ 231.56\ ^{\circ}\mathrm{C}$ (exact; sir's slide prints 224.55 for $T_4$ , a typo, the exact value is 224.355).
+
+Exam tip. Write Pe = 0.5 < 2 so CDS is justified, then keep the order Step I to Step V. Slip: using S dx at the insulated node instead of S dx/2.
+
+Q.3 (Unit 5)
+(a)
+Derive the pressure-correction equation used in the SIMPLE algorithm for 1-D steady flow on a staggered grid.Backup theory (in the syllabus, not asked yet): Unit 5 notes p3-p4, p9
+7
+Show solution
+Momentum at face $e$ : $a_eu_e = \sum a_{nb}u_{nb} + (P_P - P_E)A_e + b$ ; with the guessed $P^*$ : $a_eu_e^* = \sum a_{nb}u_{nb}^* + (P_P^* - P_E^*)A_e + b$ .
+Subtract ( $u = u^* + u'$ , $P = P^* + P'$ ): $a_eu_e' = \sum a_{nb}u_{nb}' + (P_P' - P_E')A_e$ .
+SIMPLE approximation: drop $\sum a_{nb}u_{nb}'$ $\Rightarrow u_e = u_e^* + d_e(P_P' - P_E')$ , $d_e = A_e/a_e$ ; similarly $u_w = u_w^* + d_w(P_W' - P_P')$ .
+Continuity for the CV of $P$ : $(\rho uA)_e - (\rho uA)_w = 0$ ; substitute and collect:
+Result: $a_PP_P' = a_EP_E' + a_WP_W' + b'$ , $\;a_E = (\rho dA)_e$ , $a_W = (\rho dA)_w$ , $a_P = a_E + a_W$ , $b' = (\rho u^*A)_w - (\rho u^*A)_e$ (mass imbalance).
+Why: $b'$ is the mass the guessed velocities fail to conserve; $P'$ is the pressure change that removes it. Dropping $\sum a_{nb}u'_{nb}$ over-corrects, hence under-relaxation.
+(b)
+Consider one-dimensional steady flow of a constant-density fluid through a duct with constant c/s area as shown in figure, which is governed by the Navier-Stokes equation: d/dx(rho u) = 0 and d/dx(rho u u) = - dP/dx subjected to boundary conditions: u(x=0) = 10 m/s and P(x=L) = 0 Pa. If the finite volume based discretized momentum equation and pressure correction equation is of the form: u_i = u_i* + d_i [P'_I - P'_(I+1)] and [C_AP] P'_P = [C_AE] P'_E + [C_AW] P'_W + S_u, then determine the corrected pressure field at nodes I = A, B and C and velocity field at faces i = 2, 3 and 4 using SIMPLE algorithm. Assume initial guessed velocity field: u2* = 8 m/s, u3* = 11 m/s, and u4* = 7 m/s. (The paper does not print d.)2025 Q5(c) (OR), exact values. Weight: SIMPLE, constant area, 4 nodes: asked 2x (Apr 2025 Q5(c), A3 Q5); SIMPLE type asked 4x. TOP WEIGHT
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Find the corrected pressure at nodes A, B, C and the corrected velocity at faces 2, 3, 4 for a constant-area duct, using SIMPLE. The paper does not print d, so sir takes d = 1.0 at every face.
+
+TERMS IN THE QUESTION
+Staggered grid
+Pressure is stored at the nodes, velocity at the faces between nodes.
+u*, P*
+The velocity and pressure we start with (guess). u* does not yet satisfy continuity.
+P'
+The pressure correction. It is solved so that the corrected velocity does satisfy continuity.
+d_i
+The multiplier A_i / a_i that turns a pressure difference into a velocity change.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Velocity-correction equation
+$u_i=u_i^*+d_i\,[P'_{I}-P'_{I+1}]$
+where u_i* = velocity from the guessed pressure (m/s); d_i = A_i/a_i (given); P' = pressure correction (Pa); I and I+1 are the nodes on the two sides of face i
+Pressure-correction equation
+$[C_{AP}]P'_P=[C_{AE}]P'_E+[C_{AW}]P'_W+S_u$
+where CAW = d_w, CAE = d_e, CAP = d_e + d_w, Su = u_w* - u_e* (b is the mass imbalance)
+Update
+$P=P^*+P',\qquad u_i=u_i^*+d_i[P'_{I}-P'_{I+1}]$
+where P* = guessed pressure (Pa)
+PICTURES
+Staggered grid for a 1-D duct (3 pressure nodes, 3 velocity faces)
+main CV (pressure CV of node B)
+staggered CV (velocity CV of face 2)
+u1 (face i=1)
+u2 (i=2)
+u3 (i=3)
+w of node A
+w of B, e of A
+e of B, w of C
+P1 = node A (I=1)
+P2 = node B (I=2)
+P3 = node C (I=3)
+P3 is given (outlet)
+u1 is given (inlet)
+flow
+Pressure sits at the nodes (dots). Velocity sits at the faces (green bars).
+Staggered grid of a 1-D duct (own drawing following sir's Unit V figure): pressure at the nodes, velocity at the faces, and the two kinds of control volume.
+BACKGROUND (HOW THE PART WORKS)
+With P* = 0 and the outlet at 0 Pa, the guess adds nothing, so u* is just the guessed velocity: 8, 11, 7.
+The mismatch per node is Su = 2, -3, 4. The 3 x 3 system turns those mismatches into P' = 4, 2, 3 Pa.
+After the update all faces carry 10 m/s, equal to the inlet velocity, as continuity demands.
+
+Why this method. Same idea as 25-5b with one more node: the pressure correction is solved from a 3 x 3 tri-diagonal system. With P_D = 0 the guess P* = 0 is already right at the outlet, so every u* equals the guessed velocity.
+
+ASSUMPTIONS
+The paper does not print d. Sir's solution uses d_2 = d_3 = d_4 = 1.0, so that value is used here.
+P* = 0 at A, B, C. The velocities 8, 11, 7 m/s are used as u-hat; since P* = 0 and P_D = 0, u_i* = u-hat_i.
+Indexing: the paper writes u_i = u_i* + d_i [P'_I - P'_(I+1)]; face i = 2 lies between nodes I = 1 and I = 2, so u_2 = u_2* + d_2 [P'_1 - P'_2], as in sir's solution.
+
+Repeat note. same method as 25-5b with 3 unknown nodes, other data; a3-05 repeats this question word for word
+
+Exam answer
+GIVEN
+$u_1=10\ \mathrm{m/s}$ (inlet)
+$P_D=0\ \mathrm{Pa}$ (outlet, node $I=4$ )
+guessed velocities $u_2=8,\ u_3=11,\ u_4=7\ \mathrm{m/s}$
+$d=1.0$ at every face (sir's value; not printed)
+guess $P_A^*=P_B^*=P_C^*=0$
+TO FIND
+$P_A,\ P_B,\ P_C$
+$u_2,\ u_3,\ u_4$
+SOLUTION
+Step I: develop the governing equations (steady, constant density, 1-D, constant area).
+$\text{(i) mass: }\frac{d}{dx}(\rho u)=0\qquad\text{(ii) x-momentum: }\frac{d}{dx}(\rho u u)=-\frac{dP}{dx}$
+Step II: identify the boundary conditions (velocity given at the inlet, pressure given at the outlet).
+$u\big|_{x=0}=10\ \mathrm{m/s}\qquad P\big|_{x=L}=0\ \mathrm{Pa}$
+Step III: discretise the domain (FVM, staggered grid). Velocities u1, ..., u4 sit on the faces i = 1 to 4. Pressures sit at the nodes I = 1 to 4 (I = 1 is node A, I = 4 is node D, the outlet). The main CV is a pressure CV, the staggered CV is a velocity CV.
+Discretised momentum equation (this is the velocity-correction equation), with u_i* the velocity from the guessed pressure:
+$u_i=u_i^*+d_i\,[P'_I-P'_{I+1}]\quad\Rightarrow\quad u_i=u_i^*+d_i\,[P'_{i-1}-P'_{i}]$
+Discretised continuity equation (this is the pressure-correction equation), written for each unknown node:
+$[C_{AP}]P'_P=[C_{AE}]P'_E+[C_{AW}]P'_W+S_u\quad\Rightarrow\quad -[C_{AW}]P'_{I-1}+[C_{AP}]P'_I-[C_{AE}]P'_{I+1}=S_u$
+Table: calculation of coefficients (d_1 = 0 because u_1 is fixed by the inlet condition).
+$\begin{array}{|c|c|c|c|}\hline C_{AW}&C_{AE}&C_{AP}&S_u\\\hline d_w&d_e&d_e+d_w&u_w^*-u_e^*\\\hline\end{array}$
+Step IV: discretise the boundary conditions. The inlet velocity is fixed, so there is no correction there (d_1 = 0). The outlet pressure is fixed, so its correction is zero.
+$u_1=10\ \mathrm{m/s},\qquad P_4=0\ \mathrm{Pa}\ \Rightarrow\ P'_4=0$
+Step V: solve the velocity and pressure field using the SIMPLE algorithm.
+SIMPLE Step I: assume the initial guesses (P* = 0 at the unknown nodes; the given numbers are the guessed velocities).
+$P_1^*,\ P_2^*,\ P_3^*=0,\ u_2^*=8,\ u_3^*=11,\ u_4^*=7\ \ (P_4=0\ \text{is the given outlet pressure})$
+SIMPLE Step II: solve the discretised momentum (velocity-correction) equation with P* to get u*. Table of the velocity field:
+$\begin{array}{|c|c|c|c|}\hline \text{face}&u_i^*\,(\hat u)&d_i&u_i=\hat u+d_i[P^*_{i-1}-P^*_i]\\\hline i=2&8&1&8+1[0-0]=8\\\hline i=3&11&1&11+1[0-0]=11\\\hline i=4&7&1&7+1[0-0]=7\\\hline \end{array}$
+So the starred velocity field (u_1* is the inlet value):
+$u_1^*=10,\ u_2^*=8,\ u_3^*=11,\ u_4^*=7\ \mathrm{m/s}$
+SIMPLE Step III: solve the discretised continuity (pressure-correction) equation. Table of coefficients:
+$\begin{array}{|c|c|c|c|c|}\hline \text{node}&C_{AW}&C_{AE}&C_{AP}&S_u=u_I^*-u_{I+1}^*\\\hline I=1&d_1=0&d_2=1&0+1=1&10-8=2\\\hline I=2&d_2=1&d_3=1&1+1=2&8-11=-3\\\hline I=3&d_3=1&d_4=1&1+1=2&11-7=4\\\hline \end{array}$
+Node I = 1, 2, 3 equations with d = 1.0 everywhere and P'_4 = 0:
+$\begin{aligned}P_1'-P_2'&=2\\-P_1'+2P_2'-P_3'&=-3\\-P_2'+2P_3'&=4\end{aligned}$
+In matrix form:
+$\begin{bmatrix}1&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\begin{bmatrix}P_1'\\P_2'\\P_3'\end{bmatrix}=\begin{bmatrix}2\\-3\\4\end{bmatrix}$
+Gauss elimination, forward elimination: R2 to R2 + R1, then R3 to R3 + R2.
+$\left[\begin{array}{ccc|c}1&-1&0&2\\-1&2&-1&-3\\0&-1&2&4\end{array}\right]\xrightarrow{R_2\to R_2+R_1}\left[\begin{array}{ccc|c}1&-1&0&2\\0&1&-1&-1\\0&-1&2&4\end{array}\right]\xrightarrow{R_3\to R_3+R_2}\left[\begin{array}{ccc|c}1&-1&0&2\\0&1&-1&-1\\0&0&1&3\end{array}\right]$
+Backward substitution:
+$P_3'=3\ \mathrm{Pa}\qquad P_2'=-1+P_3'=-1+3=2\ \mathrm{Pa}\qquad P_1'=2+P_2'=2+2=4\ \mathrm{Pa}$
+SIMPLE Step IV: update the pressure and the velocity field (P* = 0 at the unknown nodes, so P = P').
+$\begin{aligned}P_1&=0+4=4\ \mathrm{Pa},\quad P_2=0+2=2\ \mathrm{Pa},\quad P_3=0+3=3\ \mathrm{Pa}\\u_2&=u_2^*+d_2[P_1'-P_2']=8+1.0[4-2]=10\ \mathrm{m/s}\\u_3&=u_3^*+d_3[P_2'-P_3']=11+1.0[2-3]=10\ \mathrm{m/s}\\u_4&=u_4^*+d_4[P_3'-P_4']=7+1.0[3-0]=10\ \mathrm{m/s}\end{aligned}$
+SIMPLE Step V: check for convergence (mass imbalance b = u_w - u_e at every node).
+$b=u_1-u_2=10-10=0,\quad u_2-u_3=10-10=0,\quad u_3-u_4=10-10=0$
+The corrected pressure and velocity field is given by the table.
+$\begin{array}{|c|c|c|c|}\hline \text{node}&P\ (\mathrm{Pa})&\text{face}&u\ (\mathrm{m/s})\\\hline I=1\ (A)&4&i=1&10\\\hline I=2\ (B)&2&i=2&10\\\hline I=3\ (C)&3&i=3&10\\\hline I=4\ (D)&0&i=4&10\\\hline\end{array}$
+Shortcut check (not in sir's layout, 1 minute, do it on the side): the final answer does not depend on the pressure guess. Continuity gives the same u in every face of a constant-area duct, and u_i = u_hat_i + d_i (P_(i-1) - P_i) then gives the pressure drop across each face, counted back from the known outlet pressure.
+$P_C=P_D+\frac{u-\hat u_4}{d_4}=0+\frac{10-7}{1}=3,\quad P_B=P_C+\frac{10-11}{1}=2,\quad P_A=P_B+\frac{10-8}{1}=4$
+ANSWER
+P_A = 4 Pa, P_B = 2 Pa, P_C = 3 Pa (P_D = 0); u_2 = u_3 = u_4 = 10 m/s (u_1 = 10 m/s). Mass balance b = 0 at all three nodes.
+
+Exam tip. Write the table with d = 1.0 and say that d is taken as 1.0 because it is not printed. Slip: forgetting P'_4 = 0 in the last row.
+
+*** END OF PAPER ***

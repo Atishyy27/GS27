@@ -1,0 +1,592 @@
+{
+ "id": "u5-t2",
+ "unit": "u5",
+ "order": 2,
+ "title": "Sliding-mesh and constant-mesh gearboxes and gear shift pattern",
+ "priority": "high",
+ "intro": {
+  "what": "A manual gearbox holds several gear pairs on parallel shafts. In the sliding-mesh box the gear itself slides to mesh. In the constant-mesh box the gears stay meshed and a dog clutch locks the chosen one to its shaft.",
+  "why": "The shift mechanism decides how smooth, quiet and easy a gear change is. Constant-mesh is the improvement over sliding-mesh and leads to the synchromesh box.",
+  "where": "Sketch of the gear shifting pattern (2023 Q5b, 2 marks); sliding-mesh drawing in the lab manual (Exp 3).",
+  "learn": [
+   "draw and label a sliding-mesh gearbox",
+   "explain the layshaft and dog clutch in a constant-mesh box",
+   "draw the H shift pattern and say what the remote linkage does"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Gears and shafts in a box",
+   "body": [
+    "A gearbox has an input (clutch) shaft, an output (main) shaft in line with it, and a layshaft below them. The layshaft is a countershaft that always turns with the input.",
+    "Choosing a gear means choosing which pair of gears carries the drive from layshaft to main shaft."
+   ],
+   "analogy": "Like the bike chain moved onto a different sprocket.",
+   "terms": [
+    {
+     "t": "layshaft",
+     "d": "countershaft below the main shaft carrying a cluster of gears, driven by the input shaft"
+    },
+    {
+     "t": "spline",
+     "d": "grooves on a shaft that let a gear slide along it but turn with it"
+    }
+   ]
+  },
+  {
+   "h": "Sliding mesh: slide the gear",
+   "body": [
+    "In the sliding-mesh box the gears on the splined main shaft are moved along the shaft by the selector fork until they mesh with the layshaft gear.",
+    "Meshing a spinning gear with a stopped or slower gear needs skill (double declutching) or the teeth clash. Straight spur gears also whine. It is the simplest and oldest design."
+   ]
+  },
+  {
+   "h": "Constant mesh: gears always meshed",
+   "body": [
+    "Here all pairs stay in mesh. The main-shaft gears run free on the shaft until a sliding dog clutch (a collar with teeth) locks one to the shaft.",
+    "The collar only has to match small dog teeth, not slide whole gears, so shifts are easier and quieter. Helical gears can be used because they never slide."
+   ],
+   "terms": [
+    {
+     "t": "dog clutch",
+     "d": "sliding collar with teeth that locks a free-running gear to its shaft"
+    },
+    {
+     "t": "double declutching",
+     "d": "clutch out, neutral, clutch in and rev, clutch out again, then select; matches speeds by hand"
+    }
+   ]
+  },
+  {
+   "h": "The gear shift pattern",
+   "body": [
+    "The driver moves the lever across the gate (select) and then forward or back (engage). The common five-speed H-pattern puts 1 and 2 in the left gate, 3 and 4 in the middle and 5 and reverse on the right.",
+    "The lever is usually remote from the gearbox, so rods or cables carry the two motions through relay levers to the selector fork. Flexible joints stop engine vibration reaching the lever."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f4",
+   "kind": "img",
+   "src": "img/notebook/nb32.jpg",
+   "alt": "Hand-drawn sliding-mesh gearbox: clutch shaft, splined main shaft and layshaft with gears",
+   "caption": "Lab manual Fig 3: sliding-mesh gearbox. Draw it in the exam: the labelled parts earn the marks.",
+   "explain": [
+    "Clutch shaft enters from the left carrying a gear; a curved arrow shows its rotation.",
+    "The labelled Splined main shaft runs to the right with gears on it that can slide along the splines.",
+    "The layshaft is the lower shaft with a cluster of gears, always driven from the clutch shaft gear.",
+    "Crossed boxes on each gear mark the gear teeth/hubs as drawn.",
+    "Only the clutch shaft and the splined main shaft are labelled in the drawing itself; name the layshaft and gears yourself in the exam."
+   ],
+   "source": "lab manual Exp 3 p7, Fig 3"
+  },
+  {
+   "id": "u5-f6",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 320 185' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><rect x='60' y='30' width='200' height='120' rx='10' fill='var(--c1)' fill-opacity='0.12'/><line x1='100' y1='90' x2='220' y2='90'/><line x1='100' y1='50' x2='100' y2='130'/><line x1='160' y1='50' x2='160' y2='130'/><line x1='220' y1='50' x2='220' y2='130'/><circle cx='160' cy='90' r='5' fill='var(--c3)'/><text x='100' y='44' text-anchor='middle' fill='currentColor' stroke='none'>1</text><text x='100' y='148' text-anchor='middle' fill='currentColor' stroke='none'>2</text><text x='160' y='44' text-anchor='middle' fill='currentColor' stroke='none'>3</text><text x='160' y='148' text-anchor='middle' fill='currentColor' stroke='none'>4</text><text x='220' y='44' text-anchor='middle' fill='currentColor' stroke='none'>5</text><text x='220' y='148' text-anchor='middle' fill='currentColor' stroke='none'>R</text><text x='160' y='172' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>N is the middle line; the 1/2, 3/4 and 5/R gates are crossed by the neutral line</text></svg>",
+   "alt": "H-pattern gear shift: neutral line across the middle with three gates for 1 and 2, 3 and 4, 5 and R",
+   "caption": "Five-speed H-pattern, one common example.",
+   "explain": [
+    "Horizontal line in the middle is neutral: the lever moves sideways along it to select a gate.",
+    "Left gate: 1 above, 2 below. Middle gate: 3 above, 4 below. Right gate: 5 above, R below.",
+    "Moving the lever forward or back along a gate engages the gear. The dot marks neutral in the centre gate.",
+    "This is one example; reverse position and lockouts differ between cars."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Sliding mesh: clutch shaft with gear, splined main shaft with sliding gears, layshaft cluster, selector forks.",
+   "Constant mesh: all main-shaft gears in permanent mesh with layshaft gears, free on the main shaft; sliding dog-clutch collars between gear pairs; selector forks.",
+   "Reverse: an extra idler gear between layshaft and main-shaft gear reverses rotation.",
+   "Top gear: dog clutch joins input and main shafts directly, ratio 1:1."
+  ],
+  "working": [
+   "Driver presses the clutch pedal: engine is disconnected from the gearbox.",
+   "The lever moves the selector fork: in sliding mesh it slides a gear into mesh, in constant mesh it slides a dog collar onto the chosen gear.",
+   "Drive passes input shaft, layshaft, selected gear pair, main shaft.",
+   "Neutral: no gear is locked to the main shaft, nothing is driven."
+  ],
+  "types": [
+   {
+    "name": "Sliding mesh",
+    "desc": "gear slides to mesh; simple, noisy, needs double declutching"
+   },
+   {
+    "name": "Constant mesh",
+    "desc": "gears always in mesh, dog clutch engages; quieter, easier"
+   },
+   {
+    "name": "Synchromesh",
+    "desc": "constant mesh plus cone synchroniser (next topic)"
+   }
+  ],
+  "functions": [
+   "change speed and torque ratio",
+   "give neutral and reverse",
+   "let the driver select the gear through the lever and linkage"
+  ],
+  "advantages": [
+   "constant mesh: easier shifts, quieter helical gears, less tooth wear at engagement",
+   "sliding mesh: simplest construction, low cost"
+  ],
+  "disadvantages": [
+   "sliding mesh: noise, tooth damage if mis-shifted, needs double declutching",
+   "constant mesh: still needs speed matching by the driver unless synchromesh is added"
+  ],
+  "applications": [
+   "sliding mesh: old cars and some heavy machinery",
+   "constant mesh: cars and trucks"
+  ],
+  "terms": [
+   "layshaft",
+   "splined main shaft",
+   "dog clutch",
+   "selector fork",
+   "double declutching",
+   "helical gear",
+   "H-pattern",
+   "remote linkage"
+  ]
+ },
+ "definitions": {
+  "dense": "A sliding-mesh gearbox changes ratio by axially sliding spur gears on a splined main shaft into mesh with a layshaft gear; a constant-mesh gearbox keeps all gear pairs meshed and selects one by locking a free-running gear to its shaft with a dog clutch.",
+  "book": "Heisler pp62-68 describes constant-mesh gearboxes with the selected gear locked to the shaft by a dog clutch; the lab manual Exp 3 (p7) shows the sliding-mesh form (paraphrased).",
+  "simple": "In sliding mesh you slide the gear into place; in constant mesh the gears are always touching and a clutch collar picks which one drives.",
+  "real": "Sliding mesh is like pushing a loose gear onto a moving chain; constant mesh is like all sprockets already on the chain with a lock choosing one."
+ },
+ "formulas": [
+  {
+   "id": "u5-t2-F1",
+   "name": "Two-stage gearbox ratio",
+   "latex": "$$i=\\frac{Z_{lay,in}}{Z_{in}}\\times\\frac{Z_{out}}{Z_{lay,out}}$$",
+   "symbols": [
+    {
+     "sym": "$Z$",
+     "meaning": "number of teeth on the named gear",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "ratio, input speed / output speed",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Gear below top gear: drive goes input gear to layshaft gear, then layshaft gear to the selected main-shaft gear.",
+   "conditions": "Each stage ratio is driven teeth over driving teeth; ratios multiply.",
+   "mistakes": [
+    "using driving over driven (the inverse)",
+    "forgetting the first fixed pair on the layshaft"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t2-e1",
+   "level": "easy",
+   "question": "Input gear A (20 teeth) drives layshaft gear B (40 teeth). Layshaft gear C (25 teeth) meshes main-shaft gear D (35 teeth). Find the ratio and the output speed for an input of 3000 rpm.",
+   "given": [
+    {
+     "sym": "$Z_A$",
+     "val": "20",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_B$",
+     "val": "40",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_C$",
+     "val": "25",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_D$",
+     "val": "35",
+     "unit": ""
+    },
+    {
+     "sym": "$N_{in}$",
+     "val": "3000",
+     "unit": "rpm"
+    }
+   ],
+   "find": "i and N out",
+   "formulaRef": "u5-t2-F1",
+   "why": "Two gear pairs in series; ratios multiply.",
+   "steps": [
+    {
+     "say": "First pair.",
+     "latex": "$$i_1=\\frac{Z_{driven}}{Z_{driver}}=\\frac{40}{20}=2$$"
+    },
+    {
+     "say": "Second pair.",
+     "latex": "$$i_2=\\frac{Z_{driven}}{Z_{driver}}=\\frac{35}{25}=1.4$$"
+    },
+    {
+     "say": "Overall.",
+     "latex": "$$i=i_1\\times i_2=2\\times 1.4=2.8,\\quad N_{out}=\\frac{N_{in}}{i}=\\frac{3000}{2.8}=1071.4\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "i = 2.8:1, N out = 1071.4 rpm"
+   },
+   "interpret": "A speed reduction of 2.8 and a torque increase of 2.8 (ideal).",
+   "check": [
+    {
+     "name": "i",
+     "py": "(40/20)*(35/25)",
+     "expect": 2.8,
+     "tol": 0.0056
+    },
+    {
+     "name": "Nout",
+     "py": "3000/((40/20)*(35/25))",
+     "expect": 1071.428571,
+     "tol": 2.142857
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u5-t2-e2",
+   "level": "exam",
+   "question": "In the same box the reverse path uses layshaft gear E (18 teeth), an idler, and main-shaft gear G (42 teeth). Find the magnitude of the reverse ratio, the output speed at 2000 rpm input and the output direction relative to forward gears.",
+   "given": [
+    {
+     "sym": "$Z_E$",
+     "val": "18",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_G$",
+     "val": "42",
+     "unit": ""
+    },
+    {
+     "sym": "$N_{in}$",
+     "val": "2000",
+     "unit": "rpm"
+    }
+   ],
+   "find": "reverse ratio and output speed",
+   "formulaRef": "u5-t2-F1",
+   "why": "The idler only reverses the direction; its tooth count cancels in the magnitude.",
+   "steps": [
+    {
+     "say": "Ratio magnitude.",
+     "latex": "$$i=\\frac{Z_2}{Z_1}\\times\\frac{Z_4}{Z_3}=\\frac{40}{20}\\times\\frac{42}{18}=4.667$$"
+    },
+    {
+     "say": "Output speed.",
+     "latex": "$$N_{out}=\\frac{N_{in}}{i}=\\frac{2000}{4.667}=428.6\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Direction: the idler adds one more mesh, so the output turns opposite to the forward gears."
+    }
+   ],
+   "answer": {
+    "text": "|i| = 4.667:1, 428.6 rpm in the reverse direction"
+   },
+   "interpret": "Reverse has a ratio similar to or larger than first gear so the car can start backwards with large torque.",
+   "check": [
+    {
+     "name": "i",
+     "py": "(40/20)*(42/18)",
+     "expect": 4.666667,
+     "tol": 0.009333
+    },
+    {
+     "name": "Nout",
+     "py": "2000/((40/20)*(42/18))",
+     "expect": 428.571429,
+     "tol": 0.857143
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Draw the H-pattern with neutral line and label 1, 2, 3, 4, 5 and R in the three gates; add one line saying this is a five-speed example.",
+   "keywords": [
+    "gate",
+    "neutral",
+    "select",
+    "engage"
+   ],
+   "drawing": "H-pattern (u5-f6)."
+  },
+  "three": {
+   "format": "Compare sliding mesh and constant mesh in 4 points: how the gear is engaged, noise, double declutching, gear type.",
+   "keywords": [
+    "spur",
+    "helical",
+    "dog clutch",
+    "double declutching"
+   ],
+   "drawing": "Small sketch of main shaft, layshaft and a dog collar."
+  },
+  "seven": {
+   "format": "Draw and describe the sliding-mesh or constant-mesh gearbox with working and the gear shift linkage.",
+   "keywords": [
+    "clutch shaft",
+    "main shaft",
+    "layshaft",
+    "selector fork",
+    "dog clutch",
+    "neutral",
+    "reverse idler"
+   ],
+   "drawing": "Lab manual Fig 3 sliding mesh (u5-f4); add the remote linkage (u5-f5) if asked.",
+   "structure": [
+    "one-line definition",
+    "labelled diagram",
+    "working in numbered steps for one gear, neutral and reverse",
+    "advantages and disadvantages",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "calling the layshaft the output shaft",
+   "saying gears slide in a constant-mesh box",
+   "drawing the H-pattern without neutral",
+   "stating that all cars use the same pattern"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t2-s1",
+    "marks": 2,
+    "q": "What is a layshaft?",
+    "a": "The countershaft parallel to the main shaft, permanently driven from the input shaft, carrying the cluster of gears that mesh with the main-shaft gears."
+   },
+   {
+    "id": "u5-t2-s2",
+    "marks": 2,
+    "q": "Why is a constant-mesh box easier to shift than a sliding-mesh box?",
+    "a": "The gears are always meshed, so only a small dog clutch has to engage; no whole gear is slid into a spinning gear, so less clash and wear."
+   },
+   {
+    "id": "u5-t2-s3",
+    "marks": 3,
+    "q": "Show the gear shifting pattern used in cars.",
+    "a": "Draw the H: three vertical gates joined by a horizontal neutral line, 1 and 2 left, 3 and 4 middle, 5 and R right. Say it is one common five-speed example."
+   },
+   {
+    "id": "u5-t2-s4",
+    "marks": 2,
+    "q": "Why is the gear lever connected through a remote linkage?",
+    "a": "The lever is on the body and the gearbox on the rubber-mounted power unit; rods and joints carry select and engage motions and absorb relative movement."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t2-m1",
+    "marks": 1,
+    "q": "In a constant-mesh gearbox",
+    "options": [
+     "gears are slid into mesh",
+     "gears are always meshed and a dog clutch locks one to the shaft",
+     "there is no layshaft",
+     "the clutch is not needed"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the sliding-mesh box.",
+     "Correct.",
+     "The layshaft is still present.",
+     "The clutch is still needed to disconnect the engine."
+    ]
+   },
+   {
+    "id": "u5-t2-m2",
+    "marks": 1,
+    "q": "The gear that makes reverse turn the other way is the",
+    "options": [
+     "layshaft",
+     "idler gear",
+     "crown wheel",
+     "sun gear"
+    ],
+    "answer": 1,
+    "why": [
+     "The layshaft is common to all gears.",
+     "Correct: the idler adds one mesh.",
+     "The crown wheel is in the final drive.",
+     "Sun gear belongs to epicyclic gear trains."
+    ]
+   },
+   {
+    "id": "u5-t2-m3",
+    "marks": 1,
+    "q": "In an H-pattern, moving the lever sideways does what?",
+    "options": [
+     "engages the gear",
+     "selects the gate",
+     "engages the clutch",
+     "applies reverse light"
+    ],
+    "answer": 1,
+    "why": [
+     "Engagement is forward and back along the gate.",
+     "Correct: sideways is select.",
+     "The pedal controls the clutch.",
+     "Not a function of the lever movement."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t2-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "Input gear 18 teeth drives layshaft gear 45 teeth. Layshaft gear 30 teeth drives main-shaft gear 36 teeth. Engine input is 3600 rpm. Find the ratio and the output speed.",
+    "given": [],
+    "find": "i and N out",
+    "steps": [
+     {
+      "say": "Overall ratio.",
+      "latex": "$$i=\\frac{Z_2}{Z_1}\\times\\frac{Z_4}{Z_3}=\\frac{45}{18}\\times\\frac{36}{30}=3.00$$"
+     },
+     {
+      "say": "Output.",
+      "latex": "$$N_{out}=\\frac{N_{in}}{i}=\\frac{3600}{3.00}=1200\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "i = 3.00:1, N out = 1200 rpm"
+    },
+    "check": [
+     {
+      "name": "i",
+      "py": "(45/18)*(36/30)",
+      "expect": 3.0,
+      "tol": 0.006
+     },
+     {
+      "name": "Nout",
+      "py": "3600/((45/18)*(36/30))",
+      "expect": 1200.0,
+      "tol": 2.4
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Two-stage ratio",
+      "latex": "$$i=\\frac{Z_2}{Z_1}\\times\\frac{Z_4}{Z_3}$$"
+     },
+     {
+      "name": "Output speed",
+      "latex": "$$N_{out}=\\frac{N_{in}}{i}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The layshaft is permanently driven by the input and carries the gear cluster.",
+   "Sliding mesh: gears slide on splines to mesh; simple but noisy and needs double declutching.",
+   "Constant mesh: gears always meshed; dog clutch locks the selected gear, so shifts are easier and helical gears can be used.",
+   "Reverse uses an idler gear that only changes direction.",
+   "H-pattern: sideways move selects the gate, forward or back engages; remote rods and joints link lever to forks."
+  ],
+  "formulas": [
+   "u5-t2-F1"
+  ],
+  "mustDraw": [
+   "u5-f4",
+   "u5-f6"
+  ],
+  "oneMinute": "Clutch shaft, splined main shaft, layshaft. Sliding mesh: slide the gear. Constant mesh: gears always meshed, dog clutch locks one. Reverse: idler. Shift pattern: H, neutral line across the middle, select then engage. Ratio below top = (layshaft/input) x (main/layshaft)."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 4 gear types",
+    "page": "p13-14"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler gearboxes and remote selection",
+    "page": "printed p62-68, 73-76 (PDF p71-85)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-5b"
+ ],
+ "sources": [
+  "lab manual Exp 3 p7",
+  "Heisler p62-68, 73-76",
+  "instinct notebook Unit 5 sections 2 and 12"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g4",
+   "concept": "Gearbox internals: main shaft, layshaft and gear clusters",
+   "search": "manual gearbox main shaft layshaft gear cluster sectional drawing",
+   "items": [
+    {
+     "file": "img/web/u5/gearbox-old-section-drawing.png",
+     "alt": "Old sectional line drawing of a gearbox case with two parallel shafts carrying gears marked I to IV and 1 to 4, a reverse gear marked R, and shaft ends marked M and C.",
+     "caption": "Two parallel shafts, one set of gears above, one below. Follow which gears sit on the same shaft.",
+     "credit": {
+      "title": "File:Gearbox retouched.png",
+      "author": "F. A. Brockhaus (retouch Jahobr)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Gearbox_retouched.png"
+     }
+    },
+    {
+     "file": "img/web/u5/gearbox-shafts-selector-fork.jpg",
+     "alt": "Photo of gearbox gear shafts lying on a cloth with a selector fork and rod above the gear clusters.",
+     "caption": "The fork rides over the sliding sleeves between gears; moving the fork is what selects a gear.",
+     "credit": {
+      "title": "File:Cambio H.jpg",
+      "author": "A7N8X",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cambio_H.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g5",
+   "concept": "Gear shift pattern and selector forks",
+   "search": "H pattern gear shift lever selector forks gearbox diagram",
+   "items": [
+    {
+     "file": "img/web/u5/shift-pattern-neutral.png",
+     "alt": "3D diagram of a gearbox with numbered gears and coloured selector forks, the lever upright in the middle of an H-pattern drawn at the top (1-3, 2-4, R).",
+     "caption": "Lever in the middle of the H: no fork is engaged, which is neutral.",
+     "credit": {
+      "title": "File:Manual transmission clutch Neutral.PNG",
+      "author": "World arm lamp at English Wikipedia, modification by User:KVDP",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Manual_transmission_clutch_Neutral.PNG"
+     }
+    },
+    {
+     "file": "img/web/u5/shift-pattern-first-gear.png",
+     "alt": "Same 3D gearbox diagram with the lever tilted to the 1 position of the H-pattern and one fork moved along its rod.",
+     "caption": "Moving the lever to a leg of the H shifts one fork, which slides a collar onto a gear.",
+     "credit": {
+      "title": "File:Manual transmission clutch First gear.PNG",
+      "author": "World arm lamp at English Wikipedia",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Manual_transmission_clutch_First_gear.PNG"
+     }
+    }
+   ]
+  }
+ ]
+}

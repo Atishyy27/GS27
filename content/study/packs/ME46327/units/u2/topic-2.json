@@ -1,0 +1,137 @@
+{
+ "id": "u2-t2",
+ "unit": "u2",
+ "order": 2,
+ "title": "Hypothesis testing",
+ "priority": "high",
+ "intro": {
+  "what": "A hypothesis test decides between H0 (no effect, the default) and H1 (the claim) using a sample statistic.",
+  "why": "Every question in this unit asks you to reject or fail to reject H0 and state the conclusion.",
+  "learn": [
+   "write H0 and H1, one- or two-tailed, with a reason",
+   "state type I and type II errors and power",
+   "compute a z statistic (one- or two-sample, sigma known) and a chi-square variance statistic",
+   "write the decision and a plain conclusion"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The steps of every test",
+   "body": [
+    "1. H0 and H1. 2. alpha. 3. Test statistic formula. 4. Substitute. 5. Critical value or P-value. 6. Decision. 7. Conclusion."
+   ]
+  },
+  {
+   "h": "Errors and power",
+   "body": [
+    "Type I: reject H0 when it is true (probability alpha). Type II: fail to reject when H1 is true (beta). Power = 1 - beta."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "H0 is the hypothesis tested (no change). H1 is the alternative. The significance level alpha is the Type I error probability. A test statistic compares the sample with H0. Reject H0 when the statistic falls in the critical region. Power is 1 - beta.",
+  "book": "z = (x-bar - mu0)/(sigma/sqrt n); two-sample z = (x1-x2)/(sigma sqrt(1/n1+1/n2)); chi2 = (n-1)s^2/sigma0^2 with n-1 df.",
+  "simple": "Assume no effect, then ask how unlikely your sample is under that assumption.",
+  "real": "A court presumes innocence and convicts only on strong evidence."
+ },
+ "exam": {
+  "two": "H0, H1, statistic formula, value, critical value, decision, one line of conclusion.",
+  "three": "Add the standard error and the error or power definition when asked.",
+  "seven": "Full seven-step test with the theory points written first when the question asks for them.",
+  "mistakes": [
+   "writing H1 with the wrong direction (read the claim again)",
+   "using a two-tailed critical value for a one-tailed test",
+   "saying accept H0 instead of fail to reject H0",
+   "forgetting n-1 for the chi-square df"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t2-s1",
+    "marks": 2,
+    "q": "Define the level of significance.",
+    "a": "alpha, the probability of a Type I error fixed before the test, e.g. 0.05."
+   },
+   {
+    "id": "u2-t2-s2",
+    "marks": 2,
+    "q": "Write the chi-square statistic for a variance test and its degrees of freedom.",
+    "a": "chi2 = (n-1)s^2/sigma0^2 with n-1 df."
+   },
+   {
+    "id": "u2-t2-s3",
+    "marks": 3,
+    "q": "When is the two-sample z test used?",
+    "a": "When both population sigmas are known and two independent sample means are compared."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t2-m1",
+    "marks": 1,
+    "q": "Type I error is",
+    "options": [
+     "rejecting H0 when H0 is true",
+     "failing to reject H0 when H1 is true",
+     "rejecting H0 when H1 is true",
+     "accepting H1 always"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: a false alarm, probability alpha.",
+     "That is Type II error.",
+     "This is a correct decision, not an error.",
+     "A test never accepts H1 always."
+    ]
+   },
+   {
+    "id": "u2-t2-m2",
+    "marks": 1,
+    "q": "Power of a test equals",
+    "options": [
+     "alpha",
+     "beta",
+     "1 - beta",
+     "1 - alpha"
+    ],
+    "answer": 2,
+    "why": [
+     "alpha is the Type I error probability.",
+     "beta is the Type II error probability.",
+     "Correct: the chance of rejecting H0 when H1 is true.",
+     "1 - alpha is the confidence of not making a Type I error."
+    ]
+   },
+   {
+    "id": "u2-t2-m3",
+    "marks": 1,
+    "q": "For H1: mu != mu0 the test is",
+    "options": [
+     "one-tailed upper",
+     "one-tailed lower",
+     "two-tailed",
+     "chi-square"
+    ],
+    "answer": 2,
+    "why": [
+     "Upper tail is for H1: mu > mu0.",
+     "Lower tail is for H1: mu < mu0.",
+     "Correct: deviations in both directions count.",
+     "Chi-square is a different statistic."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "H0 is the no-effect default; H1 is the claim; direction sets one- or two-tailed.",
+   "Type I error = alpha (reject when true); Type II = beta; power = 1 - beta.",
+   "Sigma known: z test. One sample compares to mu0; two samples compare x1 and x2.",
+   "Variance test: chi2 = (n-1)s^2/sigma0^2, upper tail for sigma^2 > sigma0^2.",
+   "Always end with reject or fail to reject H0, then a plain-English conclusion."
+  ],
+  "oneMinute": "Write H0 and H1 first. Pick the statistic (z for means with known sigma, chi-square for variance). Compare with the critical value, decide, and conclude. Never say accept H0."
+ }
+}

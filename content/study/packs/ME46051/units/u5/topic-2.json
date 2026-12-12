@@ -1,0 +1,365 @@
+{
+ "id": "u5-t2",
+ "unit": "u5",
+ "order": 2,
+ "title": "Weighting networks, spectra, octave bands and adding levels",
+ "priority": "high",
+ "intro": {
+  "what": "The meter uses weighting networks (A, B, C) to follow the ear. Noise is split into octave bands for analysis. Levels are added or subtracted on the power scale, and background noise is subtracted before adding machines.",
+  "why": "Weighting networks have been asked in 5 papers and combining or background numericals in 4 (including the 2025 and 2023 end-sems).",
+  "learn": [
+   "why a meter needs weighting",
+   "A, B, C with phon contours",
+   "octave band edges",
+   "constant bandwidth vs constant percentage",
+   "add and subtract dB",
+   "background correction"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why weighting",
+   "body": [
+    "The ear is poor at low frequencies and best at 2 to 5 kHz. A flat meter reads a 50 Hz hum and a 3 kHz whistle as equal if the pressures are equal, but the ear hears the whistle as much louder.",
+    "Weighting filters inside the meter correct this. A copies the 40 phon contour (most used), B the 70 phon, C the 100 phon (nearly flat)."
+   ]
+  },
+  {
+   "h": "Octave bands and spectra",
+   "body": [
+    "A spectrum is level against frequency. In octave analysis, the band edge doubles: f_upper = 2 f_lower, f_c = sqrt(f_l f_u), width = 0.707 f_c. Centres are 31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000 Hz.",
+    "Constant percentage bandwidth (octave, 1/3 octave) widens with frequency. Constant bandwidth (FFT) has the same width in Hz."
+   ]
+  },
+  {
+   "h": "Adding and subtracting dB",
+   "body": [
+    "dB are logarithms, so convert to 10^(L/10), add or subtract, then take 10 log. Two equal levels give +3 dB, ten equal levels +10 dB.",
+    "Background: subtract the background power from the reading power. If the reading is less than 3 dB above the background the result is unreliable; 10 dB or more needs no correction."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-t2-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 230' role='img'><g stroke='currentColor' fill='none'><line x1='50' y1='20' x2='50' y2='200'/><line x1='50' y1='40' x2='490' y2='40' stroke-dasharray='3 3'/><line x1='50' y1='200' x2='490' y2='200'/><polyline points='50.0,198.1 77.5,169.7 105.1,144.9 132.6,123.2 160.2,104.4 187.7,88.2 215.2,74.4 242.8,62.6 270.3,52.8 297.9,45.2 325.4,39.9 352.9,36.7 380.5,35.2 408.0,35.0 435.6,36.2 463.1,39.2' stroke-width='2'/><polyline points='50.0,108.5 77.5,91.5 105.1,77.5 132.6,65.9 160.2,56.7 187.7,49.9 215.2,45.4 242.8,42.6 270.3,41.1 297.9,40.3 325.4,40.0 352.9,40.0 380.5,40.4 408.0,41.2 435.6,43.0 463.1,46.2' stroke-width='2' stroke-dasharray='6 3'/><polyline points='50.0,52.1 77.5,46.5 105.1,43.3 132.6,41.6 160.2,40.7 187.7,40.2 215.2,40.0 242.8,39.9 270.3,39.9 297.9,39.9 325.4,40.0 352.9,40.2 380.5,40.7 408.0,41.6 435.6,43.4 463.1,46.6' stroke-width='2' stroke-dasharray='2 2'/></g><g fill='currentColor' font-size='12'><text x='50' y='216' text-anchor='middle'>31.5</text><text x='105' y='216' text-anchor='middle'>63</text><text x='160' y='216' text-anchor='middle'>125</text><text x='215' y='216' text-anchor='middle'>250</text><text x='270' y='216' text-anchor='middle'>500</text><text x='325' y='216' text-anchor='middle'>1000</text><text x='380' y='216' text-anchor='middle'>2000</text><text x='435' y='216' text-anchor='middle'>4000</text><text x='490' y='216' text-anchor='middle'>8000</text><text x='20' y='44'>0</text><text x='8' y='84'>-10</text><text x='8' y='124'>-20</text><text x='8' y='164'>-30</text><text x='8' y='204'>-40</text><text x='430' y='34'>C</text><text x='430' y='70'>B (dashed)</text><text x='300' y='140'>A (solid)</text></g></svg>",
+   "alt": "Curves of A, B and C weighting in dB against frequency, all zero at 1 kHz, A cutting low frequencies most",
+   "caption": "A, B and C weighting curves (computed from the IEC formulas).",
+   "explain": [
+    "All three pass through 0 dB at 1000 Hz.",
+    "A falls to -39.5 dB at 31.5 Hz, B to -17.1 dB, C only to -3.0 dB.",
+    "A rises slightly (+1.2 dB at 2 kHz) like the ear."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "Weighting networks A, B and C are filters in a sound level meter approximating the inverse of the 40, 70 and 100 phon equal loudness contours. Levels combine as L_T = 10 log10 sum 10^(L_i/10); the corrected level of a source in background is 10 log10(10^(L_(s+b)/10) - 10^(L_b/10)).",
+  "book": "Weighting networks make the sound level meter respond to different frequencies like the human ear.",
+  "simple": "A filter that makes the meter hear the way you do.",
+  "real": "dB(A) is what a noise-limit sign or OSHA table means; dB(C) is used for loud, bass-heavy sources."
+ },
+ "formulas": [
+  {
+   "id": "u5-t2-F1",
+   "name": "Combining levels",
+   "latex": "$$L_T=10\\log_{10}\\sum_i10^{L_i/10}$$",
+   "symbols": [
+    {
+     "sym": "$L_i$",
+     "meaning": "level of source i",
+     "unit": "dB"
+    }
+   ],
+   "when": "several sources together",
+   "conditions": "uncorrelated sources",
+   "mistakes": [
+    "adding dB directly"
+   ]
+  },
+  {
+   "id": "u5-t2-F2",
+   "name": "Background correction",
+   "latex": "$$L_s=10\\log_{10}\\left(10^{L_{s+b}/10}-10^{L_b/10}\\right)$$",
+   "symbols": [
+    {
+     "sym": "$L_b$",
+     "meaning": "background",
+     "unit": "dB"
+    }
+   ],
+   "when": "readings include background",
+   "conditions": "reading above background",
+   "mistakes": [
+    "subtracting dB"
+   ]
+  },
+  {
+   "id": "u5-t2-F3",
+   "name": "Octave band",
+   "latex": "$$f_u=2f_l,\\quad f_c=\\sqrt{f_lf_u},\\quad\\Delta f=0.707f_c$$",
+   "symbols": [
+    {
+     "sym": "$f_c$",
+     "meaning": "centre frequency",
+     "unit": "Hz"
+    }
+   ],
+   "when": "octave analysis",
+   "conditions": "1/3 octave: f_u = 2^(1/3) f_l",
+   "mistakes": [
+    "using the arithmetic mean for f_c"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t2-e1",
+   "level": "easy",
+   "question": "Two equal sources of 80 dB each. Find the total.",
+   "given": [
+    {
+     "sym": "$L$",
+     "val": "80",
+     "unit": "dB"
+    }
+   ],
+   "find": "L_T",
+   "why": "Shows the +3 dB rule.",
+   "steps": [
+    {
+     "say": "Add powers.",
+     "latex": "$$L_T=10\\log_{10}(2\\times10^{8})=83.01\\ \\mathrm{dB}$$"
+    }
+   ],
+   "answer": {
+    "text": "83.01 dB"
+   },
+   "check": [
+    {
+     "name": "two equal",
+     "py": "10*log10(10**8+10**8)",
+     "expect": 83.0103,
+     "tol": 0.001
+    }
+   ],
+   "source": "practice"
+  },
+  {
+   "id": "u5-t2-e2",
+   "level": "exam",
+   "question": "A machine reads 90 dB with the background alone at 84 dB. Find the machine level.",
+   "given": [
+    {
+     "sym": "$L_{s+b}$",
+     "val": "90",
+     "unit": "dB"
+    }
+   ],
+   "find": "L_s",
+   "why": "Single-machine version of 23-5a.",
+   "steps": [
+    {
+     "say": "Subtract powers.",
+     "latex": "$$L_s=10\\log_{10}(10^{9}-10^{8.4})=88.74\\ \\mathrm{dB}$$"
+    }
+   ],
+   "answer": {
+    "text": "88.74 dB"
+   },
+   "check": [
+    {
+     "name": "Ls",
+     "py": "10*log10(10**9-10**8.4)",
+     "expect": 88.743724,
+     "tol": 0.001
+    }
+   ],
+   "source": "practice"
+  },
+  {
+   "id": "u5-t2-e3",
+   "level": "easy",
+   "question": "Octave band centred at 1000 Hz: lower and upper edges.",
+   "given": [
+    {
+     "sym": "$f_c$",
+     "val": "1000",
+     "unit": "Hz"
+    }
+   ],
+   "find": "f_l, f_u",
+   "why": "Band edges.",
+   "steps": [
+    {
+     "say": "f_l = f_c/sqrt(2), f_u = f_c sqrt(2).",
+     "latex": "$$f_l=707.1,\\quad f_u=1414.2\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "707.1 to 1414.2 Hz"
+   },
+   "check": [
+    {
+     "name": "fl",
+     "py": "1000/sqrt(2)",
+     "expect": 707.106781,
+     "tol": 0.01
+    },
+    {
+     "name": "fu",
+     "py": "1000*sqrt(2)",
+     "expect": 1414.213562,
+     "tol": 0.01
+    }
+   ],
+   "source": "practice"
+  }
+ ],
+ "exam": {
+  "two": "A, B, C: the phon contour each follows. Or: two equal sources add 3 dB.",
+  "three": "Difference between constant bandwidth and constant percentage filters, or the octave band relations.",
+  "seven": "Weighting networks (need, A, B, C, D, curves) or a numerical: convert, subtract background per machine, add, state the answer.",
+  "mistakes": [
+   "adding dB directly",
+   "subtracting the background once from the total",
+   "A, B, C phon values mixed up",
+   "arithmetic mean for the centre frequency",
+   "forgetting that all curves are 0 dB at 1 kHz"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t2-s1",
+    "marks": 2,
+    "q": "Why do sound level meters use weighting networks?",
+    "a": "The ear's sensitivity depends on frequency; the weighting filter makes the reading follow the ear so one dB number tracks loudness."
+   },
+   {
+    "id": "u5-t2-s2",
+    "marks": 2,
+    "q": "Name the phon contour used for A, B and C networks.",
+    "a": "A 40 phon, B 70 phon, C 100 phon."
+   },
+   {
+    "id": "u5-t2-s3",
+    "marks": 3,
+    "q": "Write the octave band relations.",
+    "a": "f_u = 2 f_l, f_c = sqrt(f_l f_u), delta f = 0.707 f_c; 1/3 octave: f_u = 2^(1/3) f_l, delta f = 0.232 f_c."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t2-m1",
+    "marks": 1,
+    "q": "Two equal sources of 80 dB each give",
+    "options": [
+     "160 dB",
+     "83 dB",
+     "80 dB",
+     "90 dB"
+    ],
+    "answer": 1,
+    "why": [
+     "Levels are not added directly.",
+     "Correct: 10 log 2 = 3 dB more.",
+     "That is one source.",
+     "That would be ten sources."
+    ]
+   },
+   {
+    "id": "u5-t2-m2",
+    "marks": 1,
+    "q": "The network closest to the 40 phon contour is",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "B is the 70 phon contour.",
+     "C is the 100 phon contour.",
+     "D is for aircraft noise."
+    ]
+   },
+   {
+    "id": "u5-t2-m3",
+    "marks": 1,
+    "q": "In an octave band, f_upper / f_lower is",
+    "options": [
+     "2",
+     "1.414",
+     "10",
+     "1.26"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "That is f_c / f_l, not the band ratio.",
+     "That is a decade.",
+     "That is the 1/3 octave ratio."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t2-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Add 70 dB and 70 dB and 70 dB. (Practice.)",
+    "given": [
+     {
+      "sym": "$L$",
+      "val": "70",
+      "unit": "dB"
+     }
+    ],
+    "find": "L_T",
+    "steps": [
+     {
+      "say": "Three equal sources add 10 log 3.",
+      "latex": "$$L_T=70+10\\log_{10}3=74.77\\ \\mathrm{dB}$$"
+     }
+    ],
+    "answer": {
+     "text": "74.77 dB"
+    },
+    "check": [
+     {
+      "name": "LT",
+      "py": "10*log10(3*10**7)",
+      "expect": 74.771213,
+      "tol": 0.001
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Weighting networks make the meter follow the ear: A 40 phon, B 70 phon, C 100 phon, all 0 dB at 1 kHz.",
+   "dB(A) is the working unit for exposure limits and noise standards.",
+   "Octave band: f_u = 2 f_l, f_c = sqrt(f_l f_u); 1/3 octave is finer.",
+   "Add and subtract levels as powers 10^(L/10), never as dB.",
+   "Background: subtract from each reading before adding the machines."
+  ],
+  "oneMinute": "A/B/C = 40/70/100 phon. Octave f_u = 2 f_l. L_T = 10 log sum 10^(Li/10). L_s = 10 log(10^(Ls+b/10) - 10^(Lb/10))."
+ },
+ "pyqRefs": [
+  "25-4a",
+  "25-5e",
+  "24-5a",
+  "24-5c",
+  "23-5a",
+  "23-5c",
+  "19-5c",
+  "18-4a",
+  "18-5c",
+  "m24b-3",
+  "m18a-1"
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "id": "u4-t6",
+ "unit": "u4",
+ "order": 6,
+ "title": "Emissions and their control",
+ "priority": "high",
+ "intro": {
+  "what": "Emissions are the gases and particles that a vehicle puts into the air. The tail-pipe emissions are CO, HC, NOx, particulate matter and CO2. Control devices such as the catalytic converter and EGR reduce them.",
+  "why": "2023 Q4(b) and 2025 Q4(a) both asked 'list the tail pipe emissions' (2 marks each). It is a pure listing question with a high repeat rate.",
+  "where": "Exhaust system, engine intake (EGR), fuel tank (evaporative), and the PUC test centre.",
+  "learn": [
+   "list the five tail-pipe emissions with their cause",
+   "explain catalytic converter, EGR and evaporative control simply",
+   "tell tail-pipe from evaporative emissions",
+   "separate emission limits (mg/km) from PUC readings (% and ppm)"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What comes out of the tail pipe",
+   "body": [
+    "Burning fuel (hydrocarbons) with air should give only CO2 and water. In a real engine combustion is not perfect, so other things come out too.",
+    "CO (carbon monoxide) is poisonous and comes from incomplete burning. HC (hydrocarbons) is unburnt fuel. NOx (oxides of nitrogen) forms when combustion is very hot. PM (particulate matter) is soot, mainly from diesel."
+   ],
+   "analogy": "Like a badly burning candle: smoke (PM) and soot are the signs of poor burning.",
+   "terms": [
+    {
+     "t": "CO",
+     "d": "carbon monoxide, toxic gas from incomplete combustion"
+    },
+    {
+     "t": "HC",
+     "d": "hydrocarbons, unburnt or partly burnt fuel"
+    },
+    {
+     "t": "NOx",
+     "d": "oxides of nitrogen, formed at high combustion temperature"
+    },
+    {
+     "t": "PM",
+     "d": "particulate matter, tiny soot particles"
+    },
+    {
+     "t": "CO2",
+     "d": "carbon dioxide, a greenhouse gas rather than a poison"
+    }
+   ]
+  },
+  {
+   "h": "How we clean the exhaust",
+   "body": [
+    "Catalytic converter: a honeycomb coated with precious metals in the exhaust pipe. It helps CO and HC turn into CO2 and water, and NOx turn into nitrogen (general knowledge, not in the supplied sources).",
+    "EGR (exhaust gas recirculation): a little exhaust is sent back to the intake. It dilutes the mixture and lowers peak temperature, so less NOx forms.",
+    "Evaporative control: a carbon canister traps fuel vapour from the tank so it does not escape to the air; it is later drawn into the engine."
+   ],
+   "terms": [
+    {
+     "t": "catalyst",
+     "d": "material that speeds a chemical reaction without being used up"
+    },
+    {
+     "t": "EGR",
+     "d": "exhaust gas recirculation to cut NOx"
+    },
+    {
+     "t": "evaporative emissions",
+     "d": "fuel vapour from the tank; a vehicle emission but not a tail-pipe emission"
+    }
+   ]
+  },
+  {
+   "h": "Limits and PUC are different things",
+   "body": [
+    "Type-approval limits are in mass per km driven on a test cycle, e.g. mg/km. The BS-VI baseline (2016 gazette, from 1 April 2020) for M1/M2 cars gives, for petrol, CO 1000 mg/km, NOx 60 mg/km; for diesel CO 500, NOx 80 mg/km, PM 4.5 mg/km.",
+    "PUC (Pollution Under Control) is a roadside or workshop test of an in-use vehicle: idle CO in percent, HC in ppm, and smoke absorption in per metre for diesel (Form 59). Do not compare mg/km with ppm.",
+    "Whether validity is six months or longer is a rule that changes; check the current MoRTH notice."
+   ],
+   "terms": [
+    {
+     "t": "PUC",
+     "d": "Pollution Under Control test certificate for in-use vehicles"
+    },
+    {
+     "t": "BS-VI",
+     "d": "Bharat Stage VI, India's emission standard from 1 April 2020"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f13",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 215' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='60' width='90' height='50' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='55.0' y='89.0' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><rect x='150' y='60' width='110' height='50' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='205.0' y='82.5' text-anchor='middle' fill='currentColor' stroke='none'>Catalytic</text><text x='205.0' y='95.5' text-anchor='middle' fill='currentColor' stroke='none'>converter</text><rect x='300' y='60' width='90' height='50' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='345.0' y='89.0' text-anchor='middle' fill='currentColor' stroke='none'>Tail pipe</text><line x1='100' y1='85' x2='150' y2='85' marker-end='url(#ah)'/><line x1='260' y1='85' x2='300' y2='85' marker-end='url(#ah)'/><text x='125' y='78' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>exhaust</text><text x='430' y='80' text-anchor='start' font-size='10' fill='currentColor' stroke='none'>CO2, H2O, N2</text><text x='430' y='93' text-anchor='start' font-size='10' fill='currentColor' stroke='none'>(plus traces)</text><line x1='390' y1='85' x2='425' y2='85' marker-end='url(#ah)'/><rect x='150' y='150' width='110' height='36' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='205.0' y='172.0' text-anchor='middle' fill='currentColor' stroke='none'>EGR valve</text><line x1='125' y1='85' x2='125' y2='168' /><line x1='125' y1='168' x2='150' y2='168' /><line x1='260' y1='168' x2='275' y2='168' /><line x1='275' y1='168' x2='275' y2='200' /><line x1='275' y1='200' x2='55' y2='200' /><line x1='55' y1='200' x2='55' y2='110' marker-end='url(#ah)'/><text x='165' y='196' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>some exhaust returned to intake</text><rect x='300' y='150' width='120' height='36' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='360.0' y='165.5' text-anchor='middle' fill='currentColor' stroke='none'>Fuel tank vapour</text><text x='360.0' y='178.5' text-anchor='middle' fill='currentColor' stroke='none'>to carbon canister</text><line x1='360' y1='150' x2='360' y2='130' /><line x1='360' y1='130' x2='55' y2='130' /><line x1='55' y1='130' x2='55' y2='110' /><text x='205' y='126' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>canister purged into intake</text></svg>",
+   "alt": "Layout of emission control: engine, catalytic converter, tail pipe, EGR loop and evaporative canister",
+   "caption": "Where each control device sits. Schematic.",
+   "explain": [
+    "Exhaust from the engine passes through the catalytic converter to the tail pipe.",
+    "EGR valve returns part of the exhaust to the engine intake to lower NOx.",
+    "Carbon canister collects tank vapour and returns it to the intake."
+   ],
+   "source": "own schematic; device functions are general knowledge, only the tail-pipe vs evaporative distinction is from instinct-notebook s8"
+  },
+  {
+   "id": "u4-f14",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 495 175' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><text x='40' y='14' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Pollutant</text><text x='150' y='14' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Where from</text><text x='265' y='14' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Harm</text><text x='400' y='14' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Control</text><rect x='2' y='22' width='490' height='26' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='40' y='39' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>CO</text><text x='150' y='39' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>incomplete burning</text><text x='265' y='39' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>toxic to breathe</text><text x='400' y='39' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>catalyst, mixture control</text><rect x='2' y='52' width='490' height='26' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='40' y='69' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>HC</text><text x='150' y='69' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>unburnt fuel</text><text x='265' y='69' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>smog, some toxic</text><text x='400' y='69' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>catalyst, evaporative control</text><rect x='2' y='82' width='490' height='26' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='40' y='99' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>NOx</text><text x='150' y='99' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>very hot combustion</text><text x='265' y='99' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>smog, acid rain</text><text x='400' y='99' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>EGR, catalyst</text><rect x='2' y='112' width='490' height='26' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='40' y='129' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>PM</text><text x='150' y='129' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>soot, mainly diesel</text><text x='265' y='129' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>lung harm</text><text x='400' y='129' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>filter, injection control</text><rect x='2' y='142' width='490' height='26' rx='4' fill='var(--c5)' fill-opacity='0.35'/><text x='40' y='159' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>CO2</text><text x='150' y='159' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>complete burning of carbon fuel</text><text x='265' y='159' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>greenhouse gas</text><text x='400' y='159' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>burn less fuel, hybrids</text></svg>",
+   "alt": "Table of five pollutants with origin, harm and control",
+   "caption": "Cheat sheet: five tail-pipe emissions.",
+   "explain": [
+    "CO from incomplete burning; HC from unburnt fuel; NOx from hot combustion.",
+    "PM is soot mainly from diesel; CO2 is a greenhouse gas from burning carbon fuel.",
+    "Control column gives the main device for each."
+   ],
+   "source": "own summary; instinct-notebook s8 lists the pollutants"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Catalytic converter: ceramic or metal honeycomb with coated catalysts in a steel shell in the exhaust pipe.",
+   "EGR: valve linking exhaust to intake.",
+   "Evaporative control: carbon canister between tank and intake with a purge valve."
+  ],
+  "working": [
+   "Catalyst: CO and HC oxidised to CO2 and H2O; NOx reduced to N2.",
+   "EGR: some exhaust in the intake lowers peak temperature and so NOx.",
+   "Evaporative: tank vapour adsorbed in the canister, then purged into the engine.",
+   "PUC: instrument measures idle CO and HC (petrol) or smoke (diesel) and issues the certificate if within limit."
+  ],
+  "types": [
+   {
+    "name": "Tail-pipe emissions",
+    "desc": "CO, HC and other organic gases, NOx, PM, CO2; formaldehyde can also be present"
+   },
+   {
+    "name": "Non tail-pipe",
+    "desc": "evaporative fuel vapour"
+   },
+   {
+    "name": "Not directly emitted",
+    "desc": "ozone forms later in the atmosphere from precursors; do not list it as a direct exhaust product"
+   }
+  ],
+  "functions": [
+   "Limit health harm and smog.",
+   "Meet BS-VI limits."
+  ],
+  "advantages": [
+   "Cleaner air."
+  ],
+  "disadvantages": [
+   "Cost; catalysts can be poisoned by leaded or sulphur-rich fuel (general knowledge)."
+  ],
+  "applications": [
+   "All petrol and diesel road vehicles."
+  ],
+  "terms": [
+   "CO",
+   "HC",
+   "NOx",
+   "PM",
+   "CO2",
+   "catalytic converter",
+   "EGR",
+   "evaporative",
+   "PUC",
+   "BS-VI"
+  ]
+ },
+ "definitions": {
+  "dense": "Tail-pipe emissions are the exhaust pollutants carbon monoxide, hydrocarbons, oxides of nitrogen and particulate matter, plus carbon dioxide as a greenhouse gas, controlled by combustion tuning and after-treatment such as catalysts and EGR.",
+  "book": "For the tailpipe list distinguish CO, unburned hydrocarbons, NOx and particulate matter from the greenhouse gas CO2; evaporated fuel from a tank is a vehicle emission but not a tail-pipe emission (EPA, via instinct-notebook s8).",
+  "simple": "The harmful gases and soot that come out of the exhaust, and the devices that clean them.",
+  "real": "Like a chimney with a filter: smoke is unavoidable, but the filter turns the worst of it into harmless gas."
+ },
+ "formulas": [
+  {
+   "id": "u4-t6-F1",
+   "name": "Total mass of a pollutant over a distance",
+   "latex": "$$m = e\\,D$$",
+   "symbols": [
+    {
+     "sym": "$m$",
+     "meaning": "mass emitted",
+     "unit": "mg (or g, kg)"
+    },
+    {
+     "sym": "$e$",
+     "meaning": "emission rate",
+     "unit": "mg/km"
+    },
+    {
+     "sym": "$D$",
+     "meaning": "distance driven",
+     "unit": "km"
+    }
+   ],
+   "when": "Converting a limit into total mass over some distance.",
+   "conditions": "Using the limit value as if the vehicle emitted exactly that; real vehicles emit less or more.",
+   "mistakes": [
+    "Reading mg/km as g/km (60 mg/km = 0.060 g/km).",
+    "Comparing mg/km with PUC ppm."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t6-e1",
+   "level": "easy",
+   "question": "Convert the BS-VI petrol NOx limit 60 mg/km to g/km.",
+   "given": [
+    {
+     "sym": "$e$",
+     "val": "60",
+     "unit": "mg/km"
+    }
+   ],
+   "find": "e in g/km",
+   "formulaRef": "u4-t6-F1",
+   "why": "1 g = 1000 mg.",
+   "steps": [
+    {
+     "say": "Convert.",
+     "latex": "$$\\mathrm{g/km}=\\frac{\\mathrm{mg/km}}{1000}=\\frac{60}{1000}=0.060\\ \\mathrm{g/km}$$"
+    }
+   ],
+   "answer": {
+    "text": "0.060 g/km"
+   },
+   "interpret": "A very small number per km, but it adds up over a fleet.",
+   "check": [
+    {
+     "name": "e",
+     "py": "60/1000",
+     "expect": 0.06,
+     "tol": 0.0001
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s14"
+  },
+  {
+   "id": "u4-t6-e2",
+   "level": "exam",
+   "question": "A petrol car exactly at the BS-VI limit drives 10000 km. How much NOx and CO is emitted? (NOx 60 mg/km, CO 1000 mg/km)",
+   "given": [
+    {
+     "sym": "$e_{NOx}$",
+     "val": "60",
+     "unit": "mg/km"
+    },
+    {
+     "sym": "$e_{CO}$",
+     "val": "1000",
+     "unit": "mg/km"
+    },
+    {
+     "sym": "$D$",
+     "val": "10000",
+     "unit": "km"
+    }
+   ],
+   "find": "masses",
+   "formulaRef": "u4-t6-F1",
+   "why": "Multiply rate by distance and convert mg to kg.",
+   "steps": [
+    {
+     "say": "NOx.",
+     "latex": "$$m=e\\times d=60\\times10000=600000\\ \\mathrm{mg}=600\\ \\mathrm{g}$$"
+    },
+    {
+     "say": "CO.",
+     "latex": "$$m=e\\times d=1000\\times10000=10^{7}\\ \\mathrm{mg}=10\\ \\mathrm{kg}$$"
+    }
+   ],
+   "answer": {
+    "text": "NOx 600 g, CO 10 kg (upper bound)"
+   },
+   "interpret": "The limit is a ceiling for a test cycle, so the real total is usually lower.",
+   "check": [
+    {
+     "name": "NOx g",
+     "py": "60*10000/1000",
+     "expect": 600,
+     "tol": 0.01
+    },
+    {
+     "name": "CO kg",
+     "py": "1000*10000/1e6",
+     "expect": 10,
+     "tol": 0.001
+    }
+   ],
+   "source": "own using limits from instinct-notebook s14 (gazette G.S.R.889(E), 2016 baseline)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "List: carbon monoxide (CO), hydrocarbons (HC), oxides of nitrogen (NOx), particulate matter (PM), carbon dioxide (CO2).",
+   "keywords": [
+    "CO",
+    "HC",
+    "NOx",
+    "PM",
+    "CO2"
+   ],
+   "drawing": "none"
+  },
+  "three": {
+   "format": "List with cause in a few words, plus one line each on catalytic converter and EGR.",
+   "keywords": [
+    "catalytic converter",
+    "EGR",
+    "incomplete combustion"
+   ],
+   "drawing": "u4-f13 mini"
+  },
+  "seven": {
+   "format": "Not asked as 7 marks. If it were: pollutants table, control devices diagram, BS-VI and PUC.",
+   "keywords": [
+    "catalytic converter",
+    "EGR",
+    "evaporative",
+    "PUC"
+   ],
+   "drawing": "u4-f13",
+   "structure": [
+    "Intro",
+    "Pollutant table",
+    "Control devices with diagram",
+    "Standards and PUC"
+   ]
+  },
+  "mistakes": [
+   "Listing ozone as a tail-pipe emission.",
+   "Listing fuel-tank vapour as a tail-pipe emission.",
+   "Writing 60 mg/km as 60 g/km."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t6-s1",
+    "marks": 2,
+    "q": "List the tail-pipe emissions.",
+    "a": "CO, HC, NOx, PM and CO2."
+   },
+   {
+    "id": "u4-t6-s2",
+    "marks": 2,
+    "q": "What is the function of EGR?",
+    "a": "Returns some exhaust to the intake to lower combustion temperature and hence NOx."
+   },
+   {
+    "id": "u4-t6-s3",
+    "marks": 3,
+    "q": "State the role of the catalytic converter.",
+    "a": "A catalyst honeycomb converts CO and HC to CO2 and water and NOx to nitrogen."
+   },
+   {
+    "id": "u4-t6-s4",
+    "marks": 2,
+    "q": "What does PUC measure?",
+    "a": "In-use vehicle idle CO in percent and HC in ppm for petrol, smoke absorption in per metre for diesel (Form 59)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t6-m1",
+    "marks": 1,
+    "q": "NOx is mainly formed when:",
+    "options": [
+     "combustion is incomplete",
+     "combustion is very hot",
+     "fuel evaporates",
+     "tyres wear"
+    ],
+    "answer": 1,
+    "why": [
+     "That gives CO and HC.",
+     "Correct.",
+     "That is evaporative HC.",
+     "Not an exhaust source."
+    ]
+   },
+   {
+    "id": "u4-t6-m2",
+    "marks": 1,
+    "q": "Fuel vapour from the tank is:",
+    "options": [
+     "a tail-pipe emission",
+     "an evaporative emission",
+     "CO",
+     "PM"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not come from the pipe.",
+     "Correct.",
+     "Not CO.",
+     "Not particles."
+    ]
+   },
+   {
+    "id": "u4-t6-m3",
+    "marks": 1,
+    "q": "Which is a greenhouse gas rather than a poison?",
+    "options": [
+     "CO",
+     "HC",
+     "CO2",
+     "NOx"
+    ],
+    "answer": 2,
+    "why": [
+     "Toxic.",
+     "Smog former.",
+     "Correct.",
+     "Smog former."
+    ]
+   },
+   {
+    "id": "u4-t6-m4",
+    "marks": 1,
+    "q": "BS-VI petrol CO limit (M1/M2 baseline):",
+    "options": [
+     "100 mg/km",
+     "500 mg/km",
+     "1000 mg/km",
+     "60 mg/km"
+    ],
+    "answer": 2,
+    "why": [
+     "That is THC.",
+     "That is the diesel CO value.",
+     "Correct.",
+     "That is NOx."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t6-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Diesel NOx limit 80 mg/km over 20000 km. Total NOx?",
+    "given": [],
+    "find": "m",
+    "steps": [
+     {
+      "say": "Multiply.",
+      "latex": "$$m=e\\times d=80\\times20000=1.6\\times10^6\\ \\mathrm{mg}=1.6\\ \\mathrm{kg}$$"
+     }
+    ],
+    "answer": {
+     "text": "1.6 kg"
+    },
+    "check": [
+     {
+      "name": "m",
+      "py": "80*20000/1e6",
+      "expect": 1.6,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Emission mass",
+      "latex": "$$m=e\\times d$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t6-n2",
+    "marks": 2,
+    "level": "easy",
+    "question": "PM limit 4.5 mg/km over 12000 km. Total in grams?",
+    "given": [],
+    "find": "m",
+    "steps": [
+     {
+      "say": "Multiply.",
+      "latex": "$$m=e\\times d=4.5\\times12000=54000\\ \\mathrm{mg}=54\\ \\mathrm{g}$$"
+     }
+    ],
+    "answer": {
+     "text": "54 g"
+    },
+    "check": [
+     {
+      "name": "m",
+      "py": "4.5*12000/1000",
+      "expect": 54,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Emission mass",
+      "latex": "$$m=e\\times d$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Tail-pipe emissions: CO, HC, NOx, PM and CO2.",
+   "CO and HC come from incomplete burning, NOx from hot burning, PM is soot.",
+   "Catalytic converter, EGR and evaporative canister are the main controls.",
+   "Tank vapour and ozone are not tail-pipe emissions.",
+   "Limits are in mg/km, PUC readings in percent, ppm or per metre: never compare them."
+  ],
+  "formulas": [
+   "u4-t6-F1"
+  ],
+  "mustDraw": [
+   "u4-f13"
+  ],
+  "oneMinute": "List CO, HC, NOx, PM, CO2. Catalyst cleans CO, HC and NOx. EGR lowers NOx. Canister traps tank vapour. BS-VI limits are mg/km; PUC is a quick in-use check with different units."
+ },
+ "gap": "Catalytic converter, EGR and evaporative control descriptions are general knowledge: they are not in the supplied sources. PUC validity rules change; the figures here are only the 2016 BS-VI baseline from the gazette summary. Heisler has no emissions chapter.",
+ "resources": {
+  "pdf": [],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-4b",
+  "25-4a"
+ ],
+ "sources": [
+  "instinct-notebook Unit 4 s8, s14"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g14",
+   "concept": "Catalytic converter: shell and honeycomb monolith",
+   "search": "catalytic converter cutaway honeycomb monolith",
+   "items": [
+    {
+     "file": "img/web/u4/catalytic-converter-cut-open.jpg",
+     "alt": "Cutaway metal catalytic converter with a window showing a woven wire-mesh element inside the shell",
+     "caption": "The shell is a plain steel can; the cut window shows the element that the exhaust gas flows through.",
+     "credit": {
+      "title": "File:Aufgeschnittener Metall Katalysator für ein Auto.jpg",
+      "author": "Stahlkocher",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aufgeschnittener_Metall_Katalysator_f%C3%BCr_ein_Auto.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/catalytic-converter-interior.jpg",
+     "alt": "Cylindrical block with a fine honeycomb face and straight channels along its side",
+     "caption": "The honeycomb gives the exhaust a very large surface in a small volume.",
+     "credit": {
+      "title": "File:Catalytic Converter Interior.jpg",
+      "author": "Cyrogigabyte",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Catalytic_Converter_Interior.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/ceramic-monolith-catalyst.jpg",
+     "alt": "Four white cylinders of different sizes, each with a square-cell honeycomb end face",
+     "caption": "Ceramic honeycomb substrate: many square channels per cylinder, which are coated with catalyst metals.",
+     "credit": {
+      "title": "File:Ceramic monoliths.jpg",
+      "author": "S. Govender, H. Friedrich",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ceramic_monoliths.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g15",
+   "concept": "Exhaust gas recirculation (EGR) valve and layout",
+   "search": "EGR valve exhaust gas recirculation diagram",
+   "items": [],
+   "gap": "No clear free-licence image found on Wikimedia Commons; use the Google Images link."
+  }
+ ]
+}

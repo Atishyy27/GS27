@@ -1,0 +1,135 @@
+{
+ "id": "u3-t2",
+ "unit": "u3",
+ "order": 2,
+ "title": "Euler-Bernoulli beam element: Hermite shape functions, stiffness, work-equivalent loads",
+ "priority": "medium",
+ "intro": {
+  "what": "A beam element has two DOF per node, deflection and slope. Cubic Hermite shape functions interpolate both, and the stiffness uses EI.",
+  "why": "This is the element used for frames and beams in bending.",
+  "learn": [
+   "count DOF per node in the beam element",
+   "state the 2-node stiffness",
+   "explain thin-beam assumption"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Two DOF per node",
+   "body": [
+    "Each node has a deflection v and a rotation theta = dv/dx."
+   ]
+  },
+  {
+   "h": "Loads",
+   "body": [
+    "A distributed load is replaced by equal work-equivalent nodal forces and moments."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Euler-Bernoulli beam: plane sections stay perpendicular to the neutral axis and shear deformation is neglected. The 2-node element uses cubic Hermite shape functions and a 4x4 stiffness of EI/L^3 times a matrix with 12, 6L, 4L^2 and 2L^2 entries.",
+  "book": "Hermite cubic functions interpolate v and dv/dx at each node.",
+  "simple": "A beam bends smoothly, and each end has a height and a tilt.",
+  "real": "A cantilever shelf with a weight on it."
+ },
+ "exam": {
+  "format": "DOF vector, shape functions, stiffness, equivalent loads.",
+  "keywords": [
+   "Hermite",
+   "EI",
+   "slope",
+   "deflection",
+   "equivalent nodal load",
+   "thin beam"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t2-s1",
+    "marks": 2,
+    "q": "How many DOF per node does the Euler-Bernoulli beam element have?",
+    "a": "Two: deflection and slope."
+   },
+   {
+    "id": "u3-t2-s2",
+    "marks": 2,
+    "q": "Why does Euler-Bernoulli theory ignore shear?",
+    "a": "It assumes plane sections stay normal to the neutral axis, which holds for thin beams."
+   },
+   {
+    "id": "u3-t2-s3",
+    "marks": 3,
+    "q": "State the 2-node beam stiffness.",
+    "a": "EI/L^3 times [[12, 6L, -12, 6L], [6L, 4L^2, -6L, 2L^2], [-12, -6L, 12, -6L], [6L, 2L^2, -6L, 4L^2]]."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t2-m1",
+    "marks": 1,
+    "q": "Beam element shape functions are",
+    "options": [
+     "linear",
+     "Hermite cubic",
+     "quadratic",
+     "step functions"
+    ],
+    "answer": 1,
+    "why": [
+     "Linear is the bar element.",
+     "Correct: cubic Hermite functions for v and slope.",
+     "Quadratic is not the beam interpolation.",
+     "Step functions are not used."
+    ]
+   },
+   {
+    "id": "u3-t2-m2",
+    "marks": 1,
+    "q": "The stiffness constant for beam bending is",
+    "options": [
+     "AE",
+     "GJ",
+     "EI",
+     "kA"
+    ],
+    "answer": 2,
+    "why": [
+     "AE is axial stiffness.",
+     "GJ is torsion.",
+     "Correct: bending stiffness is EI.",
+     "kA is conduction."
+    ]
+   },
+   {
+    "id": "u3-t2-m3",
+    "marks": 1,
+    "q": "A Timoshenko beam element is preferred for",
+    "options": [
+     "thin beams only",
+     "thick beams where shear deformation matters",
+     "bars",
+     "springs"
+    ],
+    "answer": 1,
+    "why": [
+     "Thin beams are the Euler-Bernoulli case.",
+     "Correct: Timoshenko includes shear deformation.",
+     "Bars use the axial element.",
+     "Springs are not beams."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Each beam node has deflection and slope.",
+   "Hermite cubic shape functions interpolate both.",
+   "Stiffness uses EI/L^3.",
+   "Distributed loads become equal work-equivalent nodal loads.",
+   "Euler-Bernoulli neglects shear; Timoshenko includes it."
+  ]
+ }
+}

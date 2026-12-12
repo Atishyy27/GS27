@@ -1,0 +1,957 @@
+{
+ "id": "u2-t6",
+ "unit": "u2",
+ "order": 6,
+ "title": "Steady-state handling: understeer and oversteer",
+ "priority": "high",
+ "intro": {
+  "what": "Steady-state handling describes how a car behaves in a steady turn at constant speed. The key ideas are slip angle, cornering stiffness and the balance of slip angles between front and rear axles: neutral steer, understeer and oversteer.",
+  "why": "The mid-sem 2 of 2025 was a full numerical: given mass, wheelbase, CG position, radius, speed and stiffness, find slip angles and say whether the car understeers or oversteers. Slip angle also appears in the tyre unit.",
+  "where": "Every cornering car. Most cars are designed to understeer on purpose because it is safer.",
+  "learn": [
+   "define slip angle and cornering stiffness and use F = C x alpha",
+   "compute lateral acceleration and split the lateral force between the axles",
+   "compare the slip angles to decide understeer, neutral steer or oversteer",
+   "state the two limits: per-tyre or per-axle stiffness, and the linear range"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "A tyre is not a hard wheel: slip angle",
+   "body": [
+    "A rubber tyre is soft. When the car corners, the road pushes the tyre sideways and the tread near the road bends sideways.",
+    "Because of this bending, the tyre does not travel exactly where it points. It travels a little to the side of its pointing direction. The angle between the direction the wheel points and the direction it actually moves is the slip angle.",
+    "Slip angle does not mean the tyre is skidding. It is just the elastic bending of the rubber."
+   ],
+   "analogy": "Walk across a slippery slope: your feet point one way and you drift a little the other way.",
+   "terms": [
+    {
+     "t": "slip angle (alpha)",
+     "d": "angle between the wheel plane (pointing direction) and the direction of travel of the tyre"
+    }
+   ]
+  },
+  {
+   "h": "Cornering stiffness: how much force per degree",
+   "body": [
+    "The bigger the slip angle, the bigger the sideways force the tyre produces, at first in a straight-line relationship. The slope of force against slip angle is the cornering stiffness C.",
+    "So F = C times alpha. If C is 1500 N per degree and alpha is 3 degrees, the force is 4500 N.",
+    "Keep units consistent: N per degree needs alpha in degrees, N per radian needs radians. Stiffness quoted in kgf per degree must be converted: 1 kgf = 9.81 N."
+   ],
+   "analogy": "A spring: stretch it twice as far and it pulls twice as hard. The linear range is limited (Heisler notes it is already nonlinear beyond about 4 degrees for the illustrated tyre).",
+   "terms": [
+    {
+     "t": "cornering stiffness C",
+     "d": "slope of lateral force against slip angle, N per degree"
+    },
+    {
+     "t": "kgf",
+     "d": "kilogram-force, equal to 9.81 N"
+    }
+   ]
+  },
+  {
+   "h": "How much sideways force does the car need?",
+   "body": [
+    "To go round a bend of radius R at speed v the car needs a sideways acceleration a_y = v squared over R. Do the speed in m per second: divide km/h by 3.6.",
+    "The total sideways force is mass times a_y. The car's two axles share it like they share weight: the axle closer to the centre of gravity carries more of the force.",
+    "With a the distance from the front axle to the CG and b from the CG to the rear axle (L = a + b): the front axle takes m a_y b / L and the rear axle takes m a_y a / L."
+   ],
+   "analogy": "Two people carrying a heavy plank: the one nearer the load carries more.",
+   "terms": [
+    {
+     "t": "lateral acceleration",
+     "d": "sideways acceleration, v^2/R"
+    },
+    {
+     "t": "CG",
+     "d": "centre of gravity, the balance point of the car"
+    }
+   ]
+  },
+  {
+   "h": "Neutral, under and over steer",
+   "body": [
+    "Neutral steer: front and rear slip angles are equal. The steering angle needed for a fixed radius stays about the same as speed rises.",
+    "Understeer: the front slip angle is larger than the rear. At a given steering angle the car runs wide and the driver must add steering to hold the line. The nose pushes outward.",
+    "Oversteer: the rear slip angle is larger than the front. At a given steering angle the car turns tighter than intended. The tail swings out; the driver must unwind steering."
+   ],
+   "analogy": "Understeer: a shopping trolley with a sticky front wheel runs wide. Oversteer: the back of the trolley swings round.",
+   "terms": [
+    {
+     "t": "neutral steer",
+     "d": "alpha front = alpha rear"
+    },
+    {
+     "t": "understeer",
+     "d": "alpha front > alpha rear"
+    },
+    {
+     "t": "oversteer",
+     "d": "alpha rear > alpha front"
+    }
+   ]
+  },
+  {
+   "h": "Why designers want understeer, and why oversteer is dangerous",
+   "body": [
+    "Entering a bend too fast with understeer, the nose pushes wide and the driver naturally slows down. That is forgiving.",
+    "Oversteer grows quickly with speed. The turn tightens by itself, and past a critical speed it can become unstable, so the driver must unwind the steering fast.",
+    "The class notes also say simply: understeer is desirable."
+   ],
+   "analogy": "A boat that drifts wide is easier to correct than one whose stern swings round on its own.",
+   "terms": []
+  },
+  {
+   "h": "The recipe for the exam numerical",
+   "body": [
+    "Step 1: speed in m/s and a_y = v^2/R. Step 2: total force m a_y. Step 3: split by CG position into front and rear axle forces. Step 4: alpha = F / C for each axle. Step 5: compare the two angles and write the verdict.",
+    "State whether the stiffness you use is per tyre or per axle. The mid-sem wording does not say, so write your assumption. The conclusion (which angle is larger) does not change."
+   ],
+   "analogy": "A fixed five-step cooking recipe: same ingredients in the same order every time.",
+   "terms": []
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f16",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#000\"/></marker></defs> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Understeer, neutral steer and oversteer (plan view)</text> <g fill=\"none\" stroke=\"#000\" stroke-width=\"2\"> <path d=\"M400,330 A210,210 0 0 0 226.5,123.2\" stroke-dasharray=\"9,4\" marker-end=\"url(#a)\"/> <path d=\"M400,330 A130,130 0 0 0 292.6,202\" marker-end=\"url(#a)\"/> <path d=\"M400,330 A70,70 0 0 0 342.2,261\" stroke-dasharray=\"4,3\" marker-end=\"url(#a)\"/> </g> <line x1=\"270\" y1=\"330\" x2=\"395\" y2=\"330\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"2,3\"/> <circle cx=\"270\" cy=\"330\" r=\"4\"/> <text x=\"270\" y=\"352\" text-anchor=\"middle\">Turn centre</text> <text x=\"270\" y=\"368\" text-anchor=\"middle\">(neutral path)</text> <text x=\"333\" y=\"324\" text-anchor=\"middle\" font-style=\"italic\">R</text> <rect x=\"390\" y=\"332\" width=\"20\" height=\"38\" fill=\"#ddd\" stroke=\"#000\" stroke-width=\"1.5\"/> <line x1=\"400\" y1=\"350\" x2=\"400\" y2=\"334\" stroke=\"#000\" stroke-width=\"1\"/> <line x1=\"455\" y1=\"370\" x2=\"455\" y2=\"310\" stroke=\"#000\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/> <text x=\"465\" y=\"345\">Direction of travel</text> <text x=\"465\" y=\"361\">at start (heading)</text> <line x1=\"410\" y1=\"360\" x2=\"448\" y2=\"360\" stroke=\"#000\" stroke-width=\"1\"/> <text x=\"400\" y=\"388\" text-anchor=\"middle\">Car start (all 3 paths)</text> <line x1=\"226.5\" y1=\"123.2\" x2=\"226.5\" y2=\"98\" stroke=\"#000\"/> <text x=\"226\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\">UNDERSTEER</text> <text x=\"226\" y=\"96\" text-anchor=\"middle\" font-size=\"12\">runs wide, radius larger</text> <line x1=\"292.6\" y1=\"202\" x2=\"430\" y2=\"190\" stroke=\"#000\"/> <text x=\"436\" y=\"186\" font-weight=\"bold\">NEUTRAL STEER</text> <text x=\"436\" y=\"202\" font-size=\"12\">follows intended circle</text> <line x1=\"342.2\" y1=\"261\" x2=\"430\" y2=\"250\" stroke=\"#000\"/> <text x=\"436\" y=\"246\" font-weight=\"bold\">OVERSTEER</text> <text x=\"436\" y=\"262\" font-size=\"12\">turns in tighter, radius smaller</text> <text x=\"40\" y=\"200\" font-size=\"12\">Same steering angle,</text> <text x=\"40\" y=\"216\" font-size=\"12\">same speed, same start.</text> <text x=\"40\" y=\"232\" font-size=\"12\">Turn is to the left;</text> <text x=\"40\" y=\"248\" font-size=\"12\">centres differ per path.</text> </svg>",
+   "alt": "Plan view: a car at the start turning left. Three labelled paths: solid neutral steer, wider dashed understeer, tighter dotted oversteer, with the turn centre and heading arrow marked.",
+   "caption": "Understeer, neutral steer and oversteer paths for the same steering angle (plan view).",
+   "explain": [
+    "All three paths start from the same car position with the same heading (arrow up) and the same steering angle; the turn is to the left, so the turn centre is on the left.",
+    "Neutral steer (solid): the car follows the intended circle of radius R about the turn centre. Front and rear slip angles are equal.",
+    "Understeer (long dashes): the car runs wide of the intended circle, radius larger. Front slip angle is greater than rear.",
+    "Oversteer (short dashes): the car turns in tighter than intended, radius smaller. Rear slip angle is greater than front.",
+    "The arcs are schematic, not to scale. The turn centre is drawn for the neutral path only; the other two paths have their own centres."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Model: bicycle model of the car on a level road, steady circular path, equal left and right loads, small angles, linear tyre.",
+   "Data needed: mass m, wheelbase L, CG position (distances a and b), radius R, speed v, cornering stiffness of each axle."
+  ],
+  "working": [
+   "Convert speed: v (m/s) = v (km/h) / 3.6, then a_y = v^2 / R.",
+   "Total lateral force F = m a_y acts at the CG.",
+   "Front axle force F_f = m a_y b / L; rear axle force F_r = m a_y a / L (moments about the opposite axle).",
+   "Slip angles alpha_f = F_f / C_f and alpha_r = F_r / C_r.",
+   "Compare: alpha_f > alpha_r understeer; equal neutral; alpha_r > alpha_f oversteer."
+  ],
+  "types": [
+   {
+    "name": "Neutral steer",
+    "desc": "Mean front and rear slip angles equal; the steer needed for a given radius is unchanged as speed rises."
+   },
+   {
+    "name": "Understeer",
+    "desc": "Front slip angle larger; more steering needed as speed rises; the car runs wide."
+   },
+   {
+    "name": "Oversteer",
+    "desc": "Rear slip angle larger; the turn tightens, response grows quickly with speed."
+   }
+  ],
+  "functions": [
+   "Predict how a car responds to steering in a bend.",
+   "Choose a safe handling balance (slight understeer)."
+  ],
+  "advantages": [
+   "Understeer is stable and forgiving.",
+   "The linear model is quick to apply."
+  ],
+  "disadvantages": [
+   "Linear model fails at large slip angles (beyond about 4 degrees for the tyre Heisler illustrates).",
+   "It ignores load transfer, camber thrust and suspension effects."
+  ],
+  "applications": [
+   "Chassis tuning and the exam numerical."
+  ],
+  "terms": [
+   "slip angle",
+   "cornering stiffness",
+   "lateral acceleration",
+   "lateral force",
+   "neutral steer",
+   "understeer",
+   "oversteer",
+   "CG",
+   "wheelbase",
+   "kgf"
+  ]
+ },
+ "definitions": {
+  "dense": "Slip angle alpha is the angle between the wheel plane and the tyre's direction of travel, produced by elastic tread deformation under lateral force; with F = C alpha, understeer means alpha_f > alpha_r and oversteer means alpha_r > alpha_f.",
+  "book": "Heisler (printed pp290-299): lateral force is approximately cornering stiffness times slip angle; understeer when the mean front slip angle exceeds the rear, oversteer when the rear exceeds the front, neutral when equal.",
+  "simple": "A cornering tyre points a bit more into the turn than it travels. If the front slips more the car runs wide (understeer); if the rear slips more the tail swings out (oversteer).",
+  "real": "Most cars understeer on purpose: if you enter too fast, the nose pushes wide, which is safer than the rear spinning."
+ },
+ "formulas": [
+  {
+   "id": "u2-t6-F1",
+   "name": "Lateral acceleration",
+   "latex": "$$a_y=\\frac{v^2}{R}$$",
+   "symbols": [
+    {
+     "sym": "$v$",
+     "meaning": "speed (km/h divided by 3.6 gives m/s)",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "radius of the turn",
+     "unit": "m"
+    },
+    {
+     "sym": "$a_y$",
+     "meaning": "lateral acceleration",
+     "unit": "m/s^2"
+    }
+   ],
+   "when": "First step of every cornering problem. Divide by 9.81 to give it in g.",
+   "conditions": "Steady circular motion.",
+   "mistakes": [
+    "Forgetting to convert km/h to m/s."
+   ]
+  },
+  {
+   "id": "u2-t6-F2",
+   "name": "Axle lateral forces",
+   "latex": "$$F_f=\\frac{m\\,a_y\\,b}{L},\\qquad F_r=\\frac{m\\,a_y\\,a}{L}$$",
+   "symbols": [
+    {
+     "sym": "$m$",
+     "meaning": "vehicle mass",
+     "unit": "kg"
+    },
+    {
+     "sym": "$a$",
+     "meaning": "distance from front axle to CG",
+     "unit": "m"
+    },
+    {
+     "sym": "$b$",
+     "meaning": "distance from CG to rear axle",
+     "unit": "m"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "wheelbase, a + b",
+     "unit": "m"
+    }
+   ],
+   "when": "To split the total lateral force between the axles.",
+   "conditions": "Moments about the CG; level road; equal left and right loads; no load transfer correction.",
+   "mistakes": [
+    "Swapping a and b (the front axle uses b, the distance from the CG to the OTHER axle)."
+   ]
+  },
+  {
+   "id": "u2-t6-F3",
+   "name": "Slip angle",
+   "latex": "$$\\alpha=\\frac{F}{C}$$",
+   "symbols": [
+    {
+     "sym": "$F$",
+     "meaning": "lateral force on the axle",
+     "unit": "N"
+    },
+    {
+     "sym": "$C$",
+     "meaning": "cornering stiffness of the axle",
+     "unit": "N/degree"
+    },
+    {
+     "sym": "$\\alpha$",
+     "meaning": "slip angle",
+     "unit": "degree"
+    }
+   ],
+   "when": "To find the slip angle of each axle.",
+   "conditions": "Linear tyre range; the stiffness must be the axle value (two tyres per axle).",
+   "mistakes": [
+    "Using a per-tyre stiffness against an axle force.",
+    "Using kgf/deg as if it were N/deg."
+   ]
+  },
+  {
+   "id": "u2-t6-F4",
+   "name": "Handling verdict",
+   "latex": "$$\\alpha_f>\\alpha_r\\ \\Rightarrow\\ \\text{understeer},\\quad \\alpha_f=\\alpha_r\\ \\Rightarrow\\ \\text{neutral},\\quad \\alpha_r>\\alpha_f\\ \\Rightarrow\\ \\text{oversteer}$$",
+   "symbols": [
+    {
+     "sym": "$\\alpha_f,\\alpha_r$",
+     "meaning": "front and rear slip angles",
+     "unit": "degree"
+    }
+   ],
+   "when": "To state the final conclusion.",
+   "conditions": "Same road and speed for both axles; simple steady-state model.",
+   "mistakes": [
+    "Reversing the rule."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t6-e1",
+   "level": "easy",
+   "question": "A tyre has a cornering stiffness of 1500 N per degree and runs at a slip angle of 3 degrees. Find the lateral force.",
+   "given": [
+    {
+     "sym": "$C$",
+     "val": "1500",
+     "unit": "N/degree"
+    },
+    {
+     "sym": "$\\alpha$",
+     "val": "3",
+     "unit": "degree"
+    }
+   ],
+   "find": "lateral force",
+   "formulaRef": "u2-t6-F3",
+   "why": "Force is stiffness times slip angle in the linear range.",
+   "steps": [
+    {
+     "say": "Rearrange F = C x alpha:",
+     "latex": "$$F=C_\\alpha\\,\\alpha=1500\\times3=4500\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "4500 N"
+   },
+   "interpret": "Doubling the slip angle to 6 degrees would double the force only while the tyre stays in its linear range.",
+   "check": [
+    {
+     "name": "F",
+     "py": "1500*3",
+     "expect": 4500.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "unit2.html"
+  },
+  {
+   "id": "u2-t6-e2",
+   "level": "exam",
+   "question": "A car of mass 1500 kg has wheelbase 2.5 m and its CG is 1.0 m behind the front axle. It turns on a radius of 40 m at 54 km/h. The cornering stiffness is 1200 N per degree at the front axle and 1200 N per degree at the rear axle. Find the slip angles and say whether it understeers or oversteers.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1500",
+     "unit": "kg"
+    },
+    {
+     "sym": "$L$",
+     "val": "2.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$a$",
+     "val": "1.0",
+     "unit": "m"
+    },
+    {
+     "sym": "$R$",
+     "val": "40",
+     "unit": "m"
+    },
+    {
+     "sym": "$v$",
+     "val": "54",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$C_f=C_r$",
+     "val": "1200",
+     "unit": "N/degree"
+    }
+   ],
+   "find": "alpha_f, alpha_r and the verdict",
+   "formulaRef": "u2-t6-F2",
+   "why": "Steady turn, linear tyre, forces split by CG position.",
+   "steps": [
+    {
+     "say": "Speed in m/s and lateral acceleration:",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{54}{3.6}=15\\ \\mathrm{m/s},\\quad a_y=\\frac{v^2}{R}=\\frac{15^2}{40}=5.625\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "Total lateral force:",
+     "latex": "$$F=m\\,a_y=1500\\times5.625=8437.5\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Distances: a = 1.0 m, b = 2.5 - 1.0 = 1.5 m. Axle forces:",
+     "latex": "$$F_f=\\frac{F\\,b}{L}=\\frac{8437.5\\times1.5}{2.5}=5062.5\\ \\mathrm{N},\\quad F_r=\\frac{F\\,a}{L}=\\frac{8437.5\\times1.0}{2.5}=3375\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Slip angles:",
+     "latex": "$$\\alpha_f=\\frac{F_f}{C_f}=\\frac{5062.5}{1200}=4.22^\\circ,\\quad \\alpha_r=\\frac{F_r}{C_r}=\\frac{3375}{1200}=2.81^\\circ$$"
+    },
+    {
+     "say": "Front angle is larger, so the car understeers."
+    }
+   ],
+   "answer": {
+    "text": "alpha_f = 4.22 degrees, alpha_r = 2.81 degrees: understeer."
+   },
+   "interpret": "The CG is nearer the front axle, so the front axle carries more force with equal tyres and slips more.",
+   "check": [
+    {
+     "name": "ay",
+     "py": "15**2/40",
+     "expect": 5.625,
+     "tol": 0.001
+    },
+    {
+     "name": "Ff",
+     "py": "1500*5.625*1.5/2.5",
+     "expect": 5062.5,
+     "tol": 0.1
+    },
+    {
+     "name": "af",
+     "py": "5062.5/1200",
+     "expect": 4.22,
+     "tol": 0.01
+    },
+    {
+     "name": "ar",
+     "py": "3375/1200",
+     "expect": 2.81,
+     "tol": 0.01
+    }
+   ],
+   "source": "unit2.html hand-built page"
+  },
+  {
+   "id": "u2-t6-e3",
+   "level": "exam",
+   "question": "A vehicle of mass 3000 kg, wheelbase 2.1 m, CG 0.9 m behind the front axle, turns at 25 m radius at 60 km/h. The lateral stiffness is 150 kgf per degree (read as per axle, as in the MST-II 2025 solution). Find the front and rear slip angles and the type of steer. (MST-II 2025 Q2, wording condensed)",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "3000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$L$",
+     "val": "2.1",
+     "unit": "m"
+    },
+    {
+     "sym": "$a$",
+     "val": "0.9",
+     "unit": "m"
+    },
+    {
+     "sym": "$R$",
+     "val": "25",
+     "unit": "m"
+    },
+    {
+     "sym": "$v$",
+     "val": "60",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$C$",
+     "val": "150",
+     "unit": "kgf/degree per tyre"
+    }
+   ],
+   "find": "alpha_f, alpha_r, steer type",
+   "formulaRef": "u2-t6-F2",
+   "why": "Same five-step recipe, with a unit conversion for the stiffness.",
+   "steps": [
+    {
+     "say": "Speed and lateral acceleration:",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{60}{3.6}=16.67\\ \\mathrm{m/s},\\quad a_y=\\frac{v^2}{R}=\\frac{16.67^2}{25}=11.11\\ \\mathrm{m/s^2}\\ (=1.133\\,g)$$"
+    },
+    {
+     "say": "Lateral force:",
+     "latex": "$$F=m\\,a_y=3000\\times11.11=33333\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "a = 0.9 m, b = 2.1 - 0.9 = 1.2 m. Axle forces:",
+     "latex": "$$F_f=\\frac{F\\,b}{L}=\\frac{33333\\times1.2}{2.1}=19048\\ \\mathrm{N},\\quad F_r=\\frac{F\\,a}{L}=\\frac{33333\\times0.9}{2.1}=14286\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Stiffness: 150 kgf/degree = 150 x 9.81 = 1471.5 N/degree, read as the stiffness of one axle."
+    },
+    {
+     "say": "Slip angles:",
+     "latex": "$$\\alpha_f=\\frac{F_f}{C_\\alpha}=\\frac{19048}{1471.5}=12.94^\\circ,\\quad \\alpha_r=\\frac{F_r}{C_\\alpha}=\\frac{14286}{1471.5}=9.71^\\circ$$"
+    },
+    {
+     "say": "alpha_f > alpha_r, so the vehicle understeers."
+    }
+   ],
+   "answer": {
+    "text": "Front 12.94 degrees, rear 9.71 degrees: understeer. (If 150 kgf/degree is per tyre, an axle has 2943 N/degree and the angles halve to 6.47 and 4.85 degrees; the verdict is the same. State which reading you use.)"
+   },
+   "interpret": "The demand of 1.133 g and the angles above 4 degrees stretch the linear tyre model, so treat these as the exam's simplified estimate and not a safe real driving prediction.",
+   "check": [
+    {
+     "name": "ay",
+     "py": "(60/3.6)**2/25",
+     "expect": 11.111,
+     "tol": 0.001
+    },
+    {
+     "name": "Ff",
+     "py": "3000*(60/3.6)**2/25*1.2/2.1",
+     "expect": 19047.6,
+     "tol": 0.5
+    },
+    {
+     "name": "Fr",
+     "py": "3000*(60/3.6)**2/25*0.9/2.1",
+     "expect": 14285.7,
+     "tol": 0.5
+    },
+    {
+     "name": "af",
+     "py": "3000*(60/3.6)**2/25*1.2/2.1/(150*9.81)",
+     "expect": 12.94,
+     "tol": 0.01
+    },
+    {
+     "name": "ar",
+     "py": "3000*(60/3.6)**2/25*0.9/2.1/(150*9.81)",
+     "expect": 9.71,
+     "tol": 0.01
+    }
+   ],
+   "source": "MST-II Jul-Dec 2025 Q2 (condensed capture)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define slip angle in one line and draw the plan view of a tyre showing the wheel pointing direction, the direction of motion and the angle between them.",
+   "keywords": [
+    "slip angle",
+    "wheel plane",
+    "direction of travel",
+    "elastic deformation"
+   ],
+   "drawing": "u2-f15 (plan view part)"
+  },
+  "three": {
+   "format": "State F = C x alpha, give the verdict rule for understeer and oversteer, and add the quick sketch of the path.",
+   "keywords": [
+    "cornering stiffness",
+    "understeer",
+    "oversteer",
+    "neutral steer",
+    "alpha_f > alpha_r"
+   ],
+   "drawing": "u2-f16"
+  },
+  "seven": {
+   "format": "Numerical: write the five steps in order, show each unit conversion, draw the plan view with the front tyre's travel direction at a larger slip angle than the rear, and end with the verdict and the stated assumption (per tyre or per axle).",
+   "keywords": [
+    "lateral acceleration v^2/R",
+    "force split by CG",
+    "alpha = F / C",
+    "understeer",
+    "assumption"
+   ],
+   "drawing": "u2-f16 with slip angles labelled",
+   "structure": [
+    "data in SI units, assumption written",
+    "a_y and total lateral force",
+    "axle forces",
+    "slip angles",
+    "comparison and verdict with sketch"
+   ]
+  },
+  "mistakes": [
+   "Using km/h directly in v^2/R.",
+   "Swapping a and b in the axle force split.",
+   "Forgetting to convert kgf to N.",
+   "Using per-tyre stiffness against axle force without doubling.",
+   "Reversing the verdict rule."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t6-s1",
+    "marks": 2,
+    "q": "Define slip angle.",
+    "a": "The angle between the wheel plane (the direction the wheel points) and the direction in which the tyre actually travels, caused by elastic deformation of the tread."
+   },
+   {
+    "id": "u2-t6-s2",
+    "marks": 2,
+    "q": "What is cornering stiffness and what are its units?",
+    "a": "The slope of lateral force against slip angle in the linear range, N per degree (or N per radian)."
+   },
+   {
+    "id": "u2-t6-s3",
+    "marks": 3,
+    "q": "State the rule that decides understeer, neutral steer and oversteer.",
+    "a": "Front slip angle larger than rear: understeer. Equal: neutral. Rear larger than front: oversteer."
+   },
+   {
+    "id": "u2-t6-s4",
+    "marks": 3,
+    "q": "Why is oversteer more dangerous at high speed than understeer?",
+    "a": "In oversteer the turn tightens by itself and the response grows quickly with speed (Heisler); past a critical speed it can be unstable and the driver must unwind steering fast."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t6-m1",
+    "marks": 1,
+    "q": "A car whose front slip angle exceeds its rear slip angle is",
+    "options": [
+     "oversteering",
+     "neutral",
+     "understeering",
+     "skidding"
+    ],
+    "answer": 2,
+    "why": [
+     "Oversteer needs the rear slip angle larger.",
+     "Neutral needs them equal.",
+     "Correct: alpha_f > alpha_r is understeer.",
+     "Slip angle does not mean skidding."
+    ]
+   },
+   {
+    "id": "u2-t6-m2",
+    "marks": 1,
+    "q": "At 36 km/h on a 25 m radius, the lateral acceleration is",
+    "options": [
+     "4 m/s^2",
+     "1.44 m/s^2",
+     "10 m/s^2",
+     "0.4 m/s^2"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: v = 10 m/s, 100/25 = 4.",
+     "That is 36 divided by 25: the speed was not converted to m/s and not squared.",
+     "That is v squared without dividing by R.",
+     "That is a factor ten off."
+    ]
+   },
+   {
+    "id": "u2-t6-m3",
+    "marks": 1,
+    "q": "A tyre has C = 1471.5 N/degree. The force at 2 degrees is",
+    "options": [
+     "735.75 N",
+     "2943 N",
+     "1471.5 N",
+     "5886 N"
+    ],
+    "answer": 1,
+    "why": [
+     "That halves the angle.",
+     "Correct: 1471.5 x 2 = 2943 N.",
+     "That is the force at 1 degree.",
+     "That doubles it again."
+    ]
+   },
+   {
+    "id": "u2-t6-m4",
+    "marks": 1,
+    "q": "With the CG closer to the front axle and equal tyres, the car tends to",
+    "options": [
+     "oversteer",
+     "understeer",
+     "neutral steer",
+     "stay straight"
+    ],
+    "answer": 1,
+    "why": [
+     "Oversteer needs more rear slip.",
+     "Correct: the front axle takes more lateral force, so it slips more.",
+     "Neutral needs equal slip angles.",
+     "It is still cornering."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t6-n1",
+    "marks": 7,
+    "level": "exam",
+    "question": "A car of mass 1200 kg has wheelbase 2.4 m and CG 1.0 m behind the front axle. It goes round a 30 m radius at 36 km/h. Axle cornering stiffness: 1100 N per degree front, 1400 N per degree rear. Find the slip angles and the steer behaviour.",
+    "given": [],
+    "find": "slip angles, verdict",
+    "steps": [
+     {
+      "say": "Speed and lateral acceleration:",
+      "latex": "$$v=10\\ \\mathrm{m/s},\\quad a_y=\\frac{v^2}{R}=\\frac{100}{30}=3.333\\ \\mathrm{m/s^2}$$"
+     },
+     {
+      "say": "Total force:",
+      "latex": "$$F=m\\,a_y=1200\\times3.333=4000\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "a = 1.0 m, b = 1.4 m:",
+      "latex": "$$F_f=\\frac{F\\,b}{L}=\\frac{4000\\times1.4}{2.4}=2333\\ \\mathrm{N},\\quad F_r=\\frac{F\\,a}{L}=\\frac{4000\\times1.0}{2.4}=1667\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Slip angles:",
+      "latex": "$$\\alpha_f=\\frac{F_f}{C_f}=\\frac{2333}{1100}=2.12^\\circ,\\quad \\alpha_r=\\frac{F_r}{C_r}=\\frac{1667}{1400}=1.19^\\circ$$"
+     }
+    ],
+    "answer": {
+     "text": "alpha_f = 2.12 degrees, alpha_r = 1.19 degrees: understeer."
+    },
+    "check": [
+     {
+      "name": "ay",
+      "py": "10**2/30",
+      "expect": 3.333,
+      "tol": 0.001
+     },
+     {
+      "name": "Ff",
+      "py": "1200*10**2/30*1.4/2.4",
+      "expect": 2333.3,
+      "tol": 0.5
+     },
+     {
+      "name": "af",
+      "py": "1200*10**2/30*1.4/2.4/1100",
+      "expect": 2.12,
+      "tol": 0.01
+     },
+     {
+      "name": "ar",
+      "py": "1200*10**2/30*1.0/2.4/1400",
+      "expect": 1.19,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Lateral acceleration",
+      "latex": "$$a_y=\\frac{v^2}{R}$$"
+     },
+     {
+      "name": "Lateral force",
+      "latex": "$$F=m\\,a_y$$"
+     },
+     {
+      "name": "Axle lateral forces",
+      "latex": "$$F_f=\\frac{F\\,b}{L},\\quad F_r=\\frac{F\\,a}{L}$$"
+     },
+     {
+      "name": "Slip angle from force",
+      "latex": "$$\\alpha=\\frac{F}{C_\\alpha}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t6-n2",
+    "marks": 7,
+    "level": "exam",
+    "question": "A car of mass 1500 kg has wheelbase 2.5 m and CG 1.4 m behind the front axle. It turns on a 50 m radius at 72 km/h. Axle stiffness is 1800 N per degree front and 1500 N per degree rear. Find the slip angles and the behaviour.",
+    "given": [],
+    "find": "slip angles, verdict",
+    "steps": [
+     {
+      "say": "Speed and lateral acceleration:",
+      "latex": "$$v=20\\ \\mathrm{m/s},\\quad a_y=\\frac{v^2}{R}=\\frac{400}{50}=8\\ \\mathrm{m/s^2}$$"
+     },
+     {
+      "say": "Total force:",
+      "latex": "$$F=m\\,a_y=1500\\times8=12000\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "a = 1.4 m, b = 1.1 m:",
+      "latex": "$$F_f=\\frac{F\\,b}{L}=\\frac{12000\\times1.1}{2.5}=5280\\ \\mathrm{N},\\quad F_r=\\frac{F\\,a}{L}=\\frac{12000\\times1.4}{2.5}=6720\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Slip angles:",
+      "latex": "$$\\alpha_f=\\frac{F_f}{C_f}=\\frac{5280}{1800}=2.93^\\circ,\\quad \\alpha_r=\\frac{F_r}{C_r}=\\frac{6720}{1500}=4.48^\\circ$$"
+     }
+    ],
+    "answer": {
+     "text": "alpha_f = 2.93 degrees, alpha_r = 4.48 degrees: oversteer."
+    },
+    "check": [
+     {
+      "name": "ay",
+      "py": "20**2/50",
+      "expect": 8.0,
+      "tol": 0.001
+     },
+     {
+      "name": "af",
+      "py": "5280/1800",
+      "expect": 2.933,
+      "tol": 0.01
+     },
+     {
+      "name": "ar",
+      "py": "6720/1500",
+      "expect": 4.48,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Lateral acceleration",
+      "latex": "$$a_y=\\frac{v^2}{R}$$"
+     },
+     {
+      "name": "Lateral force",
+      "latex": "$$F=m\\,a_y$$"
+     },
+     {
+      "name": "Axle lateral forces",
+      "latex": "$$F_f=\\frac{F\\,b}{L},\\quad F_r=\\frac{F\\,a}{L}$$"
+     },
+     {
+      "name": "Slip angle from force",
+      "latex": "$$\\alpha=\\frac{F}{C_\\alpha}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t6-n3",
+    "marks": 2,
+    "level": "easy",
+    "question": "A vehicle goes round a turn of radius 40 m at 60 km/h. Find the lateral acceleration in m/s^2 and in g.",
+    "given": [],
+    "find": "a_y",
+    "steps": [
+     {
+      "say": "Speed:",
+      "latex": "$$v=\\frac{V}{3.6}=\\frac{60}{3.6}=16.67\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Acceleration:",
+      "latex": "$$a_y=\\frac{v^2}{R}=\\frac{16.67^2}{40}=6.944\\ \\mathrm{m/s^2}=0.708\\,g$$"
+     }
+    ],
+    "answer": {
+     "text": "6.94 m/s^2, which is 0.708 g."
+    },
+    "check": [
+     {
+      "name": "ay",
+      "py": "(60/3.6)**2/40",
+      "expect": 6.944,
+      "tol": 0.001
+     },
+     {
+      "name": "g",
+      "py": "(60/3.6)**2/40/9.81",
+      "expect": 0.708,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Lateral acceleration",
+      "latex": "$$a_y=\\frac{v^2}{R}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Slip angle is the angle between the way a tyre points and the way it travels, from elastic bending of the tread, not from skidding.",
+   "In the linear range F = C x alpha; check the unit of C (N per degree, and kgf must be converted with 9.81).",
+   "Lateral acceleration is v^2/R and the total force m a_y is split between axles as F_f = m a_y b / L, F_r = m a_y a / L.",
+   "alpha_f > alpha_r is understeer, equal is neutral, alpha_r > alpha_f is oversteer.",
+   "State the per-tyre or per-axle assumption; the linear model is only an estimate (nonlinear beyond about 4 degrees for the tyre Heisler illustrates)."
+  ],
+  "formulas": [
+   "u2-t6-F1",
+   "u2-t6-F2",
+   "u2-t6-F3"
+  ],
+  "mustDraw": [
+   "u2-f16"
+  ],
+  "oneMinute": "v in m/s, a_y = v^2/R, F = m a_y. Front axle force m a_y b/L, rear m a_y a/L. alpha = F/C, with kgf converted by 9.81 (a per-tyre stiffness is doubled for an axle). Front angle bigger: understeer. Rear bigger: oversteer. MST-II 2025 answer: 12.94 and 9.71 degrees (stiffness per axle), understeer; 6.47 and 4.85 if read per tyre."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, slip angle and handling",
+    "page": "printed pp290-299 (PDF pages 299-308)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "m25-2",
+  "24-3a",
+  "m24b-1",
+  "25-1b"
+ ],
+ "sources": [
+  "Heisler printed pp290-299, Fig 8.31",
+  "unit2.html topic 6",
+  "instinct-notebook.txt Unit 2 topic 6 and worked MST-II 2025 Q2"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g15",
+   "concept": "Understeer",
+   "search": "understeer diagram car cornering path",
+   "items": [
+    {
+     "file": "img/web/u2/understeer-diagram.png",
+     "alt": "Top view of a car entering a bend with a green dotted desired path and a red dotted path that runs wide to the outside of the bend",
+     "caption": "Red path swings wide: the front tyres cannot follow the steered path.",
+     "credit": {
+      "title": "File:Understeer-right-hand-drive.svg",
+      "author": "Den Hieperboree at Dutch Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Understeer-right-hand-drive.svg"
+     }
+    },
+    {
+     "file": "img/web/u2/understeer-oversteer-comparison.png",
+     "alt": "German titled diagram Untersteuern - Übersteuern: left a car steered but sliding straight ahead, right a car with its rear sliding out and rotated",
+     "caption": "Left (Untersteuern, understeer): the car wants to go straight on while the driver steers more. Right (Übersteuern, oversteer): the rear slides and the car turns more than wanted.",
+     "credit": {
+      "title": "File:UnterUebersteuern.png",
+      "author": "KdM",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:UnterUebersteuern.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g16",
+   "concept": "Oversteer",
+   "search": "oversteer diagram car cornering path",
+   "items": [
+    {
+     "file": "img/web/u2/oversteer-diagram.png",
+     "alt": "Top view of a car on a bend with a green dotted path, a white dashed line and a red dotted path that cuts sharply inward",
+     "caption": "Red path turns tighter than the road: the car rotates into the bend more than the driver steered.",
+     "credit": {
+      "title": "File:Oversteer-right-hand-drive.svg",
+      "author": "The original uploader was Den Hieperboree at Dutch Wikipedia.; (Original text: nl:Gebruiker:Den Hieperboree)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Oversteer-right-hand-drive.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

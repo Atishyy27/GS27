@@ -1,0 +1,172 @@
+{
+ "id": "u4",
+ "no": 4,
+ "title": "Finite volume method for convection-diffusion",
+ "syllabus": "Central, upwind, hybrid, power-law, QUICK; conservativeness, boundedness, transportiveness",
+ "blurb": "F, D and the Peclet number, CDS and UDS coefficient tables, Gauss elimination for 5-CV problems, and the three properties of a scheme.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (part (a) theory plus (b) OR (c) numerical, 7 marks each).",
+ "topicOrder": [
+  "u4-t1",
+  "u4-t2"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "CDS convection-diffusion (with or without source)",
+   "formula": "$C_{AW}=D+\\frac F2,\\ C_{AE}=D-\\frac F2,\\ C_{AP}=C_{AW}+C_{AE}$",
+   "asked": [
+    "25-4b",
+    "m26b-2a",
+    "a3-01"
+   ],
+   "how": "Find F, D, Pe (< 2), write the coefficient table, the interior equation, the boundary rows, then Gauss elimination."
+  },
+  {
+   "id": "N2",
+   "name": "UDS convection-diffusion (with or without flux inlet)",
+   "formula": "$C_{AW}=D+F,\\ C_{AE}=D,\\ C_{AP}=2D+F$",
+   "asked": [
+    "25-4c",
+    "m26b-2b",
+    "a3-02"
+   ],
+   "how": "Same five steps with the UDS table; a flux inlet gives D(T1 - T2) = q."
+  },
+  {
+   "id": "N3",
+   "name": "QUICK set-up (extension)",
+   "formula": "$a_W=D+\\tfrac68F+\\tfrac18F,\\ a_E=D-\\tfrac38F,\\ a_{WW}=-\\tfrac18F$",
+   "asked": [
+    "a3-03"
+   ],
+   "how": "Write the face formulas and the coefficient table; state that cell Pe = 100 makes the result unphysical."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "F, D, Pe",
+    "latex": "$F=\\rho u,\\ D=\\frac{\\Gamma}{\\Delta x},\\ Pe=\\frac FD$",
+    "symbols": "rho density; u velocity; Gamma diffusion coefficient; dx cell width"
+   },
+   {
+    "name": "CDS coefficients",
+    "latex": "$C_{AW}=D_w+\\frac{F_w}{2},\\ C_{AE}=D_e-\\frac{F_e}{2},\\ C_{AP}=C_{AW}+C_{AE}$",
+    "symbols": "valid for Pe < 2"
+   },
+   {
+    "name": "UDS coefficients (F > 0)",
+    "latex": "$C_{AW}=D_w+F_w,\\ C_{AE}=D_e,\\ C_{AP}=D_e+F_e+D_w$",
+    "symbols": "any Pe, flow in +x"
+   },
+   {
+    "name": "Scarborough criterion",
+    "latex": "$\\frac{\\sum|a_{nb}|}{|a_P|}\\le1\\ \\text{at all nodes},\\ <1\\ \\text{at one}$",
+    "symbols": "a_nb neighbour coefficients; a_P central coefficient"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Peclet number",
+    "def": "Pe = F/D = rho u dx / Gamma, the ratio of convection to diffusion in a cell."
+   },
+   {
+    "term": "Conservativeness",
+    "def": "The flux leaving a CV through a face equals the flux entering the neighbour through the same face."
+   },
+   {
+    "term": "Boundedness",
+    "def": "Interior values stay between the boundary values without sources; Scarborough criterion."
+   },
+   {
+    "term": "Transportiveness",
+    "def": "The scheme respects the flow direction according to the Peclet number."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Control volume with W, P, E and faces w, e",
+    "hint": "show dx, face values for CDS and UDS"
+   },
+   {
+    "title": "Influence contours of a source at P for Pe tends to 0 and infinity",
+    "hint": "circle and long oval, flow u to the right"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Define the Peclet number.",
+    "a": "Pe = F/D = rho u / (Gamma/dx)."
+   },
+   {
+    "q": "Up to what Pe is CDS used?",
+    "a": "Pe < 2, so that C_AE = D - F/2 stays positive."
+   },
+   {
+    "q": "Write the Scarborough criterion.",
+    "a": "sum|a_nb|/|a_P| <= 1 at all nodes and < 1 at at least one node."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "1-D convection-diffusion numerical (CDS or UDS)",
+    "steps": [
+     "Step I governing equation",
+     "Step II boundary conditions",
+     "Step III N, dx, F, D, Pe, coefficient table, interior equation",
+     "Step IV boundary equations (half cells)",
+     "Step V matrix, forward elimination, back-substitution, final table"
+    ],
+    "keywords": [
+     "Pe",
+     "coefficient table",
+     "forward elimination",
+     "backward substitution"
+    ]
+   },
+   {
+    "title": "Assessment of CDS",
+    "steps": [
+     "conservativeness: flux consistency",
+     "boundedness: Scarborough criterion, diagonal dominance",
+     "transportiveness: Pe = F/D, pure diffusion and pure convection",
+     "verdict: only for Pe < 2"
+    ],
+    "keywords": [
+     "conservativeness",
+     "Scarborough",
+     "transportiveness",
+     "Pe > 2"
+    ]
+   }
+  ],
+  "checklist": [
+   "Compute F, D and Pe first and state Pe < 2 for CDS",
+   "N divisions give N + 1 nodes; dx = L/(N-1) with N nodes",
+   "Boundary nodes are half cells; source at a boundary is S dx/2",
+   "Elimination: lower row times the pivot above plus the upper row times the size of the entry under the pivot (3 for -3)",
+   "Do not round the coefficients before the elimination"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★★ CDS and UDS numericals with 5 CVs: every paper and assignment",
+   "sub": [
+    "April 2025 Q4(b) CDS, Q4(c) UDS; MST-2 Q2(a) CDS with source, Q2(b) UDS with flux inlet; A3 Q1, Q2",
+    "F = 2, D = 2: 1, 0.9917, 0.9669, 0.8926, 0.6694, 0 (CDS); 1, 0.9677, 0.9032, 0.7742, 0.5161, 0 (UDS)"
+   ]
+  },
+  {
+   "h": "★★ Theory: assessment of CDS (conservativeness, boundedness, transportiveness)",
+   "sub": [
+    "April 2025 Q4(a); write Scarborough criterion and Pe > 2"
+   ]
+  },
+  {
+   "h": "★ QUICK (extension, not in sir's notes)",
+   "sub": [
+    "A3 Q3 only; coefficients 44.25, -18.25, -6.25, 19.75; result not physical (cell Pe 100)"
+   ]
+  }
+ ]
+}

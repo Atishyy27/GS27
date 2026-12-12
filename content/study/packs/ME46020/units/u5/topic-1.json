@@ -1,0 +1,134 @@
+{
+ "id": "u5-t1",
+ "unit": "u5",
+ "order": 1,
+ "title": "Consistent mass matrix, bar natural frequencies, eigenvalue problem",
+ "priority": "medium",
+ "intro": {
+  "what": "The consistent mass matrix uses the same shape functions as the stiffness. For a bar, natural frequencies come from det(K - omega^2 M) = 0.",
+  "why": "Dynamic FEM needs the mass matrix and the eigenvalue solve.",
+  "learn": [
+   "write the consistent mass matrix of a bar",
+   "compare consistent and lumped mass",
+   "set up the eigenvalue equation"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Consistent mass",
+   "body": [
+    "Built from the shape functions: m = rho A times the integral of N transpose N dx. For a 2-node bar, m = (rho A L/6) times [[2, 1], [1, 2]]."
+   ]
+  },
+  {
+   "h": "Eigenproblem",
+   "body": [
+    "K u = omega^2 M u. A nontrivial solution needs det(K - omega^2 M) = 0."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "The consistent mass matrix is M = integral of rho N transpose N over the element volume, using the same shape functions as the stiffness. Natural frequencies omega solve the eigenproblem K phi = omega^2 M phi.",
+  "book": "Consistent mass is non-diagonal; lumped mass places mass at the nodes and gives a diagonal matrix.",
+  "simple": "Mass is spread over the element with the same weights used for stiffness.",
+  "real": "A bar struck at one end rings at its natural tones."
+ },
+ "exam": {
+  "format": "Write M, write K, set up the determinant, solve for omega.",
+  "keywords": [
+   "consistent mass",
+   "lumped mass",
+   "eigenvalue",
+   "natural frequency",
+   "determinant"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t1-s1",
+    "marks": 2,
+    "q": "Write the consistent mass matrix of a 2-node bar.",
+    "a": "(rho A L / 6) times [[2, 1], [1, 2]]."
+   },
+   {
+    "id": "u5-t1-s2",
+    "marks": 2,
+    "q": "How does consistent mass differ from lumped mass?",
+    "a": "Consistent uses the shape functions and is not diagonal. Lumped puts mass at the nodes and is diagonal."
+   },
+   {
+    "id": "u5-t1-s3",
+    "marks": 3,
+    "q": "What equation gives the natural frequencies?",
+    "a": "det(K - omega^2 M) = 0, then f = omega / 2 pi."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t1-m1",
+    "marks": 1,
+    "q": "The consistent mass matrix of a bar is",
+    "options": [
+     "diagonal",
+     "non-diagonal, built from shape functions",
+     "zero",
+     "equal to K"
+    ],
+    "answer": 1,
+    "why": [
+     "A diagonal form is the lumped mass.",
+     "Correct: built from N transpose N, so off-diagonal terms appear.",
+     "Mass is not zero.",
+     "Mass and stiffness are different matrices."
+    ]
+   },
+   {
+    "id": "u5-t1-m2",
+    "marks": 1,
+    "q": "The natural frequency f in Hz from omega is",
+    "options": [
+     "omega / 2 pi",
+     "2 pi omega",
+     "omega squared",
+     "1 / omega"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: f = omega / 2 pi.",
+     "This gives angular frequency times 2 pi, the wrong way round.",
+     "Omega squared is a different quantity.",
+     "1/omega is a period-type quantity."
+    ]
+   },
+   {
+    "id": "u5-t1-m3",
+    "marks": 1,
+    "q": "In the free vibration eigenproblem, the eigenvalue is",
+    "options": [
+     "omega",
+     "omega squared",
+     "omega cubed",
+     "1 / omega"
+    ],
+    "answer": 1,
+    "why": [
+     "omega is the frequency, not the eigenvalue.",
+     "Correct: the eigenvalue is omega squared.",
+     "Cubed does not appear.",
+     "The reciprocal is not the eigenvalue."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Consistent mass uses the same shape functions as stiffness.",
+   "Bar: m = (rho A L/6) times [[2, 1], [1, 2]].",
+   "Free vibration: K phi = omega^2 M phi.",
+   "Natural frequencies need det(K - omega^2 M) = 0.",
+   "f = omega / 2 pi."
+  ]
+ }
+}

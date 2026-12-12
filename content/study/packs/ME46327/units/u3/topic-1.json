@@ -1,0 +1,143 @@
+{
+ "id": "u3-t1",
+ "unit": "u3",
+ "order": 1,
+ "title": "Classical optimisation and Lagrange multipliers",
+ "priority": "high",
+ "intro": {
+  "what": "Find the minimum or maximum of a function by setting its derivatives to zero, then check which one it is.",
+  "why": "Lagrange multipliers handle a constraint, such as 22-3b: minimise 2x1^2 + 4x2^2 with 3x1 + 2x2 = 12.",
+  "learn": [
+   "find stationary points by setting the gradient to zero",
+   "classify with the Hessian test",
+   "solve an equality-constrained problem with L = f - lambda g"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Stationary point and the Hessian test",
+   "body": [
+    "A stationary point is where all partial derivatives are zero. Then use the second derivatives: for two variables, D = fxx fyy - fxy^2. If D > 0 and fxx > 0 it is a minimum; D < 0 is a saddle."
+   ]
+  },
+  {
+   "h": "Lagrange with one constraint",
+   "body": [
+    "Write L = f - lambda (constraint written as g = 0). Set dL/dx1 = 0, dL/dx2 = 0 and dL/dlambda = 0. The third one returns the constraint. Solve the three equations."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "A stationary point is a point where every partial derivative of f is zero. The Hessian test uses second derivatives to say whether it is a minimum, a maximum or a saddle. Lagrange multipliers turn a constrained minimum into the stationary point of L = f - lambda g.",
+  "book": "Stationary point: grad f = 0. Hessian test: D = fxx fyy - fxy^2. Lagrangian: L = f - lambda g, with all partials of L set to zero.",
+  "simple": "Find where the slope is flat, then check if it is a bottom. For a rule you must follow, add the rule with a price lambda.",
+  "real": "Finding the cheapest mix of two ingredients that still meets a fixed total weight."
+ },
+ "exam": {
+  "two": "Write the stationary condition (gradient = 0) and the value of the stationary point.",
+  "three": "Write L, the partial derivative equations, and solve for one variable.",
+  "seven": [
+   "write f and the constraint",
+   "write L = f - lambda g",
+   "three partial derivatives, each as one line",
+   "solve for lambda and then x1, x2",
+   "check the constraint",
+   "f value",
+   "minimum test (second derivative or bordered Hessian)"
+  ],
+  "mistakes": [
+   "forgetting dL/dlambda = 0, which is the constraint",
+   "sign error in L (it is f minus lambda times g)",
+   "not checking the constraint at the end"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t1-s1",
+    "marks": 2,
+    "q": "State the Hessian test for a minimum of f(x, y) at a stationary point.",
+    "a": "D = fxx fyy - fxy^2 > 0 and fxx > 0."
+   },
+   {
+    "id": "u3-t1-s2",
+    "marks": 3,
+    "q": "Write the Lagrangian for minimising f subject to g = 0, and the conditions.",
+    "a": "L = f - lambda g; set dL/dx1 = dL/dx2 = dL/dlambda = 0."
+   },
+   {
+    "id": "u3-t1-s3",
+    "marks": 2,
+    "q": "What does the multiplier lambda mean at the optimum?",
+    "a": "The rate of change of the optimal f with the constraint constant (df*/dc = lambda)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t1-m1",
+    "marks": 1,
+    "q": "If D > 0 and fxx > 0 at a stationary point, the point is a",
+    "options": [
+     "maximum",
+     "minimum",
+     "saddle point",
+     "no stationary point"
+    ],
+    "answer": 1,
+    "why": [
+     "A maximum needs fxx < 0.",
+     "Correct: D > 0 and fxx > 0 give a minimum.",
+     "A saddle has D < 0.",
+     "The point is stationary, so it exists."
+    ]
+   },
+   {
+    "id": "u3-t1-m2",
+    "marks": 1,
+    "q": "For L = f - lambda g, the first step is to",
+    "options": [
+     "set dL/dlambda = 0 only",
+     "set all partial derivatives of L to zero",
+     "set f = 0",
+     "compute the Hessian only"
+    ],
+    "answer": 1,
+    "why": [
+     "The other partials are needed too.",
+     "Correct: all partials of L are set to zero.",
+     "f = 0 is not a condition here.",
+     "The Hessian is used later, for the test."
+    ]
+   },
+   {
+    "id": "u3-t1-m3",
+    "marks": 1,
+    "q": "At a saddle point the Hessian determinant D is",
+    "options": [
+     "> 0",
+     "= 0 always",
+     "< 0",
+     "undefined"
+    ],
+    "answer": 2,
+    "why": [
+     "D > 0 with fxx > 0 is a minimum.",
+     "D = 0 means the test is inconclusive, not a saddle.",
+     "Correct: D < 0 is a saddle.",
+     "D is always defined for a quadratic form."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Stationary point: all partial derivatives equal zero.",
+   "Hessian test for two variables: D = fxx fyy - fxy^2.",
+   "D > 0 and fxx > 0 gives a minimum; D < 0 gives a saddle.",
+   "Lagrange: L = f - lambda g, with all partials of L equal to zero.",
+   "lambda is the rate at which the optimum changes with the constraint constant."
+  ],
+  "oneMinute": "Set every partial derivative to zero, test with the Hessian, and for a constraint use L = f - lambda g and solve three equations. The third equation is the constraint itself."
+ }
+}

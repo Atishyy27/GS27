@@ -1,0 +1,135 @@
+{
+ "id": "u1-t4",
+ "unit": "u1",
+ "order": 4,
+ "title": "Minimum potential energy and Rayleigh-Ritz (springs, bars, beams)",
+ "priority": "medium",
+ "intro": {
+  "what": "The total potential energy is strain energy minus the work of the loads. The true solution makes it stationary. Rayleigh-Ritz assumes a trial shape with unknown constants and makes the energy stationary with respect to them.",
+  "why": "Rayleigh-Ritz gives approximate solutions for springs, bars and beams without solving the differential equation.",
+  "learn": [
+   "write the total potential energy",
+   "choose a trial function that meets the essential conditions",
+   "set up and solve the Ritz equations"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Potential energy",
+   "body": [
+    "Pi = U - W, where U is strain energy and W is the work of the applied loads. Stable equilibrium makes Pi stationary."
+   ]
+  },
+  {
+   "h": "Ritz trial",
+   "body": [
+    "Assume u = sum of a_i times phi_i, where each phi_i satisfies the essential conditions. Set dPi/da_i = 0 to get one equation per unknown."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Rayleigh-Ritz substitutes a trial displacement with unknown coefficients into the total potential energy. Stationarity with respect to the coefficients gives the approximate equations.",
+  "book": "Principle of minimum potential energy: among kinematically admissible displacements, the equilibrium one minimises Pi.",
+  "simple": "Try a shape with adjustable knobs, then turn the knobs until the energy is lowest.",
+  "real": "A spring with a hanging weight settles where stored and lost energy balance."
+ },
+ "exam": {
+  "format": "Write U, W, Pi; choose the trial function; differentiate; solve.",
+  "keywords": [
+   "total potential",
+   "strain energy",
+   "work of loads",
+   "Rayleigh-Ritz",
+   "trial function",
+   "stationary"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t4-s1",
+    "marks": 2,
+    "q": "Write the total potential energy.",
+    "a": "Pi = U - W, with U the strain energy and W the potential of the applied loads."
+   },
+   {
+    "id": "u1-t4-s2",
+    "marks": 2,
+    "q": "What condition selects the approximate solution?",
+    "a": "dPi/da_i = 0 for each unknown coefficient a_i."
+   },
+   {
+    "id": "u1-t4-s3",
+    "marks": 3,
+    "q": "Why must the trial function satisfy the essential conditions?",
+    "a": "Rayleigh-Ritz minimises over admissible functions. A trial function that breaks an essential condition is not admissible."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t4-m1",
+    "marks": 1,
+    "q": "The strain energy of a linear spring with force P and stiffness k is",
+    "options": [
+     "P times k",
+     "P squared over 2k",
+     "k over 2P",
+     "P over k squared"
+    ],
+    "answer": 1,
+    "why": [
+     "P times k is not an energy.",
+     "Correct: U = P^2 / (2k).",
+     "This has the wrong dependence on P.",
+     "This does not have the units of energy."
+    ]
+   },
+   {
+    "id": "u1-t4-m2",
+    "marks": 1,
+    "q": "Making Pi stationary with respect to the coefficients gives",
+    "options": [
+     "a maximum of U",
+     "the equilibrium equations",
+     "the element stiffness",
+     "the Gauss points"
+    ],
+    "answer": 1,
+    "why": [
+     "U alone is not what is made stationary.",
+     "Correct: the stationarity conditions are the Ritz equations.",
+     "Element stiffness is an output of the element formulation.",
+     "Gauss points are quadrature points."
+    ]
+   },
+   {
+    "id": "u1-t4-m3",
+    "marks": 1,
+    "q": "Total potential energy is",
+    "options": [
+     "U plus W",
+     "U minus W",
+     "W minus U",
+     "U times W"
+    ],
+    "answer": 1,
+    "why": [
+     "The sum is not Pi.",
+     "Correct: Pi = U - W.",
+     "The sign is reversed.",
+     "A product is not Pi."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Pi = U - W.",
+   "The true solution makes Pi stationary.",
+   "Rayleigh-Ritz uses a trial function with unknown coefficients.",
+   "The trial function must satisfy the essential conditions.",
+   "Setting dPi/da_i = 0 gives the linear equations."
+  ]
+ }
+}

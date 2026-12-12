@@ -1,0 +1,642 @@
+{
+ "id": "u4-t4",
+ "unit": "u4",
+ "order": 4,
+ "title": "Charging system, battery, lighting and wiring",
+ "priority": "medium",
+ "intro": {
+  "what": "The electrical supply side of the car: the alternator makes electricity while the engine runs, the regulator keeps its voltage steady, the battery stores it, and the wiring with fuses and relays carries it safely to the lamps.",
+  "why": "Charging-system warning lamps show up in the dashboard indicator questions, and the syllabus lists charging, lighting and wiring. No standalone charging question appeared in 2023-2025.",
+  "where": "Alternator driven by a belt on the engine, battery under the bonnet, fuse box and relays near the driver or engine bay.",
+  "learn": [
+   "draw the charging block diagram",
+   "say what the rectifier and regulator each do",
+   "explain the relay, fuse and earth return",
+   "compute lamp current I = P / V and the voltage lost in a bad joint"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Where does the car's electricity come from?",
+   "body": [
+    "The battery starts the car, but it is only a store. While the engine runs, an alternator driven by a belt makes the electricity the lamps, radio and ignition need, and tops the battery up.",
+    "If the alternator fails, the car runs off the battery until it goes flat."
+   ],
+   "analogy": "Battery is a water tank; alternator is the pump that refills it as you use it.",
+   "terms": [
+    {
+     "t": "alternator",
+     "d": "engine-driven machine that converts mechanical power to AC electricity"
+    },
+    {
+     "t": "battery",
+     "d": "chemical store of electrical energy; a 12 V car battery has 6 lead-acid cells of about 2 V each (general knowledge)"
+    }
+   ]
+  },
+  {
+   "h": "Three jobs inside the charging system",
+   "body": [
+    "A spinning magnetic rotor induces three-phase AC in the stator coils. Cars and batteries need DC, so diodes (the rectifier) convert AC to DC.",
+    "Engine speed varies a lot, so the regulator changes the current in the rotor field to keep output voltage within its limits.",
+    "These are three different jobs: generate, rectify, regulate."
+   ],
+   "terms": [
+    {
+     "t": "rectifier",
+     "d": "diode set that turns AC into DC"
+    },
+    {
+     "t": "regulator",
+     "d": "keeps output voltage steady by controlling rotor field current"
+    }
+   ]
+  },
+  {
+   "h": "Lights and wires: load, control and earth",
+   "body": [
+    "Lamps are the load. A relay is an electrically operated switch: a small current through its coil closes contacts that switch the large lamp current, so thin switch wires are enough.",
+    "A fuse is a deliberate weak link that melts if current is too high. Most cars use the metal body as the return wire (earth) to the battery negative.",
+    "A headlamp reflector and lens shape the beam; low beam avoids glare, high beam reaches further."
+   ],
+   "terms": [
+    {
+     "t": "relay",
+     "d": "coil-operated switch: small control current switches a larger load current"
+    },
+    {
+     "t": "fuse",
+     "d": "protects against excessive current; not the same as a relay"
+    },
+    {
+     "t": "earth return",
+     "d": "chassis path that completes the circuit back to battery negative"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f9",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 490 185' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='20' width='90' height='46' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='55.0' y='40.5' text-anchor='middle' fill='currentColor' stroke='none'>Engine belt</text><text x='55.0' y='53.5' text-anchor='middle' fill='currentColor' stroke='none'>drives rotor</text><line x1='100' y1='43' x2='125' y2='43' marker-end='url(#ah)'/><rect x='125' y='20' width='120' height='46' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='185.0' y='34.0' text-anchor='middle' fill='currentColor' stroke='none'>Alternator</text><text x='185.0' y='47.0' text-anchor='middle' fill='currentColor' stroke='none'>rotor field + stator</text><text x='185.0' y='60.0' text-anchor='middle' fill='currentColor' stroke='none'>(3-phase AC)</text><line x1='245' y1='43' x2='270' y2='43' marker-end='url(#ah)'/><rect x='270' y='20' width='90' height='46' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='315.0' y='40.5' text-anchor='middle' fill='currentColor' stroke='none'>Rectifier</text><text x='315.0' y='53.5' text-anchor='middle' fill='currentColor' stroke='none'>diodes: AC to DC</text><line x1='360' y1='43' x2='385' y2='43' marker-end='url(#ah)'/><rect x='385' y='10' width='90' height='30' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='430.0' y='29.0' text-anchor='middle' fill='currentColor' stroke='none'>Battery</text><rect x='385' y='52' width='90' height='30' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='430.0' y='71.0' text-anchor='middle' fill='currentColor' stroke='none'>Vehicle loads</text><line x1='360' y1='43' x2='385' y2='25' marker-end='url(#ah)'/><rect x='125' y='120' width='120' height='46' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='185.0' y='140.5' text-anchor='middle' fill='currentColor' stroke='none'>Voltage regulator</text><text x='185.0' y='153.5' text-anchor='middle' fill='currentColor' stroke='none'>varies field current</text><line x1='185' y1='120' x2='185' y2='66' marker-end='url(#ah)'/><text x='192' y='98' text-anchor='start' fill='currentColor' stroke='none'>field current</text><line x1='430' y1='82' x2='430' y2='143' /><line x1='430' y1='143' x2='245' y2='143' /><line x1='245' y1='143' x2='245' y2='143' marker-end='url(#ah)'/><text x='340' y='160' text-anchor='middle' fill='currentColor' stroke='none'>senses system voltage</text></svg>",
+   "alt": "Block diagram of a charging system: belt, alternator, rectifier, battery, loads and regulator",
+   "caption": "Charging system as a block diagram. Schematic.",
+   "explain": [
+    "Belt turns the alternator rotor.",
+    "Stator makes three-phase AC.",
+    "Rectifier changes AC to DC for battery and loads.",
+    "Regulator senses voltage and varies the rotor field current."
+   ],
+   "source": "own diagram after instinct-notebook Unit 4 s6 (DENSO alternator)"
+  },
+  {
+   "id": "u4-f10",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 500 215' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='20' width='70' height='36' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='45.0' y='42.0' text-anchor='middle' fill='currentColor' stroke='none'>Battery +</text><rect x='105' y='20' width='60' height='36' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='135.0' y='42.0' text-anchor='middle' fill='currentColor' stroke='none'>Fuse</text><rect x='190' y='20' width='110' height='36' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='245.0' y='42.0' text-anchor='middle' fill='currentColor' stroke='none'>Relay terminal 30</text><line x1='80' y1='38' x2='105' y2='38' marker-end='url(#ah)'/><line x1='165' y1='38' x2='190' y2='38' marker-end='url(#ah)'/><rect x='190' y='85' width='110' height='36' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='245.0' y='107.0' text-anchor='middle' fill='currentColor' stroke='none'>Closed contact 87</text><line x1='245' y1='56' x2='245' y2='85' stroke-dasharray='4 3'/><rect x='335' y='70' width='130' height='30' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='400.0' y='89.0' text-anchor='middle' fill='currentColor' stroke='none'>Lamp 1</text><rect x='335' y='108' width='130' height='30' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='400.0' y='127.0' text-anchor='middle' fill='currentColor' stroke='none'>Lamp 2 (parallel)</text><line x1='300' y1='103' x2='335' y2='85' marker-end='url(#ah)'/><line x1='300' y1='103' x2='335' y2='123' marker-end='url(#ah)'/><rect x='335' y='150' width='130' height='30' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='400.0' y='169.0' text-anchor='middle' fill='currentColor' stroke='none'>Chassis return (earth)</text><line x1='465' y1='85' x2='480' y2='85' /><line x1='480' y1='85' x2='480' y2='165' /><line x1='480' y1='165' x2='465' y2='165' marker-end='url(#ah)'/><rect x='10' y='150' width='70' height='36' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='45.0' y='165.5' text-anchor='middle' fill='currentColor' stroke='none'>Lamp</text><text x='45.0' y='178.5' text-anchor='middle' fill='currentColor' stroke='none'>switch</text><rect x='105' y='150' width='100' height='36' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='155.0' y='165.5' text-anchor='middle' fill='currentColor' stroke='none'>Coil 86 - 85</text><text x='155.0' y='178.5' text-anchor='middle' fill='currentColor' stroke='none'>return</text><line x1='80' y1='168' x2='105' y2='168' marker-end='url(#ah)'/><text x='8' y='205' text-anchor='start' font-size='10' fill='currentColor' stroke='none'>Top: heavy load circuit. Bottom: light control circuit; the coil closes the 30-87 contact.</text></svg>",
+   "alt": "Headlamp circuit with fuse and relay, load circuit above and control circuit below",
+   "caption": "Teaching circuit: a headlamp relay with fuse and earth return.",
+   "explain": [
+    "Load path: battery positive, fuse, relay contact 30, closed contact 87, two lamps in parallel, chassis return.",
+    "Control path: lamp switch to relay coil terminals 86 and 85 and return; the coil closes 30-87.",
+    "This is a teaching circuit, not a rewiring plan for a particular vehicle."
+   ],
+   "source": "own diagram after instinct-notebook Unit 4 s11 (HELLA relay notes)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Alternator: rotor with field winding on slip rings, stator with three-phase windings, rectifier of diodes, regulator, belt pulley.",
+   "Battery: lead-acid cells in series (general knowledge).",
+   "Lighting: headlamp housing, reflector, lens, bulb or LED; position, tail, stop, indicator, reversing and number-plate lamps.",
+   "Wiring: cables, fuse box, relays, earth return, connectors."
+  ],
+  "working": [
+   "Engine turns the rotor.",
+   "Rotor field induces AC in the stator.",
+   "Rectifier converts to DC.",
+   "Regulator holds voltage within limits as speed and load change.",
+   "If loads exceed alternator output, the battery makes up the difference; running the engine does not by itself mean the battery is charging."
+  ],
+  "types": [
+   {
+    "name": "Lamp groups",
+    "desc": "headlamps (low and high beam), position and tail lamps, stop lamps, direction indicators and hazards, reversing lamps, number-plate lamp"
+   }
+  ],
+  "functions": [
+   "Alternator: supply loads and charge battery.",
+   "Regulator: steady voltage.",
+   "Battery: start the engine and cover shortfalls.",
+   "Lights: see the road and be seen.",
+   "Relay and fuse: switch and protect."
+  ],
+  "advantages": [
+   "Alternators give charge even at idle and are lighter than old dynamos (general knowledge)."
+  ],
+  "disadvantages": [
+   "Loose belt, bad diodes or poor earth reduce charging.",
+   "Bad joints cause voltage drop, heat and dim lamps."
+  ],
+  "applications": [
+   "Every road vehicle."
+  ],
+  "terms": [
+   "alternator",
+   "rectifier",
+   "regulator",
+   "battery",
+   "relay",
+   "fuse",
+   "earth return",
+   "headlamp reflector"
+  ]
+ },
+ "definitions": {
+  "dense": "The charging system is an engine-driven alternator whose three-phase AC output is rectified to DC and held within a voltage range by a regulator, supplying the vehicle loads and recharging the battery, which also covers any shortfall.",
+  "book": "An engine-driven alternator converts mechanical power to electrical power; its rotating field induces three-phase AC in the stator, the rectifier converts it to DC, and the regulator varies field current to hold output voltage (DENSO manual p42-44, via instinct-notebook s6).",
+  "simple": "A belt-driven generator makes electricity, diodes make it DC, a regulator keeps the voltage steady and the battery stores the spare.",
+  "real": "Like a bicycle dynamo that powers the lamp while you pedal, plus a small tank that keeps the light on when you stop."
+ },
+ "formulas": [
+  {
+   "id": "u4-t4-F1",
+   "name": "Load current and voltage drop",
+   "latex": "$$I=\\frac{P}{V},\\qquad \\Delta V = I R,\\qquad P_{loss}=I^2R$$",
+   "symbols": [
+    {
+     "sym": "$I$",
+     "meaning": "current",
+     "unit": "A"
+    },
+    {
+     "sym": "$P$",
+     "meaning": "total lamp power",
+     "unit": "W"
+    },
+    {
+     "sym": "$V$",
+     "meaning": "system voltage (12 V)",
+     "unit": "V"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "resistance of a joint or wire",
+     "unit": "ohm"
+    },
+    {
+     "sym": "$\\Delta V$",
+     "meaning": "voltage lost across it",
+     "unit": "V"
+    }
+   ],
+   "when": "Finding load current and why a bad connection dims lamps and heats up.",
+   "conditions": "Steady, idealised: lamp resistance really changes with voltage, and switch-on surge current is much larger than steady current.",
+   "mistakes": [
+    "Choosing a fuse or wire from steady watts alone.",
+    "Using 12 V for lamp voltage after the drop.",
+    "Forgetting to add all lamps in parallel."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t4-e1",
+   "level": "easy",
+   "question": "The system needs 50 A and the alternator supplies 35 A. How much comes from the battery?",
+   "given": [
+    {
+     "sym": "$I_{load}$",
+     "val": "50",
+     "unit": "A"
+    },
+    {
+     "sym": "$I_{alt}$",
+     "val": "35",
+     "unit": "A"
+    }
+   ],
+   "find": "I_battery",
+   "formulaRef": "u4-t4-F1",
+   "why": "Currents from sources add up to the load current.",
+   "steps": [
+    {
+     "say": "Shortfall.",
+     "latex": "$$I_{bat}=I_{demand}-I_{alt}=50-35=15\\ \\mathrm{A}$$"
+    }
+   ],
+   "answer": {
+    "text": "15 A from the battery"
+   },
+   "interpret": "The battery is discharging at that instant; it is not charging merely because the engine is on.",
+   "check": [
+    {
+     "name": "Ibat",
+     "py": "50-35",
+     "expect": 15,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s6"
+  },
+  {
+   "id": "u4-t4-e2",
+   "level": "exam",
+   "question": "Two 55 W headlamps at 12 V share a joint of 0.20 ohm. Find the current, the voltage lost in the joint and the heat in it.",
+   "given": [
+    {
+     "sym": "$P$",
+     "val": "110",
+     "unit": "W"
+    },
+    {
+     "sym": "$V$",
+     "val": "12",
+     "unit": "V"
+    },
+    {
+     "sym": "$R$",
+     "val": "0.20",
+     "unit": "ohm"
+    }
+   ],
+   "find": "I, drop, loss",
+   "formulaRef": "u4-t4-F1",
+   "why": "Add lamp power, divide by voltage, then apply the joint resistance.",
+   "steps": [
+    {
+     "say": "Current.",
+     "latex": "$$I=\\frac{P}{V}=110/12\\approx9.17\\ \\mathrm{A}$$"
+    },
+    {
+     "say": "Voltage drop.",
+     "latex": "$$\\Delta V=IR=9.17\\times0.20\\approx1.83\\ \\mathrm{V}$$"
+    },
+    {
+     "say": "Heat in joint.",
+     "latex": "$$P_{loss}=I^2R=9.17^2\\times0.20\\approx16.8\\ \\mathrm{W}$$"
+    }
+   ],
+   "answer": {
+    "text": "I about 9.17 A, drop about 1.83 V, heat about 16.8 W"
+   },
+   "interpret": "Lamps get about 10.2 V so they are dim, and a joint dissipating 16.8 W gets hot: a loose connection is both a lighting and a fire risk.",
+   "check": [
+    {
+     "name": "I",
+     "py": "110/12",
+     "expect": 9.1667,
+     "tol": 0.01
+    },
+    {
+     "name": "dV",
+     "py": "110/12*0.2",
+     "expect": 1.8333,
+     "tol": 0.01
+    },
+    {
+     "name": "Ploss",
+     "py": "(110/12)**2*0.2",
+     "expect": 16.81,
+     "tol": 0.05
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s11 (idealised)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Block diagram of charging system in 4 boxes, or one line each for alternator, rectifier, regulator.",
+   "keywords": [
+    "alternator",
+    "rectifier",
+    "regulator",
+    "battery"
+   ],
+   "drawing": "u4-f9"
+  },
+  "three": {
+   "format": "Diagram plus three lines: generate, rectify, regulate.",
+   "keywords": [
+    "three-phase AC",
+    "diodes",
+    "field current"
+   ],
+   "drawing": "u4-f9"
+  },
+  "seven": {
+   "format": "Not asked so far; if asked, draw u4-f9 and u4-f10, explain each part, then I = P/V and fuse protection.",
+   "keywords": [
+    "alternator",
+    "regulator",
+    "relay",
+    "fuse",
+    "earth return"
+   ],
+   "drawing": "u4-f9 plus u4-f10",
+   "structure": [
+    "Purpose",
+    "Charging block diagram",
+    "Lighting circuit with relay and fuse",
+    "Working",
+    "Voltage-drop note"
+   ]
+  },
+  "mistakes": [
+   "Saying the battery is charging whenever the engine runs.",
+   "Mixing relay and fuse.",
+   "Calling the regulator the rectifier."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t4-s1",
+    "marks": 2,
+    "q": "What does the regulator do?",
+    "a": "Varies rotor field current to keep alternator output voltage within limits as speed and load change."
+   },
+   {
+    "id": "u4-t4-s2",
+    "marks": 2,
+    "q": "Why is a rectifier needed?",
+    "a": "The alternator makes AC but the battery and vehicle loads need DC; diodes convert it."
+   },
+   {
+    "id": "u4-t4-s3",
+    "marks": 3,
+    "q": "State the difference between a relay and a fuse.",
+    "a": "A relay is a coil-operated switch for a larger load current; a fuse protects against excessive current by melting."
+   },
+   {
+    "id": "u4-t4-s4",
+    "marks": 2,
+    "q": "What is an earth return?",
+    "a": "The chassis path that carries current back to battery negative and completes the circuit."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t4-m1",
+    "marks": 1,
+    "q": "The part that converts AC to DC in the alternator:",
+    "options": [
+     "regulator",
+     "rectifier",
+     "rotor",
+     "battery"
+    ],
+    "answer": 1,
+    "why": [
+     "It controls voltage, not conversion.",
+     "Correct: diodes.",
+     "The rotor makes the field.",
+     "Stores, does not convert."
+    ]
+   },
+   {
+    "id": "u4-t4-m2",
+    "marks": 1,
+    "q": "Current of two 55 W lamps on 12 V:",
+    "options": [
+     "4.6 A",
+     "9.17 A",
+     "110 A",
+     "0.11 A"
+    ],
+    "answer": 1,
+    "why": [
+     "That is one lamp roughly 4.6 A.",
+     "Correct: 110/12.",
+     "That is the power in W.",
+     "Inverted."
+    ]
+   },
+   {
+    "id": "u4-t4-m3",
+    "marks": 1,
+    "q": "Which protects the circuit against over-current?",
+    "options": [
+     "relay",
+     "diode",
+     "fuse",
+     "reflector"
+    ],
+    "answer": 2,
+    "why": [
+     "Switches loads.",
+     "Rectifies.",
+     "Correct.",
+     "Shapes light."
+    ]
+   },
+   {
+    "id": "u4-t4-m4",
+    "marks": 1,
+    "q": "A bad joint causing a voltage drop leads to:",
+    "options": [
+     "brighter lamps",
+     "dim lamps and heating",
+     "higher battery voltage",
+     "no effect"
+    ],
+    "answer": 1,
+    "why": [
+     "Opposite.",
+     "Correct.",
+     "Opposite.",
+     "It has real effect."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t4-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "Two 60 W headlamps and four 5 W lamps run from 12 V. Total current?",
+    "given": [],
+    "find": "I",
+    "steps": [
+     {
+      "say": "Power.",
+      "latex": "$$P=\\sum P_{loads}=2\\times60+4\\times5=140\\ \\mathrm{W}$$"
+     },
+     {
+      "say": "Current.",
+      "latex": "$$I=\\frac{P}{V}=140/12\\approx11.67\\ \\mathrm{A}$$"
+     }
+    ],
+    "answer": {
+     "text": "I about 11.67 A"
+    },
+    "check": [
+     {
+      "name": "I",
+      "py": "(2*60+4*5)/12",
+      "expect": 11.667,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Total load power",
+      "latex": "$$P=\\sum P_{loads}$$"
+     },
+     {
+      "name": "Current from power",
+      "latex": "$$I=\\frac{P}{V}$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t4-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A joint of 0.25 ohm carries 8 A. Find voltage lost and heat.",
+    "given": [],
+    "find": "dV, P",
+    "steps": [
+     {
+      "say": "Drop.",
+      "latex": "$$\\Delta V=IR=8\\times0.25=2\\ \\mathrm{V}$$"
+     },
+     {
+      "say": "Heat.",
+      "latex": "$$P=I^2R=8^2\\times0.25=16\\ \\mathrm{W}$$"
+     }
+    ],
+    "answer": {
+     "text": "2 V and 16 W"
+    },
+    "check": [
+     {
+      "name": "dV",
+      "py": "8*0.25",
+      "expect": 2,
+      "tol": 0.001
+     },
+     {
+      "name": "P",
+      "py": "8**2*0.25",
+      "expect": 16,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Voltage drop",
+      "latex": "$$\\Delta V=IR$$"
+     },
+     {
+      "name": "Power in a joint",
+      "latex": "$$P_{loss}=I^2R$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Alternator generates, rectifier converts to DC, regulator holds the voltage.",
+   "The battery stores energy and covers shortfalls; it is not always charging.",
+   "A relay switches a large current from a small control current; a fuse protects.",
+   "I = P / V; a bad joint drops voltage (I R) and heats (I squared R).",
+   "Never size a fuse from steady watts alone; inrush is larger."
+  ],
+  "formulas": [
+   "u4-t4-F1"
+  ],
+  "mustDraw": [
+   "u4-f9"
+  ],
+  "oneMinute": "Belt drives rotor, stator makes AC, rectifier makes DC, regulator controls rotor current. Battery covers shortfalls. Lamps run via relay and fuse with chassis earth return. I = P / V; poor joints lose I R volts and heat."
+ },
+ "gap": "Battery construction, wiring colour codes and fuse ratings are not in the supplied sources; only the basics above are given, so check your class notes for wire colour and fuse tables.",
+ "resources": {
+  "pdf": [],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "instinct-notebook Unit 4 s6, s10, s11 (DENSO, HELLA)"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g9",
+   "concept": "Lead-acid battery plates and cells",
+   "search": "lead acid car battery cross section plates cells",
+   "items": [
+    {
+     "file": "img/web/u4/car-battery-cross-section.jpg",
+     "alt": "Car battery with the side cut away showing six cells divided by walls, each full of closely stacked dark plates, and two terminal posts on top",
+     "caption": "Each compartment is one cell holding a stack of plates; six cells in series make the nominal 12 V.",
+     "credit": {
+      "title": "File:Car battery cross-section.jpeg",
+      "author": "User:Ben Cossalter",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Car_battery_cross-section.jpeg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g10",
+   "concept": "Alternator and voltage regulator",
+   "search": "car alternator voltage regulator",
+   "items": [
+    {
+     "file": "img/web/u4/alternator-with-regulator.jpg",
+     "alt": "Hand holding a small black electronic voltage regulator with 14V printed on it and two mounting lugs",
+     "caption": "This is the regulator part of the charging system; its marking reads 14V.",
+     "credit": {
+      "title": "File:Alternator voltage regulator.jpg",
+      "author": "Milicevic01",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Alternator_voltage_regulator.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g11",
+   "concept": "Headlamp bulb types: H4 halogen, sealed beam, bilux",
+   "search": "headlamp bulb types H4 halogen sealed beam bilux",
+   "items": [
+    {
+     "file": "img/web/u4/h4-halogen-headlamp-bulb.jpg",
+     "alt": "Old photograph of two H4 headlamp bulbs in front of a car grille",
+     "caption": "H4 type: the bulb has a flange base with three tabs, so the bulb can be changed without replacing the reflector.",
+     "credit": {
+      "title": "File:H4 halogen car lamp.jpg",
+      "author": "K.Szonja",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:H4_halogen_car_lamp.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/bilux-headlamp-bulb.jpg",
+     "alt": "Single H4 type bulb on a table with a millimetre scale, three flat tabs on the base",
+     "caption": "About 40 mm bulb body next to the scale; the three tabs are the electrical connections.",
+     "credit": {
+      "title": "File:Bilux.jpg",
+      "author": "Ulfbastel",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Bilux.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/sealed-beam-headlamp.jpg",
+     "alt": "Opened headlamp reflector with a tubular halogen capsule and filament coil held on wire supports",
+     "caption": "Inside a headlamp: the filament capsule sits in the reflector, which shapes the beam.",
+     "credit": {
+      "title": "File:Sealedbeam d106.jpg",
+      "author": "Glogger",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sealedbeam_d106.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

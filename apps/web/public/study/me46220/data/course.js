@@ -53,5 +53,8 @@ window.COURSE = {
     "End-sem",
     "MST",
     "Assignment"
+  ],
+  "extraData": [
+    "data/mocks.js"
   ]
 };

@@ -1,0 +1,193 @@
+{
+ "id": "u1",
+ "no": 1,
+ "title": "Linear algebra for data science",
+ "syllabus": "Sir's board line: Unit I matrix rank, null space, Ax = b, eigenvalue decomposition, SVD. Printed topics (from the pack's topic list): least-squares solution of Ax = b, projection onto a subspace, eigen decomposition, rank and null space, singular value decomposition.",
+ "blurb": "Least squares when Ax = b has no exact solution, eigen decomposition of square matrices, and the SVD that works for any matrix.",
+ "weight": "One of five end-semester questions: 14 of 70 marks, part (a) OR part (b). MST: 10 marks, attempt any two of three.",
+ "topicOrder": [
+  "u1-t1",
+  "u1-t2",
+  "u1-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Least squares Ax = b",
+   "formula": "$A^TAx=A^Tb$",
+   "asked": [
+    "25-1a",
+    "23-1a",
+    "22-1a",
+    "m26-3",
+    "24-1b"
+   ],
+   "how": "Dot products for A^T A and A^T b, solve the 2 x 2 system, e = b - Ax, ||e||^2, check A^T e = 0."
+  },
+  {
+   "id": "N2",
+   "name": "Projection onto a span",
+   "formula": "$c_i=\\frac{X\\cdot v_i}{v_i\\cdot v_i}$",
+   "asked": [
+    "23-1b"
+   ],
+   "how": "Check v1 . v2 = 0 first, then coefficients, p = sum c_i v_i, e = X - p, check e . v_i = 0."
+  },
+  {
+   "id": "N3",
+   "name": "Eigen decomposition 2 x 2",
+   "formula": "$\\det(A-\\lambda I)=0$, $A=PDP^{-1}$",
+   "asked": [
+    "22-1b",
+    "m26-1"
+   ],
+   "how": "Characteristic equation, two eigenvalues, two eigenvectors (check A v = lambda v), P, D, P^-1, check PDP^-1 = A."
+  },
+  {
+   "id": "N4",
+   "name": "SVD of a 3 x 2 matrix",
+   "formula": "$A=U\\Sigma V^T$, $u_i=Av_i/\\sigma_i$",
+   "asked": [
+    "25-1b",
+    "24-1a"
+   ],
+   "how": "A^T A, its eigen-pairs, sigma = sqrt(eigenvalues), V, u_i = A v_i / sigma_i, rebuild A, then the applications list."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Normal equations",
+    "latex": "$$A^TAx=A^Tb$$",
+    "symbols": "A^T transpose; x least-squares solution; e = b - Ax residual"
+   },
+   {
+    "name": "Projection coefficient",
+    "latex": "$$c_i=\\frac{X\\cdot v_i}{v_i\\cdot v_i}$$",
+    "symbols": "valid for orthogonal v_i; p = sum c_i v_i"
+   },
+   {
+    "name": "Eigen equation",
+    "latex": "$$\\det(A-\\lambda I)=0,\\qquad A=PDP^{-1}$$",
+    "symbols": "lambda eigenvalue; P eigenvectors as columns; D diagonal eigenvalues"
+   },
+   {
+    "name": "SVD",
+    "latex": "$$A=U\\Sigma V^T,\\qquad u_i=\\frac{Av_i}{\\sigma_i},\\qquad \\sigma_i=\\sqrt{\\lambda_i(A^TA)}$$",
+    "symbols": "U, V orthonormal; Sigma singular values; v_i eigenvectors of A^T A"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Least-squares solution",
+    "def": "The x that minimises ||Ax - b||^2; it makes Ax the projection of b onto the column space of A."
+   },
+   {
+    "term": "Eigenvector",
+    "def": "A nonzero v with A v = lambda v; A only stretches or shrinks it by lambda."
+   },
+   {
+    "term": "Singular value",
+    "def": "sigma_i = sqrt of an eigenvalue of A^T A; the stretch of A along the i-th direction."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Least squares as a projection",
+    "hint": "plane = column space through 0; b off the plane; Ax the foot; e the perpendicular drop"
+   },
+   {
+    "title": "Eigen-lines",
+    "hint": "two lines through 0 along the eigenvectors; mark the stretch factor on each"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Write the normal equations.",
+    "a": "A^T A x = A^T b."
+   },
+   {
+    "q": "Why is e perpendicular to the columns of A?",
+    "a": "The least-squares choice makes A^T e = 0, so e dot each column is zero."
+   },
+   {
+    "q": "What is sigma_i?",
+    "a": "The square root of the i-th eigenvalue of A^T A."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Least squares (7 marks)",
+    "steps": [
+     "objective ||Ax - b||^2, gradient = 0",
+     "normal equations A^T A x = A^T b",
+     "A^T A and A^T b by dot products",
+     "solve the 2 x 2 system (Cramer)",
+     "e = b - Ax and ||e||^2",
+     "check A^T e = 0; state the principle"
+    ],
+    "keywords": [
+     "normal equations",
+     "projection",
+     "residual",
+     "perpendicular"
+    ]
+   },
+   {
+    "title": "SVD (7 marks)",
+    "steps": [
+     "A^T A",
+     "eigenvalues, then sigma = sqrt",
+     "eigenvectors v_i (V)",
+     "u_i = A v_i / sigma_i",
+     "A = U Sigma V^T",
+     "rebuild check",
+     "applications list"
+    ],
+    "keywords": [
+     "singular value",
+     "V",
+     "thin SVD",
+     "PCA",
+     "low rank"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write the normal equations before any numbers",
+   "Show the dot products that build A^T A and A^T b",
+   "Check every eigenvector with A v = lambda v",
+   "Check A = P D P^-1 or A = U Sigma V^T by rebuilding",
+   "Keep fractions until the end; give decimals to 4 places"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★ Least squares Ax = b (inconsistent system): 5 questions, 3 data sets",
+   "sub": [
+    "25-1a = 23-1a (identical), 22-1a = m26-3 (same data), 24-1b (own data)",
+    "normal equations, x, e, ||e||^2, A^T e = 0, principle"
+   ]
+  },
+  {
+   "h": "★★ Eigen decomposition of a 2 x 2 matrix: 2 questions",
+   "sub": [
+    "22-1b (A = [[8,7],[2,3]]) and m26-1 (A = [[2,3],[2,1]])",
+    "characteristic equation, two eigenvectors, P, D, P^-1, check, geometry"
+   ]
+  },
+  {
+   "h": "★★ SVD: 2 questions, applications list at 14 marks",
+   "sub": [
+    "25-1b (A 3 x 2) and 24-1a (B 3 x 2, same method)",
+    "A^T A, eigen-pairs, sigma, V, u_i = A v_i / sigma_i, rebuild, applications"
+   ]
+  },
+  {
+   "h": "Projection onto the span of two orthogonal vectors: 1 question",
+   "sub": [
+    "23-1b: v1 . v2 = 0 first, coefficients, projection, error, why it matters in data science"
+   ]
+  }
+ ]
+}

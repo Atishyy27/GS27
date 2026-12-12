@@ -1,0 +1,291 @@
+{
+ "id": "u2-t4",
+ "unit": "u2",
+ "order": 4,
+ "title": "Accuracy of finite difference solutions",
+ "priority": "high",
+ "intro": {
+  "what": "The accuracy of a finite difference solution depends on three properties: consistency (the equations become the PDE), stability (errors do not grow) and convergence (the answer approaches the true solution). The Lax equivalence theorem links them.",
+  "why": "This is the 7-mark theory part (a) of Unit 2 in the April 2025 paper, and sir's definitions are short enough to write word for word.",
+  "learn": [
+   "write sir's three definitions",
+   "state Lax equivalence",
+   "give one example for each property",
+   "name the two kinds of error"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Two kinds of error",
+   "body": [
+    "Truncation error: the part of the Taylor series that we threw away when we replaced the derivative by a difference. It depends on dx and dt.",
+    "Round-off error: the computer keeps a finite number of digits, so every operation adds a tiny error."
+   ]
+  },
+  {
+   "h": "Consistency",
+   "body": [
+    "A finite difference equation (FDE) is consistent if it becomes the corresponding partial differential equation (PDE) as the grid size and time step go to zero, that is, the truncation error goes to zero. FDE tends to PDE.",
+    "Example: the central second difference has truncation error of order dx^2 and the forward-time difference of order dt, so FTCS is consistent."
+   ]
+  },
+  {
+   "h": "Stability",
+   "body": [
+    "A numerical scheme is stable if there is no amplification of the numerical perturbation due to the propagation of round-off errors.",
+    "Example: the explicit scheme with Fo > 1/2 has a negative coefficient (1 - 2Fo), so a small error alternates in sign and grows each step. The implicit scheme does not."
+   ]
+  },
+  {
+   "h": "Convergence and Lax",
+   "body": [
+    "A finite difference scheme is convergent if its solution approaches the solution of the PDE as the grid size and the time step tend to zero.",
+    "Lax equivalence theorem (linear problems): consistency + stability gives convergence. So to be sure a scheme works, check consistency (Taylor series) and stability (Fo limit)."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Consistency: the FDE reduces to the PDE as dx, dt tend to 0 (truncation error tends to 0). Stability: round-off errors are not amplified. Convergence: the FD solution approaches the PDE solution as dx, dt tend to 0. For linear problems consistency + stability gives convergence (Lax).",
+  "book": "Consistency + stability is approximately convergence.",
+  "simple": "Right equation, no error blow-up, and the answer gets better as the grid gets finer.",
+  "real": "A recipe that is right (consistent), that does not go wrong when you do it twice (stable), and gives the true dish when you use finer measurements (convergent)."
+ },
+ "formulas": [
+  {
+   "id": "u2-t4-F1",
+   "name": "Truncation error orders",
+   "latex": "$$\\text{forward, backward: }O(\\Delta x),\\qquad \\text{central: }O(\\Delta x^2)$$",
+   "symbols": [
+    {
+     "sym": "$O(\\cdot)$",
+     "meaning": "order of the first dropped term",
+     "unit": "-"
+    }
+   ],
+   "when": "To describe consistency.",
+   "conditions": "Deduced from the Taylor series; the slides only write H.O.T.",
+   "mistakes": [
+    "claiming forward is second order"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t4-e1",
+   "level": "exam",
+   "question": "Show numerically that the forward difference is first order and the central difference is second order for f = x^3 at x = 1 (exact f' = 3). Use dx = 0.2 and 0.1.",
+   "given": [
+    {
+     "sym": "$f$",
+     "val": "x^3",
+     "unit": ""
+    }
+   ],
+   "find": "errors for both dx",
+   "why": "Halving dx halves a first-order error and quarters a second-order error.",
+   "steps": [
+    {
+     "say": "Forward, dx = 0.2: values f(1.2) = 1.728.",
+     "latex": "$$\\frac{1.728-1}{0.2}=3.64,\\quad \\text{error }0.64$$"
+    },
+    {
+     "say": "Forward, dx = 0.1: f(1.1) = 1.331.",
+     "latex": "$$\\frac{1.331-1}{0.1}=3.31,\\quad \\text{error }0.31$$"
+    },
+    {
+     "say": "Central, dx = 0.2: f(0.8) = 0.512.",
+     "latex": "$$\\frac{1.728-0.512}{0.4}=3.04,\\quad \\text{error }0.04$$"
+    },
+    {
+     "say": "Central, dx = 0.1: f(0.9) = 0.729.",
+     "latex": "$$\\frac{1.331-0.729}{0.2}=3.01,\\quad \\text{error }0.01$$"
+    },
+    {
+     "say": "Reading.",
+     "latex": "$$0.64\\to0.31\\ (\\approx\\tfrac12),\\qquad 0.04\\to0.01\\ (=\\tfrac14)$$"
+    }
+   ],
+   "answer": {
+    "text": "forward errors 0.64 then 0.31 (about half: first order); central errors 0.04 then 0.01 (a quarter: second order)"
+   },
+   "check": [
+    {
+     "name": "forward dx 0.2",
+     "py": "(1.2**3-1)/0.2",
+     "expect": 3.64,
+     "tol": 1e-06
+    },
+    {
+     "name": "forward dx 0.1",
+     "py": "(1.1**3-1)/0.1",
+     "expect": 3.31,
+     "tol": 1e-06
+    },
+    {
+     "name": "central dx 0.2",
+     "py": "(1.2**3-0.8**3)/0.4",
+     "expect": 3.04,
+     "tol": 1e-06
+    },
+    {
+     "name": "central dx 0.1",
+     "py": "(1.1**3-0.9**3)/0.2",
+     "expect": 3.01,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice example"
+  },
+  {
+   "id": "u2-t4-e2",
+   "level": "easy",
+   "question": "Explicit scheme at a node with value 100 and both neighbours 0. Find the next value for Fo = 0.4, 0.5 and 0.6.",
+   "given": [
+    {
+     "sym": "$T$",
+     "val": "100",
+     "unit": ""
+    }
+   ],
+   "find": "T^(n+1)",
+   "why": "Shows the instability threshold at Fo = 0.5.",
+   "steps": [
+    {
+     "say": "T_new = (1 - 2Fo) T_i when neighbours are 0.",
+     "latex": "$$Fo=0.4:\\ 20,\\qquad Fo=0.5:\\ 0,\\qquad Fo=0.6:\\ -20$$"
+    },
+    {
+     "say": "A negative temperature from a hot spot is unphysical, so the scheme is unstable above Fo = 0.5.",
+     "latex": ""
+    }
+   ],
+   "answer": {
+    "text": "20, 0 and -20: negative (unphysical) once Fo > 0.5"
+   },
+   "check": [
+    {
+     "name": "Fo 0.4",
+     "py": "(1-2*0.4)*100",
+     "expect": 20.0,
+     "tol": 1e-09
+    },
+    {
+     "name": "Fo 0.5",
+     "py": "(1-2*0.5)*100",
+     "expect": 0.0,
+     "tol": 1e-09
+    },
+    {
+     "name": "Fo 0.6",
+     "py": "(1-2*0.6)*100",
+     "expect": -20.0,
+     "tol": 1e-09
+    }
+   ],
+   "source": "practice example"
+  }
+ ],
+ "exam": {
+  "two": "Define any one of consistency, stability or convergence in sir's words.",
+  "three": "Define all three in one line each and write 'consistency + stability = convergence'.",
+  "seven": "Three definitions with one example each (truncation error to 0; Fo <= 1/2 for explicit; solution approaches PDE as dx, dt to 0) and the Lax theorem, plus the two error types.",
+  "mistakes": [
+   "mixing up stability (round-off) with consistency (truncation)",
+   "forgetting to state the Lax theorem",
+   "claiming implicit is stable but not saying 'for any Fo'"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t4-s1",
+    "marks": 2,
+    "q": "Define consistency.",
+    "a": "A finite difference equation is consistent if it becomes the corresponding PDE as the grid size and time step tend to zero, that is, the truncation errors go to zero."
+   },
+   {
+    "id": "u2-t4-s2",
+    "marks": 2,
+    "q": "Define stability.",
+    "a": "A numerical scheme is stable if there is no amplification of the numerical perturbation due to the propagation of round-off errors."
+   },
+   {
+    "id": "u2-t4-s3",
+    "marks": 3,
+    "q": "Define convergence and state the Lax equivalence theorem.",
+    "a": "A finite difference scheme is convergent if its solution approaches the solution of the PDE as the grid size and the time step tend to zero. Lax: for a linear problem, consistency plus stability gives convergence."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t4-m1",
+    "marks": 1,
+    "q": "Truncation error going to zero as dx, dt go to zero is called",
+    "options": [
+     "stability",
+     "consistency",
+     "convergence",
+     "conservativeness"
+    ],
+    "answer": 1,
+    "why": [
+     "Stability concerns round-off amplification.",
+     "Correct.",
+     "Convergence is about the solution, not the equation.",
+     "Conservativeness belongs to FVM."
+    ]
+   },
+   {
+    "id": "u2-t4-m2",
+    "marks": 1,
+    "q": "Amplification of round-off errors is controlled by",
+    "options": [
+     "stability",
+     "consistency",
+     "boundary conditions",
+     "the Taylor series"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "Consistency concerns truncation error.",
+     "Boundary conditions fix the problem, not error growth.",
+     "The Taylor series defines truncation error."
+    ]
+   },
+   {
+    "id": "u2-t4-m3",
+    "marks": 1,
+    "q": "Lax equivalence theorem says that for a linear problem",
+    "options": [
+     "stability gives consistency",
+     "consistency alone gives convergence",
+     "consistency and stability give convergence",
+     "convergence gives stability only"
+    ],
+    "answer": 2,
+    "why": [
+     "It is not that direction.",
+     "Consistency alone is not enough.",
+     "Correct.",
+     "Convergence follows from both properties."
+    ]
+   }
+  ],
+  "numerical": []
+ },
+ "summary": {
+  "takeaways": [
+   "Consistency: the FDE becomes the PDE as dx and dt tend to zero (truncation error tends to zero).",
+   "Stability: round-off errors are not amplified (explicit needs Fo <= 1/2, implicit is unconditionally stable).",
+   "Convergence: the FD solution approaches the PDE solution as dx and dt tend to zero.",
+   "Lax: consistency + stability gives convergence for linear problems.",
+   "Forward and backward differences are O(dx), central O(dx^2): halving dx halves or quarters the error."
+  ],
+  "oneMinute": "Consistency (FDE to PDE), stability (round-off not amplified), convergence (FD solution to PDE solution). Lax: consistency + stability gives convergence. Truncation error comes from the Taylor series, round-off from the computer."
+ },
+ "pyqRefs": [
+  "25-2a"
+ ]
+}

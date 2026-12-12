@@ -1,0 +1,481 @@
+{
+  "id": "u2-t1",
+  "unit": "u2",
+  "order": 1,
+  "title": "Forced vibration of a single degree of freedom system",
+  "priority": "high",
+  "intro": {
+    "what": "A spring-mass-damper pushed by a harmonic force F0 sin(omega t). After the start-up dies out, the mass vibrates at the force frequency with a steady amplitude X and a phase lag phi behind the force.",
+    "why": "Question 2 of the paper almost always has a numerical on this: amplitude, resonance, damping ratio from two amplitudes, peak frequency. It is 5 of the 14 marks in the 2 + 2 + 3 + 7 pattern and the same formulas are used in every other topic of this unit.",
+    "learn": [
+      "write m x'' + c x' + k x = F0 sin(omega t) and its steady-state solution",
+      "magnification factor M, phase phi, resonance and the peak position",
+      "undamped case and the sign of the response above resonance",
+      "quality factor and the half-power method",
+      "equivalent viscous damping (energy method)"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "What forced vibration is",
+      "body": [
+        "Free vibration happens when you pluck a system once and let go. Forced vibration happens when something keeps pushing it, like a washing machine drum spinning or an engine running. The push has a frequency omega that you choose or that the machine sets.",
+        "After a short start-up the system settles to vibrate at exactly the frequency of the push, not at its own natural frequency. How big the vibration is depends on how close omega is to the natural frequency omega_n."
+      ]
+    },
+    {
+      "h": "The two ratios to know",
+      "body": [
+        "Frequency ratio r = omega / omega_n tells how fast you push compared with how fast the system likes to swing. Damping ratio zeta = c / c_c tells how much damping there is compared with the critical value.",
+        "Static deflection F0/k is how far the spring stretches under a steady force F0. The amplitude is always this multiplied by the magnification factor M."
+      ]
+    },
+    {
+      "h": "The result you must learn",
+      "body": [
+        "M = 1 / sqrt((1 - r^2)^2 + (2 zeta r)^2) and tan phi = 2 zeta r / (1 - r^2). At r = 0 M = 1. At r = 1 (resonance) M = 1/(2 zeta). For r much more than 1, M falls towards 0.",
+        "Phase: 0 degrees below resonance, 90 degrees at resonance, towards 180 degrees above it. For zeta = 0 the jump from 0 to 180 degrees is sudden and the amplitude at r = 1 is infinite."
+      ]
+    },
+    {
+      "h": "The peak is not exactly at r = 1",
+      "body": [
+        "With damping the largest amplitude occurs at r = sqrt(1 - 2 zeta^2), a little below 1, and its size is (F0/k)/(2 zeta sqrt(1 - zeta^2)). For zeta above 0.707 there is no peak at all. The damped natural frequency omega_d = omega_n sqrt(1 - zeta^2) is a third, different number."
+      ]
+    },
+    {
+      "h": "Quality factor and half-power points",
+      "body": [
+        "Q = 1/(2 zeta) is the peak amplification. The two frequencies at which the amplitude is Q/sqrt(2) times the static deflection are the half-power points. Their gap is 2 zeta omega_n, so a test gives zeta without knowing c."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u2-t1-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 520 300' role='img'><g stroke='currentColor' fill='none' stroke-width='1.5'><line x1='55' y1='260' x2='495' y2='260'/><line x1='55' y1='260' x2='55' y2='30'/><line x1='201.7' y1='260' x2='201.7' y2='30' stroke-dasharray='3 3'/><polyline points='55.0,218.2 57.2,218.2 59.4,218.1 61.6,218.1 63.8,218.0 66.0,218.0 68.2,217.8 70.4,217.7 72.6,217.6 74.8,217.4 77.0,217.2 79.2,217.0 81.4,216.8 83.6,216.6 85.8,216.3 88.0,216.0 90.2,215.7 92.4,215.3 94.6,215.0 96.8,214.6 99.0,214.1 101.2,213.7 103.4,213.2 105.6,212.7 107.8,212.1 110.0,211.5 112.2,210.9 114.4,210.2 116.6,209.5 118.8,208.7 121.0,207.9 123.2,207.0 125.4,206.1 127.6,205.1 129.8,204.0 132.0,202.9 134.2,201.6 136.4,200.3 138.6,198.9 140.8,197.4 143.0,195.8 145.2,194.0 147.4,192.1 149.6,190.1 151.8,187.9 154.0,185.4 156.2,182.8 158.4,179.9 160.6,176.8 162.8,173.4 165.0,169.6 167.2,165.4 169.4,160.8 171.6,155.7 173.8,150.0 176.0,143.7 178.2,136.6 180.4,128.8 182.6,120.1 184.8,110.6 187.0,100.2 189.2,89.3 191.4,78.1 193.6,67.4 195.8,58.4 198.0,52.1 200.2,49.9 202.4,52.2 204.6,58.9 206.8,69.0 209.0,81.0 211.2,93.9 213.4,106.6 215.6,118.7 217.8,129.8 220.0,139.9 222.2,148.9 224.4,157.0 226.6,164.3 228.8,170.8 231.0,176.6 233.2,181.8 235.4,186.5 237.6,190.7 239.8,194.6 242.0,198.1 244.2,201.3 246.4,204.2 248.6,206.9 250.8,209.4 253.0,211.7 255.2,213.8 257.4,215.8 259.6,217.6 261.8,219.3 264.0,220.9 266.2,222.4 268.4,223.8 270.6,225.1 272.8,226.3 275.0,227.5 277.2,228.6 279.4,229.6 281.6,230.6 283.8,231.5 286.0,232.4 288.2,233.2 290.4,234.0 292.6,234.8 294.8,235.5 297.0,236.2 299.2,236.8 301.4,237.4 303.6,238.0 305.8,238.6 308.0,239.1 310.2,239.7 312.4,240.2 314.6,240.7 316.8,241.1 319.0,241.6 321.2,242.0 323.4,242.4 325.6,242.8 327.8,243.2 330.0,243.6 332.2,243.9 334.4,244.3 336.6,244.6 338.8,244.9 341.0,245.2 343.2,245.5 345.4,245.8 347.6,246.1 349.8,246.4 352.0,246.6 354.2,246.9 356.4,247.1 358.6,247.4 360.8,247.6 363.0,247.8 365.2,248.0 367.4,248.3 369.6,248.5 371.8,248.7 374.0,248.9 376.2,249.1 378.4,249.2 380.6,249.4 382.8,249.6 385.0,249.8 387.2,249.9 389.4,250.1 391.6,250.3 393.8,250.4 396.0,250.6 398.2,250.7 400.4,250.9 402.6,251.0 404.8,251.1 407.0,251.3 409.2,251.4 411.4,251.5 413.6,251.6 415.8,251.8 418.0,251.9 420.2,252.0 422.4,252.1 424.6,252.2 426.8,252.3 429.0,252.4 431.2,252.5 433.4,252.6 435.6,252.7 437.8,252.8 440.0,252.9 442.2,253.0 444.4,253.1 446.6,253.2 448.8,253.3 451.0,253.4 453.2,253.5 455.4,253.5 457.6,253.6 459.8,253.7 462.0,253.8 464.2,253.9 466.4,253.9 468.6,254.0 470.8,254.1 473.0,254.1 475.2,254.2 477.4,254.3 479.6,254.4 481.8,254.4 484.0,254.5 486.2,254.5 488.4,254.6 490.6,254.7 492.8,254.7 495.0,254.8' stroke-width='2' stroke-dasharray=''/><polyline points='55.0,218.2 57.2,218.2 59.4,218.2 61.6,218.1 63.8,218.1 66.0,218.0 68.2,217.9 70.4,217.8 72.6,217.7 74.8,217.5 77.0,217.4 79.2,217.2 81.4,217.0 83.6,216.8 85.8,216.6 88.0,216.4 90.2,216.1 92.4,215.9 94.6,215.6 96.8,215.3 99.0,214.9 101.2,214.6 103.4,214.2 105.6,213.8 107.8,213.4 110.0,212.9 112.2,212.5 114.4,212.0 116.6,211.4 118.8,210.9 121.0,210.3 123.2,209.7 125.4,209.1 127.6,208.5 129.8,207.8 132.0,207.1 134.2,206.3 136.4,205.5 138.6,204.7 140.8,203.9 143.0,203.1 145.2,202.2 147.4,201.2 149.6,200.3 151.8,199.3 154.0,198.4 156.2,197.4 158.4,196.4 160.6,195.4 162.8,194.4 165.0,193.4 167.2,192.4 169.4,191.5 171.6,190.6 173.8,189.8 176.0,189.0 178.2,188.4 180.4,187.8 182.6,187.4 184.8,187.1 187.0,186.9 189.2,187.0 191.4,187.2 193.6,187.5 195.8,188.1 198.0,188.8 200.2,189.6 202.4,190.7 204.6,191.8 206.8,193.1 209.0,194.5 211.2,196.0 213.4,197.5 215.6,199.1 217.8,200.7 220.0,202.4 222.2,204.0 224.4,205.6 226.6,207.3 228.8,208.9 231.0,210.4 233.2,212.0 235.4,213.5 237.6,214.9 239.8,216.3 242.0,217.7 244.2,219.0 246.4,220.3 248.6,221.5 250.8,222.6 253.0,223.8 255.2,224.9 257.4,225.9 259.6,226.9 261.8,227.9 264.0,228.8 266.2,229.7 268.4,230.5 270.6,231.3 272.8,232.1 275.0,232.9 277.2,233.6 279.4,234.3 281.6,234.9 283.8,235.6 286.0,236.2 288.2,236.8 290.4,237.4 292.6,237.9 294.8,238.4 297.0,239.0 299.2,239.4 301.4,239.9 303.6,240.4 305.8,240.8 308.0,241.3 310.2,241.7 312.4,242.1 314.6,242.4 316.8,242.8 319.0,243.2 321.2,243.5 323.4,243.9 325.6,244.2 327.8,244.5 330.0,244.8 332.2,245.1 334.4,245.4 336.6,245.7 338.8,246.0 341.0,246.2 343.2,246.5 345.4,246.7 347.6,247.0 349.8,247.2 352.0,247.4 354.2,247.7 356.4,247.9 358.6,248.1 360.8,248.3 363.0,248.5 365.2,248.7 367.4,248.9 369.6,249.1 371.8,249.2 374.0,249.4 376.2,249.6 378.4,249.8 380.6,249.9 382.8,250.1 385.0,250.2 387.2,250.4 389.4,250.5 391.6,250.7 393.8,250.8 396.0,251.0 398.2,251.1 400.4,251.2 402.6,251.3 404.8,251.5 407.0,251.6 409.2,251.7 411.4,251.8 413.6,251.9 415.8,252.1 418.0,252.2 420.2,252.3 422.4,252.4 424.6,252.5 426.8,252.6 429.0,252.7 431.2,252.8 433.4,252.9 435.6,253.0 437.8,253.1 440.0,253.1 442.2,253.2 444.4,253.3 446.6,253.4 448.8,253.5 451.0,253.6 453.2,253.6 455.4,253.7 457.6,253.8 459.8,253.9 462.0,253.9 464.2,254.0 466.4,254.1 468.6,254.2 470.8,254.2 473.0,254.3 475.2,254.4 477.4,254.4 479.6,254.5 481.8,254.5 484.0,254.6 486.2,254.7 488.4,254.7 490.6,254.8 492.8,254.8 495.0,254.9' stroke-width='2' stroke-dasharray='6 3'/><polyline points='55.0,218.2 57.2,218.2 59.4,218.2 61.6,218.2 63.8,218.2 66.0,218.2 68.2,218.2 70.4,218.2 72.6,218.2 74.8,218.2 77.0,218.2 79.2,218.2 81.4,218.2 83.6,218.2 85.8,218.2 88.0,218.2 90.2,218.2 92.4,218.2 94.6,218.2 96.8,218.3 99.0,218.3 101.2,218.3 103.4,218.3 105.6,218.4 107.8,218.4 110.0,218.5 112.2,218.5 114.4,218.6 116.6,218.7 118.8,218.8 121.0,218.9 123.2,219.0 125.4,219.1 127.6,219.2 129.8,219.3 132.0,219.5 134.2,219.6 136.4,219.8 138.6,220.0 140.8,220.2 143.0,220.4 145.2,220.6 147.4,220.9 149.6,221.1 151.8,221.4 154.0,221.7 156.2,221.9 158.4,222.3 160.6,222.6 162.8,222.9 165.0,223.2 167.2,223.6 169.4,224.0 171.6,224.3 173.8,224.7 176.0,225.1 178.2,225.5 180.4,225.9 182.6,226.3 184.8,226.8 187.0,227.2 189.2,227.6 191.4,228.1 193.6,228.5 195.8,228.9 198.0,229.4 200.2,229.8 202.4,230.3 204.6,230.7 206.8,231.2 209.0,231.6 211.2,232.1 213.4,232.5 215.6,232.9 217.8,233.4 220.0,233.8 222.2,234.2 224.4,234.7 226.6,235.1 228.8,235.5 231.0,235.9 233.2,236.3 235.4,236.7 237.6,237.1 239.8,237.5 242.0,237.9 244.2,238.3 246.4,238.6 248.6,239.0 250.8,239.4 253.0,239.7 255.2,240.1 257.4,240.4 259.6,240.7 261.8,241.1 264.0,241.4 266.2,241.7 268.4,242.0 270.6,242.3 272.8,242.6 275.0,242.9 277.2,243.2 279.4,243.5 281.6,243.7 283.8,244.0 286.0,244.3 288.2,244.5 290.4,244.8 292.6,245.0 294.8,245.3 297.0,245.5 299.2,245.7 301.4,245.9 303.6,246.2 305.8,246.4 308.0,246.6 310.2,246.8 312.4,247.0 314.6,247.2 316.8,247.4 319.0,247.6 321.2,247.8 323.4,248.0 325.6,248.1 327.8,248.3 330.0,248.5 332.2,248.7 334.4,248.8 336.6,249.0 338.8,249.2 341.0,249.3 343.2,249.5 345.4,249.6 347.6,249.8 349.8,249.9 352.0,250.0 354.2,250.2 356.4,250.3 358.6,250.5 360.8,250.6 363.0,250.7 365.2,250.8 367.4,251.0 369.6,251.1 371.8,251.2 374.0,251.3 376.2,251.4 378.4,251.5 380.6,251.7 382.8,251.8 385.0,251.9 387.2,252.0 389.4,252.1 391.6,252.2 393.8,252.3 396.0,252.4 398.2,252.5 400.4,252.6 402.6,252.6 404.8,252.7 407.0,252.8 409.2,252.9 411.4,253.0 413.6,253.1 415.8,253.2 418.0,253.2 420.2,253.3 422.4,253.4 424.6,253.5 426.8,253.6 429.0,253.6 431.2,253.7 433.4,253.8 435.6,253.8 437.8,253.9 440.0,254.0 442.2,254.0 444.4,254.1 446.6,254.2 448.8,254.2 451.0,254.3 453.2,254.4 455.4,254.4 457.6,254.5 459.8,254.5 462.0,254.6 464.2,254.7 466.4,254.7 468.6,254.8 470.8,254.8 473.0,254.9 475.2,254.9 477.4,255.0 479.6,255.0 481.8,255.1 484.0,255.1 486.2,255.2 488.4,255.2 490.6,255.3 492.8,255.3 495.0,255.4' stroke-width='2' stroke-dasharray='2 3'/></g><g fill='currentColor' font-size='13'><text x='55.0' y='276' text-anchor='middle'>0</text><text x='201.7' y='276' text-anchor='middle'>1</text><text x='348.3' y='276' text-anchor='middle'>2</text><text x='495.0' y='276' text-anchor='middle'>3</text><text x='275.0' y='294' text-anchor='middle'>frequency ratio r = omega / omega_n</text><text x='8' y='145.0' transform='rotate(-90 8 145.0)' text-anchor='middle'>magnification factor M</text><text x='200' y='40'>zeta = 0.1 (solid)</text><text x='200' y='58'>zeta = 0.3 (dashed)</text><text x='200' y='76'>zeta = 0.7 (dotted)</text></g></svg>",
+      "alt": "Magnification factor against frequency ratio for three damping ratios, peak near r = 1",
+      "caption": "Magnification factor M against r for zeta = 0.1, 0.3 and 0.7. The peak falls and moves left as damping grows.",
+      "explain": [
+        "At r = 0 every curve starts at M = 1 (static deflection).",
+        "Near r = 1 a light damping gives a tall narrow peak of about 1/(2 zeta).",
+        "For r above 1.4 the curves fall below 1 and merge."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Forced vibration is the steady response of m x'' + c x' + k x = F0 sin(omega t): X = (F0/k)/sqrt((1 - r^2)^2 + (2 zeta r)^2), phase tan phi = 2 zeta r/(1 - r^2), r = omega/omega_n, zeta = c/(2 sqrt(km)). Resonance is r = 1; the amplitude peaks at r = sqrt(1 - 2 zeta^2).",
+    "book": "Rao, Mechanical Vibrations, ch. 3: the particular solution x_p = X sin(omega t - phi) with X = F0/sqrt((k - m omega^2)^2 + (c omega)^2); magnification factor M = kX/F0.",
+    "simple": "Keep pushing a swing. After a while it swings at your rhythm, and the swing is biggest when your rhythm matches its own.",
+    "real": "A washing machine drum shakes violently as it spins up through a certain speed (resonance) and then quietens at full speed."
+  },
+  "formulas": [
+    {
+      "id": "u2-t1-F1",
+      "name": "Magnification factor",
+      "latex": "$$M=\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$X$",
+          "meaning": "steady amplitude",
+          "unit": "m"
+        },
+        {
+          "sym": "$F_0$",
+          "meaning": "force amplitude",
+          "unit": "N"
+        },
+        {
+          "sym": "$k$",
+          "meaning": "stiffness",
+          "unit": "N/m"
+        },
+        {
+          "sym": "$r$",
+          "meaning": "omega / omega_n",
+          "unit": "-"
+        },
+        {
+          "sym": "$\\zeta$",
+          "meaning": "damping ratio",
+          "unit": "-"
+        }
+      ],
+      "when": "Any forced numerical.",
+      "conditions": "Harmonic force on the mass, viscous damping.",
+      "mistakes": [
+        "forgetting the square on (1 - r^2)",
+        "using Hz instead of rad/s in r"
+      ]
+    },
+    {
+      "id": "u2-t1-F2",
+      "name": "Phase angle",
+      "latex": "$$\\tan\\phi=\\frac{2\\zeta r}{1-r^2}$$",
+      "symbols": [
+        {
+          "sym": "$\\phi$",
+          "meaning": "lag of displacement behind the force",
+          "unit": "rad"
+        }
+      ],
+      "when": "Phase at resonance, below and above.",
+      "conditions": "For r above 1 take phi between 90 and 180 degrees.",
+      "mistakes": [
+        "getting a negative angle above resonance; add 180 degrees"
+      ]
+    },
+    {
+      "id": "u2-t1-F3",
+      "name": "Peak frequency and amplitude",
+      "latex": "$$r_p=\\sqrt{1-2\\zeta^2},\\quad X_{max}=\\frac{F_0/k}{2\\zeta\\sqrt{1-\\zeta^2}}$$",
+      "symbols": [
+        {
+          "sym": "$r_p$",
+          "meaning": "frequency ratio at peak",
+          "unit": "-"
+        }
+      ],
+      "when": "Peak amplitude questions.",
+      "conditions": "zeta below 0.707.",
+      "mistakes": [
+        "using r = 1 for the peak"
+      ]
+    },
+    {
+      "id": "u2-t1-F4",
+      "name": "Undamped amplitude",
+      "latex": "$$X=\\frac{F_0}{|k-m\\omega^2|}$$",
+      "symbols": [
+        {
+          "sym": "$\\omega$",
+          "meaning": "forcing frequency",
+          "unit": "rad/s"
+        }
+      ],
+      "when": "No damping given.",
+      "conditions": "Negative value of the bracket means 180 degrees phase.",
+      "mistakes": [
+        "not converting Hz to rad/s"
+      ]
+    },
+    {
+      "id": "u2-t1-F5",
+      "name": "Quality factor",
+      "latex": "$$Q=\\frac{1}{2\\zeta}=\\frac{\\omega_n}{\\omega_2-\\omega_1}$$",
+      "symbols": [
+        {
+          "sym": "$\\omega_1,\\omega_2$",
+          "meaning": "half-power frequencies",
+          "unit": "rad/s"
+        }
+      ],
+      "when": "Damping from a measured curve.",
+      "conditions": "Small damping.",
+      "mistakes": [
+        "swapping Q and zeta"
+      ]
+    },
+    {
+      "id": "u2-t1-F6",
+      "name": "Equivalent viscous damping (energy method)",
+      "latex": "$$c_{eq}=\\frac{W_d}{\\pi\\omega X^2}$$",
+      "symbols": [
+        {
+          "sym": "$W_d$",
+          "meaning": "energy lost per cycle",
+          "unit": "J"
+        },
+        {
+          "sym": "$X$",
+          "meaning": "amplitude",
+          "unit": "m"
+        }
+      ],
+      "when": "Coulomb or structural damping in a forced vibration.",
+      "conditions": "Harmonic motion.",
+      "mistakes": [
+        "forgetting the omega in the denominator"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u2-t1-e1",
+      "level": "easy",
+      "question": "A spring-mass-damper has k = 20000 N/m, zeta = 0.2 and is driven by F0 = 100 N at r = 0.5. Find the steady-state amplitude and phase.",
+      "given": [
+        {
+          "sym": "$k$",
+          "val": "20000",
+          "unit": "N/m"
+        },
+        {
+          "sym": "$\\zeta$",
+          "val": "0.2",
+          "unit": ""
+        },
+        {
+          "sym": "$r$",
+          "val": "0.5",
+          "unit": ""
+        },
+        {
+          "sym": "$F_0$",
+          "val": "100",
+          "unit": "N"
+        }
+      ],
+      "find": "X and phi",
+      "why": "Shows the three steps: static deflection, magnification factor, phase.",
+      "steps": [
+        {
+          "say": "Static deflection (the amplitude when r = 0). WHY: the response is this times M.",
+          "latex": "$$\\delta_{st}=\\frac{F_0}{k}=\\frac{100}{20000}=0.005\\ \\mathrm{m}$$"
+        },
+        {
+          "say": "Magnification factor. WHY: formula for a damped system.",
+          "latex": "$$M=\\frac{1}{\\sqrt{(1-0.25)^2+(0.2)^2}}=1.288$$"
+        },
+        {
+          "say": "Amplitude.",
+          "latex": "$$X=\\delta_{st}M=0.006442\\ \\mathrm{m}=6.442\\ \\mathrm{mm}$$"
+        },
+        {
+          "say": "Phase lag. WHY: tan phi = 2 zeta r/(1 - r^2).",
+          "latex": "$$\\phi=\\tan^{-1}\\frac{0.2}{0.75}=14.93^\\circ$$"
+        }
+      ],
+      "answer": {
+        "text": "X = 6.442 mm, $\\phi$ = 14.93 degrees"
+      },
+      "check": [
+        {
+          "name": "M",
+          "py": "1/sqrt((1-0.5**2)**2+(2*0.2*0.5)**2)",
+          "expect": 1.2883132528016616,
+          "tol": 0.0025766265056033234
+        },
+        {
+          "name": "X",
+          "py": "100/20000/sqrt((1-0.5**2)**2+(2*0.2*0.5)**2)",
+          "expect": 0.006441566264008308,
+          "tol": 1.2883132528016617e-05
+        },
+        {
+          "name": "phi",
+          "py": "degrees(atan(2*0.2*0.5/(1-0.5**2)))",
+          "expect": 14.931417178137552,
+          "tol": 0.029862834356275104
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    },
+    {
+      "id": "u2-t1-e2",
+      "level": "exam",
+      "question": "A system has a measured peak amplitude of 16 mm at resonance and a static deflection of 2 mm. Find the quality factor and the damping ratio. Then find the damping constant if m = 50 kg and k = 8000 N/m.",
+      "given": [
+        {
+          "sym": "$X_{res}$",
+          "val": "16",
+          "unit": "mm"
+        },
+        {
+          "sym": "$\\delta_{st}$",
+          "val": "2",
+          "unit": "mm"
+        },
+        {
+          "sym": "$m,\\ k$",
+          "val": "50 kg, 8000 N/m",
+          "unit": ""
+        }
+      ],
+      "find": "Q, zeta and c",
+      "why": "Uses Q = 1/(2 zeta) and c = zeta times the critical damping.",
+      "steps": [
+        {
+          "say": "Quality factor. WHY: peak amplification.",
+          "latex": "$$Q=\\frac{X_{res}}{\\delta_{st}}=\\frac{16}{2}=8$$"
+        },
+        {
+          "say": "Damping ratio. WHY: Q = 1/(2 zeta).",
+          "latex": "$$\\zeta=\\frac{1}{2Q}=0.0625$$"
+        },
+        {
+          "say": "Critical damping. WHY: c_c = 2 sqrt(km).",
+          "latex": "$$c_c=2\\sqrt{(8000)(50)}=1265\\ \\mathrm{N\\,s/m}$$"
+        },
+        {
+          "say": "Damping constant.",
+          "latex": "$$c=\\zeta c_c=79.06\\ \\mathrm{N\\,s/m}$$"
+        }
+      ],
+      "answer": {
+        "text": "Q = 8, $\\zeta$ = 0.0625, c = 79.06 N s/m"
+      },
+      "check": [
+        {
+          "name": "Q",
+          "py": "16/2",
+          "expect": 8.0,
+          "tol": 0.016
+        },
+        {
+          "name": "zeta",
+          "py": "1/(2*(16/2))",
+          "expect": 0.0625,
+          "tol": 0.000125
+        },
+        {
+          "name": "c",
+          "py": "(1/(2*(16/2)))*2*sqrt(8000*50)",
+          "expect": 79.05694150420949,
+          "tol": 0.15811388300841897
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    }
+  ],
+  "exam": {
+    "two": "Phase angle before, at and after resonance (0, 90, 180 degrees); define Q factor; write the magnification factor.",
+    "three": "Mass or amplitude from F0, k and X (undamped); damping ratio from two amplitudes; write steps with the sign of (k - m omega^2).",
+    "seven": "Derive the frequency ratio and the value of the peak amplitude (24-2d); engine on springs (25-2d); damping ratio from two amplitudes (18-2b, 24-2e); five-part resonance question (23-2d); torsional forced response (18-2c).",
+    "mistakes": [
+      "using Hz in the formulas",
+      "forgetting that stiffness of parallel springs adds",
+      "taking resonance as the peak for a damped system without saying so",
+      "dropping the minus sign above resonance"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u2-t1-s1",
+        "marks": 2,
+        "q": "Phase angle of the undamped response before, at and after resonance?",
+        "a": "0, 90 and 180 degrees. The sign of (k - m omega^2) is positive, zero, negative."
+      },
+      {
+        "id": "u2-t1-s2",
+        "marks": 2,
+        "q": "Define the quality factor.",
+        "a": "Q = peak amplitude / static deflection = 1/(2 zeta) = omega_n/(omega_2 - omega_1)."
+      },
+      {
+        "id": "u2-t1-s3",
+        "marks": 3,
+        "q": "At what frequency ratio does a damped system have its maximum amplitude, and what is it?",
+        "a": "r = sqrt(1 - 2 zeta^2); X_max = (F0/k)/(2 zeta sqrt(1 - zeta^2)), valid for zeta below 0.707."
+      },
+      {
+        "id": "u2-t1-s4",
+        "marks": 2,
+        "q": "What is the magnification factor at r = 1?",
+        "a": "M = 1/(2 zeta)."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u2-t1-m1",
+        "marks": 1,
+        "q": "The phase angle of the damped response at r = 1 is",
+        "options": [
+          "0 degrees",
+          "90 degrees",
+          "180 degrees",
+          "45 degrees"
+        ],
+        "answer": 1,
+        "why": [
+          "That is below resonance.",
+          "Correct: tan phi tends to infinity at r = 1.",
+          "That is above resonance.",
+          "No: 45 degrees needs 2 zeta r = 1 - r^2."
+        ]
+      },
+      {
+        "id": "u2-t1-m2",
+        "marks": 1,
+        "q": "For zeta = 0.2, the magnification factor at resonance is",
+        "options": [
+          "0.4",
+          "2.5",
+          "5",
+          "1"
+        ],
+        "answer": 1,
+        "why": [
+          "That is 2 zeta.",
+          "Correct: 1/(2 x 0.2) = 2.5.",
+          "That would be zeta = 0.1.",
+          "That is the value at r = 0."
+        ]
+      },
+      {
+        "id": "u2-t1-m3",
+        "marks": 1,
+        "q": "Above resonance an undamped system moves",
+        "options": [
+          "in phase with the force",
+          "90 degrees behind the force",
+          "opposite to the force",
+          "with an infinite amplitude"
+        ],
+        "answer": 2,
+        "why": [
+          "That is below resonance.",
+          "That is only at resonance with damping.",
+          "Correct: k - m omega^2 is negative.",
+          "Infinite amplitude is only at r = 1."
+        ]
+      },
+      {
+        "id": "u2-t1-m4",
+        "marks": 1,
+        "q": "A damped system has no peak amplitude if zeta is",
+        "options": [
+          "below 0.1",
+          "below 0.5",
+          "above 0.707",
+          "equal to 0"
+        ],
+        "answer": 2,
+        "why": [
+          "Light damping gives a tall peak.",
+          "At 0.5 the peak is still there.",
+          "Correct: 1 - 2 zeta^2 is negative.",
+          "Zero damping gives an infinite peak."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Forced response X = (F0/k) M with M = 1/sqrt((1 - r^2)^2 + (2 zeta r)^2).",
+      "Phase: 0, 90, 180 degrees below, at and above resonance.",
+      "At r = 1, M = 1/(2 zeta) = Q.",
+      "The damped peak is at r = sqrt(1 - 2 zeta^2), not at r = 1.",
+      "Always convert Hz and rpm to rad/s, and kgf to N, before using the formulas."
+    ],
+    "oneMinute": "X = (F0/k)/sqrt((1 - r^2)^2 + (2 zeta r)^2); tan phi = 2 zeta r/(1 - r^2); resonance r = 1 gives 1/(2 zeta); peak at sqrt(1 - 2 zeta^2); Q = 1/(2 zeta); undamped X = F0/|k - m omega^2|."
+  },
+  "pyqRefs": [
+    "25-2a",
+    "25-2b",
+    "25-2d",
+    "24-2c",
+    "24-2d",
+    "24-2e",
+    "23-2d",
+    "19-2a",
+    "18-2b",
+    "18-2c",
+    "m26a-2a",
+    "m25a-3",
+    "m19b-1",
+    "m18b-2"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "report": {
+  "u1": {
+   "built": true,
+   "errors": 0,
+   "topics": 7,
+   "pyqs": 17,
+   "examples": 15,
+   "figures": 21
+  },
+  "u2": {
+   "built": true,
+   "errors": 0,
+   "topics": 10,
+   "pyqs": 18,
+   "examples": 32,
+   "figures": 26
+  },
+  "u3": {
+   "built": true,
+   "errors": 0,
+   "topics": 10,
+   "pyqs": 16,
+   "examples": 22,
+   "figures": 20
+  },
+  "u4": {
+   "built": true,
+   "errors": 0,
+   "topics": 8,
+   "pyqs": 15,
+   "examples": 14,
+   "figures": 19
+  },
+  "u5": {
+   "built": true,
+   "errors": 0,
+   "topics": 9,
+   "pyqs": 17,
+   "examples": 21,
+   "figures": 20
+  }
+ },
+ "stats": {
+  "checks": 553,
+  "checks_failed": 0
+ },
+ "errors": [],
+ "warnings": [
+  "[u3] pyq 23-3e: sketch/mixed PYQ has neither figures[] nor figureHint",
+  "[u3] pyq 24-3a: sketch/mixed PYQ has neither figures[] nor figureHint",
+  "[u4] pyq 23-4e: topic u5-t1 belongs to another unit (cross-reference)",
+  "[u4] pyq 23-4e: figure ref u5-f1 not defined yet",
+  "[u4] pyq 23-4e: figure ref u5-f15 not defined yet",
+  "[u4] pyq 24-4a: topic u5-t5 belongs to another unit (cross-reference)",
+  "[u4] pyq 25-4d: topic u5-t4 belongs to another unit (cross-reference)",
+  "[u4] pyq 25-4d: figure ref u5-f12 not defined yet",
+  "[u5] pyq 23-5d: sketch/mixed PYQ has neither figures[] nor figureHint"
+ ]
+}

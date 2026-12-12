@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mind map</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+:root{--bg:#0d1320;--card:#141c2e;--ink:#e8edf7;--mut:#9aa7c2;--line:#2a3652;--acc:#5ab0ff;--accink:#08101f;--chipbg:#1b2540}
+@media (prefers-color-scheme:light){:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#14213d;--mut:#55617f;--line:#d6cfbf;--acc:#1c64c8;--accink:#fff;--chipbg:#ffffff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}
+header{max-width:1500px;margin:auto;padding:12px 14px 4px}
+.back{display:inline-block;font:600 14px system-ui;text-decoration:none;padding:6px 0}
+h1{font:700 24px/1.2 Georgia,serif;margin:2px 0 8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:44px;font:700 15px system-ui;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.tabs button small{font-weight:500;opacity:.75;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:var(--mut);font-size:13px;padding:4px 0 8px}
+.strip{display:flex;align-items:center;gap:8px}
+.strip .bar{display:flex;height:14px;width:min(260px,52vw);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.strip .bar i{flex:1}
+.bkey{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bkey span{display:inline-flex;align-items:center;gap:6px}
+.bsw{display:inline-block;width:30px;height:20px;border-radius:7px;background:var(--chipbg);border-color:var(--ink);border-width:3px;border-style:solid}
+.layout{max-width:1500px;margin:auto;padding:0 14px 60px;display:grid;grid-template-columns:minmax(0,1fr) 450px;gap:16px;align-items:start}
+.root{display:flex;justify-content:center;margin:2px 0 0}
+.rootn{background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 26px;text-align:center;font:700 20px/1.25 Georgia,serif;max-width:100%}
+.rootn small{display:block;font:500 13px system-ui;opacity:.75;margin-top:2px}
+.stem{width:3px;height:18px;background:var(--line);margin:0 auto}
+.tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0}
+.pill{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:13px;padding:10px 14px;min-height:56px;cursor:pointer;font:700 18px/1.25 system-ui;background:var(--tc);color:var(--tx);border:3px solid transparent}
+.pill .pt{flex:1;min-width:0}
+.pill .pw{flex:none;font:800 13px system-ui;background:rgba(0,0,0,.22);color:#fff;border-radius:10px;padding:4px 9px;white-space:nowrap}
+.pill.lt .pw{background:rgba(0,0,0,.14);color:#1a1a1a}
+.pill.on{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.none{padding:10px 6px 2px;color:var(--mut);font-size:14px}
+.chip{--bs:solid;--bw:3px;min-width:46px;min-height:44px;padding:0 12px;border-radius:12px;font:800 17px system-ui;color:var(--ink);cursor:pointer;
+  background:color-mix(in srgb,var(--tc) 42%,var(--chipbg));border-color:var(--ink);border-width:var(--bw);border-style:var(--bs)}
+.chip.on{background:var(--tc);color:var(--tx)}
+.y0{--bs:solid;--bw:4px}.y1{--bs:dashed;--bw:3px}.y2{--bs:dotted;--bw:4px}.y3{--bs:groove;--bw:4px}.ym{--bs:double;--bw:6px}
+.rank{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 12px}
+.rank summary{cursor:pointer;font:700 16px system-ui;padding:10px 0;min-height:44px}
+.rank ol{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 16px}
+.rank li button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:9px;color:var(--ink);font:500 15px/1.3 system-ui;text-align:left;padding:8px 6px;min-height:44px;cursor:pointer}
+.rank li button:hover{background:rgba(127,140,170,.14)}
+.rank .dot{flex:none;width:16px;height:16px;border-radius:5px;background:var(--tc)}
+.rank .rn{flex:1;min-width:0}.rank .rw{flex:none;color:var(--mut);font-size:13px}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.ph{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.ph b{flex:1;font:700 18px/1.3 Georgia,serif}
+.ph button{display:none;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:0 14px;min-height:40px;font:700 14px system-ui;cursor:pointer}
+.pb{padding:10px 14px 18px;font-size:16px}
+.pb p{margin:6px 0;overflow-wrap:anywhere}
+.pb h4{margin:14px 0 4px;font:700 12px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.mut{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--acc);color:var(--accink);font:700 15px system-ui;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:rgba(127,140,170,.06)}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.qh .chip{cursor:default;min-height:38px;min-width:42px;font-size:16px}
+.qh b{font-size:14px;color:var(--mut)}
+.ans{overflow-x:auto;border-left:4px solid var(--acc);padding:2px 0 2px 10px;margin:6px 0}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;margin:.5em 0}
+.empty{padding:22px 16px;color:var(--mut);font-size:15px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  h1{font-size:20px}
+  .layout{padding:0 10px 40px;display:block}
+  .tree{display:block;margin-left:10px;border-left:3px solid var(--line);padding-left:18px}
+  .tree>li{position:relative;margin:0 0 14px}
+  .tree>li::before{content:"";position:absolute;left:-18px;top:30px;width:18px;border-top:3px solid var(--line)}
+  .root{justify-content:flex-start}.stem{margin-left:10px}
+  .pill{font-size:17px}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:72vh;border-radius:18px 18px 0 0;z-index:50;transform:translateY(110%);transition:transform .2s;box-shadow:0 -8px 30px rgba(0,0,0,.5);border-color:var(--acc)}
+  .side.open{transform:none}
+  .ph button{display:block}
+  .empty-d{display:none}
+  body.sheet{padding-bottom:55vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html" target="_top">&larr; Back to study</a>
+  <h1>Mind map</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="legend" id="legend"></div>
+</header>
+<div class="layout">
+  <main id="main"></main>
+  <aside class="side" id="side" aria-live="polite">
+    <div class="ph"><b id="ptitle">Tap a topic</b><button type="button" id="pclose">Close</button></div>
+    <div class="pb" id="pbody"></div>
+  </aside>
+</div>
+<script src="data/course.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var C = window.COURSE || { units: [] };
+  var UN = C.units || [];
+  var left = UN.length;
+  function done() { if (--left <= 0) start(); }
+  if (!left) { start(); return; }
+  UN.forEach(function (u) {
+    var s = document.createElement("script");
+    s.src = "data/" + u.id + ".js"; s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  });
+
+  function start() {
+    var U = window.UNITS || {};
+    /* VIBGYOR, red = most marks asked, violet = least */
+    var HEAT = [
+      { c: "#d8352b", t: "#fff" }, { c: "#f08a1a", t: "#1a1206" }, { c: "#f2d02a", t: "#1a1606" },
+      { c: "#2a9a43", t: "#fff" }, { c: "#2f78d9", t: "#fff" }, { c: "#4c47bb", t: "#fff" }, { c: "#8b3fb3", t: "#fff" }
+    ];
+    var LIGHTTXT = { 1: 1, 2: 1 };
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function $(id) { return document.getElementById(id); }
+    var MATH = [{ left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }];
+    function math(el) { if (window.renderMathInElement) { try { window.renderMathInElement(el, { delimiters: MATH, throwOnError: false, strict: "ignore" }); } catch (e) { } } }
+
+    /* ---------- data: topics, questions, weightage ---------- */
+    var TOP = {}, PYQ = {}, ORDER = {};
+    UN.forEach(function (u) {
+      var d = U[u.id] || {};
+      ORDER[u.id] = (d.topics || []).map(function (t) { TOP[t.id] = { t: t, unit: u.id, q: [], w: 0 }; return t.id; });
+    });
+    var yearSet = {}, hasMst = false;
+    function isYear(p) { return /^\d{4}$/.test(String(p.year)); }
+    UN.forEach(function (u) {
+      ((U[u.id] || {}).pyqs || []).forEach(function (p) {
+        PYQ[p.id] = p;
+        var o = TOP[p.topic]; if (!o) return;
+        var m = Number(p.marks) || 0;
+        if (!m && /\((d|e)\)/i.test(String(p.label))) m = 7;
+        p._m = m;
+        o.q.push(p); o.w += m;
+        if (isYear(p)) yearSet[p.year] = 1; else hasMst = true;
+      });
+    });
+    var YEARS = Object.keys(yearSet).sort().reverse();
+    function ycls(p) { if (!isYear(p)) return "ym"; var i = YEARS.indexOf(String(p.year)); return "y" + Math.min(i, 3); }
+    var maxW = 0; Object.keys(TOP).forEach(function (k) { maxW = Math.max(maxW, TOP[k].w); });
+    function heat(w) { if (!maxW) return 6; var r = Math.min(1, w / (0.9 * maxW)); return Math.round(6 * (1 - r)); }
+    function sortQ(a, b) { return (b._m - a._m) || String(b.year).localeCompare(String(a.year)); }
+    Object.keys(TOP).forEach(function (k) { var o = TOP[k]; o.q.sort(sortQ); o.h = heat(o.w); });
+    function ranked(uid) { return ORDER[uid].map(function (id) { return TOP[id]; }).sort(function (a, b) { return b.w - a.w || b.q.length - a.q.length; }); }
+    function tcStyle(h) { return "--tc:" + HEAT[h].c + ";--tx:" + HEAT[h].t; }
+    function mtxt(p) { return p._m ? String(p._m) : "?"; }
+
+    /* ---------- legend ---------- */
+    (function () {
+      var bar = HEAT.map(function (h) { return '<i style="background:' + h.c + '"></i>'; }).join("");
+      var key = YEARS.slice(0, 3).map(function (y, i) { return '<span><i class="bsw y' + i + '"></i>' + esc(y) + "</span>"; }).join("");
+      if (hasMst) key += '<span><i class="bsw ym"></i>Mid-sem</span>';
+      $("legend").innerHTML = '<div class="strip"><span>Most marks</span><div class="bar">' + bar + '</div><span>Fewest</span></div>' +
+        '<div class="bkey"><span>Question border:</span>' + key + "</div>";
+    })();
+
+    /* ---------- view ---------- */
+    var cur = null, selTopic = null, selQ = null;
+    var side = $("side"), pbody = $("pbody"), ptitle = $("ptitle");
+    var phoneMQ = window.matchMedia("(max-width:760px)");
+
+    function chipHTML(p, tcStyleStr, extra) {
+      return '<button type="button" class="chip ' + ycls(p) + (extra || "") + '" style="' + tcStyleStr + '" data-q="' + esc(p.id) + '" aria-label="Question, ' + (p._m ? p._m + " marks" : "marks not stated") + '">' + mtxt(p) + "</button>";
+    }
+    function renderTabs() {
+      $("tabs").innerHTML = UN.map(function (u) {
+        return '<button type="button" data-u="' + esc(u.id) + '" class="' + (u.id === cur ? "on" : "") + '">Unit ' + esc(u.no) + "<small>" + esc(u.title) + "</small></button>";
+      }).join("");
+    }
+    function renderMain() {
+      var meta = UN.filter(function (u) { return u.id === cur; })[0] || {};
+      var d = U[cur] || {}, list = ranked(cur), h = "";
+      h += '<div class="root"><div class="rootn">Unit ' + esc(meta.no) + ": " + esc(meta.title || d.title || cur) + "</div></div><div class=\"stem\"></div>";
+      if (!list.length) { $("main").innerHTML = h + '<p class="empty">This unit is not built yet.</p>'; return; }
+      h += '<ul class="tree">';
+      list.forEach(function (o) {
+        var st = tcStyle(o.h);
+        h += '<li class="topic" style="' + st + '"><button type="button" class="pill' + (LIGHTTXT[o.h] ? " lt" : "") + '" data-t="' + esc(o.t.id) + '"><span class="pt">' + esc(o.t.title) + '</span><span class="pw">' + (o.q.length ? o.w + " marks" : "not asked") + "</span></button>";
+        h += o.q.length ? '<div class="chips">' + o.q.map(function (p) { return chipHTML(p, st); }).join("") + "</div>" : "";
+        h += "</li>";
+      });
+      h += "</ul>";
+      h += '<details class="rank" id="rankd"><summary>Ranked topics, hottest first</summary><ol>' + list.map(function (o, i) {
+        return '<li><button type="button" data-t="' + esc(o.t.id) + '" style="' + tcStyle(o.h) + '"><span class="dot"></span><span class="rn">' + (i + 1) + ". " + esc(o.t.title) + '</span><span class="rw">' + o.w + " marks</span></button></li>";
+      }).join("") + "</ol></details>";
+      $("main").innerHTML = h;
+      $("rankd").open = !phoneMQ.matches;
+    }
+    function mark() {
+      var all = document.querySelectorAll(".pill,.chip");
+      for (var i = 0; i < all.length; i++) {
+        var e = all[i];
+        if (e.classList.contains("pill")) e.classList.toggle("on", e.getAttribute("data-t") === selTopic && !selQ);
+        else if (e.closest(".main,#main")) e.classList.toggle("on", e.getAttribute("data-q") === selQ);
+      }
+    }
+
+    /* ---------- panel ---------- */
+    function openSheet() { side.classList.add("open"); if (phoneMQ.matches) document.body.classList.add("sheet"); }
+    function closeSheet() { side.classList.remove("open"); document.body.classList.remove("sheet"); selTopic = selQ = null; mark(); emptyPanel(); }
+    function emptyPanel() {
+      ptitle.textContent = "Tap a topic";
+      pbody.innerHTML = '<p class="empty">Tap a topic to see its past questions here, or tap a number to read that question and its answer.</p>';
+    }
+    function qBlock(p, full) {
+      var s = p.solution || {}, h = "";
+      h += '<div class="qh">' + chipHTML(p, tcStyle(TOP[p.topic] ? TOP[p.topic].h : 6)).replace(' data-q=', ' tabindex="-1" data-x=') + "<b>" + esc(p.label || "") + (p._m ? " &middot; " + p._m + " marks" : " &middot; marks not stated") + "</b></div>";
+      h += "<p>" + esc(p.text) + "</p>";
+      if (s.asks) h += '<h4>What it asks</h4><p>' + esc(s.asks) + "</p>";
+      if (full && s.answer) h += '<h4>Answer</h4><div class="ans"><p>' + esc(s.answer) + "</p></div>";
+      return h;
+    }
+    function showTopic(id, noOpen) {
+      var o = TOP[id]; if (!o) return;
+      selTopic = id; selQ = null;
+      ptitle.textContent = o.t.title;
+      var h = '<p class="mut">' + (o.q.length ? o.q.length + (o.q.length === 1 ? " question" : " questions") + ", " + o.w + " marks in total." : "Not asked in the past papers.") + "</p>";
+      var intro = o.t.intro && o.t.intro.what;
+      if (intro) h += "<p>" + esc(intro) + "</p>";
+      h += '<div class="row"><a class="btn" target="_top" href="index.html#/topic/' + encodeURIComponent(id) + '">Open topic</a></div>';
+      o.q.forEach(function (p) {
+        h += '<div class="qcard">' + qBlock(p, false) + '<div class="row"><button type="button" class="btn alt" data-q="' + esc(p.id) + '">See answer</button><a class="btn alt" target="_top" href="index.html#/pyq/' + encodeURIComponent(p.id) + '">Full solution</a></div></div>';
+      });
+      pbody.innerHTML = h; side.scrollTop = 0; math(pbody);
+      mark(); if (!noOpen) openSheet();
+    }
+    function showQ(id) {
+      var p = PYQ[id]; if (!p) return;
+      var o = TOP[p.topic];
+      selQ = id; selTopic = p.topic;
+      ptitle.textContent = o ? o.t.title : "Question";
+      var h = '<div class="row">' + (o ? '<button type="button" class="btn alt" data-t="' + esc(o.t.id) + '">&lsaquo; All questions</button>' : "") + "</div>";
+      h += '<div class="qcard">' + qBlock(p, true) + "</div>";
+      h += '<div class="row"><a class="btn" target="_top" href="index.html#/pyq/' + encodeURIComponent(id) + '">Open full solution</a>' + (o ? '<a class="btn alt" target="_top" href="index.html#/topic/' + encodeURIComponent(o.t.id) + '">Open topic</a>' : "") + "</div>";
+      pbody.innerHTML = h; side.scrollTop = 0; math(pbody);
+      mark(); openSheet();
+    }
+
+    /* ---------- events ---------- */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-u],[data-t],[data-q]"); if (!b) return;
+      if (b.hasAttribute("data-u")) { setUnit(b.getAttribute("data-u"), true); return; }
+      if (b.hasAttribute("data-q")) { showQ(b.getAttribute("data-q")); return; }
+      if (b.hasAttribute("data-t")) { showTopic(b.getAttribute("data-t")); }
+    });
+    $("pclose").addEventListener("click", closeSheet);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    document.addEventListener("click", function (e) {
+      if (!phoneMQ.matches || !side.classList.contains("open")) return;
+      if (!e.target.closest("#side,[data-t],[data-q],[data-u]")) closeSheet();
+    });
+
+    function parseHash() {
+      var m = /^#(u\d+|[a-z0-9_-]+)(?:[:\/](.+))?$/i.exec(location.hash || "");
+      var id = m && U[m[1]] ? m[1] : null;
+      return { u: id || (UN[0] && UN[0].id), t: m && m[2] };
+    }
+    function setUnit(id, push) {
+      if (push) { if (location.hash !== "#" + id) location.hash = id; return; }
+      cur = id; selTopic = selQ = null;
+      renderTabs(); renderMain(); emptyPanel(); side.classList.remove("open"); document.body.classList.remove("sheet");
+    }
+    function route() {
+      var h = parseHash();
+      if (h.u !== cur) setUnit(h.u);
+      if (h.t && PYQ[h.t]) showQ(h.t); else if (h.t && TOP[h.t] && TOP[h.t].unit === cur) showTopic(h.t);
+    }
+    window.addEventListener("hashchange", route);
+    var lastPhone = phoneMQ.matches;
+    window.addEventListener("resize", function () {
+      if (phoneMQ.matches !== lastPhone) { lastPhone = phoneMQ.matches; var t = selTopic, q = selQ; renderMain(); mark(); if (!lastPhone) side.classList.remove("open"); document.body.classList.remove("sheet"); }
+    });
+    emptyPanel();
+    route();
+  }
+})();
+</script>
+</body>
+</html>

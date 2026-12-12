@@ -1,0 +1,196 @@
+{
+ "id": "u3",
+ "no": 3,
+ "title": "Finite volume method for diffusion",
+ "syllabus": "1D/2D/3D steady diffusion, fins, unsteady: explicit, Crank-Nicolson, implicit",
+ "blurb": "The FVM procedure, steady 1-D diffusion with sources, fins, and unsteady diffusion with explicit, implicit and Crank-Nicolson schemes.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (Q3: part (a) theory, 7 marks, then part (b) OR part (c), a numerical, 7 marks).",
+ "topicOrder": [
+  "u3-t1",
+  "u3-t2",
+  "u3-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Steady 1-D diffusion with source (fixed or convective ends)",
+   "formula": "$C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$",
+   "asked": [
+    "25-3b",
+    "a2-01"
+   ],
+   "how": "Find N from dx, build the coefficient table, interior and boundary equations, matrix, Gauss elimination, back-substitution."
+  },
+  {
+   "id": "N2",
+   "name": "Fin by FVM",
+   "formula": "$C_{AP}=\\frac{2kA_c}{\\Delta x}+hP\\Delta x,\\ S_u=hPT_\\infty\\Delta x$",
+   "asked": [
+    "m26b-1b",
+    "a2-02"
+   ],
+   "how": "A_c = bt, P = 2b, 5 nodes, base fixed, tip half CV, solve, then sum the convection for Q."
+  },
+  {
+   "id": "N3",
+   "name": "Transient, fully implicit",
+   "formula": "$(C+\\frac{2k}{\\Delta x})T_P-\\frac{k}{\\Delta x}(T_E+T_W)=CT_P^0$",
+   "asked": [
+    "25-3c",
+    "a2-03"
+   ],
+   "how": "C = rho c dx/dt, end node equation, matrix per time step, Gauss elimination."
+  },
+  {
+   "id": "N4",
+   "name": "Transient, fully explicit",
+   "formula": "$T_i^{n+1}=Fo(T_{i-1}+T_{i+1})+(1-2Fo)T_i$",
+   "asked": [
+    "m26b-1c",
+    "a2-03"
+   ],
+   "how": "Pick dt from stability, update formulas for node 1, interior and surface node, table of steps."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "FVM algebraic equation",
+    "latex": "$C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$",
+    "symbols": "C_AW = k_w/dx_w, C_AE = k_e/dx_e, C_AP = C_AW + C_AE - S_p dx, S_u = S_c dx"
+   },
+   {
+    "name": "Convective end node",
+    "latex": "$(\\frac{k}{\\Delta x}+h)T_1-\\frac{k}{\\Delta x}T_2=hT_\\infty+\\dot q\\frac{\\Delta x}{2}$",
+    "symbols": "half control volume; h coefficient; T_inf ambient"
+   },
+   {
+    "name": "Fin interior",
+    "latex": "$C_{AP}=\\frac{2kA_c}{\\Delta x}+hP\\Delta x,\\ S_u=hPT_\\infty\\Delta x$",
+    "symbols": "A_c cross-section, P = 2b"
+   },
+   {
+    "name": "Explicit update and stability",
+    "latex": "$T_P=Fo(T_E+T_W)+(1-2Fo)T_P,\\ Fo\\le\\frac12$",
+    "symbols": "Fo = alpha dt / dx^2, alpha = k/(rho c)"
+   },
+   {
+    "name": "Implicit interior",
+    "latex": "$(C+\\frac{2k}{\\Delta x})T_P-\\frac{k}{\\Delta x}(T_E+T_W)=CT_P^0$",
+    "symbols": "C = rho c dx / dt"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Control volume",
+    "def": "The cell around a node over which the governing equation is integrated, from face w to face e."
+   },
+   {
+    "term": "Half control volume",
+    "def": "The cell of a boundary node, width dx/2, carrying the boundary flux or convection."
+   },
+   {
+    "term": "Fourier number",
+    "def": "Fo = alpha dt / dx^2, the dimensionless time step; explicit needs Fo <= 1/2."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Control volume with W, P, E, w, e",
+    "hint": "dx_w, dx, dx_e marked, shaded CV, piecewise linear profile below"
+   },
+   {
+    "title": "Grid of N control volumes with half CVs at the ends",
+    "hint": "N+1 nodes, end nodes on the boundary"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "How many nodes do 4 control volumes give?",
+    "a": "Five, with the end nodes on the boundaries."
+   },
+   {
+    "q": "Write the explicit stability condition.",
+    "a": "Fo = alpha dt / dx^2 <= 1/2, i.e. dt <= dx^2/(2 alpha)."
+   },
+   {
+    "q": "Why does a fin have a source term?",
+    "a": "Convection from the surface removes hP(T - T_inf) per metre."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "General FVM procedure",
+    "steps": [
+     "discretise the domain into control volumes",
+     "integrate over w to e",
+     "assume piecewise linear profile",
+     "algebraic equation with C coefficients",
+     "boundary conditions as half CVs",
+     "solve by Gauss elimination"
+    ],
+    "keywords": [
+     "control volume",
+     "profile",
+     "C_AP",
+     "Gauss elimination"
+    ]
+   },
+   {
+    "title": "Steady rod, fixed ends",
+    "steps": [
+     "GDE",
+     "BCs",
+     "N = 1 + L/dx",
+     "coefficient table",
+     "interior equation",
+     "matrix and elimination",
+     "back-substitution"
+    ],
+    "keywords": [
+     "coefficient table",
+     "forward elimination",
+     "backward substitution"
+    ]
+   }
+  ],
+  "checklist": [
+   "Draw the control volume figure first",
+   "State N = 1 + L/dx and dx",
+   "Write the coefficient table, then the interior equation",
+   "Write each boundary node as a half control volume",
+   "Show every elimination row with the pivot multiplier",
+   "If no dt is printed, justify it by stability"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★★ FVM procedure (theory, 7 marks): April Q3(a), MST-2 Q1(a)",
+   "sub": [
+    "Steps I to VI with the CV figure",
+    "4-mark version: one line per step"
+   ]
+  },
+  {
+   "h": "★★★ Steady rod and slab: April Q3(b), A2 Q1",
+   "sub": [
+    "25-3b answer: 100, 575, 800, 775, 500",
+    "A2 Q1: 120, 157.5, 170, 157.5, 120, equals the analytical solution"
+   ]
+  },
+  {
+   "h": "★★★ Fin: MST-2 Q1(b) = A2 Q2",
+   "sub": [
+    "coefficients 3.6, 7.23, 0.75; tip 3.615, 0.375",
+    "T: 225, 219.44, 215.51, 213.16, 212.38; Q = 23.00 W"
+   ]
+  },
+  {
+   "h": "★★★ Transient: April Q3(c), MST-2 Q1(c) = A2 Q3",
+   "sub": [
+    "implicit one step: 0, 146.41, 185.64, 196.15, 198.95, 199.65",
+    "explicit dt <= 2.5 s, Fo = 0.4; implicit with half end storage"
+   ]
+  }
+ ]
+}

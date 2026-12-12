@@ -1,0 +1,134 @@
+{
+ "id": "u4-t1",
+ "unit": "u4",
+ "order": 1,
+ "title": "CST triangle: shape functions, area coordinates, interpolation",
+ "priority": "medium",
+ "intro": {
+  "what": "The constant strain triangle has three nodes and linear displacement interpolation, so strain is constant. Area coordinates L1, L2, L3 are sub-area ratios.",
+  "why": "The CST is the simplest 2-D element and the base for the others.",
+  "learn": [
+   "explain why strain is constant",
+   "state the area coordinate sum",
+   "write the shape function formula"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Three nodes",
+   "body": [
+    "Each node has u and v. Strain is constant over the element."
+   ]
+  },
+  {
+   "h": "Area coordinates",
+   "body": [
+    "L1 = A1 / A, the area opposite node 1 over the total area. L1 + L2 + L3 = 1."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "The CST is a three-node triangle with linear displacement interpolation, giving constant strain and stress. Its shape functions equal the area coordinates.",
+  "book": "N_i = (a_i + b_i x + c_i y) / (2A), with b and c from the node coordinates.",
+  "simple": "A triangle where the strain is the same everywhere in it.",
+  "real": "A triangular patch of a plate."
+ },
+ "exam": {
+  "format": "Area A, b_i, c_i, N_i, then u = sum N_i u_i.",
+  "keywords": [
+   "CST",
+   "area coordinates",
+   "shape function",
+   "constant strain",
+   "triangle"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t1-s1",
+    "marks": 2,
+    "q": "Why is strain constant in a CST element?",
+    "a": "Displacement is linear in x and y, so its derivatives are constant."
+   },
+   {
+    "id": "u4-t1-s2",
+    "marks": 2,
+    "q": "What is the sum of the area coordinates?",
+    "a": "One: L1 + L2 + L3 = 1."
+   },
+   {
+    "id": "u4-t1-s3",
+    "marks": 3,
+    "q": "Give the shape function formula of a CST element.",
+    "a": "N_i = (a_i + b_i x + c_i y) / (2A)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t1-m1",
+    "marks": 1,
+    "q": "The CST element has how many DOF per node?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "6"
+    ],
+    "answer": 1,
+    "why": [
+     "Only one would be a scalar field.",
+     "Correct: u and v.",
+     "Three is not used in plane CST.",
+     "Six is the total for a beam-type node."
+    ]
+   },
+   {
+    "id": "u4-t1-m2",
+    "marks": 1,
+    "q": "Strain in a CST element is",
+    "options": [
+     "linear",
+     "quadratic",
+     "constant",
+     "zero"
+    ],
+    "answer": 2,
+    "why": [
+     "Linear is for higher-order elements.",
+     "Quadratic is not the CST result.",
+     "Correct: linear displacement gives constant strain.",
+     "Strain is not zero under load."
+    ]
+   },
+   {
+    "id": "u4-t1-m3",
+    "marks": 1,
+    "q": "The area coordinate L1 at node 1 equals",
+    "options": [
+     "0",
+     "1",
+     "1/2",
+     "infinity"
+    ],
+    "answer": 1,
+    "why": [
+     "Zero is at the opposite side.",
+     "Correct: all area is opposite the other nodes.",
+     "One half is not the node value.",
+     "Area coordinates are bounded."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "CST: three nodes, two DOF each, constant strain.",
+   "Shape functions are area coordinates.",
+   "L1 + L2 + L3 = 1.",
+   "N_i = (a_i + b_i x + c_i y) / (2A).",
+   "Interpolation is u = sum N_i u_i."
+  ]
+ }
+}

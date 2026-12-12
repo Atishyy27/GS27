@@ -1,0 +1,137 @@
+{
+ "id": "u5-t4",
+ "unit": "u5",
+ "order": 4,
+ "title": "K-means clustering",
+ "priority": "medium",
+ "intro": {
+  "what": "K-means groups unlabelled points into K clusters by repeatedly assigning points to the nearest centroid and moving each centroid to the mean of its points.",
+  "why": "The 2023 paper asks for a full run on 8 points with 2 clusters.",
+  "learn": [
+   "state the algorithm",
+   "build the iteration table",
+   "compute new centroids as means",
+   "stop when assignments do not change"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The loop",
+   "body": [
+    "Assign each point to the nearest centroid. Move each centroid to the mean of its cluster. Repeat until no point changes cluster."
+   ]
+  },
+  {
+   "h": "Checking the run",
+   "body": [
+    "Squared distances are enough to assign points. Centroids are sums divided by the count (4 points here, so divide by 4)."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "K-means is an unsupervised partitioning method. With initial centroids, each point is assigned to the nearest one, centroids are recomputed as cluster means, and the process repeats until the assignments are stable.",
+  "book": "Assignment: nearest centroid by Euclidean distance. Update: mu_k = mean of points in C_k. Stop: no change in assignments.",
+  "simple": "Pick K centres, group points by nearest centre, move the centres to their group middles, repeat.",
+  "real": "Dividing a class into two seating groups by moving the group leaders to the middle of their group."
+ },
+ "exam": {
+  "two": "State what K-means does and the update rule (mean of the cluster).",
+  "three": "Write the algorithm steps and say what is done in each iteration.",
+  "seven": "Definition, algorithm, initial centroids stated, the iteration-1 table with squared and actual distances, assignments, new centroids with sums, iteration 2 check, final clusters.",
+  "mistakes": [
+   "Dividing by 3 instead of 4",
+   "Forgetting to state the initial centroids",
+   "Stopping before checking iteration 2",
+   "Writing the S.No column as a feature"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t4-s1",
+    "marks": 2,
+    "q": "What is the centroid of a cluster?",
+    "a": "The mean (x, y) of the points assigned to it."
+   },
+   {
+    "id": "u5-t4-s2",
+    "marks": 2,
+    "q": "When does K-means stop?",
+    "a": "When no point changes cluster between two iterations."
+   },
+   {
+    "id": "u5-t4-s3",
+    "marks": 3,
+    "q": "New x-centroid of points with x = 1, 1.5, 1, 0.8.",
+    "a": "(1 + 1.5 + 1 + 0.8) / 4 = 4.3 / 4 = 1.075."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t4-m1",
+    "marks": 1,
+    "q": "K-means is",
+    "options": [
+     "supervised",
+     "unsupervised",
+     "regression",
+     "a neuron"
+    ],
+    "answer": 1,
+    "why": [
+     "It uses no labels.",
+     "Correct: it groups unlabelled points.",
+     "It predicts no value.",
+     "A neuron is a different model."
+    ]
+   },
+   {
+    "id": "u5-t4-m2",
+    "marks": 1,
+    "q": "A new centroid is the",
+    "options": [
+     "median of all points",
+     "first point",
+     "mean of its cluster",
+     "maximum point"
+    ],
+    "answer": 2,
+    "why": [
+     "Median is not used.",
+     "The first point is only the initial centroid.",
+     "Correct: the mean of the cluster's points.",
+     "Maximum is not a centroid."
+    ]
+   },
+   {
+    "id": "u5-t4-m3",
+    "marks": 1,
+    "q": "The run stops when",
+    "options": [
+     "K steps are done",
+     "assignments do not change",
+     "the centroids equal the points",
+     "the distance is 0"
+    ],
+    "answer": 1,
+    "why": [
+     "K is the number of clusters, not steps.",
+     "Correct: no assignment changes.",
+     "Not required.",
+     "Distance is rarely 0."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "K-means is unsupervised: it groups unlabelled points.",
+   "Assign each point to its nearest centroid.",
+   "Move each centroid to the mean of its points.",
+   "Stop when no point changes cluster.",
+   "Here the clusters are {1,2,3,4} and {5,6,7,8}."
+  ],
+  "oneMinute": "K-means: assign to nearest centroid, move centroids to cluster means, repeat until stable. From (1,1) and (3.3,3.1) it gives centroids (1.075,1.05) and (3.095,3.145) and two clusters of four points."
+ }
+}

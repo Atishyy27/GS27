@@ -1,0 +1,137 @@
+{
+ "id": "u5-t2",
+ "unit": "u5",
+ "order": 2,
+ "title": "Confusion matrix and performance measures",
+ "priority": "high",
+ "intro": {
+  "what": "A confusion matrix counts correct and wrong predictions; every performance measure is a ratio of its counts.",
+  "why": "Five of the ten paper items are this topic, including the ROC curve.",
+  "learn": [
+   "fill a 2x2 matrix from pairs",
+   "compute accuracy, precision, recall, specificity, F1, FPR",
+   "explain ROC and AUC",
+   "handle a 3-class matrix per class"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The 2x2 matrix",
+   "body": [
+    "Rows are actual, columns are predicted. TP and TN are correct; FP and FN are the two kinds of error."
+   ]
+  },
+  {
+   "h": "The metrics",
+   "body": [
+    "Accuracy = (TP+TN)/N. Precision = TP/(TP+FP). Recall = TP/(TP+FN). Specificity = TN/(TN+FP). F1 = 2PR/(P+R)."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "For binary classification, TP, TN, FP and FN come from comparing actual and predicted labels. Accuracy, precision, recall (TPR), specificity, FPR and F1 are ratios of these counts. ROC plots TPR against FPR over all thresholds.",
+  "book": "Accuracy (TP+TN)/N; precision TP/(TP+FP); recall TP/(TP+FN); specificity TN/(TN+FP); FPR FP/(FP+TN); F1 2TP/(2TP+FP+FN).",
+  "simple": "Count the four outcomes, then divide in the right place.",
+  "real": "A smoke alarm: a real fire caught is recall; a false alarm is FP."
+ },
+ "exam": {
+  "two": "Write the 2x2 matrix with the counts, then accuracy in one line.",
+  "three": "Matrix, accuracy, precision and recall with formulas and values.",
+  "seven": "Label each sample, fill the matrix, check totals, then every metric with formula and value, then ROC: TPR against FPR, threshold sweep, diagonal, AUC.",
+  "mistakes": [
+   "Dividing precision by the actual total",
+   "Confusing FN and FP",
+   "Plotting FPR on the y-axis",
+   "Forgetting the row and column totals check"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t2-s1",
+    "marks": 2,
+    "q": "Define precision.",
+    "a": "Precision = TP/(TP+FP): of the predicted positives, the fraction truly positive."
+   },
+   {
+    "id": "u5-t2-s2",
+    "marks": 2,
+    "q": "What is FPR?",
+    "a": "FPR = FP/(FP+TN): the fraction of actual negatives wrongly flagged positive."
+   },
+   {
+    "id": "u5-t2-s3",
+    "marks": 3,
+    "q": "With TP 4, FN 1, FP 2, TN 3, find recall.",
+    "a": "Recall = 4/(4+1) = 0.8."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t2-m1",
+    "marks": 1,
+    "q": "Recall is the same as",
+    "options": [
+     "specificity",
+     "precision",
+     "TPR",
+     "FPR"
+    ],
+    "answer": 2,
+    "why": [
+     "Specificity is TN/(TN+FP).",
+     "Precision divides by predicted positives.",
+     "Correct: TPR = TP/(TP+FN) = recall.",
+     "FPR is the false alarm rate."
+    ]
+   },
+   {
+    "id": "u5-t2-m2",
+    "marks": 1,
+    "q": "The top-left corner of a ROC plot is",
+    "options": [
+     "random",
+     "perfect",
+     "worst",
+     "no threshold"
+    ],
+    "answer": 1,
+    "why": [
+     "Random is the diagonal.",
+     "Correct: FPR 0 and TPR 1.",
+     "Worst is bottom-right.",
+     "Every point has a threshold."
+    ]
+   },
+   {
+    "id": "u5-t2-m3",
+    "marks": 1,
+    "q": "F1 is the harmonic mean of",
+    "options": [
+     "accuracy and FPR",
+     "precision and recall",
+     "TP and TN",
+     "AUC and accuracy"
+    ],
+    "answer": 1,
+    "why": [
+     "Those are not the pair in F1.",
+     "Correct: F1 = 2PR/(P+R).",
+     "TP and TN are counts, not rates.",
+     "AUC is not part of F1."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Matrix rows are actual, columns predicted.",
+   "Precision divides by predicted positives; recall by actual positives.",
+   "F1 = 2TP/(2TP+FP+FN) is high only when precision and recall are both high.",
+   "ROC plots TPR against FPR over all thresholds; AUC summarises it.",
+   "For 3 classes, compute precision, recall and F1 per class, then average."
+  ],
+  "oneMinute": "Fill the 2x2 matrix, then divide each count by its correct total: precision by the predicted column, recall by the actual row. ROC sweeps the threshold and plots TPR against FPR."
+ }
+}

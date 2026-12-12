@@ -1,0 +1,356 @@
+{
+  "id": "u2-t3",
+  "unit": "u2",
+  "order": 3,
+  "title": "Whirling of shafts and critical speed",
+  "priority": "high",
+  "intro": {
+    "what": "A rotating shaft with a disc can bend and the bent shaft rotates about the bearing axis. This is whirling. At a particular speed, the critical speed, the whirl amplitude becomes very large.",
+    "why": "Every paper has one whirling question: theory (phase reversal 23-2a; derivation with damping 19-2c) or a numerical (25-2e, m25a-2, 18-3c).",
+    "learn": [
+      "critical speed = bending natural frequency",
+      "O, S, G definitions and the equation of motion",
+      "y/e = r^2/(1 - r^2) and with damping",
+      "phase reversal and self-centring",
+      "Dunkerley and Rayleigh for several discs"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "What whirling is",
+      "body": [
+        "The shaft is slightly bent because the centre of gravity G of the disc is not exactly on the shaft centre S: the distance SG is the eccentricity e. The shaft turns about the bearing axis O with the bend.",
+        "The deflection y = OS grows near the critical speed, where the rotation speed equals the natural frequency of the shaft and disc."
+      ]
+    },
+    {
+      "h": "Critical speed",
+      "body": [
+        "Treat the shaft as a spring k carrying a mass m. Then omega_c = sqrt(k/m) = sqrt(g/delta_st). Convert to rpm with N = 60 omega / (2 pi).",
+        "Stiffness for the usual cases: simply supported beam with central load k = 48EI/L^3; fixed-fixed k = 192EI/L^3; cantilever k = 3EI/L^3. I = pi d^4/64 for a solid circular shaft."
+      ]
+    },
+    {
+      "h": "Whirl amplitude",
+      "body": [
+        "Undamped: y/e = r^2/(1 - r^2). With damping: y/e = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2), tan phi = 2 zeta r/(1 - r^2). At r = 1 y = e/(2 zeta).",
+        "For r much above 1, y tends to e with G falling on the bearing axis: self-centring. This is why high-speed turbines run above their critical speed."
+      ]
+    },
+    {
+      "h": "Phase reversal",
+      "body": [
+        "Below the critical speed G is outside S (on the same side as the deflection). Above it, G is between O and S: the phase has reversed by 180 degrees."
+      ]
+    },
+    {
+      "h": "Several discs: Dunkerley and Rayleigh",
+      "body": [
+        "Dunkerley: 1/omega_c^2 = 1/omega_1^2 + 1/omega_2^2 + ... + 1/omega_s^2, where each omega is the critical speed with only that disc (and the shaft) alone. It gives a lower bound. Rayleigh: omega^2 = g (sum w_i y_i)/(sum w_i y_i^2), where y_i is the static deflection at each disc."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u2-t3-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 520 240' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><circle cx='140' cy='120' r='85' stroke-dasharray='4 3'/><circle cx='190' cy='120' r='6' fill='currentColor'/><circle cx='140' cy='120' r='5' fill='currentColor'/><circle cx='222' cy='120' r='5' fill='currentColor'/><line x1='140' y1='120' x2='190' y2='120'/><line x1='190' y1='120' x2='222' y2='120' stroke-dasharray='3 2'/></g><g stroke='currentColor' fill='none' stroke-width='1.5'><line x1='330' y1='170' x2='500' y2='170'/><line x1='330' y1='170' x2='330' y2='50'/><path d='M330 170 L380 168 L415 150 L440 90 L460 70 L480 66 L500 64' stroke-width='2'/><line x1='330' y1='135' x2='500' y2='135' stroke-dasharray='3 3'/></g><g fill='currentColor' font-size='13'><text x='122' y='145'>O</text><text x='185' y='145'>S</text><text x='218' y='145'>G</text><text x='95' y='225'>O bearing axis, S shaft centre, G centre of gravity</text><text x='160' y='100'>y</text><text x='200' y='108'>e</text><text x='395' y='190'>r = omega / omega_n</text><text x='345' y='62'>y / e</text><text x='336' y='130'>1</text></g></svg>",
+      "alt": "Left: whirling disc with bearing axis O, shaft centre S and centre of gravity G in a line. Right: y/e against r curve rising to a peak at r = 1 and settling at 1.",
+      "caption": "Whirling shaft: O, S, G and the amplitude ratio y/e. Below r = 1 G is outside S; above r = 1 G is between O and S.",
+      "explain": [
+        "Left: S moves on a circle of radius y around O; G sits e beyond S (below critical speed).",
+        "Right: y/e rises to a peak at r = 1 and settles to 1 at high speed: the shaft centre falls back towards O (self-centring).",
+        "The sketch is the one to draw for the 7-mark derivation."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Whirling is the rotation of the bent shaft about the bearing axis. The critical speed is the speed at which it equals the bending natural frequency: omega_c = sqrt(k/m) = sqrt(g/delta_st). Whirl amplitude: y/e = r^2/sqrt((1 - r^2)^2 + (2 zeta r)^2).",
+    "book": "Rao 3.? and Grover: shaft with a disc at the centre, x and y equations m(x'' - e omega^2 cos omega t) + c x' + k x = 0 and the similar one in y.",
+    "simple": "A skipping rope turning faster and faster: it swings wildly at one speed, then runs smoothly beyond it.",
+    "real": "A washing machine drum or a steam turbine passes through its critical speed during start-up."
+  },
+  "formulas": [
+    {
+      "id": "u2-t3-F1",
+      "name": "Critical speed",
+      "latex": "$$\\omega_c=\\sqrt{\\frac{k}{m}}=\\sqrt{\\frac{g}{\\delta_{st}}},\\quad N_c=\\frac{60\\omega_c}{2\\pi}$$",
+      "symbols": [
+        {
+          "sym": "$\\delta_{st}$",
+          "meaning": "static deflection under the disc weight",
+          "unit": "m"
+        }
+      ],
+      "when": "Any critical speed.",
+      "conditions": "Massless shaft.",
+      "mistakes": [
+        "using mass in N instead of kg"
+      ]
+    },
+    {
+      "id": "u2-t3-F2",
+      "name": "Whirl amplitude with damping",
+      "latex": "$$\\frac{y}{e}=\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$e$",
+          "meaning": "eccentricity SG",
+          "unit": "m"
+        },
+        {
+          "sym": "$y$",
+          "meaning": "whirl radius OS",
+          "unit": "m"
+        }
+      ],
+      "when": "Damped whirl.",
+      "conditions": "",
+      "mistakes": [
+        "using F0/k"
+      ]
+    },
+    {
+      "id": "u2-t3-F3",
+      "name": "Beam stiffnesses",
+      "latex": "$$k=\\frac{48EI}{L^3}\\ (\\text{pinned}),\\quad \\frac{192EI}{L^3}\\ (\\text{fixed}),\\quad \\frac{3EI}{L^3}\\ (\\text{cantilever})$$",
+      "symbols": [
+        {
+          "sym": "$I$",
+          "meaning": "second moment of area",
+          "unit": "m^4"
+        }
+      ],
+      "when": "Shaft stiffness.",
+      "conditions": "Load at the centre (or tip).",
+      "mistakes": [
+        "taking I = pi d^3/64"
+      ]
+    },
+    {
+      "id": "u2-t3-F4",
+      "name": "Dunkerley",
+      "latex": "$$\\frac{1}{\\omega_c^2}=\\frac{1}{\\omega_1^2}+\\frac{1}{\\omega_2^2}+\\cdots$$",
+      "symbols": [
+        {
+          "sym": "$\\omega_i$",
+          "meaning": "frequency with only disc i",
+          "unit": "rad/s"
+        }
+      ],
+      "when": "Several discs.",
+      "conditions": "Lower-bound estimate.",
+      "mistakes": [
+        "adding frequencies instead of 1/omega^2"
+      ]
+    },
+    {
+      "id": "u2-t3-F5",
+      "name": "Shaft power lost to damping",
+      "latex": "$$P=c\\,\\omega^2y^2$$",
+      "symbols": [
+        {
+          "sym": "$c$",
+          "meaning": "damping",
+          "unit": "N s/m"
+        }
+      ],
+      "when": "Power to drive the whirling shaft.",
+      "conditions": "Whirl at the shaft speed.",
+      "mistakes": [
+        "forgetting the square on y"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u2-t3-e1",
+      "level": "easy",
+      "question": "A shaft with a central disc deflects 2 mm under the weight of the disc. Find its critical speed in rpm (massless shaft, no damping).",
+      "given": [
+        {
+          "sym": "$\\delta_{st}$",
+          "val": "2",
+          "unit": "mm"
+        }
+      ],
+      "find": "Critical speed in rpm",
+      "why": "The critical speed is the bending natural frequency sqrt(g/delta_st).",
+      "steps": [
+        {
+          "say": "Natural frequency. WHY: k = mg/delta_st so k/m = g/delta_st.",
+          "latex": "$$\\omega_c=\\sqrt{\\frac{g}{\\delta_{st}}}=\\sqrt{\\frac{9.81}{0.002}}=70.04\\ \\mathrm{rad/s}$$"
+        },
+        {
+          "say": "In rpm.",
+          "latex": "$$N_c=\\frac{60\\omega_c}{2\\pi}=668.8\\ \\mathrm{rpm}$$"
+        }
+      ],
+      "answer": {
+        "text": "$N_{c}$ = 668.8 rpm"
+      },
+      "check": [
+        {
+          "name": "omega_c",
+          "py": "sqrt(9.81/0.002)",
+          "expect": 70.03570517957252,
+          "tol": 0.14007141035914503
+        },
+        {
+          "name": "N_c",
+          "py": "60*sqrt(9.81/0.002)/(2*pi)",
+          "expect": 668.7917203353375,
+          "tol": 1.337583440670675
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    },
+    {
+      "id": "u2-t3-e2",
+      "level": "exam",
+      "question": "A shaft with eccentricity e = 1 mm runs at r = 2 times its critical speed without damping. Find y and say where G lies.",
+      "given": [
+        {
+          "sym": "$e$",
+          "val": "1",
+          "unit": "mm"
+        },
+        {
+          "sym": "$r$",
+          "val": "2",
+          "unit": ""
+        }
+      ],
+      "find": "y",
+      "why": "Undamped whirl amplitude and its sign.",
+      "steps": [
+        {
+          "say": "Formula. WHY: y/e = r^2/(1 - r^2).",
+          "latex": "$$\\frac{y}{e}=\\frac{4}{1-4}=-1.333$$"
+        },
+        {
+          "say": "Amplitude and position. WHY: the minus sign means G is between O and S (phase reversal).",
+          "latex": "$$y=-1.333\\ \\mathrm{mm}\\ \\Rightarrow\\ |y|=1.333\\ \\mathrm{mm}$$"
+        }
+      ],
+      "answer": {
+        "text": "y = -1.333 mm: whirl radius 1.333 mm with G between O and S"
+      },
+      "check": [
+        {
+          "name": "y/e",
+          "py": "4/(1-4)",
+          "expect": -1.3333333333333333,
+          "tol": 0.0026666666666666666
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    }
+  ],
+  "exam": {
+    "two": "Explain phase reversal in whirling (23-2a).",
+    "three": "Critical speed of a shaft with a disc (m25a-2, 25-2e).",
+    "seven": "Derive the whirl amplitude with damping (19-2c); critical speed and amplitude ratio (25-2e); stress and power of a whirling shaft (18-3c).",
+    "mistakes": [
+      "leaving out the O, S, G figure",
+      "wrong sign of y/e above the critical speed",
+      "forgetting E units",
+      "using diameter in mm in I"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u2-t3-s1",
+        "marks": 2,
+        "q": "Define the critical speed of a shaft.",
+        "a": "The speed at which the shaft rotation equals its bending natural frequency, so whirl amplitude tends to infinity (without damping)."
+      },
+      {
+        "id": "u2-t3-s2",
+        "marks": 2,
+        "q": "Write y/e for an undamped shaft.",
+        "a": "y/e = r^2/(1 - r^2), r = omega/omega_n."
+      },
+      {
+        "id": "u2-t3-s3",
+        "marks": 3,
+        "q": "What is self-centring?",
+        "a": "For r much above 1, y tends to -e: the centre of gravity G lies on the bearing axis, the shaft runs smoothly."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u2-t3-m1",
+        "marks": 1,
+        "q": "At r much greater than 1, the whirl radius y tends to",
+        "options": [
+          "0",
+          "e",
+          "infinity",
+          "-1"
+        ],
+        "answer": 1,
+        "why": [
+          "That is for r tending to 0.",
+          "Correct in magnitude (y = -e).",
+          "That is only at r = 1.",
+          "y has the unit of length."
+        ]
+      },
+      {
+        "id": "u2-t3-m2",
+        "marks": 1,
+        "q": "For a simply supported shaft with a central disc, the stiffness is",
+        "options": [
+          "3EI/L^3",
+          "48EI/L^3",
+          "192EI/L^3",
+          "EI/L"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the cantilever.",
+          "Correct.",
+          "That is for fixed ends.",
+          "That has the wrong dimension."
+        ]
+      },
+      {
+        "id": "u2-t3-m3",
+        "marks": 1,
+        "q": "Phase reversal occurs",
+        "options": [
+          "below the critical speed",
+          "at the critical speed only",
+          "when the speed crosses the critical speed",
+          "never with damping"
+        ],
+        "answer": 2,
+        "why": [
+          "There y/e is positive.",
+          "It is a change through the critical speed.",
+          "Correct: y/e changes sign.",
+          "With damping the change is smooth, still 180 degrees."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Critical speed = sqrt(k/m) = sqrt(g/delta_st) in rad/s; N = 60 omega/(2 pi).",
+      "O is the bearing axis, S the shaft centre, G the centre of gravity, e = SG, y = OS.",
+      "y/e = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2); at r = 1, y = e/(2 zeta).",
+      "Above the critical speed G is between O and S: phase reversal and self-centring.",
+      "For several discs use Dunkerley (1/omega^2 adds) or Rayleigh."
+    ],
+    "oneMinute": "k from beam formula; omega_c = sqrt(k/m); y/e = r^2/(1 - r^2); negative above critical (phase reversal); self-centring as r large; Dunkerley adds 1/omega^2."
+  },
+  "pyqRefs": [
+    "25-2e",
+    "23-2a",
+    "19-2c",
+    "18-3c",
+    "m25a-2"
+  ]
+}

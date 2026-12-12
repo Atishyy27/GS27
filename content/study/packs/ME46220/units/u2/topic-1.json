@@ -1,0 +1,489 @@
+{
+ "id": "u2-t1",
+ "unit": "u2",
+ "order": 1,
+ "title": "Finite difference formulas, Gauss elimination and Gauss-Seidel",
+ "priority": "medium",
+ "intro": {
+  "what": "A finite difference formula replaces a derivative by a combination of values at neighbouring grid points. The Taylor series gives these formulas. Once every node has its equation, you get a set of linear equations that you solve by Gauss elimination (direct) or Gauss-Seidel (iterative).",
+  "why": "Every numerical in this unit ends with a matrix solved by Gauss elimination, and the 7-mark theory can ask you to derive the formulas. Sir's slides 39 to 48 are exactly this topic.",
+  "learn": [
+   "write the Taylor series for the node on each side and get forward, backward and central formulas",
+   "derive the second-derivative formula (T_(i+1) - 2 T_i + T_(i-1)) / dx^2",
+   "do Gauss elimination in sir's way: forward elimination rows, then backward substitution",
+   "do Gauss-Seidel iterations and say when each method is used"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What 'finite difference' means",
+   "body": [
+    "A derivative is the slope of a curve at one point. A computer cannot take a limit, so it uses the slope between two nearby points instead. The nearby points are the nodes of a grid with spacing dx.",
+    "Node i sits at x_i, its left neighbour is node i-1 and its right neighbour is node i+1. The value of the unknown at node i is written T_i."
+   ]
+  },
+  {
+   "h": "Taylor series gives the formulas",
+   "body": [
+    "Write the value one step to the right: T_(i+1) = T_i + dx T' + (dx^2/2) T'' + (dx^3/6) T''' + ... and one step to the left: T_(i-1) = T_i - dx T' + (dx^2/2) T'' - (dx^3/6) T''' + ...",
+    "Rearrange the first for T' and you get the forward difference (T_(i+1) - T_i)/dx. Rearrange the second and you get the backward difference (T_i - T_(i-1))/dx. Subtract the second from the first: the T'' terms cancel and you get the central difference (T_(i+1) - T_(i-1))/(2 dx).",
+    "Add the two series: the T' terms cancel. Rearranging gives T'' = (T_(i+1) - 2 T_i + T_(i-1))/dx^2. This one is the workhorse of the whole unit, because the heat equation has a second derivative.",
+    "Sir's slides write the dropped terms as H.O.T. (higher order terms) and never print the order. From the series the first dropped term is of size dx for forward and backward differences and of size dx^2 for the central ones. Say 'forward and backward O(dx), central O(dx^2)' in the exam."
+   ]
+  },
+  {
+   "h": "From formulas to a set of equations",
+   "body": [
+    "Put the central second difference into the governing equation at every interior node. Each node gives one linear equation in the three values T_(i-1), T_i, T_(i+1). The boundary nodes give their own equations from the boundary conditions.",
+    "N nodes give N equations in N unknowns. Because each equation only touches neighbours, the matrix has three non-zero diagonals (a tridiagonal matrix)."
+   ]
+  },
+  {
+   "h": "Gauss elimination (direct method)",
+   "body": [
+    "Write the system as an augmented matrix [A : b]. Forward elimination turns every entry below the diagonal into 0 by combining rows, giving an upper triangular matrix. Backward substitution then finds the last unknown first and works up.",
+    "Sir's way of eliminating: to remove a -1 below a pivot p, multiply the lower row by p and add the upper row (for an entry of -c, add c times the upper row). For a pivot 2: R3 -> 2 R3 + R2. For a pivot 1 (the first row): R2 -> R2 + R1. Do not divide the rows, so no coefficient is rounded.",
+    "The slides' general form is a_ij -> a_ij - (a_ik/a_kk) a_kj, b_i -> b_i - (a_ik/a_kk) b_k, and x_n = b_n/a_nn, then x_(n-1) = (b_(n-1) - a_(n-1,n) x_n)/a_(n-1,n-1) and so on up to x_1."
+   ]
+  },
+  {
+   "h": "Gauss-Seidel (iterative method)",
+   "body": [
+    "Solve each equation for its own unknown. Start from a guess (often all zeros). Sweep through the nodes in order, and use each newly computed value immediately in the next equation. Repeat until the values stop changing.",
+    "It works when the diagonal dominates the row (as in our heat equations). Direct elimination gives the exact answer in one pass; Gauss-Seidel needs several sweeps but is simple to code. TDMA is not in sir's slides, so do not write it."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "A finite difference formula approximates a derivative by nodal values, derived from the Taylor series: forward (T_(i+1) - T_i)/dx, backward (T_i - T_(i-1))/dx, central (T_(i+1) - T_(i-1))/(2dx), and second derivative (T_(i+1) - 2T_i + T_(i-1))/dx^2. The resulting linear system is solved directly by Gauss elimination (forward elimination, backward substitution) or iteratively by Gauss-Seidel.",
+  "book": "Taylor: phi_(i+1) = phi_i + dx phi' + dx^2/2! phi'' + ... ; phi_(i-1) = phi_i - dx phi' + dx^2/2! phi'' - ... Central second derivative: (phi_(i+1) - 2 phi_i + phi_(i-1))/dx^2 + H.O.T.",
+  "simple": "Slope from two neighbours instead of a limit; then solve the equations one node at a time or all together.",
+  "real": "Estimating the speed of a car from two photos taken a second apart."
+ },
+ "formulas": [
+  {
+   "id": "u2-t1-F1",
+   "name": "Forward, backward, central first derivative",
+   "latex": "$$\\frac{d\\phi}{dx}\\Big|_i=\\frac{\\phi_{i+1}-\\phi_i}{\\Delta x},\\quad \\frac{\\phi_i-\\phi_{i-1}}{\\Delta x},\\quad \\frac{\\phi_{i+1}-\\phi_{i-1}}{2\\Delta x}$$",
+   "symbols": [
+    {
+     "sym": "$\\phi_i$",
+     "meaning": "value at node i",
+     "unit": "same as phi"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "meaning": "node spacing",
+     "unit": "m"
+    }
+   ],
+   "when": "Slope at node i from its neighbours.",
+   "conditions": "Equal spacing.",
+   "mistakes": [
+    "dividing the central difference by dx instead of 2 dx"
+   ]
+  },
+  {
+   "id": "u2-t1-F2",
+   "name": "Central second derivative",
+   "latex": "$$\\frac{d^2\\phi}{dx^2}\\Big|_i=\\frac{\\phi_{i+1}-2\\phi_i+\\phi_{i-1}}{\\Delta x^2}$$",
+   "symbols": [
+    {
+     "sym": "$\\phi_i$",
+     "meaning": "value at node i",
+     "unit": "-"
+    }
+   ],
+   "when": "Any diffusion term.",
+   "conditions": "Equal spacing.",
+   "mistakes": [
+    "forgetting the 2 on the middle term",
+    "dividing by dx instead of dx squared"
+   ]
+  },
+  {
+   "id": "u2-t1-F3",
+   "name": "Gauss-Seidel update",
+   "latex": "$$x_i^{k+1}=\\frac{b_i}{a_{ii}}-\\Big[\\sum_{j<i}\\frac{a_{ij}}{a_{ii}}x_j^{k+1}+\\sum_{j>i}\\frac{a_{ij}}{a_{ii}}x_j^{k}\\Big]$$",
+   "symbols": [
+    {
+     "sym": "$k$",
+     "meaning": "iteration number",
+     "unit": "-"
+    }
+   ],
+   "when": "Iterative solution.",
+   "conditions": "Diagonally dominant matrix converges.",
+   "mistakes": [
+    "using old values for nodes already updated in the same sweep"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t1-e1",
+   "level": "easy",
+   "question": "For f(x) = x^2 at x = 1 with dx = 0.1, find the forward, backward and central first derivatives and the central second derivative. (Practice numbers, not from a paper.)",
+   "given": [
+    {
+     "sym": "$f$",
+     "val": "x^2",
+     "unit": ""
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.1",
+     "unit": ""
+    }
+   ],
+   "find": "four difference values; exact f' = 2, f'' = 2",
+   "why": "Shows that the central formula is exact for a parabola and the one-sided formulas are not.",
+   "steps": [
+    {
+     "say": "Values: f(0.9) = 0.81, f(1) = 1, f(1.1) = 1.21.",
+     "latex": ""
+    },
+    {
+     "say": "Forward.",
+     "latex": "$$\\frac{1.21-1}{0.1}=2.1$$"
+    },
+    {
+     "say": "Backward.",
+     "latex": "$$\\frac{1-0.81}{0.1}=1.9$$"
+    },
+    {
+     "say": "Central, first derivative.",
+     "latex": "$$\\frac{1.21-0.81}{0.2}=2.0$$"
+    },
+    {
+     "say": "Central, second derivative.",
+     "latex": "$$\\frac{1.21-2(1)+0.81}{0.01}=2.0$$"
+    }
+   ],
+   "answer": {
+    "text": "forward 2.1, backward 1.9, central 2.0, second derivative 2.0"
+   },
+   "check": [
+    {
+     "name": "forward",
+     "py": "(1.21-1)/0.1",
+     "expect": 2.1,
+     "tol": 1e-06
+    },
+    {
+     "name": "backward",
+     "py": "(1-0.81)/0.1",
+     "expect": 1.9,
+     "tol": 1e-06
+    },
+    {
+     "name": "central",
+     "py": "(1.21-0.81)/0.2",
+     "expect": 2.0,
+     "tol": 1e-06
+    },
+    {
+     "name": "second",
+     "py": "(1.21-2*1+0.81)/0.01",
+     "expect": 2.0,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice example"
+  },
+  {
+   "id": "u2-t1-e2",
+   "level": "exam",
+   "question": "Solve by Gauss elimination (sir's way): 2 T1 - T2 = 1, -T1 + 2 T2 - T3 = 0, -T2 + 2 T3 = 1. (Practice system with the same shape as the heat-conduction matrices.)",
+   "given": [
+    {
+     "sym": "$A$",
+     "val": "tridiagonal 2, -1",
+     "unit": ""
+    },
+    {
+     "sym": "$b$",
+     "val": "(1, 0, 1)",
+     "unit": ""
+    }
+   ],
+   "find": "T1, T2, T3",
+   "why": "Same row operations as every steady FDM question: forward elimination to upper triangular, then backward substitution.",
+   "steps": [
+    {
+     "say": "Augmented matrix.",
+     "latex": "$$\\left[\\begin{array}{ccc|c}2 & -1 & 0 & 1 \\\\ -1 & 2 & -1 & 0 \\\\ 0 & -1 & 2 & 1\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, column 1: $R_2\\to 2R_2+R_1$",
+     "latex": "$$\\left[\\begin{array}{ccc|c}2 & -1 & 0 & 1 \\\\ 0 & 3 & -2 & 1 \\\\ 0 & -1 & 2 & 1\\end{array}\\right]$$"
+    },
+    {
+     "say": "Forward elimination, column 2: $R_3\\to 3R_3+R_2$",
+     "latex": "$$\\left[\\begin{array}{ccc|c}2 & -1 & 0 & 1 \\\\ 0 & 3 & -2 & 1 \\\\ 0 & 0 & 4 & 4\\end{array}\\right]$$"
+    },
+    {
+     "say": "Backward substitution (from the last row up)",
+     "latex": "$$\\begin{aligned}T_{3}&=\\frac{4}{4}=1 \\\\ T_{2}&=\\frac{1 + 2(1)}{3}=1 \\\\ T_{1}&=\\frac{1 + 1}{2}=1\\end{aligned}$$"
+    },
+    {
+     "say": "Check in the first equation.",
+     "latex": "$$2(1)-1=1\\ \\checkmark$$"
+    }
+   ],
+   "answer": {
+    "text": "T1 = T2 = T3 = 1"
+   },
+   "check": [
+    {
+     "name": "e2 T1 by back-substitution",
+     "py": "(1.0 - (-1.0)*((1.0 - (-2.0)*((4.0)/(4.0)))/(3.0)))/(2.0)",
+     "expect": 1.0,
+     "tol": 1e-06
+    },
+    {
+     "name": "e2 T2 by back-substitution",
+     "py": "(1.0 - (-2.0)*((4.0)/(4.0)))/(3.0)",
+     "expect": 1.0,
+     "tol": 1e-06
+    },
+    {
+     "name": "e2 T3 by back-substitution",
+     "py": "(4.0)/(4.0)",
+     "expect": 1.0,
+     "tol": 1e-06
+    },
+    {
+     "name": "row 1 check",
+     "py": "2*1-1",
+     "expect": 1.0,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice example in sir's style"
+  },
+  {
+   "id": "u2-t1-e3",
+   "level": "easy",
+   "question": "Do three Gauss-Seidel sweeps on the same system, starting from T = (0, 0, 0).",
+   "given": [
+    {
+     "sym": "$T^0$",
+     "val": "(0, 0, 0)",
+     "unit": ""
+    }
+   ],
+   "find": "T after each sweep",
+   "why": "Shows the iteration creeping to the exact answer (1, 1, 1) that elimination gave in one pass.",
+   "steps": [
+    {
+     "say": "Rewrite each equation for its own unknown.",
+     "latex": "$$T_1=\\frac{1+T_2}{2},\\quad T_2=\\frac{T_1+T_3}{2},\\quad T_3=\\frac{1+T_2}{2}$$"
+    },
+    {
+     "say": "Sweep 1 (new values used at once).",
+     "latex": "$$T_1=0.5,\\ T_2=\\frac{0.5+0}{2}=0.25,\\ T_3=\\frac{1+0.25}{2}=0.625$$"
+    },
+    {
+     "say": "Sweep 2.",
+     "latex": "$$T_1=\\frac{1+0.25}{2}=0.625,\\ T_2=\\frac{0.625+0.625}{2}=0.625,\\ T_3=\\frac{1+0.625}{2}=0.8125$$"
+    },
+    {
+     "say": "Sweep 3.",
+     "latex": "$$T_1=0.8125,\\ T_2=0.8125,\\ T_3=0.90625$$"
+    }
+   ],
+   "answer": {
+    "text": "(0.5, 0.25, 0.625), then (0.625, 0.625, 0.8125), then (0.8125, 0.8125, 0.90625), moving towards (1, 1, 1)"
+   },
+   "check": [
+    {
+     "name": "sweep1 T2",
+     "py": "(0.5+0)/2",
+     "expect": 0.25,
+     "tol": 1e-06
+    },
+    {
+     "name": "sweep2 T2",
+     "py": "(0.625+0.625)/2",
+     "expect": 0.625,
+     "tol": 1e-06
+    },
+    {
+     "name": "sweep2 T3",
+     "py": "(1+0.625)/2",
+     "expect": 0.8125,
+     "tol": 1e-06
+    },
+    {
+     "name": "sweep3 T3",
+     "py": "(1+0.8125)/2",
+     "expect": 0.90625,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice example"
+  }
+ ],
+ "exam": {
+  "two": "Write the central second-difference formula, or one line each on Gauss elimination (direct) and Gauss-Seidel (iterative).",
+  "three": "Derive the forward and central first-derivative formulas from the Taylor series, with the dropped term named H.O.T.",
+  "seven": "Derive all four formulas from the two Taylor series (write both series, then add or subtract), or show a 3x3 Gauss elimination with the row operations and the back-substitution.",
+  "mistakes": [
+   "writing T'' = (T_(i+1) - T_(i-1))/(2dx)",
+   "using old values in Gauss-Seidel inside the same sweep",
+   "dividing rows during elimination and rounding",
+   "back-substituting from the first row instead of the last"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t1-s1",
+    "marks": 2,
+    "q": "Write the central difference formula for the second derivative.",
+    "a": "d2T/dx2 at i = (T_(i+1) - 2 T_i + T_(i-1)) / dx^2, from adding the two Taylor series."
+   },
+   {
+    "id": "u2-t1-s2",
+    "marks": 2,
+    "q": "Which formulas come from subtracting the two Taylor series?",
+    "a": "The central first derivative (T_(i+1) - T_(i-1)) / (2 dx), because the T'' terms cancel."
+   },
+   {
+    "id": "u2-t1-s3",
+    "marks": 3,
+    "q": "Compare Gauss elimination and Gauss-Seidel.",
+    "a": "Gauss elimination is direct: forward elimination to an upper triangular matrix, then backward substitution gives the answer in one pass. Gauss-Seidel is iterative: solve each equation for its own unknown, use new values at once, repeat until converged."
+   },
+   {
+    "id": "u2-t1-s4",
+    "marks": 2,
+    "q": "In sir's elimination how do you remove a -1 below a pivot 3?",
+    "a": "Multiply the lower row by 3 and add the upper row: R_lower -> 3 R_lower + R_upper. No division, so no rounding."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t1-m1",
+    "marks": 1,
+    "q": "The central difference (T_(i+1) - T_(i-1))/(2 dx) is obtained by",
+    "options": [
+     "adding the two Taylor series",
+     "subtracting the backward series from the forward series",
+     "multiplying the two series",
+     "using only the forward series"
+    ],
+    "answer": 1,
+    "why": [
+     "Adding cancels the first-derivative terms, which gives the second derivative.",
+     "Correct: subtracting cancels the T'' terms and leaves 2 dx T'.",
+     "Multiplying the series is not a method here.",
+     "The forward series alone gives the forward difference."
+    ]
+   },
+   {
+    "id": "u2-t1-m2",
+    "marks": 1,
+    "q": "Which difference needs only the nodes i-1, i and i+1 and has a dx^2 in the denominator?",
+    "options": [
+     "forward first derivative",
+     "backward first derivative",
+     "central second derivative",
+     "central first derivative"
+    ],
+    "answer": 2,
+    "why": [
+     "Forward uses nodes i and i+1 and divides by dx.",
+     "Backward uses nodes i-1 and i and divides by dx.",
+     "Correct: (T_(i+1) - 2T_i + T_(i-1))/dx^2.",
+     "Central first derivative divides by 2 dx."
+    ]
+   },
+   {
+    "id": "u2-t1-m3",
+    "marks": 1,
+    "q": "Gauss-Seidel differs from Gauss elimination because it",
+    "options": [
+     "needs no guess",
+     "gives the exact answer in one pass",
+     "is iterative and uses each updated value as soon as it is computed",
+     "cannot be used for heat conduction"
+    ],
+    "answer": 2,
+    "why": [
+     "Gauss-Seidel needs a starting guess.",
+     "That describes the direct method.",
+     "Correct.",
+     "It can be used when the diagonal dominates, as in heat conduction."
+    ]
+   },
+   {
+    "id": "u2-t1-m4",
+    "marks": 1,
+    "q": "After forward elimination the matrix is",
+    "options": [
+     "diagonal",
+     "lower triangular",
+     "upper triangular",
+     "unchanged"
+    ],
+    "answer": 2,
+    "why": [
+     "Diagonal would need back elimination as well.",
+     "The entries below the diagonal are made zero, so it is upper triangular.",
+     "Correct: backward substitution then starts from the last row.",
+     "The rows have changed."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t1-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "For f(x) = x^2 at x = 2 with dx = 0.5, find the central first derivative. (f(1.5) = 2.25, f(2.5) = 6.25.)",
+    "given": [
+     {
+      "sym": "$\\Delta x$",
+      "val": "0.5",
+      "unit": ""
+     }
+    ],
+    "find": "$f'(2)$",
+    "steps": [
+     {
+      "say": "Central formula.",
+      "latex": "$$\\frac{6.25-2.25}{2(0.5)}=4$$"
+     }
+    ],
+    "answer": {
+     "text": "4 (exact value 4)"
+    },
+    "check": [
+     {
+      "name": "central",
+      "py": "(6.25-2.25)/(2*0.5)",
+      "expect": 4.0,
+      "tol": 1e-06
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Forward, backward and central formulas all come from the Taylor series for the two neighbours.",
+   "Adding the two series gives the second derivative (T_(i+1) - 2T_i + T_(i-1))/dx^2.",
+   "Each node gives one equation, so N nodes give an N by N tridiagonal system.",
+   "Gauss elimination: multiply the lower row by the pivot and add the upper row, then substitute backwards.",
+   "Gauss-Seidel solves each equation for its own unknown, uses new values at once and repeats until converged."
+  ],
+  "oneMinute": "Taylor series for i+1 and i-1. Subtract for the central first derivative, add for the second derivative. Put it in the GDE at every node to get a tridiagonal system. Solve by Gauss elimination (forward rows, backward substitution) or Gauss-Seidel (iterate with updated values)."
+ },
+ "pyqRefs": [
+  "25-2b",
+  "25-2c"
+ ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "u3-t3",
+  "unit": "u3",
+  "order": 3,
+  "title": "Vibration absorbers: undamped dynamic vibration absorber, design, centrifugal pendulum and friction damper",
+  "priority": "high",
+  "intro": {
+    "what": "An undamped dynamic vibration absorber (DVA) is a small spring-mass system added to a machine that vibrates at a fixed forcing frequency. If its own natural frequency equals the forcing frequency, the main mass stops moving and the absorber moves instead.",
+    "why": "The DVA is the most repeated topic in the unit: 25-3e, 24-3e, 23-3c, 18-3b (theory with plots) and 19-3b, m19b-3 (the motor-generator design). Almost every paper has it.",
+    "learn": [
+      "explain the principle: absorber force cancels the applied force",
+      "write the equations and the two amplitudes",
+      "draw both amplitude curves against frequency ratio",
+      "write the frequency equation and the effect of mass ratio",
+      "design an absorber for given limits (19-3b)"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "The idea",
+      "body": [
+        "A machine with mass $m_1$ on spring $k_1$ is forced by $F_0\\sin\\omega t$ at a speed that sits on its resonance. Add a small mass $m_2$ on spring $k_2$ with $k_2/m_2=\\omega^2$. The small mass moves so that its spring pulls back on the main mass with a force exactly $-F_0$. The main mass stays at rest.",
+        "Think of a pendulum clock in a moving train: you add a second small swing to cancel the sway."
+      ]
+    },
+    {
+      "h": "The price",
+      "body": [
+        "Adding a second mass gives a 2-DOF system, so there are two new resonances, one below and one above the tuned frequency. The absorber works only in a narrow band around the tuned frequency. An undamped absorber has infinite amplitude at the two resonances, so the machine must not run there.",
+        "A larger mass ratio $\\mu=m_2/m_1$ moves the two resonances further apart, giving a wider safe band."
+      ]
+    },
+    {
+      "h": "Design problem (19-3b)",
+      "body": [
+        "Given a trial absorber and the two resulting natural speeds, find the machine mass from the sum of squared ratios $=2+\\mu$. Then pick $\\mu$ so that the lower resonance is below the operating range and the upper is above it, using that the roots multiply to 1. Finally $m_2=\\mu m_1$ and $k_2=m_2\\Omega^2$."
+      ]
+    },
+    {
+      "h": "Other absorbers (syllabus)",
+      "body": [
+        "Centrifugal pendulum absorber: a pendulum on a rotating shaft whose natural frequency is proportional to the speed (an order of the speed), so it works at all speeds for torsional vibration of engines. Friction (Lanchester) damper: a flywheel that slips on the shaft through friction; it dissipates energy by friction. These are 2-mark definitions only; no paper has asked them yet."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u3-t3-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 480 225' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='40' y1='190' x2='470' y2='190'/><line x1='40' y1='190' x2='40' y2='15'/><polyline points='40.0,155.0 42.1,155.0 44.3,155.0 46.5,155.0 48.6,154.9 50.8,154.9 52.9,154.8 55.0,154.8 57.2,154.7 59.3,154.7 61.5,154.6 63.6,154.5 65.8,154.4 68.0,154.3 70.1,154.2 72.2,154.0 74.4,153.9 76.6,153.7 78.7,153.6 80.8,153.4 83.0,153.2 85.2,153.0 87.3,152.8 89.5,152.6 91.6,152.4 93.8,152.1 95.9,151.9 98.1,151.6 100.2,151.3 102.3,151.0 104.5,150.7 106.7,150.3 108.8,150.0 111.0,149.6 113.1,149.2 115.2,148.8 117.4,148.4 119.5,147.9 121.7,147.4 123.9,146.9 126.0,146.4 128.1,145.8 130.3,145.2 132.4,144.5 134.6,143.8 136.8,143.1 138.9,142.4 141.1,141.5 143.2,140.7 145.3,139.8 147.5,138.8 149.7,137.7 151.8,136.6 153.9,135.4 156.1,134.1 158.2,132.7 160.4,131.2 162.5,129.5 164.7,127.7 166.8,125.8 169.0,123.6 171.2,121.3 173.3,118.7 175.4,115.8 177.6,112.5 179.8,108.8 181.9,104.6 184.1,99.8 186.2,94.3 188.3,87.7 190.5,79.9 192.7,70.4 194.8,58.6 196.9,43.5 199.1,23.6 201.2,15.0 203.4,15.0 205.6,15.0 207.7,15.0 209.8,15.0 212.0,15.0 214.2,15.0 216.3,15.0 218.4,15.0 220.6,15.0 222.8,46.1 224.9,76.2 227.1,97.8 229.2,114.1 231.3,126.8 233.5,137.2 235.7,145.8 237.8,153.1 240.0,159.4 242.1,165.0 244.2,170.0 246.4,174.6 248.5,178.8 250.7,182.7 252.8,186.4 255.0,190.0 257.1,186.5 259.3,183.2 261.5,179.8 263.6,176.4 265.8,172.9 267.9,169.3 270.1,165.6 272.2,161.7 274.4,157.4 276.5,152.9 278.7,147.8 280.8,142.2 282.9,135.8 285.1,128.4 287.2,119.7 289.4,109.2 291.5,96.2 293.7,79.7 295.9,57.7 298.0,26.9 300.1,15.0 302.3,15.0 304.4,15.0 306.6,15.0 308.8,15.0 310.9,15.0 313.1,15.0 315.2,15.0 317.4,15.0 319.5,15.1 321.7,42.2 323.8,61.8 325.9,76.7 328.1,88.3 330.2,97.7 332.4,105.5 334.6,112.0 336.7,117.6 338.8,122.4 341.0,126.6 343.1,130.2 345.3,133.5 347.4,136.4 349.6,139.1 351.8,141.5 353.9,143.6 356.1,145.6 358.2,147.4 360.4,149.1 362.5,150.7 364.6,152.1 366.8,153.5 368.9,154.7 371.1,155.9 373.2,157.0 375.4,158.0 377.6,159.0 379.7,159.9 381.9,160.8 384.0,161.6 386.2,162.4 388.3,163.1 390.4,163.8 392.6,164.5 394.8,165.1 396.9,165.7 399.1,166.3 401.2,166.9 403.3,167.4 405.5,167.9 407.6,168.4 409.8,168.9 411.9,169.3 414.1,169.8 416.2,170.2 418.4,170.6 420.6,171.0 422.7,171.3 424.9,171.7 427.0,172.1 429.2,172.4 431.3,172.7 433.4,173.0 435.6,173.3 437.8,173.6 439.9,173.9 442.1,174.2 444.2,174.5 446.3,174.7 448.5,175.0 450.6,175.2 452.8,175.5 454.9,175.7 457.1,176.0 459.2,176.2 461.4,176.4 463.6,176.6 465.7,176.8 467.9,177.0 470.0,177.2'/><polyline points='40.0,155.0 42.1,155.0 44.3,155.0 46.5,154.9 48.6,154.9 50.8,154.8 52.9,154.7 55.0,154.6 57.2,154.5 59.3,154.4 61.5,154.2 63.6,154.0 65.8,153.9 68.0,153.7 70.1,153.4 72.2,153.2 74.4,152.9 76.6,152.7 78.7,152.4 80.8,152.0 83.0,151.7 85.2,151.3 87.3,150.9 89.5,150.5 91.6,150.1 93.8,149.6 95.9,149.1 98.1,148.6 100.2,148.0 102.3,147.4 104.5,146.8 106.7,146.1 108.8,145.4 111.0,144.7 113.1,143.9 115.2,143.1 117.4,142.2 119.5,141.2 121.7,140.2 123.9,139.2 126.0,138.0 128.1,136.8 130.3,135.6 132.4,134.2 134.6,132.8 136.8,131.2 138.9,129.6 141.1,127.8 143.2,125.9 145.3,123.9 147.5,121.7 149.7,119.4 151.8,116.8 153.9,114.1 156.1,111.1 158.2,107.8 160.4,104.3 162.5,100.4 164.7,96.2 166.8,91.5 169.0,86.3 171.2,80.6 173.3,74.1 175.4,66.9 177.6,58.7 179.8,49.4 181.9,38.8 184.1,26.4 186.2,15.0 188.3,15.0 190.5,15.0 192.7,15.0 194.8,15.0 196.9,15.0 199.1,15.0 201.2,15.0 203.4,15.0 205.6,15.0 207.7,15.0 209.8,15.0 212.0,15.0 214.2,15.0 216.3,15.0 218.4,15.0 220.6,15.0 222.8,15.0 224.9,15.0 227.1,15.0 229.2,15.0 231.3,15.0 233.5,15.0 235.7,15.0 237.8,15.0 240.0,15.0 242.1,15.0 244.2,15.0 246.4,15.0 248.5,15.0 250.7,15.0 252.8,15.0 255.0,15.0 257.1,18.1 259.3,20.5 261.5,22.1 263.6,23.1 265.8,23.3 267.9,22.9 270.1,21.7 272.2,19.8 274.4,16.9 276.5,15.0 278.7,15.0 280.8,15.0 282.9,15.0 285.1,15.0 287.2,15.0 289.4,15.0 291.5,15.0 293.7,15.0 295.9,15.0 298.0,15.0 300.1,15.0 302.3,15.0 304.4,15.0 306.6,15.0 308.8,15.0 310.9,15.0 313.1,15.0 315.2,15.0 317.4,15.0 319.5,15.0 321.7,15.0 323.8,17.3 325.9,42.6 328.1,62.2 330.2,77.8 332.4,90.5 334.6,101.1 336.7,109.9 338.8,117.4 341.0,123.9 343.1,129.5 345.3,134.4 347.4,138.7 349.6,142.6 351.8,146.0 353.9,149.0 356.1,151.8 358.2,154.2 360.4,156.5 362.5,158.5 364.6,160.4 366.8,162.1 368.9,163.7 371.1,165.1 373.2,166.5 375.4,167.7 377.6,168.8 379.7,169.9 381.9,170.9 384.0,171.8 386.2,172.6 388.3,173.4 390.4,174.2 392.6,174.9 394.8,175.6 396.9,176.2 399.1,176.8 401.2,177.3 403.3,177.8 405.5,178.3 407.6,178.8 409.8,179.2 411.9,179.6 414.1,180.0 416.2,180.4 418.4,180.7 420.6,181.1 422.7,181.4 424.9,181.7 427.0,182.0 429.2,182.3 431.3,182.5 433.4,182.8 435.6,183.0 437.8,183.2 439.9,183.5 442.1,183.7 444.2,183.9 446.3,184.1 448.5,184.3 450.6,184.4 452.8,184.6 454.9,184.8 457.1,184.9 459.2,185.1 461.4,185.2 463.6,185.3 465.7,185.5 467.9,185.6 470.0,185.7' stroke-dasharray='6 4'/><line x1='255.0' y1='190' x2='255.0' y2='15' stroke-width='1' stroke-dasharray='2 3'/><text x='40' y='212' font-size='13' fill='currentColor' stroke='none'>0</text><text x='255.0' y='212' font-size='13' fill='currentColor' stroke='none'>1</text><text x='360' y='212' font-size='13' fill='currentColor' stroke='none'>2  r = omega/omega_1</text><text x='60' y='30' font-size='13' fill='currentColor' stroke='none'>solid: main mass |X1|/dst   dashed: absorber |X2|/dst  (mu = 0.2)</text></g></svg>",
+      "alt": "Amplitude of main mass and absorber against frequency ratio for mass ratio 0.2",
+      "caption": "Undamped DVA: the main mass amplitude falls to zero at r = 1, between two resonance peaks.",
+      "explain": [
+        "Solid line: main mass; it is zero at r = 1.",
+        "Dashed line: absorber mass; it is large at r = 1 and has the same two peaks.",
+        "The peaks are the two new natural frequencies of the 2-DOF system."
+      ]
+    },
+    {
+      "id": "u3-t3-f2",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 480 225' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='40' y1='200' x2='470' y2='200'/><line x1='40' y1='200' x2='40' y2='15'/><polyline points='40.0,120.7 44.3,127.2 48.6,129.7 52.9,131.7 57.2,133.3 61.5,134.7 65.8,135.9 70.1,137.0 74.4,138.1 78.7,139.1 83.0,140.0 87.3,140.8 91.6,141.6 95.9,142.4 100.2,143.1 104.5,143.8 108.8,144.5 113.1,145.2 117.4,145.8 121.7,146.4 126.0,147.0 130.3,147.6 134.6,148.1 138.9,148.7 143.2,149.2 147.5,149.7 151.8,150.2 156.1,150.7 160.4,151.1 164.7,151.6 169.0,152.0 173.3,152.5 177.6,152.9 181.9,153.3 186.2,153.7 190.5,154.1 194.8,154.5 199.1,154.9 203.4,155.3 207.7,155.7 212.0,156.1 216.3,156.4 220.6,156.8 224.9,157.1 229.2,157.5 233.5,157.8 237.8,158.1 242.1,158.5 246.4,158.8 250.7,159.1 255.0,159.4 259.3,159.7 263.6,160.0 267.9,160.3 272.2,160.6 276.5,160.9 280.8,161.2 285.1,161.5 289.4,161.8 293.7,162.1 298.0,162.3 302.3,162.6 306.6,162.9 310.9,163.1 315.2,163.4 319.5,163.7 323.8,163.9 328.1,164.2 332.4,164.4 336.7,164.7 341.0,164.9 345.3,165.1 349.6,165.4 353.9,165.6 358.2,165.8 362.5,166.1 366.8,166.3 371.1,166.5 375.4,166.8 379.7,167.0 384.0,167.2 388.3,167.4 392.6,167.6 396.9,167.8 401.2,168.1 405.5,168.3 409.8,168.5 414.1,168.7 418.4,168.9 422.7,169.1 427.0,169.3 431.3,169.5 435.6,169.7 439.9,169.9 444.2,170.1 448.5,170.3 452.8,170.4 457.1,170.6 461.4,170.8 465.7,171.0 470.0,171.2'/><polyline points='40.0,120.7 44.3,113.9 48.6,111.0 52.9,108.8 57.2,106.8 61.5,105.1 65.8,103.5 70.1,102.1 74.4,100.7 78.7,99.4 83.0,98.2 87.3,97.0 91.6,95.9 95.9,94.8 100.2,93.7 104.5,92.7 108.8,91.7 113.1,90.7 117.4,89.7 121.7,88.8 126.0,87.9 130.3,87.0 134.6,86.1 138.9,85.3 143.2,84.4 147.5,83.6 151.8,82.8 156.1,82.0 160.4,81.2 164.7,80.4 169.0,79.7 173.3,78.9 177.6,78.2 181.9,77.4 186.2,76.7 190.5,76.0 194.8,75.3 199.1,74.5 203.4,73.9 207.7,73.2 212.0,72.5 216.3,71.8 220.6,71.1 224.9,70.5 229.2,69.8 233.5,69.2 237.8,68.5 242.1,67.9 246.4,67.2 250.7,66.6 255.0,66.0 259.3,65.4 263.6,64.7 267.9,64.1 272.2,63.5 276.5,62.9 280.8,62.3 285.1,61.7 289.4,61.1 293.7,60.6 298.0,60.0 302.3,59.4 306.6,58.8 310.9,58.2 315.2,57.7 319.5,57.1 323.8,56.6 328.1,56.0 332.4,55.4 336.7,54.9 341.0,54.3 345.3,53.8 349.6,53.2 353.9,52.7 358.2,52.2 362.5,51.6 366.8,51.1 371.1,50.6 375.4,50.1 379.7,49.5 384.0,49.0 388.3,48.5 392.6,48.0 396.9,47.5 401.2,46.9 405.5,46.4 409.8,45.9 414.1,45.4 418.4,44.9 422.7,44.4 427.0,43.9 431.3,43.4 435.6,42.9 439.9,42.4 444.2,41.9 448.5,41.5 452.8,41.0 457.1,40.5 461.4,40.0 465.7,39.5 470.0,39.0'/><text x='200' y='60' font-size='13' fill='currentColor' stroke='none'>omega_2 / omega_a (rises)</text><text x='200' y='170' font-size='13' fill='currentColor' stroke='none'>omega_1 / omega_a (falls)</text><text x='40' y='218' font-size='13' fill='currentColor' stroke='none'>mu = m2/m1 from 0 to 1</text></g></svg>",
+      "alt": "Two natural frequency ratios of the DVA system against mass ratio",
+      "caption": "Natural frequencies against mass ratio: they start together at mu = 0 and spread out as mu grows.",
+      "explain": [
+        "The lower curve falls, the upper rises.",
+        "Their squares always multiply to 1.",
+        "A bigger mass ratio gives a wider safe band."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Undamped DVA: $m_2$-$k_2$ attached to the main system; with $k_2/m_2=\\omega^2$, $X_1=0$ and $X_2=-F_0/k_2$; the combined system has two resonances from $r^4-(2+\\mu)r^2+1=0$.",
+    "book": "Tuned absorber of Den Hartog: $\\omega_a=\\omega_1$; main mass amplitude is zero at $\\omega=\\omega_a$; natural frequencies $r_{1,2}^2=(1+\\mu/2)\\mp\\sqrt{\\mu+\\mu^2/4}$.",
+    "simple": "A small spring-mass that pushes back exactly as hard as the machine is pushed, so the machine stands still.",
+    "real": "The tuned mass damper in a tall building, or the Stockbridge damper on a power line."
+  },
+  "formulas": [
+    {
+      "id": "u3-t3-F1",
+      "name": "Amplitudes",
+      "latex": "$$X_1=\\frac{(k_2-m_2\\omega^2)F_0}{\\Delta},\\ X_2=\\frac{k_2F_0}{\\Delta},\\ \\Delta=(k_1+k_2-m_1\\omega^2)(k_2-m_2\\omega^2)-k_2^2$$",
+      "symbols": [
+        {
+          "sym": "$X_i$",
+          "meaning": "amplitudes",
+          "unit": "m"
+        },
+        {
+          "sym": "$F_0$",
+          "meaning": "force amplitude",
+          "unit": "N"
+        }
+      ],
+      "when": "Steady-state response of the main system with absorber.",
+      "conditions": "Undamped.",
+      "mistakes": [
+        "wrong sign of the k_2^2 term"
+      ]
+    },
+    {
+      "id": "u3-t3-F2",
+      "name": "Absorber tuning and force balance",
+      "latex": "$$\\omega^2=\\frac{k_2}{m_2}\\Rightarrow X_1=0,\\ X_2=-\\frac{F_0}{k_2}$$",
+      "symbols": [
+        {
+          "sym": "$k_2$",
+          "meaning": "absorber stiffness",
+          "unit": "N/m"
+        },
+        {
+          "sym": "$m_2$",
+          "meaning": "absorber mass",
+          "unit": "kg"
+        }
+      ],
+      "when": "To eliminate main-mass vibration.",
+      "conditions": "Only at one frequency.",
+      "mistakes": [
+        "tuning to k_1/m_1 instead of the forcing frequency"
+      ]
+    },
+    {
+      "id": "u3-t3-F3",
+      "name": "Natural frequencies",
+      "latex": "$$r^4-(2+\\mu)r^2+1=0,\\ r_{1,2}^2=\\left(1+\\tfrac\\mu2\\right)\\mp\\sqrt{\\mu+\\tfrac{\\mu^2}4}$$",
+      "symbols": [
+        {
+          "sym": "$\\mu$",
+          "meaning": "mass ratio $m_2/m_1$",
+          "unit": "-"
+        },
+        {
+          "sym": "$r$",
+          "meaning": "$\\omega/\\omega_a$",
+          "unit": "-"
+        }
+      ],
+      "when": "Tuned absorber.",
+      "conditions": "Tuned ($\\omega_a=\\omega_1$).",
+      "mistakes": [
+        "forgetting that the product of the roots is 1"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u3-t3-e1",
+      "level": "exam",
+      "question": "A machine of 100 kg is forced at 50 rad/s by a force of 100 N. A 10 kg absorber is tuned to 50 rad/s. Find the absorber stiffness, the absorber amplitude and the two new natural frequencies. (Practice numbers.)",
+      "given": [
+        {
+          "sym": "$m_1$",
+          "val": "100",
+          "unit": "kg"
+        },
+        {
+          "sym": "$m_2$",
+          "val": "10",
+          "unit": "kg"
+        },
+        {
+          "sym": "$\\Omega$",
+          "val": "50",
+          "unit": "rad/s"
+        },
+        {
+          "sym": "$F_0$",
+          "val": "100",
+          "unit": "N"
+        }
+      ],
+      "find": "k_2, X_2, omega_1, omega_2",
+      "why": "Shows tuning, force balance and the effect of mu = 0.1.",
+      "steps": [
+        {
+          "say": "Stiffness: $k_2=m_2\\Omega^2$.",
+          "latex": "$$k_2=10(50)^2=25000\\ \\mathrm{N/m}$$"
+        },
+        {
+          "say": "Absorber amplitude: $|X_2|=F_0/k_2$.",
+          "latex": "$$|X_2|=\\frac{100}{25000}=0.004\\ \\mathrm{m}$$"
+        },
+        {
+          "say": "Mass ratio and roots (main system also tuned at 50 rad/s).",
+          "latex": "$$\\mu=0.1,\\ r_{1,2}^2=0.7298,\\ 1.37\\Rightarrow\\omega_1=42.72,\\ \\omega_2=58.53\\ \\mathrm{rad/s}$$"
+        }
+      ],
+      "answer": {
+        "text": "$k_{2}$ = 25000 N/m, |$X_{2}$| = 0.004 m, $\\omega_{1}$ = 42.72 rad/s, $\\omega_{2}$ = 58.53 rad/s"
+      },
+      "check": [
+        {
+          "name": "k2",
+          "py": "10*50**2",
+          "expect": 25000.0,
+          "tol": 0.024999999999999998
+        },
+        {
+          "name": "X2",
+          "py": "100/(10*50**2)",
+          "expect": 0.004,
+          "tol": 4e-09
+        },
+        {
+          "name": "lower root",
+          "py": "((2+0.1)-sqrt(0.1**2+4*0.1))/2",
+          "expect": 0.7298437881283576,
+          "tol": 7.298437881283576e-07
+        },
+        {
+          "name": "upper root",
+          "py": "((2+0.1)+sqrt(0.1**2+4*0.1))/2",
+          "expect": 1.3701562118716426,
+          "tol": 1.3701562118716425e-06
+        },
+        {
+          "name": "omega1",
+          "py": "50*sqrt(((2+0.1)-sqrt(0.1**2+4*0.1))/2)",
+          "expect": 42.71544767787052,
+          "tol": 4.271544767787052e-05
+        },
+        {
+          "name": "omega2",
+          "py": "50*sqrt(((2+0.1)+sqrt(0.1**2+4*0.1))/2)",
+          "expect": 58.52683597871242,
+          "tol": 5.852683597871242e-05
+        }
+      ],
+      "source": "practice example"
+    }
+  ],
+  "exam": {
+    "two": "State the principle of an undamped DVA in one line; or define the mass ratio.",
+    "three": "Write the condition X_1 = 0 and the absorber amplitude -F_0/k_2.",
+    "seven": "Note on the undamped DVA with the two amplitude curves, the frequency equation and the effect of the mass ratio on the two natural frequencies; or the design problem.",
+    "mistakes": [
+      "not labelling r = 1 and the two peaks on the plot",
+      "claiming the absorber works at all speeds",
+      "tuning k_2/m_2 to the wrong frequency",
+      "forgetting the two new resonances"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u3-t3-s1",
+        "marks": 2,
+        "q": "What is a dynamic vibration absorber?",
+        "a": "An auxiliary spring-mass attached to a machine and tuned to the forcing frequency so that the main mass stays at rest."
+      },
+      {
+        "id": "u3-t3-s2",
+        "marks": 2,
+        "q": "Condition for the absorber to work?",
+        "a": "k_2/m_2 = omega^2 (absorber natural frequency equals the forcing frequency); then X_1 = 0 and X_2 = -F_0/k_2."
+      },
+      {
+        "id": "u3-t3-s3",
+        "marks": 3,
+        "q": "Effect of mass ratio on the natural frequencies?",
+        "a": "As mu increases omega_1 falls and omega_2 rises, so the band between them widens; the squares multiply to 1."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u3-t3-m1",
+        "marks": 1,
+        "q": "At the tuned frequency the main mass amplitude is",
+        "options": [
+          "maximum",
+          "zero",
+          "infinite",
+          "F_0/k_1"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the unabsorbed resonance.",
+          "Correct.",
+          "That happens at the new resonances.",
+          "That is the static deflection."
+        ]
+      },
+      {
+        "id": "u3-t3-m2",
+        "marks": 1,
+        "q": "An undamped absorber adds how many new resonances?",
+        "options": [
+          "none",
+          "one",
+          "two",
+          "three"
+        ],
+        "answer": 2,
+        "why": [
+          "It always adds some.",
+          "A 2-DOF system has two.",
+          "Correct: one below and one above.",
+          "No."
+        ]
+      },
+      {
+        "id": "u3-t3-m3",
+        "marks": 1,
+        "q": "Increasing the mass ratio mu",
+        "options": [
+          "narrows the band",
+          "widens the band between the resonances",
+          "removes resonances",
+          "has no effect"
+        ],
+        "answer": 1,
+        "why": [
+          "It does the opposite.",
+          "Correct.",
+          "Resonances remain.",
+          "It changes both."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "DVA: small k_2-m_2 tuned to the forcing frequency; X_1 = 0 and X_2 = -F_0/k_2.",
+      "Combined system has two resonances: r^4 - (2 + mu) r^2 + 1 = 0.",
+      "Roots multiply to 1 and add to 2 + mu.",
+      "Bigger mu widens the safe band.",
+      "Design: mu from the trial data, then m_2 = mu m_1 and k_2 = m_2 Omega^2."
+    ],
+    "oneMinute": "Tuned absorber cancels the force: main mass zero at r = 1, two new resonances, wider with bigger mass ratio; design with sum and product of roots."
+  },
+  "pyqRefs": [
+    "25-3e",
+    "24-3e",
+    "23-3c",
+    "19-3b",
+    "18-3b",
+    "m19b-3"
+  ]
+}

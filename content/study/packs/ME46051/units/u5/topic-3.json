@@ -1,0 +1,319 @@
+{
+ "id": "u5-t3",
+ "unit": "u5",
+ "order": 3,
+ "title": "Acoustic chambers, absorbing materials and industrial noise control",
+ "priority": "medium",
+ "intro": {
+  "what": "Anechoic chambers absorb nearly all sound and reverberation chambers reflect it. Absorbing materials are rated by alpha and NRC. Industrial noise control works at the source, along the path and at the receiver.",
+  "why": "The noise control methods are asked in the 2025, 2019 and 2026 MST papers, and alpha was asked in 2025.",
+  "learn": [
+   "source-path-receiver with examples",
+   "alpha and what 0.8 means",
+   "NRC",
+   "anechoic vs reverberation chamber",
+   "porous absorbers, barriers, enclosures and silencers"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Source, path, receiver",
+   "body": [
+    "Noise needs a source, a path and a receiver. Control can act on any one.",
+    "Source: balancing, damping, silencers, vibration isolators, quieter process. Path: enclosure, barrier, absorbent lining, more distance (6 dB less per doubling). Receiver: ear plugs and muffs, control booth, job rotation."
+   ]
+  },
+  {
+   "h": "Absorption",
+   "body": [
+    "alpha = absorbed / incident energy, between 0 and 1. alpha = 0.8 means 80 percent absorbed.",
+    "NRC is the average alpha at 250, 500, 1000 and 2000 Hz, rounded to the nearest 0.05. Example: 0.25, 0.55, 0.75, 0.70 gives NRC 0.5625, about 0.55.",
+    "Porous materials (mineral wool, foam, felt) absorb high frequencies; panel and resonator absorbers handle low frequencies."
+   ]
+  },
+  {
+   "h": "Acoustic chambers",
+   "body": [
+    "Anechoic chamber: walls lined with wedges of absorbing material, alpha close to 1, no reflections, a free field. Used to measure the sound power of a source.",
+    "Reverberation chamber: hard heavy walls, alpha close to 0, a diffuse field with a long reverberation time. Used to measure alpha of materials and sound power by comparison."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-t3-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 560 140' role='img'><rect x='10' y='20' width='150' height='34' rx='6' fill='none' stroke='currentColor' stroke-width='2'/><text x='85' y='42' text-anchor='middle' font-size='14' fill='currentColor'>SOURCE</text><text x='85' y='85' text-anchor='middle' font-size='12' fill='currentColor'>balance, damp</text><text x='85' y='103' text-anchor='middle' font-size='12' fill='currentColor'>silencer, isolators</text><text x='85' y='121' text-anchor='middle' font-size='12' fill='currentColor'>quiet machine</text><rect x='205' y='20' width='150' height='34' rx='6' fill='none' stroke='currentColor' stroke-width='2'/><text x='280' y='42' text-anchor='middle' font-size='14' fill='currentColor'>PATH</text><text x='280' y='85' text-anchor='middle' font-size='12' fill='currentColor'>enclosure, barrier</text><text x='280' y='103' text-anchor='middle' font-size='12' fill='currentColor'>absorbent lining</text><text x='280' y='121' text-anchor='middle' font-size='12' fill='currentColor'>distance</text><rect x='400' y='20' width='150' height='34' rx='6' fill='none' stroke='currentColor' stroke-width='2'/><text x='475' y='42' text-anchor='middle' font-size='14' fill='currentColor'>RECEIVER</text><text x='475' y='85' text-anchor='middle' font-size='12' fill='currentColor'>ear plugs, muffs</text><text x='475' y='103' text-anchor='middle' font-size='12' fill='currentColor'>control booth</text><text x='475' y='121' text-anchor='middle' font-size='12' fill='currentColor'>job rotation</text><g stroke='currentColor' stroke-width='2'><line x1='160' y1='37' x2='205' y2='37'/><line x1='355' y1='37' x2='400' y2='37'/></g><text x='182' y='30' font-size='14' fill='currentColor'>&gt;</text><text x='377' y='30' font-size='14' fill='currentColor'>&gt;</text></svg>",
+   "alt": "Three boxes source, path and receiver with noise control methods under each",
+   "caption": "Source - path - receiver model with control methods.",
+   "explain": [
+    "Start at the source, it helps everyone.",
+    "Path controls act on the way.",
+    "Receiver controls are last."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "Industrial noise is controlled at the source (design, balancing, damping, silencers, isolators), along the path (enclosures, barriers, absorbent lining, distance) and at the receiver (ear protection, booths, rotation). Absorption: alpha = absorbed/incident energy; NRC = mean of alpha at 250, 500, 1000, 2000 Hz.",
+  "book": "The sound absorption coefficient is the ratio of the sound energy absorbed by a surface to the incident energy.",
+  "simple": "alpha tells how much of the sound a wall swallows instead of bouncing back.",
+  "real": "Ceiling tiles in a workshop with alpha 0.8 swallow 80 percent of the sound that hits them, so the room is less echoey."
+ },
+ "formulas": [
+  {
+   "id": "u5-t3-F1",
+   "name": "Absorption coefficient",
+   "latex": "$$\\alpha=\\frac{E_{abs}}{E_{inc}}$$",
+   "symbols": [
+    {
+     "sym": "$\\alpha$",
+     "meaning": "absorption coefficient",
+     "unit": "-"
+    }
+   ],
+   "when": "rating a surface",
+   "conditions": "0 to 1, per frequency",
+   "mistakes": [
+    "quoting it as a percentage without the word percent"
+   ]
+  },
+  {
+   "id": "u5-t3-F2",
+   "name": "Noise reduction coefficient",
+   "latex": "$$NRC=\\frac{\\alpha_{250}+\\alpha_{500}+\\alpha_{1000}+\\alpha_{2000}}{4}$$",
+   "symbols": [
+    {
+     "sym": "$\\alpha_f$",
+     "meaning": "alpha at f Hz",
+     "unit": "-"
+    }
+   ],
+   "when": "single-number rating",
+   "conditions": "round to 0.05",
+   "mistakes": [
+    "including 125 or 4000 Hz"
+   ]
+  },
+  {
+   "id": "u5-t3-F3",
+   "name": "Distance effect",
+   "latex": "$$\\Delta L=20\\log_{10}\\frac{r_2}{r_1}$$",
+   "symbols": [
+    {
+     "sym": "$r$",
+     "meaning": "distance from the source",
+     "unit": "m"
+    }
+   ],
+   "when": "free field",
+   "conditions": "point source",
+   "mistakes": [
+    "using 10 log"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t3-e1",
+   "level": "easy",
+   "question": "alpha at 250, 500, 1000, 2000 Hz = 0.25, 0.55, 0.75, 0.70. Find NRC.",
+   "given": [
+    {
+     "sym": "$\\alpha$",
+     "val": "0.25, 0.55, 0.75, 0.70",
+     "unit": ""
+    }
+   ],
+   "find": "NRC",
+   "why": "Single-number rating.",
+   "steps": [
+    {
+     "say": "Average of the four.",
+     "latex": "$$NRC=\\frac{0.25+0.55+0.75+0.70}{4}=0.5625\\approx0.55$$"
+    }
+   ],
+   "answer": {
+    "text": "NRC = 0.5625, rounded 0.55"
+   },
+   "check": [
+    {
+     "name": "NRC",
+     "py": "(0.25+0.55+0.75+0.70)/4",
+     "expect": 0.5625,
+     "tol": 1e-06
+    }
+   ],
+   "source": "practice"
+  },
+  {
+   "id": "u5-t3-e2",
+   "level": "easy",
+   "question": "How much does the level fall when the distance from a point source doubles?",
+   "given": [
+    {
+     "sym": "$r_2/r_1$",
+     "val": "2",
+     "unit": ""
+    }
+   ],
+   "find": "delta L",
+   "why": "Path control by distance.",
+   "steps": [
+    {
+     "say": "20 log 2.",
+     "latex": "$$\\Delta L=20\\log_{10}2=6.02\\ \\mathrm{dB}$$"
+    }
+   ],
+   "answer": {
+    "text": "6.02 dB"
+   },
+   "check": [
+    {
+     "name": "6 dB",
+     "py": "20*log10(2)",
+     "expect": 6.0206,
+     "tol": 0.001
+    }
+   ],
+   "source": "practice"
+  }
+ ],
+ "exam": {
+  "two": "Define alpha; state that alpha = 0.8 means 80 percent absorbed.",
+  "three": "Source, path and receiver with one example each.",
+  "seven": "Control methods at source, path and receiver with 2 to 3 examples each, 6 dB per doubling, engineering control before ear protection, with the source-path-receiver diagram.",
+  "mistakes": [
+   "only listing ear plugs",
+   "forgetting the diagram",
+   "mixing up anechoic and reverberation chambers",
+   "writing alpha as more than 1"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t3-s1",
+    "marks": 2,
+    "q": "Define the sound absorption coefficient.",
+    "a": "Ratio of the sound energy absorbed by a surface to the sound energy incident on it, 0 to 1."
+   },
+   {
+    "id": "u5-t3-s2",
+    "marks": 2,
+    "q": "Give one noise control example at the source, path and receiver.",
+    "a": "Source: balancing or silencer. Path: enclosure or barrier. Receiver: ear muffs."
+   },
+   {
+    "id": "u5-t3-s3",
+    "marks": 3,
+    "q": "Difference between an anechoic and a reverberation chamber.",
+    "a": "Anechoic: absorbing wedges, alpha near 1, free field, no echo. Reverberation: hard walls, alpha near 0, diffuse field, long reverberation time."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t3-m1",
+    "marks": 1,
+    "q": "alpha = 0.8 means",
+    "options": [
+     "80 percent absorbed",
+     "80 percent reflected",
+     "20 percent absorbed",
+     "0.8 dB loss"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "That would be alpha = 0.2.",
+     "That is alpha = 0.2.",
+     "alpha is a ratio, not dB."
+    ]
+   },
+   {
+    "id": "u5-t3-m2",
+    "marks": 1,
+    "q": "Walls of an anechoic chamber have alpha",
+    "options": [
+     "close to 0",
+     "close to 1",
+     "exactly 0.5",
+     "above 1"
+    ],
+    "answer": 1,
+    "why": [
+     "That is a reverberation chamber.",
+     "Correct: they absorb nearly all sound.",
+     "No standard value is 0.5.",
+     "alpha cannot exceed 1."
+    ]
+   },
+   {
+    "id": "u5-t3-m3",
+    "marks": 1,
+    "q": "An enclosure around a machine is a control at the",
+    "options": [
+     "source",
+     "path",
+     "receiver",
+     "none of these"
+    ],
+    "answer": 1,
+    "why": [
+     "Source means changing the machine itself.",
+     "Correct: it blocks the path of the sound.",
+     "Receiver means protecting the person.",
+     "It is a path control."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t3-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "alpha = 0.3, 0.5, 0.7, 0.8 at 250, 500, 1000, 2000 Hz. NRC? (Practice.)",
+    "given": [
+     {
+      "sym": "$\\alpha$",
+      "val": "0.3, 0.5, 0.7, 0.8",
+      "unit": ""
+     }
+    ],
+    "find": "NRC",
+    "steps": [
+     {
+      "say": "Mean.",
+      "latex": "$$NRC=\\frac{0.3+0.5+0.7+0.8}{4}=0.575$$"
+     }
+    ],
+    "answer": {
+     "text": "0.575, about 0.60"
+    },
+    "check": [
+     {
+      "name": "NRC",
+      "py": "(0.3+0.5+0.7+0.8)/4",
+      "expect": 0.575,
+      "tol": 1e-06
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Control order: source, then path, then receiver.",
+   "alpha = absorbed/incident, 0 to 1; 0.8 means 80 percent absorbed.",
+   "NRC = mean of alpha at 250, 500, 1000, 2000 Hz.",
+   "Anechoic chamber: alpha near 1, free field. Reverberation chamber: alpha near 0, diffuse field.",
+   "Doubling the distance in the free field lowers the level by 6 dB."
+  ],
+  "oneMinute": "Source (balance, silencer), path (enclosure, barrier, lining), receiver (ear muffs, booth). alpha = Eabs/Einc. NRC = mean alpha 250-2000 Hz."
+ },
+ "pyqRefs": [
+  "25-5a",
+  "25-5c",
+  "19-5a",
+  "m26b-2a"
+ ]
+}

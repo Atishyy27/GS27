@@ -1,0 +1,468 @@
+{
+ "id": "u3",
+ "no": 3,
+ "title": "Tyres & Brakes",
+ "syllabus": "Tyres: force mechanics, rolling resistance, traction/cornering, materials/construction/tread markings. Brakes: fundamentals, shoe/pad/disc, dual systems, ABS, air-operated power brakes.",
+ "blurb": "How the tyre transmits vertical, driving, braking and side forces, and how the brake system turns pedal effort into stopping force.",
+ "weight": "Q3 slot in every end-sem: 2+2+3 marks and one 7-mark (with OR). Asked: tyre section and aspect ratio, 245/75 R16 radii, tread profiles in all three years, drum brake layouts (2024, 2025), braking efficiency and stopping distance, one shoe-factor numerical (2023).",
+ "topicOrder": [
+  "u3-t1",
+  "u3-t2",
+  "u3-t3",
+  "u3-t4",
+  "u3-t5",
+  "u3-t6",
+  "u3-t7",
+  "u3-t8",
+  "u3-t9",
+  "u3-t10"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Tyre radii from the designation",
+   "formula": "$D = D_r + 2\\,\\frac{AR}{100}\\,W$",
+   "asked": [
+    "23-3c",
+    "25-3b"
+   ],
+   "how": "Rim inches x 25.4, section height = AR x width, outer diameter = rim + 2 x height, halve for radius."
+  },
+  {
+   "id": "N2",
+   "name": "Braking efficiency and stopping distance",
+   "formula": "$s=\\frac{v^2}{2\\eta g}$",
+   "asked": [
+    "24-3b"
+   ],
+   "how": "Convert km/h to m/s, a = eta g, then s = v^2/(2 eta g); mass cancels."
+  },
+  {
+   "id": "N3",
+   "name": "Maximum shoe-tip force from the shoe factor",
+   "formula": "$F_e=\\frac{\\mu_a W R}{r\\,S}$",
+   "asked": [
+    "23-3d"
+   ],
+   "how": "Wheel torque mu_a W R, divide by drum radius for drum drag F_t, divide by shoe factor S for F_e."
+  },
+  {
+   "id": "N4",
+   "name": "Slip ratio and slip angle (formula use)",
+   "formula": "$s_{brake}=\\frac{V-\\omega r}{V},\\ \\tan\\alpha=\\frac{V_y}{V_x}$",
+   "asked": [
+    "24-3c",
+    "m24b-1"
+   ],
+   "how": "Expressions only in the papers; if data are given, pick the braking or driving convention and state it."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Aspect ratio",
+    "latex": "$\\text{AR}=\\frac{H}{W}\\times100\\,\\%$",
+    "symbols": "H section height, W section width, mm"
+   },
+   {
+    "name": "Nominal outer diameter",
+    "latex": "$D=D_r+2H,\\ \\ H=\\frac{AR}{100}W$",
+    "symbols": "D_r rim diameter = inches x 25.4 mm"
+   },
+   {
+    "name": "Braking efficiency",
+    "latex": "$\\eta=\\frac{F_b}{mg}=\\frac{a}{g}$",
+    "symbols": "F_b braking force N, m kg, a m/s^2"
+   },
+   {
+    "name": "Stopping distance",
+    "latex": "$s=\\frac{v^2}{2\\eta g}$",
+    "symbols": "v m/s, s m, level road"
+   },
+   {
+    "name": "Wheel braking torque limit",
+    "latex": "$T_b=\\mu_a W R$",
+    "symbols": "mu_a tyre-road friction, W wheel load N, R tyre radius m"
+   },
+   {
+    "name": "Drum drag and shoe-tip force",
+    "latex": "$F_t=\\frac{T_b}{r},\\ F_e=\\frac{F_t}{S}$",
+    "symbols": "r drum radius m, S shoe factor"
+   },
+   {
+    "name": "Dynamic radius",
+    "latex": "$r_{dyn}=\\frac{V}{\\omega}$",
+    "symbols": "V m/s, omega rad/s, free rolling"
+   },
+   {
+    "name": "Longitudinal slip",
+    "latex": "$s_{drive}=\\frac{\\omega r-V}{\\omega r},\\ s_{brake}=\\frac{V-\\omega r}{V}$",
+    "symbols": "dimensionless; multiply by 100 for %"
+   },
+   {
+    "name": "Slip angle and cornering force",
+    "latex": "$\\tan\\alpha=\\frac{V_y}{V_x},\\ F_y\\approx C_\\alpha\\alpha$",
+    "symbols": "C_alpha cornering stiffness N/deg"
+   },
+   {
+    "name": "Self-aligning torque",
+    "latex": "$T=F_y\\,t_p$",
+    "symbols": "t_p pneumatic trail m"
+   },
+   {
+    "name": "Combined grip limit",
+    "latex": "$\\sqrt{F_x^2+F_y^2}\\le\\mu F_z$",
+    "symbols": "friction circle"
+   },
+   {
+    "name": "Disc brake torque",
+    "latex": "$T_b=2\\mu N R_m$",
+    "symbols": "N force per face N, R_m mean friction radius m"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Aspect ratio",
+    "def": "Section height divided by section width, as a percentage."
+   },
+   {
+    "term": "Tyre designation 245/75 R16",
+    "def": "Section width 245 mm, aspect ratio 75 %, radial construction, rim diameter 16 inches."
+   },
+   {
+    "term": "Bead",
+    "def": "Steel-wire hoop that anchors the carcass on the rim."
+   },
+   {
+    "term": "Carcass",
+    "def": "Cord plies forming the load-carrying body of the tyre."
+   },
+   {
+    "term": "Slip angle",
+    "def": "Angle between the wheel plane and the direction of travel of the wheel."
+   },
+   {
+    "term": "Cornering stiffness",
+    "def": "Initial slope of lateral force against slip angle."
+   },
+   {
+    "term": "Dynamic radius",
+    "def": "V/omega of a freely rolling wheel."
+   },
+   {
+    "term": "Rolling resistance",
+    "def": "Resistance from hysteresis in the tyre as it repeatedly deforms; modelled as F = C_rr W."
+   },
+   {
+    "term": "Braking efficiency",
+    "def": "Braking force over vehicle weight as a percentage; a/g on a level road."
+   },
+   {
+    "term": "Leading shoe",
+    "def": "Drum brake shoe wedged into the drum by friction (self-energising)."
+   },
+   {
+    "term": "Trailing shoe",
+    "def": "Shoe pushed away from the drum by friction (de-energising)."
+   },
+   {
+    "term": "Shoe factor",
+    "def": "Tangential drum drag divided by shoe-tip force."
+   },
+   {
+    "term": "Duo-servo",
+    "def": "Drum brake with a floating link so the primary shoe drives the secondary, giving servo action."
+   },
+   {
+    "term": "Tandem master cylinder",
+    "def": "Master cylinder with two pistons feeding two independent circuits."
+   },
+   {
+    "term": "ABS",
+    "def": "System of wheel-speed sensors, ECU and hydraulic modulator that prevents wheel lock by cycling brake pressure."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Tyre cross-section with aspect ratio",
+    "figure": "u3-f1",
+    "marks": "7",
+    "hint": "tread, belt, carcass, sidewall, bead, inner liner, rim; H and W dimensions"
+   },
+   {
+    "title": "Tread patterns",
+    "figure": "",
+    "marks": "7",
+    "hint": "steered rib, commercial drive bars, off-road blocks, earthmover lugs, tractor herringbone, winter sipes"
+   },
+   {
+    "title": "Contact patch force distributions",
+    "figure": "u3-f7",
+    "marks": "3",
+    "hint": "plan view with vertical, longitudinal, lateral distributions and resultants"
+   },
+   {
+    "title": "Tyre slip angle diagram",
+    "figure": "",
+    "marks": "2",
+    "hint": "wheel plane, velocity vector, alpha, Vx, Vy, side force"
+   },
+   {
+    "title": "Drum brake layouts",
+    "figure": "u3-f15",
+    "marks": "7",
+    "hint": "leading-trailing, both leading, both trailing, duo-servo; rotation arrow, anchor, cylinder"
+   },
+   {
+    "title": "Shoe force diagram",
+    "figure": "u3-f14",
+    "marks": "7",
+    "hint": "leading shoe F_e + F_t, trailing shoe F_e - F_t, friction and normal reaction"
+   },
+   {
+    "title": "Hydraulic brake with tandem master cylinder",
+    "figure": "u3-f19",
+    "marks": "7",
+    "hint": "pedal, reservoir, primary and secondary pistons, pipelines, wheel cylinders"
+   },
+   {
+    "title": "Vacuum servo brake",
+    "figure": "u3-f22",
+    "marks": "7",
+    "hint": "servo cylinder, valves, vacuum reservoir, non-return valve, master cylinder"
+   },
+   {
+    "title": "ABS layout",
+    "figure": "u3-f25",
+    "marks": "7",
+    "hint": "sensor, ECU, inlet and outlet valves, accumulator, return pump, master cylinder"
+   }
+  ],
+  "repeatedPYQs": [
+   {
+    "pyq": "23-3e",
+    "note": "Tread profiles asked in all three years: 2023 (commercial, off-roader, tractor, winter), 2024 (off-road, earthmover, commercial), 2025 (steered, commercial rear, off-roader, earthmover, winter)."
+   },
+   {
+    "pyq": "23-3a",
+    "note": "Cross-section and aspect ratio: 2023 and 2025 (2024 Q3(d) repeats the cross-section)."
+   },
+   {
+    "pyq": "23-3c",
+    "note": "245/75 R16 radii: 2023 (3 marks) and 2025 (2 marks), same tyre."
+   },
+   {
+    "pyq": "24-3e",
+    "note": "Drum brake layouts: 2024 (three) and 2025 (four with duo-servo)."
+   },
+   {
+    "pyq": "23-3b",
+    "note": "Braking efficiency defined in 2023; used for stopping distance in 2024."
+   },
+   {
+    "pyq": "24-3c",
+    "note": "Dynamic radius and slip; the Oct 2024 mid-sem repeats it with slip angle and stiffnesses."
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What is aspect ratio?",
+    "a": "Section height over section width, as a percentage; 75 means the sidewall is 75 % of the width."
+   },
+   {
+    "q": "Decode 245/75 R16.",
+    "a": "245 mm section width, 75 % aspect ratio, R radial, 16 in rim. Outer radius 386.95 mm."
+   },
+   {
+    "q": "Define braking efficiency.",
+    "a": "Braking force over weight as a percentage; equals a/g on a level road."
+   },
+   {
+    "q": "Stopping distance at 80 km/h with 30 % efficiency?",
+    "a": "s = v^2/(2 eta g) = 83.9 m."
+   },
+   {
+    "q": "Define slip angle.",
+    "a": "Angle between the wheel plane and the direction the wheel travels; tan alpha = Vy/Vx."
+   },
+   {
+    "q": "What is dynamic radius?",
+    "a": "V/omega for a freely rolling wheel; it lies between the loaded static and the unloaded radius."
+   },
+   {
+    "q": "Leading versus trailing shoe?",
+    "a": "A leading shoe is wedged into the drum by friction (self-energising); a trailing shoe is pushed off (de-energising)."
+   },
+   {
+    "q": "What is duo-servo?",
+    "a": "Both shoes joined by a floating link, so the primary shoe's self-energising force is passed on to the secondary."
+   },
+   {
+    "q": "Why a tandem master cylinder?",
+    "a": "Two independent circuits, so one leak leaves partial braking."
+   },
+   {
+    "q": "What does ABS do?",
+    "a": "Prevents wheel lock by holding or reducing brake pressure when a wheel nears lock, keeping steerability."
+   },
+   {
+    "q": "Why steered wheels use ribs?",
+    "a": "Circumferential ribs give lateral guidance and directional response."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Tread patterns and their uses",
+    "steps": [
+     "Steered wheel: circumferential zig-zag ribs for lateral guidance",
+     "Commercial drive wheel: transverse bars and blocks for traction",
+     "Off-roader: bold separated blocks with wide grooves",
+     "Earthmover: deep, strong, widely spaced lugs",
+     "Tractor: herringbone lugs for soft soil",
+     "Winter: sipes and grooves for snow"
+    ],
+    "keywords": [
+     "ribs",
+     "grooves",
+     "blocks",
+     "lugs",
+     "sipes",
+     "drainage",
+     "traction"
+    ]
+   },
+   {
+    "title": "Drum brake arrangements",
+    "steps": [
+     "Draw drum with rotation arrow, shoes, springs, anchor, wheel cylinder",
+     "Leading-trailing: one cylinder, one anchor",
+     "Both leading: two cylinders, self-energising",
+     "Both trailing: de-energising, stable",
+     "Duo-servo: floating link, primary drives secondary"
+    ],
+    "keywords": [
+     "self-energising",
+     "leading",
+     "trailing",
+     "anchor",
+     "wheel cylinder",
+     "floating adjuster",
+     "servo action"
+    ]
+   },
+   {
+    "title": "Shoe factor numerical",
+    "steps": [
+     "T_b = mu_a W R",
+     "F_t = T_b / r",
+     "F_e = F_t / S",
+     "Show the shoe force diagram"
+    ],
+    "keywords": [
+     "shoe factor",
+     "adhesion limit",
+     "drum drag",
+     "shoe-tip force"
+    ]
+   },
+   {
+    "title": "Tyre cross-section and construction",
+    "steps": [
+     "Draw carcass, belt, tread, beads, sidewall, liner",
+     "Mark H and W; aspect ratio = H/W x 100",
+     "Radial versus cross-ply cord direction"
+    ],
+    "keywords": [
+     "carcass",
+     "belt",
+     "bead",
+     "sidewall",
+     "aspect ratio",
+     "radial",
+     "cross-ply"
+    ]
+   },
+   {
+    "title": "Contact patch forces and slip",
+    "steps": [
+     "Plan view of patch",
+     "Vertical pressure, longitudinal and lateral tractions with resultants",
+     "Slip angle diagram",
+     "Friction circle limit"
+    ],
+    "keywords": [
+     "Fz",
+     "Fx",
+     "Fy",
+     "slip angle",
+     "pneumatic trail",
+     "friction circle"
+    ]
+   }
+  ],
+  "numericalPatterns": [
+   {
+    "type": "N1",
+    "recipe": "Inches x 25.4, height = AR x width, D = rim + 2 height, radius = D/2."
+   },
+   {
+    "type": "N2",
+    "recipe": "km/h / 3.6, a = eta g, s = v^2/(2 a)."
+   },
+   {
+    "type": "N3",
+    "recipe": "T_b = mu_a W R, F_t = T_b/r, F_e = F_t/S; do not multiply by mu again."
+   },
+   {
+    "type": "N4",
+    "recipe": "State the slip convention; tan alpha = Vy/Vx; slip = relative speed difference over the reference speed."
+   }
+  ],
+  "checklist": [
+   "245/75 R16: rim 406.4 mm, height 183.75 mm, outer radius 386.95 mm.",
+   "R means radial, not radius.",
+   "Draw the drum rotation arrow first on every drum brake sketch.",
+   "Leading shoe self-energises; trailing shoe de-energises; both leading becomes both trailing in reverse.",
+   "Stopping distance: convert km/h to m/s first; mass cancels.",
+   "Shoe factor: F_e = F_t / S, and state your assumption on S.",
+   "Slip angle diagram is plan view with wheel plane, velocity and alpha.",
+   "Tread answers: one labelled sketch each plus a one-line duty.",
+   "Know the ABS loop: sensor, ECU, valves, wheel."
+  ]
+ },
+ "crisp": [
+  {
+   "h": "Tread patterns (7m, ×5):",
+   "sub": [
+    "Rib: steered wheel.",
+    "Lug: rear drive wheel of a commercial vehicle.",
+    "Rib-lug: all-position truck tyre.",
+    "Blocks with sipes: winter tyres.",
+    "Big open blocks: off-road.",
+    "Deep V lugs: tractor and earthmover.",
+    "General rule: ribs give side grip, lugs give traction, grooves drain water, sipes bite into snow."
+   ]
+  },
+  {
+   "h": "Drum brake layouts (7m, ×2): a shoe is leading if drum rotation drags it toward its anchor (self-energising).",
+   "sub": [
+    "Leading-trailing: one cylinder, two shoes.",
+    "Two leading: two cylinders, strong forward, weak in reverse.",
+    "Two trailing: stable, weak.",
+    "Duo-servo: anchor at the top, the primary shoe drives the secondary through a floating link, strongest of all."
+   ]
+  },
+  {
+   "h": "Tyre cross-section and aspect ratio (2m): tread, belt, carcass, sidewall, bead, liner. Aspect ratio = $H/W \\times 100$. In 245/75 R16, R means radial.",
+   "sub": []
+  },
+  {
+   "h": "Dynamic radius and slip (3m): rolling radius $r = v/\\omega$. Longitudinal slip $s = 1 - v/(r\\omega)$ when driving. Slip angle: $\\tan\\alpha = V_y/V_x$.",
+   "sub": []
+  },
+  {
+   "h": "Braking efficiency (2m): $\\eta = a/g \\times 100$, which can't exceed $\\mu \\times 100\\%$.",
+   "sub": []
+  }
+ ]
+}

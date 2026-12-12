@@ -1,0 +1,843 @@
+{
+ "id": "u3-t5",
+ "unit": "u3",
+ "order": 5,
+ "title": "Braking fundamentals: stopping distance, efficiency and weight transfer",
+ "priority": "high",
+ "intro": {
+  "what": "Braking converts the car's kinetic energy into heat. How fast you stop depends on braking efficiency, how load shifts to the front axle, and how brake force is split between front and rear.",
+  "why": "2023 asked to define braking efficiency; 2024 asked stopping distance at 30 % efficiency and 80 km/h (2 marks each). The numerical is quick marks.",
+  "where": "Every braking system design and every stopping-distance calculation.",
+  "learn": [
+   "Define braking efficiency and relate it to deceleration.",
+   "Use s = v^2 / (2 eta g) with correct units.",
+   "Explain weight transfer in braking.",
+   "State the ideal front/rear brake force distribution."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What brakes really do",
+   "body": [
+    "A moving car has kinetic energy. To stop it, that energy has to go somewhere. Brakes turn it into heat by friction and dump the heat into the air.",
+    "The tyre then passes the braking force to the road. If the tyre cannot grip, the wheel locks and slides and you stop slower, not faster."
+   ],
+   "analogy": "Rubbing your hands together warms them: friction turns motion into heat. Brakes do the same on a bigger scale.",
+   "terms": [
+    {
+     "t": "kinetic energy",
+     "d": "energy of motion, half m v squared"
+    },
+    {
+     "t": "braking force",
+     "d": "total retarding force the tyres put on the vehicle"
+    }
+   ]
+  },
+  {
+   "h": "Braking efficiency",
+   "body": [
+    "Braking efficiency is braking force as a percentage of vehicle weight: eta = Fb / W x 100. On a level road its fraction is eta = a / g, where a is the deceleration.",
+    "So 30 % efficiency means the car decelerates at 0.30 g. It is not the thermal efficiency of the brake and not the friction coefficient of the pad. Tyre-road grip limits the highest value possible."
+   ],
+   "terms": [
+    {
+     "t": "braking efficiency",
+     "d": "Fb / W; equals a/g on a level road"
+    },
+    {
+     "t": "deceleration",
+     "d": "rate of slowing, in m/s squared"
+    }
+   ]
+  },
+  {
+   "h": "Stopping distance",
+   "body": [
+    "Energy method: kinetic energy 0.5 m v^2 equals braking work Fb x s = eta m g s. The mass cancels, so s = v^2 / (2 eta g).",
+    "Speed must be in m/s: divide km/h by 3.6. Doubling speed makes the stopping distance four times longer.",
+    "This is braking distance only, from the moment the full force acts. It ignores driver reaction time and pedal build-up."
+   ],
+   "analogy": "Doubling your speed is like dropping something from four times the height: much more energy to lose."
+  },
+  {
+   "h": "Weight transfer under braking",
+   "body": [
+    "When you brake, the car's body wants to keep moving forward but the road is pulling the tyres back. This pair of forces acts at different heights and tips the car forward. The nose dips.",
+    "Result: the front axle carries more load and the rear less. The size of the shift is W (a/g) h / L, where h is CG height and L is the wheelbase."
+   ],
+   "analogy": "A passenger leaning forward when the bus brakes.",
+   "terms": [
+    {
+     "t": "weight transfer",
+     "d": "shift of axle load between rear and front caused by deceleration"
+    }
+   ]
+  },
+  {
+   "h": "Ideal brake force distribution",
+   "body": [
+    "Each tyre can give force up to mu times its own load. So ideally each axle's braking force is proportional to its load while braking, which is more at the front.",
+    "Ideal split: Fbf / Fbr = (lr + eta h) / (lf - eta h). It changes with deceleration. A fixed brake design is ideal at only one deceleration, which is why valves are added (topic 8).",
+    "If rear brakes take too much, the lightly loaded rear wheels lock first and the car can spin."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f11",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 440 310\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3e\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><path d=\"M20,200 L420,200\" stroke-width=\"2.5\"/><rect x=\"70\" y=\"100\" width=\"300\" height=\"70\" rx=\"12\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><circle cx=\"110\" cy=\"182\" r=\"18\" fill=\"var(--c2)\" fill-opacity=\"0.5\"/><circle cx=\"330\" cy=\"182\" r=\"18\" fill=\"var(--c2)\" fill-opacity=\"0.5\"/><circle cx=\"230\" cy=\"125\" r=\"5\" fill=\"var(--c5)\"/><text x=\"238\" y=\"118\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >CG</text><line x1=\"230\" y1=\"130\" x2=\"230\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"236\" y=\"168\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >W</text><line x1=\"236\" y1=\"125\" x2=\"310\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"244\" y=\"142\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >(W/g) a</text><line x1=\"110\" y1=\"250\" x2=\"110\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"116\" y=\"248\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Rr</text><line x1=\"330\" y1=\"250\" x2=\"330\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"336\" y=\"248\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Rf</text><line x1=\"108\" y1=\"204\" x2=\"56\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"60\" y=\"222\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Fbr</text><line x1=\"328\" y1=\"204\" x2=\"276\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"280\" y=\"222\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Fbf</text><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3e)\" marker-start=\"url(#u3e)\"/><text x=\"30\" y=\"165\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >h</text><line x1=\"110\" y1=\"275\" x2=\"230\" y2=\"275\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3e)\" marker-start=\"url(#u3e)\"/><text x=\"170\" y=\"292\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >lr</text><line x1=\"230\" y1=\"275\" x2=\"330\" y2=\"275\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3e)\" marker-start=\"url(#u3e)\"/><text x=\"280\" y=\"292\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >lf</text><line x1=\"390\" y1=\"60\" x2=\"340\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"395\" y=\"56\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >deceleration a</text><line x1=\"340\" y1=\"80\" x2=\"390\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3e)\" /><text x=\"395\" y=\"84\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >travel</text></svg>",
+   "alt": "Free-body diagram of a braking car showing weight W at the centre of gravity, forward inertia force, road braking forces Fbf and Fbr, normal reactions Rf and Rr, height h and distances lf and lr",
+   "caption": "Free-body diagram of a braking car: why the front axle carries more load.",
+   "explain": [
+    "Car moves to the right and brakes, so the road pushes back on the tyres with braking forces Fbf (front) and Fbr (rear), drawn pointing left.",
+    "W acts down through the centre of gravity (CG) at height h; the inertia force (W/g)a acts forward through the CG.",
+    "Brake force on the ground and inertia force at height h form a pair that rolls the car forward: load moves from rear to front. Rf grows, Rr shrinks.",
+    "lf and lr are distances from the CG to the front and rear axles; the wheelbase is L = lf + lr."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u3-f12",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 440 250\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M50,220 L420,220 M50,220 L50,15\" stroke-width=\"2\"/><text x=\"50.0\" y=\"236\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >0</text><text x=\"170.0\" y=\"236\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >40</text><text x=\"290.0\" y=\"236\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >80</text><text x=\"410.0\" y=\"236\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >120</text><text x=\"44\" y=\"224\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >0</text><text x=\"44\" y=\"174\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >50</text><text x=\"44\" y=\"124\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >100</text><text x=\"44\" y=\"74\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >150</text><text x=\"44\" y=\"24\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >200</text><polyline points=\"50.0,220.0 80.0,218.7 110.0,214.8 140.0,208.2 170.0,199.0 200.0,187.2 230.0,172.8 260.0,155.8 290.0,136.1 320.0,113.8 350.0,88.9 380.0,61.4 410.0,31.2\" stroke-width=\"2.5\"/><polyline points=\"50.0,220.0 80.0,219.3 110.0,217.4 140.0,214.1 170.0,209.5 200.0,203.6 230.0,196.4 260.0,187.9 290.0,178.1 320.0,166.9 350.0,154.5 380.0,140.7 410.0,125.6\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"300\" y=\"60\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >eta = 0.3 (solid)</text><text x=\"300\" y=\"150\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >eta = 0.6 (dashed)</text><text x=\"235\" y=\"248\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >speed v (km/h)</text><text x=\"10\" y=\"18\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >stopping distance s (m)</text><text x=\"80\" y=\"45\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >double the speed, four times the distance</text></svg>",
+   "alt": "Graph of stopping distance against speed for braking efficiencies 0.3 and 0.6, both curving upward",
+   "caption": "Stopping distance grows with the square of speed and falls as efficiency rises.",
+   "explain": [
+    "Horizontal axis: speed in km/h; vertical axis: stopping distance in metres.",
+    "Solid curve: efficiency 0.3 (30 %). At 80 km/h it reaches about 84 m; at 120 km/h about 189 m.",
+    "Dashed curve: efficiency 0.6. At 80 km/h it is about 42 m.",
+    "Both curves bend upward because s = v squared / (2 eta g): double the speed, four times the distance. Mass does not appear."
+   ],
+   "source": "own graph, plotted from s = v^2/(2 eta g)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Free-body of the vehicle: W at CG, inertia force at CG, normal reactions at each axle, braking forces at the ground."
+  ],
+  "working": [
+   "Brake torque at the wheel produces braking force at the contact patch.",
+   "Total braking force Fb sets the deceleration a = Fb / m.",
+   "Inertia force acting at height h shifts load: Rf = W (lr + eta h)/L, Rr = W (lf - eta h)/L.",
+   "Ideal distribution gives each axle force in proportion to its dynamic load."
+  ],
+  "types": [
+   {
+    "name": "Fixed split",
+    "desc": "Constant front/rear brake force ratio, ideal at one deceleration only."
+   },
+   {
+    "name": "Ideal distribution",
+    "desc": "Front/rear ratio equals dynamic load ratio at every deceleration."
+   }
+  ],
+  "functions": [
+   "Reduce speed or stop the vehicle.",
+   "Hold the vehicle stationary (parking).",
+   "Keep the vehicle stable and steerable while stopping."
+  ],
+  "advantages": [
+   "Higher efficiency gives shorter distance.",
+   "Correct split uses all tyres' grip and avoids early rear lock."
+  ],
+  "disadvantages": [
+   "Weight transfer unloads the rear axle.",
+   "High centre of gravity increases transfer."
+  ],
+  "applications": [
+   "Stopping-distance estimates, brake-balance design."
+  ],
+  "terms": [
+   "braking efficiency",
+   "deceleration",
+   "stopping distance",
+   "weight transfer",
+   "dynamic axle load",
+   "ideal distribution",
+   "kinetic energy"
+  ]
+ },
+ "definitions": {
+  "dense": "Braking efficiency eta is the ratio of the total braking force at the tyre-road contacts to the vehicle weight; on a level road eta = a/g, and the stopping distance from speed v is s = v^2/(2 eta g).",
+  "book": "Braking efficiency is braking force as a percentage of vehicle weight; the stopping distance follows from equating kinetic energy to braking work (Heisler p450-452).",
+  "simple": "Braking efficiency tells you how hard the car brakes compared with its own weight. 60 % means it slows at 0.6 g.",
+  "real": "On a dry road the tyres can give a high efficiency; on wet or icy roads grip allows far less, so the stopping distance is much longer."
+ },
+ "formulas": [
+  {
+   "id": "u3-t5-F1",
+   "name": "Braking efficiency and deceleration",
+   "latex": "$$\\eta=\\frac{F_b}{W}=\\frac{a}{g}$$",
+   "symbols": [
+    {
+     "sym": "$F_b$",
+     "meaning": "total braking force",
+     "unit": "N"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "vehicle weight",
+     "unit": "N"
+    },
+    {
+     "sym": "$a$",
+     "meaning": "deceleration",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$g$",
+     "meaning": "9.81",
+     "unit": "m/s^2"
+    }
+   ],
+   "when": "Relating a percentage to a deceleration.",
+   "conditions": "Level road, other resistances neglected.",
+   "mistakes": [
+    "Confusing with thermal efficiency or pad friction coefficient."
+   ]
+  },
+  {
+   "id": "u3-t5-F2",
+   "name": "Stopping distance",
+   "latex": "$$s=\\frac{v^{2}}{2\\eta g}$$",
+   "symbols": [
+    {
+     "sym": "$v$",
+     "meaning": "initial speed (km/h divided by 3.6)",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$s$",
+     "meaning": "stopping distance",
+     "unit": "m"
+    }
+   ],
+   "when": "Braking distance from a given speed and efficiency.",
+   "conditions": "Level road, constant deceleration, braking distance only.",
+   "mistakes": [
+    "Leaving v in km/h.",
+    "Using 30 instead of 0.30."
+   ]
+  },
+  {
+   "id": "u3-t5-F3",
+   "name": "Dynamic axle loads in braking",
+   "latex": "$$R_f=\\frac{W(l_r+\\eta h)}{L},\\qquad R_r=\\frac{W(l_f-\\eta h)}{L}$$",
+   "symbols": [
+    {
+     "sym": "$l_f,l_r$",
+     "meaning": "CG to front, CG to rear axle",
+     "unit": "m"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "wheelbase = lf + lr",
+     "unit": "m"
+    },
+    {
+     "sym": "$h$",
+     "meaning": "CG height",
+     "unit": "m"
+    }
+   ],
+   "when": "Weight transfer under braking.",
+   "conditions": "Level road, deceleration a = eta g. Own standard derivation.",
+   "mistakes": [
+    "Swapping which distance goes with which axle."
+   ]
+  },
+  {
+   "id": "u3-t5-F4",
+   "name": "Ideal brake force distribution",
+   "latex": "$$\\frac{F_{bf}}{F_{br}}=\\frac{l_r+\\eta h}{l_f-\\eta h}$$",
+   "symbols": [
+    {
+     "sym": "$F_{bf},F_{br}$",
+     "meaning": "front and rear braking forces",
+     "unit": "N"
+    }
+   ],
+   "when": "Brake balance for full use of grip.",
+   "conditions": "Assumes each axle brakes at mu = eta against its dynamic load.",
+   "mistakes": [
+    "Using the static ratio instead of the dynamic one."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t5-e1",
+   "level": "easy",
+   "question": "A car travels at 54 km/h and brakes with efficiency 0.6 on a level road. Find the deceleration and stopping distance.",
+   "given": [
+    {
+     "sym": "$v$",
+     "val": "54",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$\\eta$",
+     "val": "0.6",
+     "unit": ""
+    }
+   ],
+   "find": "a, s",
+   "formulaRef": "u3-t5-F2",
+   "why": "Efficiency gives deceleration; energy gives distance.",
+   "steps": [
+    {
+     "say": "Speed.",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{54}{3.6}=15\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Deceleration.",
+     "latex": "$$a=\\eta\\,g=0.6\\times9.81=5.886\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "Distance.",
+     "latex": "$$s=\\frac{v^2}{2\\eta g}=\\frac{15^2}{2(0.6)(9.81)}=19.11\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "a = 5.89 m/s^2, s = 19.1 m"
+   },
+   "interpret": "Stopping takes about the length of four cars, independent of the car's mass.",
+   "check": [
+    {
+     "name": "v",
+     "py": "54/3.6",
+     "expect": 15,
+     "tol": 0.001
+    },
+    {
+     "name": "a",
+     "py": "0.6*9.81",
+     "expect": 5.886,
+     "tol": 0.001
+    },
+    {
+     "name": "s",
+     "py": "(54/3.6)**2/(2*0.6*9.81)",
+     "expect": 19.113,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t5-e2",
+   "level": "exam",
+   "question": "A 1200 kg car has wheelbase 2.6 m, CG 1.1 m behind the front axle (lf) and 1.5 m in front of the rear axle (lr), CG height 0.55 m. It brakes at 0.6 g on a level road. Find the static and braking axle loads and the ideal front and rear braking forces.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1200",
+     "unit": "kg"
+    },
+    {
+     "sym": "$L$",
+     "val": "2.6",
+     "unit": "m"
+    },
+    {
+     "sym": "$l_f$",
+     "val": "1.1",
+     "unit": "m"
+    },
+    {
+     "sym": "$l_r$",
+     "val": "1.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$h$",
+     "val": "0.55",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\eta$",
+     "val": "0.6",
+     "unit": ""
+    }
+   ],
+   "find": "R_f, R_r, F_bf, F_br",
+   "formulaRef": "u3-t5-F3",
+   "why": "Deceleration shifts load; ideal braking uses each axle's new load.",
+   "steps": [
+    {
+     "say": "Weight.",
+     "latex": "$$W=m\\,g=1200\\times9.81=11772\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Static loads.",
+     "latex": "$$R_{f0}=\\frac{W\\,b}{L}=\\frac{11772(1.5)}{2.6}=6791\\ \\mathrm{N},\\quad R_{r0}=\\frac{W\\,a}{L}=4981\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Weight transfer.",
+     "latex": "$$\\Delta W=\\frac{W\\eta h}{L}=\\frac{11772(0.6)(0.55)}{2.6}=1494\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Braking loads.",
+     "latex": "$$R_f=R_{f0}+\\Delta W=6791+1494=8286\\ \\mathrm{N},\\quad R_r=R_{r0}-\\Delta W=4981-1494=3486\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Ideal forces.",
+     "latex": "$$F_b=\\eta R:\\ F_{bf}=0.6(8286)=4971\\ \\mathrm{N},\\quad F_{br}=0.6(3486)=2092\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "Rf = 8286 N, Rr = 3486 N; Fbf = 4971 N (70 %), Fbr = 2092 N (30 %); total 7063 N = 0.6 W"
+   },
+   "interpret": "Under 0.6 g braking about 70 % of the braking is done at the front, even though only 58 % of the static load is there.",
+   "check": [
+    {
+     "name": "Rf0",
+     "py": "11772*1.5/2.6",
+     "expect": 6791.5,
+     "tol": 0.5
+    },
+    {
+     "name": "dW",
+     "py": "11772*0.6*0.55/2.6",
+     "expect": 1494.2,
+     "tol": 0.5
+    },
+    {
+     "name": "Rf",
+     "py": "11772*(1.5+0.6*0.55)/2.6",
+     "expect": 8285.7,
+     "tol": 0.5
+    },
+    {
+     "name": "Rr",
+     "py": "11772*(1.1-0.6*0.55)/2.6",
+     "expect": 3486.3,
+     "tol": 0.5
+    },
+    {
+     "name": "Fbf",
+     "py": "0.6*11772*(1.5+0.6*0.55)/2.6",
+     "expect": 4971.4,
+     "tol": 0.5
+    },
+    {
+     "name": "Fbr",
+     "py": "0.6*11772*(1.1-0.6*0.55)/2.6",
+     "expect": 2091.8,
+     "tol": 0.5
+    }
+   ],
+   "source": "own, standard derivation (see class notes p3 for the same method in acceleration)"
+  },
+  {
+   "id": "u3-t5-e3",
+   "level": "exam",
+   "question": "A car of mass 800 kg travels at 36 km/h. Find its kinetic energy and the average braking force needed to stop it in 20 m.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "800",
+     "unit": "kg"
+    },
+    {
+     "sym": "$v$",
+     "val": "36",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$s$",
+     "val": "20",
+     "unit": "m"
+    }
+   ],
+   "find": "KE, F",
+   "why": "Kinetic energy is the work the brake must do over the stopping distance.",
+   "steps": [
+    {
+     "say": "Speed.",
+     "latex": "$$v=36/3.6=10\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Kinetic energy.",
+     "latex": "$$KE=\\tfrac12(800)(10^2)=40000\\ \\mathrm{J}=40\\ \\mathrm{kJ}$$"
+    },
+    {
+     "say": "Work-energy: F s = KE.",
+     "latex": "$$F=\\frac{40000}{20}=2000\\ \\mathrm{N}=2\\ \\mathrm{kN}$$"
+    }
+   ],
+   "answer": {
+    "text": "KE = 40 kJ; average braking force = 2 kN"
+   },
+   "interpret": "2 kN on an 8 kN car is an efficiency of about 25 %.",
+   "check": [
+    {
+     "name": "KE",
+     "py": "0.5*800*(36/3.6)**2",
+     "expect": 40000,
+     "tol": 1
+    },
+    {
+     "name": "F",
+     "py": "800*(36/3.6)**2/(2*20)",
+     "expect": 2000,
+     "tol": 1
+    }
+   ],
+   "source": "Heisler p450",
+   "formulas": [
+    {
+     "name": "Speed conversion",
+     "latex": "$$v=\\frac{V}{3.6}$$"
+    },
+    {
+     "name": "Kinetic energy and braking work",
+     "latex": "$$KE=\\tfrac12 m v^2,\\quad F\\,s=KE$$"
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Braking efficiency: define as braking force over weight times 100, mention eta = a/g, one line. Stopping distance: write v in m/s, s = v^2/(2 eta g), answer in metres. 2024: 80 km/h at 30 % gives 83.9 m.",
+   "keywords": [
+    "braking force / weight",
+    "a/g",
+    "level road",
+    "v in m/s",
+    "2 eta g"
+   ],
+   "drawing": "Optional: car decelerating over distance s."
+  },
+  "three": {
+   "format": "Stopping distance with units, plus state that mass cancels and that this is braking distance, not reaction distance.",
+   "keywords": [
+    "kinetic energy = braking work",
+    "mass cancels",
+    "braking distance"
+   ],
+   "drawing": "Optional free-body of the braking car (figure u3-f11)."
+  },
+  "seven": {
+   "format": "Explain braking efficiency, stopping distance and weight transfer, with the free-body diagram and a short numerical.",
+   "keywords": [
+    "weight transfer",
+    "inertia force",
+    "dynamic axle load",
+    "ideal distribution",
+    "stopping distance"
+   ],
+   "drawing": "Free-body diagram of the braking car (figure u3-f11).",
+   "structure": [
+    "Define braking efficiency and deceleration.",
+    "Derive s = v^2/(2 eta g) from kinetic energy.",
+    "Free-body diagram with W, inertia force, Rf, Rr, Fbf, Fbr.",
+    "Axle loads and weight transfer.",
+    "Closing: ideal distribution sends more braking force forward."
+   ]
+  },
+  "mistakes": [
+   "Using km/h in the formula.",
+   "Forgetting g = 9.81.",
+   "Treating efficiency as 30 instead of 0.30.",
+   "Saying the stopping distance depends on mass.",
+   "Calling it thermal efficiency."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t5-s1",
+    "marks": 2,
+    "q": "Define braking efficiency.",
+    "a": "Total braking force as a percentage of vehicle weight; on a level road eta = a/g."
+   },
+   {
+    "id": "u3-t5-s2",
+    "marks": 2,
+    "q": "Why does the front axle carry more load in braking?",
+    "a": "The inertia force at the CG height and the road braking force at ground level form a couple that shifts load from the rear axle to the front: weight transfer."
+   },
+   {
+    "id": "u3-t5-s3",
+    "marks": 2,
+    "q": "Write the stopping distance formula and state its assumptions.",
+    "a": "s = v^2/(2 eta g), with v in m/s, level road, constant deceleration, braking distance only."
+   },
+   {
+    "id": "u3-t5-s4",
+    "marks": 3,
+    "q": "Why should the front brakes do more work than the rear?",
+    "a": "Because dynamic load is larger on the front axle, so the front tyres can transmit more force; ideal ratio Fbf/Fbr = (lr + eta h)/(lf - eta h)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t5-m1",
+    "marks": 1,
+    "q": "A car brakes with efficiency 0.5 on a level road. Its deceleration is",
+    "options": [
+     "0.5 m/s^2",
+     "4.9 m/s^2",
+     "9.81 m/s^2",
+     "19.6 m/s^2"
+    ],
+    "answer": 1,
+    "why": [
+     "That would be 0.05 g.",
+     "Correct: a = 0.5 g = 4.905 m/s^2.",
+     "That is 1 g.",
+     "That is 2 g."
+    ]
+   },
+   {
+    "id": "u3-t5-m2",
+    "marks": 1,
+    "q": "Doubling the speed (same efficiency) changes the stopping distance by a factor of",
+    "options": [
+     "2",
+     "4",
+     "8",
+     "unchanged"
+    ],
+    "answer": 1,
+    "why": [
+     "Distance is not linear in v.",
+     "Correct: s is proportional to v^2.",
+     "8 would be proportional to v^3.",
+     "Speed definitely changes it."
+    ]
+   },
+   {
+    "id": "u3-t5-m3",
+    "marks": 1,
+    "q": "During braking the rear wheels lock first when",
+    "options": [
+     "rear brakes take too large a share",
+     "front brakes take too large a share",
+     "the road is dry",
+     "the car is empty"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: lightly loaded rear tyres reach their grip limit first.",
+     "Excess front braking locks the fronts.",
+     "Dry roads give more grip.",
+     "Empty does not by itself lock the rear."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t5-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A car at 100 km/h brakes with efficiency 50 % on a level road. Find the stopping distance.",
+    "given": [],
+    "find": "s",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=\\frac{V}{3.6}=\\frac{100}{3.6}=27.78\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Distance.",
+      "latex": "$$s=\\frac{v^2}{2\\eta g}=\\frac{27.78^2}{2(0.5)(9.81)}=78.65\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "78.65 m"
+    },
+    "check": [
+     {
+      "name": "s",
+      "py": "(100/3.6)**2/(2*0.5*9.81)",
+      "expect": 78.655,
+      "tol": 0.02
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Stopping distance",
+      "latex": "$$s=\\frac{v^2}{2\\eta g}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t5-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 1000 kg car at 72 km/h is stopped in 40 m. Find the average braking force and the braking efficiency.",
+    "given": [],
+    "find": "F, eta",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=20\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$F=\\frac{m v^2}{2 s}=\\frac{1000(20^2)}{2(40)}=5000\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Efficiency.",
+      "latex": "$$\\eta=\\frac{F}{m g}=\\frac{5000}{1000(9.81)}=0.51$$"
+     }
+    ],
+    "answer": {
+     "text": "F = 5000 N, eta = 51 %"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "1000*20**2/(2*40)",
+      "expect": 5000,
+      "tol": 0.5
+     },
+     {
+      "name": "eta",
+      "py": "5000/(1000*9.81)",
+      "expect": 0.5097,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Braking force from work-energy",
+      "latex": "$$F=\\frac{m v^2}{2 s}$$"
+     },
+     {
+      "name": "Braking efficiency",
+      "latex": "$$\\eta=\\frac{F}{m g}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t5-n3",
+    "marks": 4,
+    "level": "hard",
+    "question": "A 1000 kg car, wheelbase 2.5 m, lf = 1.0 m, lr = 1.5 m, h = 0.5 m, brakes at 0.5 g. Find the front and rear axle loads while braking.",
+    "given": [],
+    "find": "R_f, R_r",
+    "steps": [
+     {
+      "say": "Weight.",
+      "latex": "$$W=m\\,g=9810\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Front.",
+      "latex": "$$R_f=\\frac{W(b+\\eta h)}{L}=\\frac{9810(1.5+0.5\\times0.5)}{2.5}=6867\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Rear.",
+      "latex": "$$R_r=\\frac{W(a-\\eta h)}{L}=\\frac{9810(1.0-0.5\\times0.5)}{2.5}=2943\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "Rf = 6867 N, Rr = 2943 N (sum 9810 N)"
+    },
+    "check": [
+     {
+      "name": "Rf",
+      "py": "9810*(1.5+0.25)/2.5",
+      "expect": 6867,
+      "tol": 0.5
+     },
+     {
+      "name": "Rr",
+      "py": "9810*(1.0-0.25)/2.5",
+      "expect": 2943,
+      "tol": 0.5
+     },
+     {
+      "name": "sum",
+      "py": "9810*(1.5+0.25)/2.5+9810*(1.0-0.25)/2.5",
+      "expect": 9810,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Weight",
+      "latex": "$$W=m\\,g$$"
+     },
+     {
+      "name": "Axle loads with deceleration",
+      "latex": "$$R_f=\\frac{W(b+\\eta h)}{L},\\quad R_r=\\frac{W(a-\\eta h)}{L}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Braking efficiency eta = braking force / weight = a/g on a level road.",
+   "Stopping distance s = v^2/(2 eta g): v in m/s, mass cancels, double speed gives four times distance.",
+   "At 80 km/h with 30 % efficiency the distance is 83.9 m.",
+   "Braking shifts load to the front axle by W eta h / L.",
+   "Ideal brake force split follows dynamic load: Fbf/Fbr = (lr + eta h)/(lf - eta h)."
+  ],
+  "formulas": [
+   "u3-t5-F1",
+   "u3-t5-F2",
+   "u3-t5-F3",
+   "u3-t5-F4"
+  ],
+  "mustDraw": [
+   "u3-f11"
+  ],
+  "oneMinute": "Brakes turn kinetic energy into heat. eta = Fb/W = a/g. s = v^2/(2 eta g), v in m/s. Braking tips load forward: Rf = W(lr + eta h)/L, Rr = W(lf - eta h)/L. Ideal braking splits force in the ratio of those loads, so the front brakes work harder."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler braking efficiency and stopping distance (PDF = printed + 9)",
+    "page": "printed p450-452"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes p3 (load transfer derivation, same method)",
+    "page": "p3"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-3b",
+  "24-3b"
+ ],
+ "sources": [
+  "Heisler p450-452",
+  "instinct-notebook Unit 3 s7",
+  "book-numericals-u3 bk-u3-3",
+  "class notes p3"
+ ],
+ "gap": "Ideal brake force distribution and braking weight transfer are not derived in the supplied sources; they are the standard equilibrium result, labelled own derivation. No real drawing exists, so figures u3-f11 and u3-f12 are own.",
+ "gallery": [
+  {
+   "id": "u3-t5-g1",
+   "concept": "Braking weight transfer to the front axle",
+   "search": "braking dynamic axle load transfer diagram",
+   "items": [
+    {
+     "file": "img/web/u3/dynamische-radlastverlagerung.png",
+     "alt": "Weight transfer diagram under braking",
+     "caption": "Delta F = m a h / l moves load from rear to front wheels.",
+     "credit": {
+      "title": "File:Dynamische Radlastverlagerung.svg",
+      "author": "No such user based on File:Overhang001.svg by Maly",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Dynamische_Radlastverlagerung.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

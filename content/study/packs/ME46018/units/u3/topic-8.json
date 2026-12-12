@@ -1,0 +1,693 @@
+{
+ "id": "u3-t8",
+ "unit": "u3",
+ "order": 8,
+ "title": "Hydraulic brake systems, master cylinder and dual circuits",
+ "priority": "medium",
+ "intro": {
+  "what": "A hydraulic brake sends the driver's pedal force through brake fluid in sealed pipes to the wheels. The tandem master cylinder makes two separate circuits so a leak does not remove all braking.",
+  "why": "This is the standard car brake layout, and the lab journal has two drawings (hydraulic brake, tandem master cylinder) that can be asked for 7 marks. Not asked in 2023-2025.",
+  "where": "Almost every car and light vehicle.",
+  "learn": [
+   "Explain Pascal's law and the force and travel relation.",
+   "Draw the hydraulic brake layout and the tandem master cylinder.",
+   "Explain why dual circuits are used and the two split types.",
+   "Say what an apportioning valve does."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Pressure through a fluid",
+   "body": [
+    "Liquids cannot be squeezed into a smaller volume, and a pressure applied to a liquid in a closed space is felt equally everywhere in it. That is Pascal's law.",
+    "So a small piston pushed by the pedal makes a pressure p = F / A. This pressure acts on a bigger piston at the wheel and makes a bigger force F = p A. Force is multiplied, but the big piston moves less."
+   ],
+   "analogy": "Two syringes joined by a tube: push the small one a long way and the big one moves a short way but pushes hard.",
+   "terms": [
+    {
+     "t": "Pascal's law",
+     "d": "pressure in a closed fluid is the same everywhere"
+    },
+    {
+     "t": "brake fluid",
+     "d": "incompressible oil that carries the pressure"
+    }
+   ]
+  },
+  {
+   "h": "The parts, in order",
+   "body": [
+    "Pedal -> push rod -> master cylinder (with the oil reservoir above it) -> brake pipes -> wheel cylinders (drums) or calipers (discs) -> shoes or pads.",
+    "The master cylinder makes the pressure. The wheel cylinder or caliper piston turns the pressure back into force on the shoes or pads.",
+    "Air in the lines is bad: air can be compressed, so it soaks up pedal movement and the pedal feels spongy."
+   ]
+  },
+  {
+   "h": "The tandem master cylinder",
+   "body": [
+    "It is one cylinder body with two pistons in line, the primary and the secondary. Each piston feeds its own circuit. Both pistons are filled from the same reservoir.",
+    "When you press the pedal, the push rod moves the primary piston; its seal passes the compensating port, which traps fluid, and pressure builds. That pressure and the spring push the secondary piston, so the second circuit gets pressure too.",
+    "When you release the pedal, springs return the pistons; the compensating port reopens so any extra fluid can flow back to the reservoir."
+   ]
+  },
+  {
+   "h": "Why two circuits and how to split them",
+   "body": [
+    "If a single circuit leaks, you lose all brakes. With two circuits a leak in one still leaves the other working, with a longer pedal travel and stopping distance.",
+    "Front/rear split: one circuit for the front wheels, one for the rear. If the front fails, the weak rear brakes are left, which is poor because weight moves to the front when braking.",
+    "Diagonal split: one front wheel and the opposite rear wheel share a circuit. Losing one circuit still leaves some braking on both ends."
+   ]
+  },
+  {
+   "h": "Apportioning valve",
+   "body": [
+    "Under hard braking weight moves to the front, so the rear tyres can take less braking force. If front and rear get the same fluid pressure, the rear locks first.",
+    "An apportioning (proportioning) valve in the rear line reduces the rear pressure increase above a certain pressure, bringing the front/rear split closer to the ideal distribution of topic 5."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f19",
+   "kind": "img",
+   "src": "img/notebook/nb19.jpg",
+   "alt": "Hand-drawn hydraulic brake showing the pedal, oil reservoir, master cylinder, pipeline, wheel cylinder, shoes, friction lining and return springs",
+   "caption": "Hydraulic brake from the lab journal (Exp 4 page 12): pedal to drum brake.",
+   "explain": [
+    "Pedal (left): the driver's foot lever pushes the rod into the master cylinder.",
+    "Oil reservoir: the tank above the master cylinder; its fluid level is drawn as wavy lines.",
+    "Master cylinder: the box below the reservoir with a piston and a spring inside; it generates the pressure.",
+    "Pipeline: the pipe carrying fluid from the master cylinder to the brake.",
+    "Cylinder (wheel cylinder), shoe and friction lining: at the right, a small cylinder between the shoe tops pushes the lined shoes against the drum; two springs pull the shoes back."
+   ],
+   "source": "lab journal Exp 4 p12 (catalog nb19), figure drawn sideways in the manual, shown upright here"
+  },
+  {
+   "id": "u3-f20",
+   "kind": "img",
+   "src": "img/notebook/nb21.jpg",
+   "alt": "Hand-drawn section of a tandem master cylinder with push rod, primary and secondary seals, secondary piston, springs, inlet ports, compensating port, atmospheric seal and outlets to the brakes",
+   "caption": "Tandem master cylinder section from the lab journal (Exp 4 page 14).",
+   "explain": [
+    "Push rod (right): pushed by the brake pedal; it moves the first (primary) piston to the left.",
+    "Primary seal and secondary seal: the rubber seals on the pistons. Secondary piston is labelled in the middle-left.",
+    "Springs: coil springs in the left chamber and between the pistons return the pistons.",
+    "Inlet ports (two) and a compensating port: openings from the reservoir above into the cylinder; the top cover is labelled atmospheric seal.",
+    "'To brakes': the two outlets, one at the left end and one at the bottom, each feeding one brake circuit."
+   ],
+   "source": "lab journal Exp 4 p14 (catalog nb21)"
+  },
+  {
+   "id": "u3-f21",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 440 280\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><text x=\"95\" y=\"14\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >A  front / rear split</text><rect x=\"60\" y=\"75\" width=\"70\" height=\"140\" rx=\"12\" fill=\"var(--c1)\" fill-opacity=\"0.2\"/><rect x=\"45\" y=\"85\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"45\" y=\"175\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"130\" y=\"85\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"130\" y=\"175\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"75\" y=\"28\" width=\"40\" height=\"18\" fill=\"var(--c4)\" fill-opacity=\"0.7\"/><text x=\"95\" y=\"41\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >MC</text><polyline points=\"88,46 88,100 52,100\" stroke-width=\"2.5\"/><polyline points=\"88,100 137,100\" stroke-width=\"2.5\"/><polyline points=\"102,46 102,190 52,190\" stroke-width=\"2.5\" stroke-dasharray=\"7 4\"/><polyline points=\"102,190 137,190\" stroke-width=\"2.5\" stroke-dasharray=\"7 4\"/><text x=\"315\" y=\"14\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >B  diagonal split</text><rect x=\"280\" y=\"75\" width=\"70\" height=\"140\" rx=\"12\" fill=\"var(--c1)\" fill-opacity=\"0.2\"/><rect x=\"265\" y=\"85\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"265\" y=\"175\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"350\" y=\"85\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"350\" y=\"175\" width=\"15\" height=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.7\"/><rect x=\"295\" y=\"28\" width=\"40\" height=\"18\" fill=\"var(--c4)\" fill-opacity=\"0.7\"/><text x=\"315\" y=\"41\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >MC</text><polyline points=\"308,46 308,60 272,100\" stroke-width=\"2.5\"/><polyline points=\"308,60 365,190\" stroke-width=\"2.5\"/><polyline points=\"322,46 322,60 365,100\" stroke-width=\"2.5\" stroke-dasharray=\"7 4\"/><polyline points=\"322,60 272,190\" stroke-width=\"2.5\" stroke-dasharray=\"7 4\"/><text x=\"220\" y=\"250\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >solid = circuit 1, dashed = circuit 2, MC = tandem master cylinder</text><text x=\"220\" y=\"266\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >wheel rectangles: top pair = front, bottom pair = rear</text></svg>",
+   "alt": "Two top-view sketches of a car with a tandem master cylinder: A, front and rear circuits; B, diagonal circuits, each wheel brake joined to one of the two circuits",
+   "caption": "Two ways to split a dual brake circuit.",
+   "explain": [
+    "A front/rear split: circuit 1 serves both front wheels, circuit 2 both rear wheels. If the front circuit fails, only the lightly loaded rear brakes remain.",
+    "B diagonal split: each circuit serves one front wheel and the opposite rear wheel. If one circuit fails the car still has one front and one rear brake.",
+    "Either way a leak in one circuit leaves the other working, but with longer pedal travel and a longer stopping distance."
+   ],
+   "source": "own schematic after instinct-notebook s10 (Heisler p477-480)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Brake pedal and pushrod, reservoir, tandem master cylinder with primary and secondary pistons, seals, springs, inlet and compensating ports, pipes and hoses, wheel cylinders or calipers, shoes or pads."
+  ],
+  "working": [
+   "Pedal force moves the push rod and primary piston.",
+   "The primary piston seal covers the compensating port; pressure builds in the primary chamber.",
+   "This pressure and spring force push the secondary piston, pressurising the second chamber.",
+   "Each circuit sends pressure to its brakes; pistons push shoes or pads on.",
+   "On release, springs return the pistons, the ports open and fluid returns to the reservoir."
+  ],
+  "types": [
+   {
+    "name": "Single-circuit system",
+    "desc": "One failure loses all braking."
+   },
+   {
+    "name": "Dual circuit, front/rear split",
+    "desc": "Front and rear circuits are separate."
+   },
+   {
+    "name": "Dual circuit, diagonal split",
+    "desc": "Each circuit has one front and one opposite rear wheel."
+   }
+  ],
+  "functions": [
+   "Transmit and multiply pedal force.",
+   "Divide braking into two independent circuits."
+  ],
+  "advantages": [
+   "Equal pressure to all wheels, easy routing, compact; dual circuit improves safety."
+  ],
+  "disadvantages": [
+   "Air or leaks cause loss of braking; fluid absorbs moisture over time."
+  ],
+  "applications": [
+   "Cars, vans and light trucks."
+  ],
+  "terms": [
+   "Pascal's law",
+   "master cylinder",
+   "tandem",
+   "primary piston",
+   "secondary piston",
+   "compensating port",
+   "wheel cylinder",
+   "caliper",
+   "dual circuit",
+   "diagonal split",
+   "apportioning valve"
+  ]
+ },
+ "gap": "Valve internals of the apportioning valve are not in the supplied sources, so only its purpose is given.",
+ "definitions": {
+  "dense": "A hydraulic brake system transmits pedal force as fluid pressure p = F/A from a master cylinder through pipes to wheel cylinders or calipers, which apply the shoes or pads; a tandem master cylinder with two pistons supplies two independent circuits.",
+  "book": "Pedal leverage drives the master-cylinder piston, generating pressure in a closed fluid circuit that acts on the wheel-cylinder or caliper piston areas; force changes with area, and piston travel changes correspondingly (Heisler p477-480, instinct-notebook s10).",
+  "simple": "Press the pedal, fluid carries the push to every wheel. Two circuits mean one leak does not stop the car.",
+  "real": "A spongy pedal after a brake job usually means air got into the lines."
+ },
+ "formulas": [
+  {
+   "id": "u3-t8-F1",
+   "name": "Pascal's law (pressure and force)",
+   "latex": "$$p=\\frac{F_m}{A_m},\\qquad F_w=p\\,A_w=F_m\\frac{A_w}{A_m}$$",
+   "symbols": [
+    {
+     "sym": "$F_m$",
+     "meaning": "force on the master piston",
+     "unit": "N"
+    },
+    {
+     "sym": "$A_m,A_w$",
+     "meaning": "master and wheel piston areas ($\\pi d^2/4$)",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$p$",
+     "meaning": "line pressure",
+     "unit": "Pa"
+    },
+    {
+     "sym": "$F_w$",
+     "meaning": "force on the wheel piston",
+     "unit": "N"
+    }
+   ],
+   "when": "Force at the wheel from pedal-side force.",
+   "conditions": "Incompressible fluid, no air, no friction losses.",
+   "mistakes": [
+    "Using diameter instead of area; mixing mm and m."
+   ]
+  },
+  {
+   "id": "u3-t8-F2",
+   "name": "Piston travel",
+   "latex": "$$x_w=x_m\\frac{A_m}{A_w}$$",
+   "symbols": [
+    {
+     "sym": "$x_m,x_w$",
+     "meaning": "master and wheel piston travel",
+     "unit": "m"
+    }
+   ],
+   "when": "Pedal travel versus shoe movement.",
+   "conditions": "Volume moved is the same; no air.",
+   "mistakes": [
+    "Thinking force multiplication is free: travel falls by the same ratio."
+   ]
+  },
+  {
+   "id": "u3-t8-F3",
+   "name": "Pedal leverage",
+   "latex": "$$F_m=k\\,F_{pedal}$$",
+   "symbols": [
+    {
+     "sym": "$k$",
+     "meaning": "pedal lever ratio",
+     "unit": "dimensionless"
+    },
+    {
+     "sym": "$F_{pedal}$",
+     "meaning": "driver foot force",
+     "unit": "N"
+    }
+   ],
+   "when": "First stage of the force chain.",
+   "conditions": "Ideal lever.",
+   "mistakes": [
+    "Forgetting the lever ratio."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t8-e1",
+   "level": "easy",
+   "question": "A push rod applies 300 N to a master piston of diameter 25 mm. Find the line pressure, and the force on a wheel piston of diameter 35 mm.",
+   "given": [
+    {
+     "sym": "$F_m$",
+     "val": "300",
+     "unit": "N"
+    },
+    {
+     "sym": "$d_m$",
+     "val": "25",
+     "unit": "mm"
+    },
+    {
+     "sym": "$d_w$",
+     "val": "35",
+     "unit": "mm"
+    }
+   ],
+   "find": "p, F_w",
+   "formulaRef": "u3-t8-F1",
+   "why": "Pascal's law links the two forces through the area ratio.",
+   "steps": [
+    {
+     "say": "Master area.",
+     "latex": "$$A_m=\\frac{\\pi d_m^2}{4}=\\pi(0.025)^2/4=4.909\\times10^{-4}\\ \\mathrm{m^2}$$"
+    },
+    {
+     "say": "Pressure.",
+     "latex": "$$p=\\frac{F_m}{A_m}=\\frac{300}{4.909\\times10^{-4}}=0.611\\ \\mathrm{MPa}$$"
+    },
+    {
+     "say": "Wheel force.",
+     "latex": "$$F_w=F_m\\left(\\frac{d_w}{d_m}\\right)^2=300\\left(\\frac{35}{25}\\right)^2=588\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "p = 0.611 MPa, F_w = 588 N"
+   },
+   "interpret": "Nearly doubling the force because the wheel piston has about twice the area.",
+   "check": [
+    {
+     "name": "p",
+     "py": "300/(pi*0.025**2/4)/1e6",
+     "expect": 0.6112,
+     "tol": 0.001
+    },
+    {
+     "name": "Fw",
+     "py": "300*(35/25)**2",
+     "expect": 588,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t8-e2",
+   "level": "exam",
+   "question": "Driver pedal force 120 N, pedal lever ratio 4.5, master piston diameter 22 mm, front caliper piston diameter 48 mm. Find push rod force, line pressure and caliper clamp force. If the master stroke is 20 mm, find the caliper piston travel (all fluid goes to this one piston).",
+   "given": [
+    {
+     "sym": "$F_{pedal}$",
+     "val": "120",
+     "unit": "N"
+    },
+    {
+     "sym": "$k$",
+     "val": "4.5",
+     "unit": ""
+    },
+    {
+     "sym": "$d_m$",
+     "val": "22",
+     "unit": "mm"
+    },
+    {
+     "sym": "$d_c$",
+     "val": "48",
+     "unit": "mm"
+    },
+    {
+     "sym": "$x_m$",
+     "val": "20",
+     "unit": "mm"
+    }
+   ],
+   "find": "F_m, p, F_w, x_w",
+   "formulaRef": "u3-t8-F1",
+   "why": "Lever, then Pascal's law for force, then volume conservation for travel.",
+   "steps": [
+    {
+     "say": "Push-rod force.",
+     "latex": "$$F_m=\\text{ratio}\\times F_{pedal}=4.5\\times120=540\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Pressure.",
+     "latex": "$$p=\\frac{F_m}{A_m}=\\frac{540}{\\pi(0.022)^2/4}=1.42\\ \\mathrm{MPa}$$"
+    },
+    {
+     "say": "Caliper force.",
+     "latex": "$$F_w=p\\,A_c=F_m\\left(\\frac{d_c}{d_m}\\right)^2=540\\left(\\frac{48}{22}\\right)^2=2571\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Travel.",
+     "latex": "$$x_w=x_m\\left(\\frac{d_m}{d_c}\\right)^2=20\\left(\\frac{22}{48}\\right)^2=4.20\\ \\mathrm{mm}$$"
+    }
+   ],
+   "answer": {
+    "text": "F_m = 540 N, p = 1.42 MPa, F_w = 2571 N, x_w = 4.2 mm"
+   },
+   "interpret": "Force is multiplied about 21 times in total (4.5 x 4.76), and the piston moves 4.8 times less than the master piston.",
+   "check": [
+    {
+     "name": "Fm",
+     "py": "4.5*120",
+     "expect": 540,
+     "tol": 0.01
+    },
+    {
+     "name": "p",
+     "py": "540/(pi*0.022**2/4)/1e6",
+     "expect": 1.4206,
+     "tol": 0.001
+    },
+    {
+     "name": "Fw",
+     "py": "540*(48/22)**2",
+     "expect": 2570.5,
+     "tol": 0.5
+    },
+    {
+     "name": "xw",
+     "py": "20*(22/48)**2",
+     "expect": 4.2,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "State Pascal's law and F_w = p A_w, or give two reasons for a dual circuit.",
+   "keywords": [
+    "Pascal's law",
+    "incompressible",
+    "master cylinder",
+    "wheel cylinder"
+   ],
+   "drawing": "Optional layout line sketch."
+  },
+  "three": {
+   "format": "Name the parts of a hydraulic brake in the order of force flow with a one-line job each, or compare front/rear and diagonal split.",
+   "keywords": [
+    "pedal",
+    "master cylinder",
+    "reservoir",
+    "pipeline",
+    "wheel cylinder",
+    "friction lining"
+   ],
+   "drawing": "Lab-journal layout (figure u3-f19)."
+  },
+  "seven": {
+   "format": "Draw the hydraulic brake layout (lab Exp 4 p12) or the tandem master cylinder section (lab p14), label every part, explain working, add advantages and the dual circuit reason.",
+   "keywords": [
+    "primary piston",
+    "secondary piston",
+    "compensating port",
+    "inlet port",
+    "atmospheric seal",
+    "push rod",
+    "dual circuit"
+   ],
+   "drawing": "u3-f19 for the layout and u3-f20 for the tandem master cylinder.",
+   "structure": [
+    "Pascal's law in one line.",
+    "Labelled drawing.",
+    "Working in steps.",
+    "Dual circuit and split types.",
+    "Advantages and disadvantages."
+   ]
+  },
+  "mistakes": [
+   "Forgetting that two pistons mean two separate circuits.",
+   "Using diameter ratios instead of area (diameter squared) ratios.",
+   "Missing the compensating port on the master cylinder."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t8-s1",
+    "marks": 2,
+    "q": "State Pascal's law as used in a brake.",
+    "a": "Pressure applied to a closed incompressible fluid is transmitted equally in all directions, so F_w = p A_w."
+   },
+   {
+    "id": "u3-t8-s2",
+    "marks": 3,
+    "q": "Why does a tandem master cylinder improve safety?",
+    "a": "It has two pistons feeding two independent circuits, so a leak in one still leaves the other working."
+   },
+   {
+    "id": "u3-t8-s3",
+    "marks": 2,
+    "q": "What is a diagonal split?",
+    "a": "Each circuit serves one front wheel and the diagonally opposite rear wheel."
+   },
+   {
+    "id": "u3-t8-s4",
+    "marks": 2,
+    "q": "What does an apportioning valve do?",
+    "a": "It limits the rear pressure rise under hard braking, moving the front/rear split toward the ideal and delaying rear lock."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t8-m1",
+    "marks": 1,
+    "q": "A wheel piston has twice the diameter of the master piston. For the same pressure the wheel force is",
+    "options": [
+     "2 times",
+     "4 times",
+     "half",
+     "same"
+    ],
+    "answer": 1,
+    "why": [
+     "That would be twice the area.",
+     "Correct: area is proportional to d squared, so 4 times.",
+     "It cannot be less if the wheel piston is bigger.",
+     "Force changes with area."
+    ]
+   },
+   {
+    "id": "u3-t8-m2",
+    "marks": 1,
+    "q": "Air in a brake line makes the pedal spongy because",
+    "options": [
+     "air is compressible",
+     "air is heavy",
+     "air is hot",
+     "air blocks the reservoir"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: air absorbs the pedal movement by compressing.",
+     "Weight is irrelevant.",
+     "Temperature is not the issue.",
+     "The reservoir is separate."
+    ]
+   },
+   {
+    "id": "u3-t8-m3",
+    "marks": 1,
+    "q": "In a front/rear split, loss of the front circuit is serious because",
+    "options": [
+     "the rear brakes do most of the work",
+     "load shifts to the front, so the rear brakes are weak",
+     "the pedal goes hard",
+     "rear wheels lock earlier on dry roads only"
+    ],
+    "answer": 1,
+    "why": [
+     "Under braking the front does most of the work.",
+     "Correct: weight transfer unloads the rear, so rear brakes alone stop poorly.",
+     "The pedal travel gets longer, not harder.",
+     "Not related to dry roads only."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t8-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "Line pressure is 2 MPa acting on a wheel piston of diameter 30 mm. Find the force.",
+    "given": [],
+    "find": "F_w",
+    "steps": [
+     {
+      "say": "Area and force.",
+      "latex": "$$F_w=p\\,A=2\\times10^6\\times\\pi(0.03)^2/4=1414\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "1414 N"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "2e6*pi*0.03**2/4",
+      "expect": 1413.7,
+      "tol": 0.2
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Force from pressure",
+      "latex": "$$F_w=p\\,A_w$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t8-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Pedal force 200 N, lever ratio 5, master piston diameter 20 mm. Find the line pressure.",
+    "given": [],
+    "find": "p",
+    "steps": [
+     {
+      "say": "Push rod.",
+      "latex": "$$F_m=1000\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Pressure.",
+      "latex": "$$p=\\frac{F_m}{A_m}=\\frac{1000}{\\pi(0.02)^2/4}=3.18\\ \\mathrm{MPa}$$"
+     }
+    ],
+    "answer": {
+     "text": "3.18 MPa"
+    },
+    "check": [
+     {
+      "name": "p",
+      "py": "1000/(pi*0.02**2/4)/1e6",
+      "expect": 3.183,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Hydraulic pressure",
+      "latex": "$$p=\\frac{F_m}{A_m},\\quad A=\\frac{\\pi d^2}{4}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t8-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "Master piston diameter 20 mm moves 25 mm. Find the travel of a 30 mm wheel piston.",
+    "given": [],
+    "find": "x_w",
+    "steps": [
+     {
+      "say": "Volume conservation.",
+      "latex": "$$x_w=x_m\\left(\\frac{d_m}{d_w}\\right)^2=25\\left(\\frac{20}{30}\\right)^2=11.1\\ \\mathrm{mm}$$"
+     }
+    ],
+    "answer": {
+     "text": "11.1 mm"
+    },
+    "check": [
+     {
+      "name": "x",
+      "py": "25*(20/30)**2",
+      "expect": 11.11,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Hydraulic travel (volume conservation)",
+      "latex": "$$x_w=x_m\\left(\\frac{d_m}{d_w}\\right)^2$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Hydraulic brake: pedal, push rod, master cylinder (with reservoir), pipes, wheel cylinders or calipers, shoes or pads.",
+   "Pascal's law: p = F/A is the same everywhere, so F_w = F_m (A_w/A_m); travel shrinks by the same ratio.",
+   "Tandem master cylinder: two pistons, two circuits, one reservoir; compensating port lets fluid return on release.",
+   "Dual circuit splits: front/rear or diagonal; diagonal keeps some braking at both ends.",
+   "An apportioning valve limits rear pressure to match weight transfer."
+  ],
+  "formulas": [
+   "u3-t8-F1",
+   "u3-t8-F2",
+   "u3-t8-F3"
+  ],
+  "mustDraw": [
+   "u3-f19",
+   "u3-f20"
+  ],
+  "oneMinute": "Pedal pushes the master cylinder; fluid at pressure p = F/A runs through pipes to wheel pistons that apply shoes or pads. Tandem master cylinder has primary and secondary pistons for two circuits. Split front/rear or diagonal. Apportioning valve reduces rear pressure. Air makes the pedal spongy."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 7 (brake theory); journal drawings Exp 4 p12 and p14",
+    "page": "p19-p20"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler hydraulic brakes and dual circuits (PDF = printed + 9)",
+    "page": "printed p477-480"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "Heisler p477-480",
+  "instinct-notebook Unit 3 s10",
+  "lab journal Exp 4 p12, p14 (nb19, nb21)"
+ ],
+ "gallery": [
+  {
+   "id": "u3-t8-g1",
+   "concept": "Tandem master cylinder: pushrod, pistons, reservoir",
+   "search": "tandem brake master cylinder cutaway",
+   "items": [
+    {
+     "file": "img/web/u3/master-cylinder-diagram.png",
+     "alt": "Tandem master cylinder section",
+     "caption": "Two circuits, two pistons, return springs and reservoir ports.",
+     "credit": {
+      "title": "File:Master cylinder diagram.svg",
+      "author": "Fred the Oyster iThe source code of this SVG is",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Master_cylinder_diagram.svg"
+     }
+    },
+    {
+     "file": "img/web/u3/brake-master-cylinder-and-reservoir.jpg",
+     "alt": "Master cylinder on a vacuum booster",
+     "caption": "Reservoir on top, cylinder bolted to the booster.",
+     "credit": {
+      "title": "File:Brake master cylinder and reservoir.JPG",
+      "author": "Ballista",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Brake_master_cylinder_and_reservoir.JPG"
+     }
+    }
+   ]
+  }
+ ]
+}

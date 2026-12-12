@@ -1,0 +1,527 @@
+ME46220 CFD study site, plain-text copy of #/quick/u2 (math in LaTeX between $ signs)
+
+Revise: quick, rapid and one-shot in one page
+Unit 
+All units
+U1: Governing equations and boundary conditions
+U2: Finite difference method
+U3: FVM for diffusion
+U4: FVM for convection-diffusion
+U5: Flow field by FVM
+Must-draw diagrams
+Every question type, highest weightage first
+(3 numerical, 3 theory). Every unit is 14 marks: (a) theory 7 + (b) numerical 7, so theory is HALF the paper.
+U2: 14 marks = theory 7 + numerical 7
+
+Theory (7 marks)
+
+U2 Theory: Accuracy of FD solutions
+asked 1x in end-sem/MST
+2025 Q2(a)
+
+Spot it: 'consistency, stability and convergence'.
+
+Errors: truncation and round-off.
+Consistency: FDE $\to$ PDE as $\Delta x,\Delta t\to0$ (truncation error $\to0$ ).
+Stability: errors do not grow; explicit needs $Fo\le\tfrac12$ , implicit always stable.
+Convergence: numerical $\to$ exact solution on refining the grid.
+Lax: consistency + stability $\Leftrightarrow$ convergence.
+U2 Theory: Taylor-series derivation of FD formulas (backup)
+backup, not asked yet
+
+Spot it: 'Derive forward, backward, central difference ... order of error'.
+
+Write $\phi_{i+1}$ and $\phi_{i-1}$ as Taylor series.
+Forward / backward: $O(\Delta x)$ ; central first derivative (subtract): $O(\Delta x^2)$ ; second derivative (add): $\dfrac{\phi_{i+1} - 2\phi_i + \phi_{i-1}}{\Delta x^2} + O(\Delta x^2)$ .
+
+Key: Practised in Mock 2 Q2(a).
+
+U2 Theory: Explicit vs implicit schemes and stability (backup)
+backup, not asked yet
+
+Spot it: 'Derive explicit and implicit FD equations and compare stability'.
+
+Explicit: $T_i^{n+1} = Fo\,T_{i-1}^n + (1 - 2Fo)T_i^n + Fo\,T_{i+1}^n$ , stable for $Fo \le 1/2$ .
+Implicit: $-Fo\,T_{i-1}^{n+1} + (1 + 2Fo)T_i^{n+1} - Fo\,T_{i+1}^{n+1} = T_i^n$ , always stable, matrix each step.
+Comparison table: unknowns, stability, cost, accuracy.
+
+Key: Practised in Mock 3 Q2(a).
+
+Numerical (7 marks)
+
+U2 Numerical: Steady 1-D FDM with heat source (fixed / flux / insulated end)
+asked 2x in end-sem/MST + 1 assignment
+2025 Q2(b)
+2026 MST-1 Q3
+2026 A1 Q2
+
+Spot it: 'steady-state heat conduction ... $k\,d^2T/dx^2+q_G=0$ ... finite difference ... node points'.
+
+Step I: $\Delta x=L/N$ , nodes on the boundaries. Sir reads '5 node points' as 5 divisions = 6 nodes (MST-1); state your reading.
+Step II: central difference, $k\dfrac{T_{i-1}-2T_i+T_{i+1}}{\Delta x^2}+q_G=0$ . For $q_G=q_0+\beta T$ : $-T_{i-1}+\left(2-\dfrac{\beta\Delta x^2}{k}\right)T_i-T_{i+1}=\dfrac{q_0\Delta x^2}{k}$ .
+Step III ends: fixed $T_1=T_0$ ; flux $q$ into the slab at the right end: $k\dfrac{T_N-T_{N-1}}{\Delta x}=q$ ; insulated: $T_N=T_{N-1}$ .
+Step IV: write $[A][T]=[B]$ ; Step V: Gauss elimination (forward elimination, back substitution).
+If asked, heat flux at $x=0$ : $q=-k\dfrac{T_2-T_1}{\Delta x}$ .
+
+Key: Check: with no source the profile is a straight line; a source bulges it upward.
+
+U2 Numerical: Transient 1-D FDM, fully implicit
+asked 2x in end-sem/MST + 1 assignment
+2025 Q2(c) (OR)
+2026 MST-1 Q4 (OR)
+2026 A1 Q3
+
+Spot it: 'transient ... FTCS ... fully implicit scheme', $\Delta x$ and $\Delta t$ given.
+
+$\alpha=k/\rho c$ , $Fo=\alpha\Delta t/\Delta x^2$ .
+Interior: $-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n$ .
+Insulated end: $T_1=T_2$ (first order); fixed end: $T_N=T_b$ . Move the known $Fo\,T_b$ to the right side.
+Gauss elimination for each time step; the answer of one step is $T^n$ for the next.
+
+Key: Unconditionally stable; FTCS = Forward Time, Central Space.
+
+U2 Numerical: Transient 1-D FDM, fully explicit
+1 assignment
+2026 A1 Q3
+
+Spot it: 'fully explicit scheme ( $\theta=0$ )'.
+
+$T_i^{n+1}=Fo\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\,T_{i+1}^n$ .
+Check stability first: $Fo\le\tfrac12$ .
+March step by step in a table (time rows, node columns).
+
+Key: Conditionally stable.
+
+U2: Finite difference method 7 questions to know
+Unit map: what comes, how often, what to write
+Steady FDM with source: 3 times (25-2b, m26-3, a1-02)
+25-2b: uniform 1000 W/m^3, fixed ends, 5 nodes, Su = 0.05
+m26-3 and a1-02: source depends on T and a heater flux end: T_N - T_(N-1) = q dx/k
+Transient FDM, fully implicit: 3 times (25-2c, m26-4, a1-03)
+25-2c and m26-4: insulated end, one row T1 = T2 style, Fo = 0.5 and Fo = 1
+a1-03: both ends fixed, explicit AND implicit, 4 steps each
+Accuracy theory: consistency, stability, convergence (25-2a, 7 marks)
+sir's three definitions plus Lax; written word for word in the exam
+Questions with quick steps (7)
+2026 MST-1 Q3
+10m
+open
+
+Consider one dimensional steady-state heat conduction with uniform heat generation of (1273 - T) W/m^3 in plane slab, which is governed by the following governing differential equation: k d2T/dx2 + q_G = 0, 0 cm <= x <= 50 cm, and subjected to boundary conditions: T at x = 0 cm = 373 K and q at x = 50 cm = 1000 W/m^2. Determine the steady-state temperature distribution in plane slab using finite difference method considering 5 equally spaced node points. Take k = 1 W/mK.
+
+Given: $q_G=1273-T\ \mathrm{W/m^3},\ k=1\ \mathrm{W/mK}$ · $L=0.5\ \mathrm{m}$ · $T(0)=373\ \mathrm{K}$ · $q(0.5)=1000\ \mathrm{W/m^2}$ (heater)
+To find: node temperatures
+$-T_{i-1}+(2+\Delta x^2)T_i-T_{i+1}=1273\,\Delta x^2$
+$T_N-T_{N-1}=\frac{q\,\Delta x}{k}$
+Step I: develop the GDE.
+$k\frac{d^2T}{dx^2}+q_G=0\ \Rightarrow\ \frac{d^2T}{dx^2}+\frac{1273-T}{k}=0$
+Step II: identify the BCs.
+$T|_{x=0}=373\ \mathrm{K},\qquad -k\frac{dT}{dx}\Big|_{x=0.5}=-1000\ \Rightarrow\ \frac{dT}{dx}\Big|_{x=0.5}=1000/k$
+Step III: discretise the domain. Sir's rule: 5 equally spaced divisions give 6 nodes.
+$\Delta x=\frac{L}{5}=\frac{0.5}{5}=0.10\ \mathrm{m},\qquad N=6,\ x=0,\ 0.1,\ 0.2,\ 0.3,\ 0.4,\ 0.5\ \mathrm{m}$
+Step III: discretise the equation at i = 2 to 5.
+$-T_{i-1}+2T_i-T_{i+1}=(1273-T_i)\Delta x^2\ \Rightarrow\ -T_{i-1}+(2+0.01)T_i-T_{i+1}=12.73$
+Step IV: discretise the BCs.
+$i=1:\ T_1=373,\qquad i=6:\ \frac{k(T_6-T_5)}{\Delta x}=1000\ \Rightarrow\ -T_5+T_6=\frac{q\Delta x}{k}=100$
+Step V: matrix form.
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 \\ -1 & 2.01 & -1 & 0 & 0 & 0 \\ 0 & -1 & 2.01 & -1 & 0 & 0 \\ 0 & 0 & -1 & 2.01 & -1 & 0 \\ 0 & 0 & 0 & -1 & 2.01 & -1 \\ 0 & 0 & 0 & 0 & -1 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5 \\ T_6\end{bmatrix}=\begin{bmatrix}373 \\ 12.73 \\ 12.73 \\ 12.73 \\ 12.73 \\ 100\end{bmatrix}$
+Augmented matrix (coefficients are not rounded; shown to 4 decimals).
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ -1 & 2.01 & -1 & 0 & 0 & 0 & 12.73 \\ 0 & -1 & 2.01 & -1 & 0 & 0 & 12.73 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & -1 & 2.01 & -1 & 0 & 0 & 12.73 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 2: $R_3\to 2.01R_3+R_2$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 3: $R_4\to 3.0401R_4+R_3$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 4: $R_5\to 4.1006R_5+R_4$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & 0 & 5.2021 & -4.1006 & 502.2184 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 5: $R_6\to 5.2021R_6+R_5$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & 0 & 5.2021 & -4.1006 & 502.2184 \\ 0 & 0 & 0 & 0 & 0 & 1.1015 & 1022.4292\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{6}&=\frac{1022.4292}{1.1015}=928.2095 \\ T_{5}&=\frac{502.2184 + 4.1006(928.2095)}{5.2021}=828.2095 \\ T_{4}&=\frac{450.0178 + 3.0401(828.2095)}{4.1006}=723.7616 \\ T_{3}&=\frac{411.3173 + 2.01(723.7616)}{3.0401}=613.8213 \\ T_{2}&=\frac{385.73 + 613.8213}{2.01}=497.2892 \\ T_{1}&=373\end{aligned}$
+Final temperature distribution.
+$\begin{array}{c|c|c}\text{node} & x\,(\mathrm{m}) & T \\ \hline 1 & 0 & 373 \\ 2 & 0.1 & 497.29 \\ 3 & 0.2 & 613.82 \\ 4 & 0.3 & 723.76 \\ 5 & 0.4 & 828.21 \\ 6 & 0.5 & 928.21\end{array}$
+Check node 6 in the flux row.
+$-T_5+T_6=-828.21+928.21=100\ \checkmark$
+Answer: T = 373.00, 497.29, 613.82, 723.76, 828.21, 928.21 K at x = 0, 0.1, 0.2, 0.3, 0.4, 0.5 m.
+Assumptions: '5 equally spaced node points' is read as 5 divisions, 6 nodes (sir's rule and his slides S58 to S68). Literal reading, 5 nodes, dx = 0.125 m: diagonal 2.015625, S_u = 19.890625, flux row right side 125; the result is T = 373.00, 526.49, 668.32, 800.70, 925.70 K at x = 0, 0.125, 0.25, 0.375, 0.5 m. Use this only if the examiner insists on 5 nodes. Heater: heat enters the slab at x = 0.5 m. Sir's printed values (373, 497.4, 614.05, 724.08, 828.52, 928.52) differ by 0.1 to 0.3 K because he rounds during hand elimination; the exact solution of the same system is the table above.
+2026 MST-1 Q4 (OR)
+10m
+open
+
+Consider one-dimensional transient heat conduction in a plane slab, which is governed by the following differential equation: dT/dt = alpha d2T/dx2, 0 mm <= x <= 5 mm; subjected to initial condition T(x, t=0) = 30 C and boundary conditions: dT/dx at x = 0 mm = 0 and T at x = 5 mm = 250 C. The thermophysical properties of plane slab is given by: k = 0.25 W/mK, rho = 1300 kg/m^3 and c = 2000 J/kg.K. Determine the transient temperature distribution in the plane slab using the finite difference method considering FTCS Scheme with fully implicit scheme. Take dx = 1.25 mm and dt = 16.25 s.
+
+Given: $k=0.25\ \mathrm{W/mK},\ \rho=1300\ \mathrm{kg/m^3},\ c=2000\ \mathrm{J/kgK}$ · $L=5\ \mathrm{mm},\ \Delta x=1.25\ \mathrm{mm},\ \Delta t=16.25\ \mathrm{s}$ · $T(x,0)=30^\circ\mathrm{C}$ · $\partial T/\partial x|_{x=0}=0,\ T(5\,\mathrm{mm})=250^\circ\mathrm{C}$
+To find: temperature distribution at t = 16.25, 32.5, 48.75 s and later
+$-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n$
+Step I: develop the GDE.
+$\frac{\partial T}{\partial t}=\alpha\frac{\partial^2T}{\partial x^2},\qquad \alpha=\frac{k}{\rho c}=\frac{0.25}{1300(2000)}=9.6154\times10^{-8}\ \mathrm{m^2/s}$
+Step II: identify the IC and BCs.
+$T|_{t=0}=30^\circ\mathrm{C},\qquad \frac{\partial T}{\partial x}\Big|_{x=0}=0,\qquad T|_{x=5\,\mathrm{mm}}=250^\circ\mathrm{C}$
+Step III: discretise the domain. Nodes sit on the boundaries; Fourier number.
+$N=\frac{5}{1.25}+1=5,\qquad Fo=\frac{\alpha\Delta t}{\Delta x^2}=\frac{9.6154\times10^{-8}(16.25)}{(1.25\times10^{-3})^2}=1.00$
+Step III: fully implicit equation for i = 2, 3, 4 with Fo = 1.
+$-T_{i-1}^{n+1}+3T_i^{n+1}-T_{i+1}^{n+1}=T_i^n$
+Step IV: discretise the IC and BCs.
+$T_i^0=30\ (i=1\ \text{to}\ 4),\ \ T_5^0=250;\qquad i=1:\ T_1^{n+1}-T_2^{n+1}=0;\qquad i=5:\ T_5^{n+1}=250$
+Step V: Gauss elimination. Matrix form for step 1 (t = 16.25 s), right side = old temperatures.
+$\begin{bmatrix}1 & -1 & 0 & 0 & 0 \\ -1 & 3 & -1 & 0 & 0 \\ 0 & -1 & 3 & -1 & 0 \\ 0 & 0 & -1 & 3 & -1 \\ 0 & 0 & 0 & 0 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}0 \\ 30 \\ 30 \\ 30 \\ 250\end{bmatrix}$
+Augmented matrix.
+$\left[\begin{array}{ccccc|c}1 & -1 & 0 & 0 & 0 & 0 \\ -1 & 3 & -1 & 0 & 0 & 30 \\ 0 & -1 & 3 & -1 & 0 & 30 \\ 0 & 0 & -1 & 3 & -1 & 30 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{ccccc|c}1 & -1 & 0 & 0 & 0 & 0 \\ 0 & 2 & -1 & 0 & 0 & 30 \\ 0 & -1 & 3 & -1 & 0 & 30 \\ 0 & 0 & -1 & 3 & -1 & 30 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 2: $R_3\to 2R_3+R_2$
+$\left[\begin{array}{ccccc|c}1 & -1 & 0 & 0 & 0 & 0 \\ 0 & 2 & -1 & 0 & 0 & 30 \\ 0 & 0 & 5 & -2 & 0 & 90 \\ 0 & 0 & -1 & 3 & -1 & 30 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 3: $R_4\to 5R_4+R_3$
+$\left[\begin{array}{ccccc|c}1 & -1 & 0 & 0 & 0 & 0 \\ 0 & 2 & -1 & 0 & 0 & 30 \\ 0 & 0 & 5 & -2 & 0 & 90 \\ 0 & 0 & 0 & 13 & -5 & 240 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{5}&=250 \\ T_{4}&=\frac{240 + 5(250)}{13}=114.6154 \\ T_{3}&=\frac{90 + 2(114.6154)}{5}=63.8462 \\ T_{2}&=\frac{30 + 63.8462}{2}=46.9231 \\ T_{1}&=0 + 46.9231=46.9231\end{aligned}$
+Step 1 result. Repeat with the new temperatures on the right side for each next step.
+$\begin{array}{c|ccccc}t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 30 & 30 & 30 & 30 & 250 \\ 16.25 & 46.923 & 46.923 & 63.846 & 114.615 & 250\end{array}$
+Table of all steps (each solved by the same elimination).
+$\begin{array}{c|ccccc}t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 30 & 30 & 30 & 30 & 250 \\ 16.25 & 46.923 & 46.923 & 63.846 & 114.615 & 250 \\ 32.5 & 71.657 & 71.657 & 96.391 & 153.669 & 250 \\ 48.75 & 97.392 & 97.392 & 123.127 & 175.599 & 250 \\ 65 & 121.086 & 121.086 & 144.78 & 190.126 & 250 \\ 81.25 & 141.781 & 141.781 & 162.476 & 200.867 & 250 \\ 97.5 & 159.426 & 159.426 & 177.072 & 209.313 & 250\end{array}$
+Check node 3 at step 1.
+$-T_2+3T_3-T_4=-46.923+3(63.846)-114.615=30.0=T_3^0\ \checkmark$
+Answer: t = 16.25 s: T = 46.92, 46.92, 63.85, 114.62, 250 degC; t = 32.5 s: 71.66, 71.66, 96.39, 153.67, 250; t = 48.75 s: 97.39, 97.39, 123.13, 175.60, 250 (nodes 1 to 5, x = 0 to 5 mm). The table above continues to t = 97.5 s.
+Assumptions: Nodes: x = 0, 1.25, 2.5, 3.75, 5 mm (4 divisions). The question gives no number of time steps; step 1 is shown in full and further steps in the table. Two or three steps are enough in the exam. Sir's slides do the same problem with dx = 1 mm (6 nodes, dt = 10.4 s): first step 36.47, 36.47, 42.94, 62.36, 114.12, 250.
+2025 Q2(a)
+7m
+open
+
+Explain the accuracy of finite difference solutions on basis of (i) Consistency (ii) Stability and (iii) Convergence.
+
+Accuracy of a finite difference solution depends on three properties: consistency, stability and convergence.
+(i) Consistency: a finite difference equation (FDE) is consistent if it becomes the corresponding partial differential equation (PDE) as the grid size and time step approach zero, that is, the truncation errors are zero. FDE tends to PDE.
+Truncation error = PDE minus FDE. From the Taylor series, the central second difference has error O(dx^2) and the forward time difference O(dt), so the explicit and implicit schemes are consistent.
+(ii) Stability: a numerical scheme (that is, the finite difference scheme or the solution of the FDE) is stable if there is no amplification of the numerical perturbation due to the propagation of round-off errors.
+Example: the explicit scheme is stable only for Fo <= 1/2; if Fo > 1/2 the coefficient (1 - 2Fo) is negative and errors grow. The fully implicit scheme is stable for any Fo.
+(iii) Convergence: a finite difference scheme is convergent if its solution approaches that of the PDE as the grid size and time step tend to zero.
+Relation (Lax equivalence theorem, linear problems): consistency + stability = convergence.
+Total error = truncation (discretisation) error + round-off error; refining the grid reduces the first, and a stable scheme keeps the second under control.
+Answer: Consistency: FDE becomes the PDE as dx, dt tend to 0. Stability: round-off errors are not amplified. Convergence: the FD solution approaches the PDE solution as dx, dt tend to 0. Consistency + stability gives convergence (Lax).
+Assumptions: Sir's slides write the truncation error only as H.O.T.; the orders O(dx) for forward and backward and O(dx^2) for central are deduced from the Taylor series (slide 100 gives only the three definitions and the Lax theorem).
+2025 Q2(b)
+7m
+open
+
+Consider one-dimensional steady state heat conduction with uniform internal heat generation of 1000 W/m^3, which is governed by the following differential equation: k d2T/dx2 + q_G = 0, 0 cm <= x <= 2 cm; subjected to boundary conditions: T(x=0 cm) = 100 C and T(x=2 cm) = 200 C. The thermal conductivity of material is 0.5 W/m C. If finite difference based discretized equation with central difference scheme is of the form: 2 T_i = T_(i+1) + T_(i-1) + S_u(i), then calculate the temperature distribution in the domain using Gauss-Elimination method. Take dx = 0.5 cm.
+
+Given: $q_G=1000\ \mathrm{W/m^3},\ k=0.5\ \mathrm{W/mK}$ · $L=0.02\ \mathrm{m},\ \Delta x=0.005\ \mathrm{m}$ · $T(0)=100^\circ\mathrm{C},\ T(0.02)=200^\circ\mathrm{C}$
+To find: temperatures at all nodes
+$-T_{i-1}+2T_i-T_{i+1}=S_u,\quad S_u=\frac{q_G\Delta x^2}{k}$
+Step I: develop the GDE.
+$k\frac{d^2T}{dx^2}+q_G=0\ \Rightarrow\ \frac{d^2T}{dx^2}+\frac{q_G}{k}=0$
+Step II: identify the BCs.
+$T|_{x=0}=100^\circ\mathrm{C},\qquad T|_{x=0.02\,\mathrm{m}}=200^\circ\mathrm{C}$
+Step III: discretise the domain. Nodes sit on the boundaries.
+$N=\frac{L}{\Delta x}+1=\frac{0.02}{0.005}+1=5\ \text{nodes},\qquad x=0,\ 0.005,\ 0.010,\ 0.015,\ 0.020\ \mathrm{m}$
+Step III: discretise the equation with CDS at the interior nodes i = 2, 3, 4.
+$2T_i=T_{i+1}+T_{i-1}+S_{u}\ \Rightarrow\ -T_{i-1}+2T_i-T_{i+1}=S_u,\qquad S_u=\frac{q_G\Delta x^2}{k}=\frac{1000(0.005)^2}{0.5}=0.05$
+Step IV: discretise the BCs.
+$i=1:\ T_1=100,\qquad i=5:\ T_5=200$
+Step V: solve the algebraic equations by Gauss elimination. Matrix form.
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 2 & -1 & 0 & 0 \\ 0 & -1 & 2 & -1 & 0 \\ 0 & 0 & -1 & 2 & -1 \\ 0 & 0 & 0 & 0 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}100 \\ 0.05 \\ 0.05 \\ 0.05 \\ 200\end{bmatrix}$
+Augmented matrix.
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ -1 & 2 & -1 & 0 & 0 & 0.05 \\ 0 & -1 & 2 & -1 & 0 & 0.05 \\ 0 & 0 & -1 & 2 & -1 & 0.05 \\ 0 & 0 & 0 & 0 & 1 & 200\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 100.05 \\ 0 & -1 & 2 & -1 & 0 & 0.05 \\ 0 & 0 & -1 & 2 & -1 & 0.05 \\ 0 & 0 & 0 & 0 & 1 & 200\end{array}\right]$
+Forward elimination, column 2: $R_3\to 2R_3+R_2$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 100.05 \\ 0 & 0 & 3 & -2 & 0 & 100.15 \\ 0 & 0 & -1 & 2 & -1 & 0.05 \\ 0 & 0 & 0 & 0 & 1 & 200\end{array}\right]$
+Forward elimination, column 3: $R_4\to 3R_4+R_3$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 100 \\ 0 & 2 & -1 & 0 & 0 & 100.05 \\ 0 & 0 & 3 & -2 & 0 & 100.15 \\ 0 & 0 & 0 & 4 & -3 & 100.3 \\ 0 & 0 & 0 & 0 & 1 & 200\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{5}&=200 \\ T_{4}&=\frac{100.3 + 3(200)}{4}=175.075 \\ T_{3}&=\frac{100.15 + 2(175.075)}{3}=150.1 \\ T_{2}&=\frac{100.05 + 150.1}{2}=125.075 \\ T_{1}&=100\end{aligned}$
+Final temperature distribution.
+$\begin{array}{c|c|c}\text{node} & x\,(\mathrm{m}) & T \\ \hline 1 & 0 & 100 \\ 2 & 0.005 & 125.075 \\ 3 & 0.010 & 150.1 \\ 4 & 0.015 & 175.075 \\ 5 & 0.020 & 200\end{array}$
+Check node 3 in its own equation.
+$-T_2+2T_3-T_4=-125.075+2(150.1)-175.075=0.05=S_u\ \checkmark$
+Answer: T = 100, 125.075, 150.10, 175.075, 200 degC at x = 0, 0.5, 1.0, 1.5, 2.0 cm (a straight line plus a small bump of 0.05 per node from the source; sir prints the same).
+Assumptions: Node 1 at x = 0 and node 5 at x = 2 cm: nodes on the boundaries, dx = 0.5 cm gives 5 nodes. Sir's printed answer is exactly 100, 125.075, 150.1, 175.075, 200.
+2025 Q2(c) (OR)
+7m
+open
+
+Consider one-dimensional transient heat conduction through a thin plate, which is governed by the following differential equation: dT/dt = alpha d2T/dx2, 0 cm <= x <= 2 cm; subjected to initial condition T(x, t=0) = 200 C and boundary conditions: T(x=0, t) = 0 C and dT/dx at (x = 2 cm, t) = 0. The thermophysical properties of thin plate is: k = 10 W/mK, rho c = 10 x 10^6 J/m^3 K. If finite difference based discretized equation with fully implicit scheme is of the form: (1 + 2 Fo) T_i = (Fo) T_(i+1) + (Fo) T_(i-1) + S_u(i), then calculate the transient temperature distribution of the thin plate using Gauss-Elimination method. Take dx = 0.004 m and dt = 8 s.
+
+Given: $k=10\ \mathrm{W/mK},\ \rho c=10\times10^6\ \mathrm{J/m^3K}$ · $L=0.02\ \mathrm{m},\ \Delta x=0.004\ \mathrm{m},\ \Delta t=8\ \mathrm{s}$ · $T(x,0)=200^\circ\mathrm{C}$ · $T(0,t)=0,\ \partial T/\partial x|_{x=0.02}=0$
+To find: temperature distribution after one time step
+$-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n$
+Step I: develop the GDE.
+$\frac{\partial T}{\partial t}=\alpha\frac{\partial^2T}{\partial x^2},\qquad \alpha=\frac{k}{\rho c}=\frac{10}{10\times10^6}=10^{-6}\ \mathrm{m^2/s}$
+Step II: identify the IC and BCs.
+$\text{IC: }T|_{x,t=0}=200^\circ\mathrm{C};\qquad \text{BC: }T|_{x=0}=0^\circ\mathrm{C},\ \ \frac{\partial T}{\partial x}\Big|_{x=0.02}=0$
+Step III: discretise the domain. Fourier number.
+$N=\frac{0.02}{0.004}+1=6\ \text{nodes},\qquad Fo=\frac{\alpha\Delta t}{\Delta x^2}=\frac{10^{-6}(8)}{(0.004)^2}=0.5$
+Step III: fully implicit equation, i = 2 to 5. Multiply by 2 to clear the 0.5.
+$-0.5T_{i-1}+2T_i-0.5T_{i+1}=T_i^0\ \Rightarrow\ -T_{i-1}+4T_i-T_{i+1}=2T_i^0=400$
+Step IV: discretise the IC and BCs.
+$T_i^0=200\ (i=1\ \text{to}\ 6),\qquad T_1=0,\qquad \frac{T_6-T_5}{\Delta x}=0\ \Rightarrow\ -T_5+T_6=0$
+Step V: solve by Gauss elimination. Matrix form for the first step (t = 8 s).
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 & 0 \\ 0 & -1 & 4 & -1 & 0 & 0 \\ 0 & 0 & -1 & 4 & -1 & 0 \\ 0 & 0 & 0 & -1 & 4 & -1 \\ 0 & 0 & 0 & 0 & -1 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5 \\ T_6\end{bmatrix}=\begin{bmatrix}0 \\ 400 \\ 400 \\ 400 \\ 400 \\ 0\end{bmatrix}$
+Augmented matrix.
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & -1 & 4 & -1 & 0 & 0 & 400 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 1 & 0\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & -1 & 4 & -1 & 0 & 0 & 400 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 1 & 0\end{array}\right]$
+Forward elimination, column 2: $R_3\to 4R_3+R_2$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & -1 & 4 & -1 & 0 & 400 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 1 & 0\end{array}\right]$
+Forward elimination, column 3: $R_4\to 15R_4+R_3$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & -1 & 4 & -1 & 400 \\ 0 & 0 & 0 & 0 & -1 & 1 & 0\end{array}\right]$
+Forward elimination, column 4: $R_5\to 56R_5+R_4$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & 0 & 209 & -56 & 30400 \\ 0 & 0 & 0 & 0 & -1 & 1 & 0\end{array}\right]$
+Forward elimination, column 5: $R_6\to 209R_6+R_5$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & -1 & 0 & 0 & 0 & 400 \\ 0 & 0 & 15 & -4 & 0 & 0 & 2000 \\ 0 & 0 & 0 & 56 & -15 & 0 & 8000 \\ 0 & 0 & 0 & 0 & 209 & -56 & 30400 \\ 0 & 0 & 0 & 0 & 0 & 153 & 30400\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{6}&=\frac{30400}{153}=198.6928 \\ T_{5}&=\frac{30400 + 56(198.6928)}{209}=198.6928 \\ T_{4}&=\frac{8000 + 15(198.6928)}{56}=196.0784 \\ T_{3}&=\frac{2000 + 4(196.0784)}{15}=185.6209 \\ T_{2}&=\frac{400 + 185.6209}{4}=146.4052 \\ T_{1}&=0\end{aligned}$
+Temperature distribution after the first time step.
+$\begin{array}{c|c|c}\text{node} & x\,(\mathrm{m}) & T \\ \hline 1 & 0 & 0 \\ 2 & 0.004 & 146.41 \\ 3 & 0.008 & 185.62 \\ 4 & 0.012 & 196.08 \\ 5 & 0.016 & 198.69 \\ 6 & 0.020 & 198.69\end{array}$
+Check node 3 in its own equation.
+$-T_2+4T_3-T_4=-146.405+4(185.621)-196.078=400.0\ \checkmark$
+Answer: At t = 8 s: T = 0, 146.41, 185.62, 196.08, 198.69, 198.69 degC at x = 0, 0.004, 0.008, 0.012, 0.016, 0.02 m (sir prints 0, 146.4, 185.62, 196.07, 198.69, 198.69).
+Assumptions: Only one time step is asked, so the table has t = 0 and t = 8 s. Insulated end uses the first-order row T_6 = T_5 (sir's April 2025 pages 8 to 11).
+2026 A1 Q2
+?
+open
+
+Consider the one-dimensional steady-state heat conduction in a plane slab of length 20 cm with internal heat generation of 1000 - 5T W/m^3. The left end of the slab (x = 0) is maintained at 300 C. The right end of the slab (x = 20 cm) is being heated by a heater for which the heat flux is 1000 W/m^2. Take k = 1 W/m C. Determine the steady-state temperature distribution in plane slab and heat flux at x = 0 using finite difference method considering 5 equally spaced node points. Also compare the numerical solution obtained using finite difference method with the analytical solution for steady-state temperature distribution in plane slab is given by: T(x) = 232 e^(sqrt(5) x) - 132 e^(-sqrt(5) x) + 200, q at x=0 = -814 W/m^2. Table-1: nodes 1 to 5 at x = 0.0, 0.05, 0.10, 0.15, 0.20 m, columns analytical solution and numerical solution.
+
+Given: $q_G=1000-5T\ \mathrm{W/m^3},\ k=1\ \mathrm{W/mK}$ · $L=0.2\ \mathrm{m},\ N=5$ · $T(0)=300^\circ\mathrm{C},\ q(0.2)=1000\ \mathrm{W/m^2}$
+To find: T at the 5 nodes · heat flux at x = 0 · comparison with the analytical values
+$-T_{i-1}+\Big(2+\frac{5\Delta x^2}{k}\Big)T_i-T_{i+1}=\frac{1000\Delta x^2}{k}$
+$q_0=-k\frac{T_2-T_1}{\Delta x}$
+Step I: develop the GDE.
+$k\frac{d^2T}{dx^2}+q_G=0\ \Rightarrow\ \frac{d^2T}{dx^2}+\frac{1000-5T}{k}=0$
+Step II: identify the BCs.
+$T|_{x=0}=300^\circ\mathrm{C},\qquad k\frac{dT}{dx}\Big|_{x=0.2}=1000\ \text{(heater)}$
+Step III: discretise the domain. 5 nodes on the boundaries.
+$\Delta x=\frac{L}{N-1}=\frac{0.2}{4}=0.05\ \mathrm{m},\qquad x=0,\ 0.05,\ 0.10,\ 0.15,\ 0.20\ \mathrm{m}$
+Step III: discretise the equation at i = 2, 3, 4.
+$-T_{i-1}+(2+5\Delta x^2)T_i-T_{i+1}=1000\Delta x^2\ \Rightarrow\ -T_{i-1}+2.0125\,T_i-T_{i+1}=2.5$
+Step IV: discretise the BCs.
+$i=1:\ T_1=300;\qquad i=5:\ \frac{k(T_5-T_4)}{\Delta x}=1000\ \Rightarrow\ -T_4+T_5=\frac{q\Delta x}{k}=50$
+Step V: matrix form.
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 2.0125 & -1 & 0 & 0 \\ 0 & -1 & 2.0125 & -1 & 0 \\ 0 & 0 & -1 & 2.0125 & -1 \\ 0 & 0 & 0 & -1 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}300 \\ 2.5 \\ 2.5 \\ 2.5 \\ 50\end{bmatrix}$
+Augmented matrix (coefficients not rounded; shown to 4 decimals).
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 300 \\ -1 & 2.0125 & -1 & 0 & 0 & 2.5 \\ 0 & -1 & 2.0125 & -1 & 0 & 2.5 \\ 0 & 0 & -1 & 2.0125 & -1 & 2.5 \\ 0 & 0 & 0 & -1 & 1 & 50\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 300 \\ 0 & 2.0125 & -1 & 0 & 0 & 302.5 \\ 0 & -1 & 2.0125 & -1 & 0 & 2.5 \\ 0 & 0 & -1 & 2.0125 & -1 & 2.5 \\ 0 & 0 & 0 & -1 & 1 & 50\end{array}\right]$
+Forward elimination, column 2: $R_3\to 2.0125R_3+R_2$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 300 \\ 0 & 2.0125 & -1 & 0 & 0 & 302.5 \\ 0 & 0 & 3.0502 & -2.0125 & 0 & 307.5312 \\ 0 & 0 & -1 & 2.0125 & -1 & 2.5 \\ 0 & 0 & 0 & -1 & 1 & 50\end{array}\right]$
+Forward elimination, column 3: $R_4\to 3.0502R_4+R_3$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 300 \\ 0 & 2.0125 & -1 & 0 & 0 & 302.5 \\ 0 & 0 & 3.0502 & -2.0125 & 0 & 307.5312 \\ 0 & 0 & 0 & 4.1259 & -3.0502 & 315.1566 \\ 0 & 0 & 0 & -1 & 1 & 50\end{array}\right]$
+Forward elimination, column 4: $R_5\to 4.1259R_5+R_4$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 300 \\ 0 & 2.0125 & -1 & 0 & 0 & 302.5 \\ 0 & 0 & 3.0502 & -2.0125 & 0 & 307.5312 \\ 0 & 0 & 0 & 4.1259 & -3.0502 & 315.1566 \\ 0 & 0 & 0 & 0 & 1.0758 & 521.4536\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{5}&=\frac{521.4536}{1.0758}=484.72 \\ T_{4}&=\frac{315.1566 + 3.0502(484.72)}{4.1259}=434.72 \\ T_{3}&=\frac{307.5312 + 2.0125(434.72)}{3.0502}=387.654 \\ T_{2}&=\frac{302.5 + 387.654}{2.0125}=342.9337 \\ T_{1}&=300\end{aligned}$
+Numerical against analytical (Table-1).
+$\begin{array}{c|c|c|c}\text{node} & x\,(\mathrm{m}) & \text{analytical} & \text{numerical}\\ \hline 1 & 0.00 & 300.00 & 300.00\\ 2 & 0.05 & 341.41 & 342.93\\ 3 & 0.10 & 384.58 & 387.65\\ 4 & 0.15 & 430.07 & 434.72\\ 5 & 0.20 & 478.43 & 484.72\end{array}$
+Heat flux at x = 0.
+$q_0=-k\frac{T_2-T_1}{\Delta x}=-\frac{342.934-300}{0.05}=-858.67\ \mathrm{W/m^2}\quad(\text{analytical }-814)$
+Second case printed in the classmate's copy: uniform generation 1000 W/m^3, same grid. Diagonal is 2, S_u = 2.5, same boundary rows.
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 2 & -1 & 0 & 0 \\ 0 & -1 & 2 & -1 & 0 \\ 0 & 0 & -1 & 2 & -1 \\ 0 & 0 & 0 & -1 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}300 \\ 2.5 \\ 2.5 \\ 2.5 \\ 50\end{bmatrix}$
+Case 1 result.
+$\begin{array}{c|c|c}\text{node} & x\,(\mathrm{m}) & T \\ \hline 1 & 0.00 & 300 \\ 2 & 0.05 & 357.5 \\ 3 & 0.10 & 412.5 \\ 4 & 0.15 & 465 \\ 5 & 0.20 & 515\end{array}$
+Case 1: numerical against analytical T = -500x^2 + 1200x + 300, and flux at x = 0.
+$\begin{array}{c|c|c}x\,(\mathrm{m}) & \text{analytical} & \text{numerical}\\ \hline 0.00 & 300.00 & 300.00\\ 0.05 & 358.75 & 357.50\\ 0.10 & 415.00 & 412.50\\ 0.15 & 468.75 & 465.00\\ 0.20 & 520.00 & 515.00\end{array}\qquad q_0=-\frac{357.5-300}{0.05}=-1150\ (\text{analytical }-1200)$
+Answer: Case 1000 - 5T: T = 300.00, 342.93, 387.65, 434.72, 484.72 degC at x = 0, 0.05, 0.10, 0.15, 0.20 m; q(0) = -858.67 W/m^2 (analytical -814). Case uniform 1000 W/m^3: T = 300.00, 357.50, 412.50, 465.00, 515.00; q(0) = -1150 W/m^2 (analytical -1200).
+Assumptions: The issued assignment has only the 1000 - 5T case. The uniform 1000 W/m^3 case is from a classmate's copy of the same assignment and is added in case it is asked. Numerical values are higher than analytical by up to 6.3 degC at x = 0.2 because the flux row is only first-order accurate; that is the method, not an arithmetic slip. Analytical column and flux -814 are as printed in the question and from the reference calculation.
+2026 A1 Q3
+?
+open
+
+Consider one-dimensional transient heat conduction in a plane slab of thickness 2b is initially at temperature T0 = 30 C. At certain time t > 0, the boundary temperatures at x = -b and +b are raised to Tb = 250 C. Take b = 5 mm. The thermophysical properties of plane slab is given by: k = 0.25 W/mK, rho = 1300 kg/m^3, c = 2000 J/kg K. Calculate the transient temperature distribution of plane slab using the finite difference method considering FTCS Scheme with (i) Fully Explicit Scheme (theta = 0) (ii) Fully Implicit Scheme (theta = 1). Also compare the numerical solution with the analytical solution for transient temperature distribution in plane slab given by: (T(x,t) - Tb)/(T0 - Tb) = 2 sum_{n=1}^{inf} [sin(lambda_n b)/(lambda_n b)] cos(lambda_n x) exp(-alpha lambda_n^2 t), where lambda_n b = (2n - 1) pi/2. Table-2a (fully explicit) and Table-2b (fully implicit): nodes 1 to 5, time steps 1 to 4, analytical and numerical solution.
+
+Given: $k=0.25\ \mathrm{W/mK},\ \rho=1300\ \mathrm{kg/m^3},\ c=2000\ \mathrm{J/kgK}$ · $b=5\ \mathrm{mm},\ T_0=30^\circ\mathrm{C},\ T_b=250^\circ\mathrm{C}$ · 5 nodes, 4 time steps
+To find: T at nodes 1 to 5 for steps 1 to 4, explicit and implicit
+$T_i^{n+1}=Fo\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\,T_{i+1}^n$
+$-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n$
+Step I: develop the GDE.
+$\frac{\partial T}{\partial t}=\alpha\frac{\partial^2T}{\partial x^2},\qquad \alpha=\frac{k}{\rho c}=\frac{0.25}{1300(2000)}=9.6154\times10^{-8}\ \mathrm{m^2/s}$
+Step II: identify the IC and BCs.
+$T(x,0)=30^\circ\mathrm{C};\qquad T(\pm b,t)=250^\circ\mathrm{C}$
+Step III: discretise the domain: the whole slab from -b to +b, 5 nodes, 4 divisions. No dt is given, so take the explicit limit Fo = 0.5 and use the same dt for both schemes.
+$\Delta x=\frac{10}{4}=2.5\ \mathrm{mm},\ \ x=-5,-2.5,0,2.5,5\ \mathrm{mm};\qquad \Delta t=\frac{Fo\,\Delta x^2}{\alpha}=\frac{0.5(2.5\times10^{-3})^2}{9.6154\times10^{-8}}=32.5\ \mathrm{s}$
+Step IV: discretise the IC and BCs.
+$T_i^0=30\ (i=2,3,4),\qquad T_1=T_5=250\ \text{at every step}$
+Part (i) Fully explicit, theta = 0. With Fo = 0.5 the equation is the average of the two neighbours.
+$T_i^{n+1}=0.5\,T_{i-1}^n+0\cdot T_i^n+0.5\,T_{i+1}^n$
+Explicit step 1 (t = 32.5 s).
+$T_2^1=0.5(250+30)=140,\quad T_3^1=0.5(30+30)=30,\quad T_4^1=0.5(30+250)=140$
+Explicit step 4 (t = 130 s) from step 3 = (250, 195, 140, 195, 250).
+$T_2^4=0.5(250+140)=195,\quad T_3^4=0.5(195+195)=195,\quad T_4^4=0.5(140+250)=195$
+Explicit steps 1 to 4 together.
+$\begin{array}{c|ccccc}t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 250 & 30 & 30 & 30 & 250 \\ 32.5 & 250 & 140 & 30 & 140 & 250 \\ 65 & 250 & 140 & 140 & 140 & 250 \\ 97.5 & 250 & 195 & 140 & 195 & 250 \\ 130 & 250 & 195 & 195 & 195 & 250\end{array}$
+Part (ii) Fully implicit, theta = 1, Fo = 0.5. Multiply by 2.
+$-0.5T_{i-1}+2T_i-0.5T_{i+1}=T_i^n\ \Rightarrow\ -T_{i-1}+4T_i-T_{i+1}=2T_i^n$
+Implicit step 1 (t = 32.5 s): system for all 5 nodes (rows 1 and 5 hold the fixed 250).
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 \\ 0 & -1 & 4 & -1 & 0 \\ 0 & 0 & -1 & 4 & -1 \\ 0 & 0 & 0 & 0 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}250 \\ 60 \\ 60 \\ 60 \\ 250\end{bmatrix}$
+Augmented matrix.
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ -1 & 4 & -1 & 0 & 0 & 60 \\ 0 & -1 & 4 & -1 & 0 & 60 \\ 0 & 0 & -1 & 4 & -1 & 60 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 310 \\ 0 & -1 & 4 & -1 & 0 & 60 \\ 0 & 0 & -1 & 4 & -1 & 60 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 2: $R_3\to 4R_3+R_2$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 310 \\ 0 & 0 & 15 & -4 & 0 & 550 \\ 0 & 0 & -1 & 4 & -1 & 60 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 3: $R_4\to 15R_4+R_3$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 310 \\ 0 & 0 & 15 & -4 & 0 & 550 \\ 0 & 0 & 0 & 56 & -15 & 1450 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{5}&=250 \\ T_{4}&=\frac{1450 + 15(250)}{56}=92.8571 \\ T_{3}&=\frac{550 + 4(92.8571)}{15}=61.4286 \\ T_{2}&=\frac{310 + 61.4286}{4}=92.8571 \\ T_{1}&=250\end{aligned}$
+Step 1 result.
+$\begin{array}{c|ccccc}t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 250 & 30 & 30 & 30 & 250 \\ 32.5 & 250 & 92.857 & 61.429 & 92.857 & 250\end{array}$
+Implicit step 4 (t = 130 s): the right side is 2 T^3 from step 3 = (250, 161.487, 129.417, 161.487, 250).
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 \\ -1 & 4 & -1 & 0 & 0 \\ 0 & -1 & 4 & -1 & 0 \\ 0 & 0 & -1 & 4 & -1 \\ 0 & 0 & 0 & 0 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5\end{bmatrix}=\begin{bmatrix}250 \\ 322.9738 \\ 258.8338 \\ 322.9738 \\ 250\end{bmatrix}$
+Augmented matrix.
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ -1 & 4 & -1 & 0 & 0 & 322.9738 \\ 0 & -1 & 4 & -1 & 0 & 258.8338 \\ 0 & 0 & -1 & 4 & -1 & 322.9738 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 572.9738 \\ 0 & -1 & 4 & -1 & 0 & 258.8338 \\ 0 & 0 & -1 & 4 & -1 & 322.9738 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 2: $R_3\to 4R_3+R_2$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 572.9738 \\ 0 & 0 & 15 & -4 & 0 & 1608.309 \\ 0 & 0 & -1 & 4 & -1 & 322.9738 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Forward elimination, column 3: $R_4\to 15R_4+R_3$
+$\left[\begin{array}{ccccc|c}1 & 0 & 0 & 0 & 0 & 250 \\ 0 & 4 & -1 & 0 & 0 & 572.9738 \\ 0 & 0 & 15 & -4 & 0 & 1608.309 \\ 0 & 0 & 0 & 56 & -15 & 6452.9155 \\ 0 & 0 & 0 & 0 & 1 & 250\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{5}&=250 \\ T_{4}&=\frac{6452.9155 + 15(250)}{56}=182.1949 \\ T_{3}&=\frac{1608.309 + 4(182.1949)}{15}=155.8059 \\ T_{2}&=\frac{572.9738 + 155.8059}{4}=182.1949 \\ T_{1}&=250\end{aligned}$
+Implicit steps 1 to 4 together (steps 2 and 3 solved the same way).
+$\begin{array}{c|ccccc}t\,(\text{s}) & T_1 & T_2 & T_3 & T_4 & T_5 \\ \hline 0 & 250 & 30 & 30 & 30 & 250 \\ 32.5 & 250 & 92.857 & 61.429 & 92.857 & 250 \\ 65 & 250 & 133.265 & 97.347 & 133.265 & 250 \\ 97.5 & 250 & 161.487 & 129.417 & 161.487 & 250 \\ 130 & 250 & 182.195 & 155.806 & 182.195 & 250\end{array}$
+Comparison, explicit: numerical / analytical (the analytical series is from the question).
+$\begin{array}{c|c|c|c|c|c|c}\text{node}&x\,(\mathrm{mm})&t=0&32.5\,\mathrm{s}&65\,\mathrm{s}&97.5\,\mathrm{s}&130\,\mathrm{s} \\ \hline 1 & -5.0 & 250 & 250 / 250 & 250 / 250 & 250 / 250 & 250 / 250 \\ 2 & -2.5 & 30 & 140 / 100.402 & 140 / 142.857 & 195 / 171.465 & 195 / 192.319 \\ 3 & 0.0 & 30 & 30 / 50.02 & 140 / 99.202 & 140 / 138.98 & 195 / 168.429 \\ 4 & 2.5 & 30 & 140 / 100.402 & 140 / 142.857 & 195 / 171.465 & 195 / 192.319 \\ 5 & 5.0 & 250 & 250 / 250 & 250 / 250 & 250 / 250 & 250 / 250\end{array}$
+Comparison, implicit: numerical / analytical.
+$\begin{array}{c|c|c|c|c|c|c}\text{node}&x\,(\mathrm{mm})&t=0&32.5\,\mathrm{s}&65\,\mathrm{s}&97.5\,\mathrm{s}&130\,\mathrm{s} \\ \hline 1 & -5.0 & 250 & 250 / 250 & 250 / 250 & 250 / 250 & 250 / 250 \\ 2 & -2.5 & 30 & 92.857 / 100.402 & 133.265 / 142.857 & 161.487 / 171.465 & 182.195 / 192.319 \\ 3 & 0.0 & 30 & 61.429 / 50.02 & 97.347 / 99.202 & 129.417 / 138.98 & 155.806 / 168.429 \\ 4 & 2.5 & 30 & 92.857 / 100.402 & 133.265 / 142.857 & 161.487 / 171.465 & 182.195 / 192.319 \\ 5 & 5.0 & 250 & 250 / 250 & 250 / 250 & 250 / 250 & 250 / 250\end{array}$
+Answer: Explicit (nodes 2, 3, 4): step 1 = 140, 30, 140; step 2 = 140, 140, 140; step 3 = 195, 140, 195; step 4 = 195, 195, 195 degC. Implicit: step 1 = 92.86, 61.43, 92.86; step 2 = 133.27, 97.35, 133.27; step 3 = 161.49, 129.42, 161.49; step 4 = 182.19, 155.81, 182.19 degC. Nodes 1 and 5 stay 250. Analytical at step 4: 192.32, 168.43, 192.32.
+Assumptions: No dt is printed. dt = 32.5 s (Fo = 0.5, the explicit stability limit) is used for both schemes. Layout: the whole slab -b to +b with 5 nodes (the assignment's table has 5 node rows). Using half the slab with the centre insulated (dx = 1.25 mm, dt = 16.25 s) gives the MST-1 Q4 numbers instead. At Fo = 0.5 the explicit values move in jumps (140, 30, 140 then 140, 140, 140), so they sit above and below the analytical column in turn. Both schemes are first-order in time, so a gap from the analytical series is expected. Working values are kept unrounded; the table shows 3 decimals.
+All formulas (6)
+Interior equation
+$-T_{i-1}+2T_i-T_{i+1}=S_u,\quad S_u=\frac{q_G\Delta x^2}{k}$
+Fully implicit equation
+$-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n$
+Interior equation with T-dependent source
+$-T_{i-1}+(2+\Delta x^2)T_i-T_{i+1}=1273\,\Delta x^2$
+Flux end
+$T_N-T_{N-1}=\frac{q\,\Delta x}{k}$
+Heat flux at x = 0
+$q_0=-k\frac{T_2-T_1}{\Delta x}$
+Fully explicit
+$T_i^{n+1}=Fo\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\,T_{i+1}^n$
+Numerical recipes
+Type	Formula	Recipe
+Steady 1-D conduction with heat source, fixed / flux / insulated ends	$-T_{i-1}+(2+\epsilon)T_i-T_{i+1}=S_u,\quad S_u=\dfrac{q_G\,\Delta x^2}{k}$	
+Transient 1-D conduction, fully implicit, one or more steps	$-Fo\,T_{i-1}^{n+1}+(1+2Fo)T_i^{n+1}-Fo\,T_{i+1}^{n+1}=T_i^n,\quad Fo=\dfrac{\alpha\,\Delta t}{\Delta x^2}$	
+Transient 1-D conduction, fully explicit (FTCS)	$T_i^{n+1}=Fo\,T_{i-1}^n+(1-2Fo)T_i^n+Fo\,T_{i+1}^n,\quad Fo\le\tfrac12$	
+Definitions (15)
+Truncation error
+The part of the Taylor series dropped when a derivative is replaced by a difference.
+Round-off error
+Error from the finite number of digits a computer keeps.
+FDE and PDE
+Finite difference equation and partial differential equation.
+GDE
+Governing differential equation, here k T'' + q_G = 0.
+S_u
+Source term of the node equation, q_G dx^2 / k.
+CDS
+Central difference scheme for the second derivative.
+alpha
+Thermal diffusivity k / (rho c).
+Fo
+Fourier number alpha dt / dx^2.
+Fully implicit
+Spatial differences taken at the new time level n+1, so the node equations must be solved together.
+Heater flux
+Heat flux entering the slab at x = L, so the one-sided row is T_N - T_(N-1) = q dx / k.
+q_G = 1273 - T
+Generation falls as T rises, so the T part goes to the diagonal: 2 + dx^2/k.
+FTCS
+Forward time, central space.
+Analytical solution
+Exact answer T = 232 e^(sqrt5 x) - 132 e^(-sqrt5 x) + 200, used for comparison.
+theta
+0 = fully explicit, 1 = fully implicit.
+Analytical column
+The series solution given in the question, quoted as 'numerical / analytical' in the table.
+Rapid sheet: formulas, definitions, diagrams to draw, 2- and 7-mark answers, patterns, checklist
+Unit 2: Finite difference method: rapid revision
+
+Replace derivatives by differences between grid values, then solve the resulting set of equations by Gauss elimination, for steady and for unsteady 1-D conduction.
+
+Formula sheet
+Central difference, second derivative
+$\dfrac{d^2T}{dx^2}\Big|_i=\dfrac{T_{i+1}-2T_i+T_{i-1}}{\Delta x^2}$
+T_i value at node i; dx node spacing
+Steady interior equation with source
+$-T_{i-1}+2T_i-T_{i+1}=S_u,\ \ S_u=\dfrac{q_G\Delta x^2}{k}$
+q_G heat generation W/m^3; k conductivity; for q_G = q0 + beta T the diagonal becomes 2 - beta dx^2/k
+Flux end (one-sided)
+$T_N-T_{N-1}=\dfrac{q\,\Delta x}{k}$
+q heat flux into the slab at the right end; insulated is q = 0
+Fourier number
+$Fo=\dfrac{\alpha\,\Delta t}{\Delta x^2},\ \ \alpha=\dfrac{k}{\rho c}$
+alpha diffusivity m^2/s; dt time step s
+Theta scheme
+$T_i^{n+1}-T_i^n=Fo\{\theta\,\delta^2T^{n+1}+(1-\theta)\,\delta^2T^n\}$
+theta 0 explicit, 1 implicit, 0.5 Crank-Nicolson; delta^2 T = T_(i+1) - 2T_i + T_(i-1)
+Explicit stability
+$Fo\le\tfrac12\ \Leftrightarrow\ \Delta t\le\dfrac{\Delta x^2}{2\alpha}$
+implicit is unconditionally stable
+Definitions
+Finite difference method
+Replace each derivative in the governing equation by a difference of nodal values (from the Taylor series), giving one algebraic equation per node.
+Consistency
+The FDE becomes the PDE as dx and dt tend to zero, so the truncation error goes to zero.
+Stability
+A scheme is stable if round-off errors are not amplified as the calculation proceeds.
+Convergence
+The FD solution approaches the PDE solution as dx and dt tend to zero. Consistency + stability gives convergence (Lax).
+Fourier number
+Dimensionless time step Fo = alpha dt / dx^2.
+Diagrams you must be able to draw
+1-D grid with N nodes and dx
+boundary nodes on x = 0 and x = L, label node numbers 1..N and one dx
+Figure not available yet
+Space-time stencil for the theta scheme
+nodes i-1, i, i+1 at time n and n+1; mark which are known and unknown
+Figure not available yet
+Two-mark answers
+Write the central difference for the second derivative.
+(T_(i+1) - 2 T_i + T_(i-1)) / dx^2.
+State the stability limit of the fully explicit scheme.
+Fo <= 1/2, that is dt <= dx^2 / (2 alpha).
+What is the insulated-end row at node 1?
+T_1 - T_2 = 0, from dT/dx = 0 with a one-sided difference.
+State the Lax equivalence theorem.
+For a linear problem, consistency plus stability gives convergence.
+Seven-mark answers: structure and keywords
+Steady 1-D FDM (heat source, fixed or flux ends)
+Step I: GDE k T'' + q_G = 0
+Step II: boundary conditions
+Step III: N nodes, dx; central difference gives -T(i-1) + 2T(i) - T(i+1) = Su
+Step IV: boundary rows
+Step V: matrix, forward elimination, back-substitution, final table
+GDE
+CDS
+Su = q dx^2 / k
+Gauss elimination
+backward substitution
+Transient 1-D FDM, fully implicit
+Step I: dT/dt = alpha d2T/dx2
+Step II: IC and BCs
+Step III: grid, alpha, Fo, implicit equation
+Step IV: discretise IC and BCs
+Step V: Gauss elimination for each time step
+Fo
+(1 + 2Fo)
+unconditionally stable
+insulated T1 = T2
+time marching
+Accuracy of FD solutions
+consistency: FDE to PDE, truncation error to 0
+stability: round-off not amplified
+convergence: FD solution to PDE solution
+Lax: consistency + stability gives convergence
+truncation error
+round-off
+Lax equivalence
+Last-minute checklist
+Write Steps I to V in order with the headings
+Nodes on the boundaries: N divisions give N+1 nodes, dx = L/N
+Do not round coefficients (2.0125, 2.01)
+Flux or insulated end uses the one-sided row, not a ghost node
+Write alpha and Fo before the transient matrix
+Show forward elimination rows and then back-substitution
+Finish with a table of node, x or t, and T with units

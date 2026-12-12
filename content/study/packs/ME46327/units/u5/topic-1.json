@@ -1,0 +1,137 @@
+{
+ "id": "u5-t1",
+ "unit": "u5",
+ "order": 1,
+ "title": "KNN classification",
+ "priority": "high",
+ "intro": {
+  "what": "KNN classifies a new point by the majority class of its K nearest training points, using a distance.",
+  "why": "It is the simplest classifier to explain, and the paper asks for it as a full discussion plus a numerical vote.",
+  "learn": [
+   "state the 5 algorithm steps",
+   "compute Euclidean and Manhattan distances",
+   "choose K (odd, sqrt(n), cross-validation)",
+   "give the vote and the class"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The idea",
+   "body": [
+    "Find the K training points closest to the new point, then let them vote. The class with most votes wins. KNN stores the data and does no training."
+   ]
+  },
+  {
+   "h": "The distance and the vote",
+   "body": [
+    "Euclidean: square each difference, add, take the root. Sort the distances, take the K smallest, count the classes. Example: Good, Good, Bad gives Good."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "KNN is a lazy, instance-based supervised classifier. For a new point it computes distances to all training points, takes the K nearest, and returns the majority class.",
+  "book": "Euclidean d = sqrt(sum (xi - yi)^2); Manhattan d = sum |xi - yi|; choose odd K, near sqrt(n), by cross-validation.",
+  "simple": "Ask the K closest neighbours and go with the majority.",
+  "real": "You judge a new restaurant by what the three nearest reviews say."
+ },
+ "exam": {
+  "two": "Define KNN and state the vote in one line: class = most common class among the K nearest points.",
+  "three": "State the lazy nature, the distance formula, and how K is chosen.",
+  "seven": "Write the 5 algorithm steps, the Euclidean formula, a small distance table (squared then root), the rank, the vote, the class, and pros and cons.",
+  "mistakes": [
+   "Forgetting to sort before taking K",
+   "Using an even K for two classes",
+   "Dividing by the wrong total",
+   "Skipping feature scaling"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t1-s1",
+    "marks": 2,
+    "q": "What is a lazy learner?",
+    "a": "It stores the training data and does all the work at prediction time, with no model fitted in advance."
+   },
+   {
+    "id": "u5-t1-s2",
+    "marks": 2,
+    "q": "Why is an odd K preferred for two classes?",
+    "a": "An odd K gives no tie in the majority vote."
+   },
+   {
+    "id": "u5-t1-s3",
+    "marks": 3,
+    "q": "Give the Euclidean distance between (3,7) and (3,4).",
+    "a": "sqrt((3-3)^2 + (7-4)^2) = sqrt(9) = 3."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t1-m1",
+    "marks": 1,
+    "q": "KNN prediction is decided by",
+    "options": [
+     "the mean of all points",
+     "majority vote of the K nearest",
+     "the largest feature",
+     "a fitted line"
+    ],
+    "answer": 1,
+    "why": [
+     "Mean of all points is not KNN.",
+     "Correct: majority vote of the K nearest.",
+     "A feature does not decide the class.",
+     "A fitted line is regression, not KNN."
+    ]
+   },
+   {
+    "id": "u5-t1-m2",
+    "marks": 1,
+    "q": "Good, Good, Bad are the 3 nearest neighbours. The class is",
+    "options": [
+     "Bad",
+     "Good",
+     "tie",
+     "unknown"
+    ],
+    "answer": 1,
+    "why": [
+     "Bad has only 1 vote.",
+     "Correct: Good has 2 votes.",
+     "No tie: 2 against 1.",
+     "KNN always gives a class here."
+    ]
+   },
+   {
+    "id": "u5-t1-m3",
+    "marks": 1,
+    "q": "A common starting K for n = 16 training points is",
+    "options": [
+     "2",
+     "4",
+     "8",
+     "16"
+    ],
+    "answer": 1,
+    "why": [
+     "2 is even, avoid it for two classes.",
+     "Correct: sqrt(16) = 4.",
+     "8 is n/2, not sqrt(n).",
+     "16 is all points, not sqrt(n)."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "KNN is lazy and instance-based: no training step.",
+   "Distances: Euclidean sqrt(sum of squared differences), Manhattan sum of absolute differences.",
+   "Steps: choose K, compute distances, sort, take K nearest, vote.",
+   "Use odd K; start near sqrt(n); confirm by cross-validation.",
+   "Scale features first; prediction is slow on big data."
+  ],
+  "oneMinute": "KNN finds the K closest training points by distance and returns the majority class. Choose an odd K, scale the features, and check K by cross-validation."
+ }
+}

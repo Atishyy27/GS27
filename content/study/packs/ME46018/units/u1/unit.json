@@ -1,0 +1,392 @@
+{
+ "id": "u1",
+ "no": 1,
+ "title": "Structure & Ride",
+ "syllabus": "Vehicle structure: frames/integral body, engine/transmission/body mountings, subframes, collision safety, rubber flexible mountings, vehicle ride and human response.",
+ "blurb": "How the vehicle is held together and isolated from vibration: frames, mounts, axle loads, ride frequency and cabin noise. It is the cheapest unit to score because the Q1 numericals and sketches repeat almost unchanged.",
+ "weight": "Q1 slot: 2+2+3 marks and one 7-mark (with OR). Faculty: each 7-mark is a lab layout or a numerical.",
+ "topicOrder": [
+  "u1-t1",
+  "u1-t2",
+  "u1-t3",
+  "u1-t4",
+  "u1-t5",
+  "u1-t6",
+  "u1-t7"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Static, braking and gradient axle loads",
+   "formula": "$R_f=\\frac{Wb}{l},\\ \\Delta W=\\frac{W d h}{l},\\ R_f=\\frac{W(b\\cos\\theta-h\\sin\\theta)}{l}$",
+   "asked": [
+    "23-1d",
+    "25-1e",
+    "m24a-1"
+   ],
+   "how": "Weight, then static from moments, then transfer W (d/g) h / l, then slope with cos and sin of atan(grade); check the sum."
+  },
+  {
+   "id": "N2",
+   "name": "Road input frequency and acceleration",
+   "formula": "$f=\\frac{v}{\\lambda}=v\\nu,\\ \\ddot z=A(2\\pi f)^2$",
+   "asked": [
+    "23-1c",
+    "25-1c",
+    "m24a-2"
+   ],
+   "how": "Convert speed to m/s (or ft/s), divide by wavelength; for amplitude square 2 pi f and multiply by A in the same length unit."
+  },
+  {
+   "id": "N3",
+   "name": "Ride rate and natural frequency",
+   "formula": "$k_r=\\frac{k_sk_t}{k_s+k_t},\\ f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k_r}{m}}$",
+   "asked": [
+    "24-1c",
+    "24-1b"
+   ],
+   "how": "Springs in series, then mass from load / g (386 in/s^2 in imperial), then frequency; cross-check with static deflection."
+  },
+  {
+   "id": "N4",
+   "name": "Lateral acceleration in a turn",
+   "formula": "$a_y=\\frac{v^2}{R}$",
+   "asked": [
+    "25-1b"
+   ],
+   "how": "km/h to m/s, square, divide by radius, divide by 9.81 for g."
+  },
+  {
+   "id": "N5",
+   "name": "Engine mount static deflection",
+   "formula": "$n=\\frac{30}{\\sqrt{x}},\\ x=\\left(\\frac{30}{n}\\right)^2$",
+   "asked": [
+    "23-1e"
+   ],
+   "how": "Find disturbing frequency from engine speed, take mount frequency one third of it, then x in metres from the rule."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Static axle loads",
+    "latex": "$R_f=\\frac{Wb}{l},\\quad R_r=\\frac{Wa}{l}$",
+    "symbols": "W = mg in N; l wheelbase; a CG from front axle; b = l - a; lengths in m"
+   },
+   {
+    "name": "Braking weight transfer",
+    "latex": "$\\Delta W=\\frac{W\\,d\\,h}{l}$",
+    "symbols": "d in units of g (0.3 for 0.3 g); h CG height in m; moves rear to front"
+   },
+   {
+    "name": "Axle loads on a gradient",
+    "latex": "$R_f=\\frac{W(b\\cos\\theta-h\\sin\\theta)}{l},\\quad R_r=\\frac{W(a\\cos\\theta+h\\sin\\theta)}{l}$",
+    "symbols": "tan theta = grade (1 in 10 = 0.1); add (a/g) h inside the bracket with the sign for acceleration"
+   },
+   {
+    "name": "Ride rate",
+    "latex": "$k_r=\\frac{k_sk_t}{k_s+k_t}$",
+    "symbols": "spring rate and tyre rate in the same unit (N/m or lb/in)"
+   },
+   {
+    "name": "Natural frequency",
+    "latex": "$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta}}$",
+    "symbols": "k in N/m, m in kg; delta static deflection in m; imperial g = 386 in/s^2"
+   },
+   {
+    "name": "Road input frequency",
+    "latex": "$f=\\frac{v}{\\lambda}$",
+    "symbols": "v in m/s, lambda in m; for z = A sin(2 pi nu x) use f = v nu"
+   },
+   {
+    "name": "Acceleration amplitude",
+    "latex": "$\\ddot z_{max}=A(2\\pi f)^2$",
+    "symbols": "A in m (or ft), f in Hz"
+   },
+   {
+    "name": "Lateral acceleration",
+    "latex": "$a_y=\\frac{v^2}{R}$",
+    "symbols": "v in m/s, R in m; divide by 9.81 for g"
+   },
+   {
+    "name": "Mount rule",
+    "latex": "$n=\\frac{30}{\\sqrt{x}}\\ \\mathrm{cpm}$",
+    "symbols": "x static deflection in m; same as f = 0.5/sqrt(x) Hz"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Chassis",
+    "def": "The supporting structure that carries engine, transmission, steering, suspension and brakes; the body sits on it."
+   },
+   {
+    "term": "Ladder frame",
+    "def": "Two longitudinal side members joined by cross members; side members take bending, cross members take torsion."
+   },
+   {
+    "term": "Integral (unit) body",
+    "def": "No separate frame; the welded body shell is the structure, built as three boxes (engine, passenger, luggage)."
+   },
+   {
+    "term": "Semi-integral frame",
+    "def": "Body mounts made stiff so part of the frame load is carried by the body."
+   },
+   {
+    "term": "Subframe",
+    "def": "Small rubber-mounted frame carrying the engine or suspension, isolating road and engine vibration from the shell."
+   },
+   {
+    "term": "Ride rate",
+    "def": "Equivalent stiffness of suspension spring and tyre in series."
+   },
+   {
+    "term": "Static deflection",
+    "def": "Compression of a spring under the weight it carries; sets the natural frequency."
+   },
+   {
+    "term": "Crumple zone",
+    "def": "Front and rear structure designed to collapse progressively and absorb crash energy while the passenger cell stays rigid."
+   },
+   {
+    "term": "Roll, pitch, yaw",
+    "def": "Rotations about the longitudinal, transverse and vertical axes of the vehicle."
+   },
+   {
+    "term": "Insulation, damping, absorption",
+    "def": "Barrier to block sound, pad to stop panel ringing, soft material to soak up sound."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Conventional chassis layout",
+    "figure": "u1-f1",
+    "marks": "2 or 7",
+    "hint": "ladder frame plan view with engine, clutch, gearbox, propeller shaft, differential, axles"
+   },
+   {
+    "title": "Ladder frame with all mountings",
+    "figure": "u1-f3",
+    "marks": "7",
+    "hint": "engine and gearbox mounts, body mounts, spring hangers, shock brackets, steering box, fuel tank, battery, exhaust hangers, spare wheel"
+   },
+   {
+    "title": "Rubber pad / V engine mount",
+    "figure": "u1-f4",
+    "marks": "2",
+    "hint": "engine bracket, steel plates, rubber, frame bracket, bolt and rebound washer"
+   },
+   {
+    "title": "Three-point engine mount",
+    "figure": "u1-f5",
+    "marks": "7",
+    "hint": "two front mounts and one rear mount under gearbox forming a triangle"
+   },
+   {
+    "title": "Roll, pitch and yaw",
+    "figure": "u1-f14",
+    "marks": "2",
+    "hint": "car with x, y, z axes and three curved arrows"
+   },
+   {
+    "title": "Weight transfer free body",
+    "figure": "u1-f9",
+    "marks": "7",
+    "hint": "CG, h, a, b, l, Rf, Rr, inertia or W sin theta"
+   },
+   {
+    "title": "Cabin noise materials table",
+    "figure": "u1-f18",
+    "marks": "7",
+    "hint": "insulation, damping, absorption with materials and locations"
+   }
+  ],
+  "repeatedPYQs": [
+   {
+    "pyq": "25-1d",
+    "note": "ladder frame with mountings asked 2024 (24-1d) and 2025; chassis sketch 2023"
+   },
+   {
+    "pyq": "25-1a",
+    "note": "rubber engine mount sketch asked 2024 and 2025"
+   },
+   {
+    "pyq": "25-1c",
+    "note": "road input frequency asked 2023, 2025, extended in MST-I 2024"
+   },
+   {
+    "pyq": "25-1e",
+    "note": "static and braking and gradient loads asked 2023, 2025, extended in MST-I 2024"
+   },
+   {
+    "pyq": "24-1b",
+    "note": "natural frequency from static deflection, same relation as the 2023 mount rule"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Define a chassis.",
+    "a": "The load-carrying structure that supports engine, transmission, steering, suspension, brakes and the body."
+   },
+   {
+    "q": "Why are engine mounts made flexible?",
+    "a": "To stop fatigue at rigid supports, reduce vibration and noise reaching the body, and absorb torque reaction without straining the exhaust."
+   },
+   {
+    "q": "Natural frequency in terms of static deflection.",
+    "a": "f = (1/2 pi) sqrt(g / delta), about 0.5/sqrt(delta) Hz with delta in m."
+   },
+   {
+    "q": "What are roll, pitch and yaw?",
+    "a": "Rotation about the longitudinal, transverse and vertical axes: lean in a corner, nose dive or squat, and turning."
+   },
+   {
+    "q": "Lateral acceleration in a turn.",
+    "a": "a_y = v^2 / R; divide by 9.81 to express in g."
+   },
+   {
+    "q": "What is a crumple zone?",
+    "a": "Front and rear structure that deforms progressively to absorb crash energy while the passenger cell stays rigid."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Ladder frame chassis with mountings",
+    "steps": [
+     "draw two side members and cross members in plan view",
+     "show engine group at the front with a three-point mount",
+     "mount gearbox, radiator and steering box at the front",
+     "show body or cab mounts along the side members",
+     "show spring hangers and shackles, shock brackets at both axles",
+     "show fuel tank, battery, exhaust hangers, spare wheel at middle and rear",
+     "label everything with a key"
+    ],
+    "keywords": [
+     "side member",
+     "cross member",
+     "spring hanger",
+     "shackle",
+     "body mount",
+     "three-point mount"
+    ]
+   },
+   {
+    "title": "Three-point engine mount and static deflection",
+    "steps": [
+     "plan view of engine and gearbox",
+     "two front mounts and one rear mount shown as a triangle near the roll axis",
+     "mount type (rubber pad or V)",
+     "state n = 30/sqrt(x) with x in m",
+     "choose n from the disturbing frequency and a ratio of about 3",
+     "compute x = (30/n)^2 and state assumptions"
+    ],
+    "keywords": [
+     "torque reaction",
+     "disturbing frequency",
+     "static deflection",
+     "isolation"
+    ]
+   },
+   {
+    "title": "Weight transfer under braking and on a gradient",
+    "steps": [
+     "free-body sketch with CG, h, a, b, l",
+     "W = mg and static Rf, Rr",
+     "braking transfer W d h / l",
+     "dynamic loads",
+     "slope angle from the grade",
+     "slope axle loads with cos and sin terms",
+     "sum check"
+    ],
+    "keywords": [
+     "moments about tyre contact",
+     "CG height",
+     "load transfer",
+     "cos and sin of theta"
+    ]
+   },
+   {
+    "title": "Control of cabin noise and vibration",
+    "steps": [
+     "source measures: balanced engine, rubber mounts, silencer, tyres",
+     "path measures: isolating body mounts, stiff body sections, seals",
+     "insulation material and places",
+     "damping material and places",
+     "absorption material and places"
+    ],
+    "keywords": [
+     "loaded PVC",
+     "bitumen",
+     "polyurethane foam",
+     "mineral wool",
+     "silencer"
+    ]
+   }
+  ],
+  "numericalPatterns": [
+   {
+    "type": "N1",
+    "recipe": "W = mg, a and b from the CG, static from moments, braking W d h / l, slope with cos and sin of atan(grade), add (a/g) h for acceleration; check the sum."
+   },
+   {
+    "type": "N2",
+    "recipe": "v in m/s (or ft/s), f = v / lambda or v nu, acceleration A (2 pi f)^2 with A in the same length unit as g."
+   },
+   {
+    "type": "N3",
+    "recipe": "k_r = ks kt / (ks + kt), mass = W / g (386 in/s^2), f = sqrt(k_r / m) / 2 pi."
+   },
+   {
+    "type": "N4",
+    "recipe": "v^2 / R then / 9.81."
+   },
+   {
+    "type": "N5",
+    "recipe": "n_dist from engine speed, n = n_dist / 3, x = (30/n)^2."
+   }
+  ],
+  "checklist": [
+   "Write W = mg first and state a, b, h and l from the question",
+   "Say which direction the load moves in braking (rear to front)",
+   "Convert km/h by dividing by 3.6 before any formula",
+   "Imperial questions stay imperial: g = 32.2 ft/s^2 or 386 in/s^2",
+   "State any assumption the paper omits (engine speed, tyre friction)",
+   "Mounting sketches: label engine bracket, rubber, frame bracket and all brackets on the ladder frame",
+   "Cabin noise answer: name insulation, damping, absorption with materials and locations",
+   "Check axle load sums to W or W cos theta"
+  ]
+ },
+ "crisp": [
+  {
+   "h": "Chassis mountings on a ladder frame (7m, ×3): two long side members joined by cross members (C or box section). Mountings:",
+   "sub": [
+    "front: radiator, engine (2), front spring hangers and shackles;",
+    "middle: gearbox, body brackets, fuel tank, steering box;",
+    "rear: rear spring hangers and shackles, spare wheel, bumper.",
+    "Draw it as a plan view with numbered dots and a key."
+   ]
+  },
+  {
+   "h": "3-point engine mount (7m, covers three 2m): two front mounts beside the engine and one under the gearbox tail. Three points always sit flat, so frame twist doesn't load the engine. Rubber pad mount (2m): rubber bonded between two steel plates; it takes weight in compression and torque reaction in shear, and isolates vibration.",
+   "sub": []
+  },
+  {
+   "h": "Spring natural frequency (2m): $f = \\frac{1}{2\\pi}\\sqrt{g/\\delta}$, or about $30/\\sqrt{\\delta}$ cycles per minute ($\\delta$ in m).",
+   "sub": []
+  },
+  {
+   "h": "Cabin noise and vibration (7m):",
+   "sub": [
+    "Insulation (barrier): loaded PVC and bitumen felt on the floor and dash.",
+    "Damping: bitumen pads stuck on panels.",
+    "Absorption: mineral wool and foam.",
+    "Isolation: rubber mounts and bushes.",
+    "Vibration: dampers, wheel balance, dual-mass flywheel.",
+    "Sealing: door and window seals."
+   ]
+  },
+  {
+   "h": "Roll / pitch / yaw (2m): rotation about the long (x), side (y) and vertical (z) axes. Pitch: nose dives under braking, rear squats under acceleration.",
+   "sub": []
+  }
+ ]
+}

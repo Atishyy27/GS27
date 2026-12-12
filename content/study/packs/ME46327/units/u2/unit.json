@@ -1,0 +1,246 @@
+{
+ "id": "u2",
+ "no": 2,
+ "title": "Statistics, hypothesis tests and data handling",
+ "syllabus": "Unit II (sir's board line): probability distributions, hypothesis testing, types of errors, different tests, exploratory data analysis; plus PCA, LDA and some theory. Pack scope: descriptive statistics and EDA, hypothesis tests (z test, chi-square test on variance), missing values, feature scaling, PCA, LDA.",
+ "blurb": "Summary statistics and plots, z and chi-square tests with H0, H1, errors and power, then cleaning and scaling data, and PCA and LDA.",
+ "weight": "One of five end-semester questions: 14 of 70 marks, part (a) OR part (b). MSTs: 10 marks each, attempt any two of three.",
+ "topicOrder": [
+  "u2-t1",
+  "u2-t2",
+  "u2-t3",
+  "u2-t4"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "One-sample z test (sigma known)",
+   "formula": "$z=\\dfrac{\\bar x-\\mu_0}{\\sigma/\\sqrt{n}}$",
+   "asked": [
+    "23-2a",
+    "25-2a",
+    "m26b-1"
+   ],
+   "how": "Write H0 and H1, pick one- or two-tailed, find sigma/sqrt(n), then z. Compare with the critical value or P-value. Conclude in plain words."
+  },
+  {
+   "id": "N2",
+   "name": "Two-sample z test (sigma known, same for both)",
+   "formula": "$z=\\dfrac{\\bar x_1-\\bar x_2}{\\sigma\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}$",
+   "asked": [
+    "22-2a"
+   ],
+   "how": "H1 is mu1 > mu2 for a reduction claim. Find the standard error first, then z, then the P-value 1 - Phi(z)."
+  },
+  {
+   "id": "N3",
+   "name": "Chi-square test on variance (upper tail)",
+   "formula": "$\\chi^2=\\dfrac{(n-1)s^2}{\\sigma_0^2}$ with $n-1$ degrees of freedom",
+   "asked": [
+    "24-2a"
+   ],
+   "how": "H1 is sigma^2 > sigma0^2 (upper tail). Compute chi2 and compare with the table value at alpha and n-1 df."
+  },
+  {
+   "id": "N4",
+   "name": "Mean, median, mode, variance, MAD of a small sample",
+   "formula": "$\\bar x=\\dfrac{1}{n}\\sum x_i,\\quad s^2=\\dfrac{1}{n-1}\\sum(x_i-\\bar x)^2,\\quad \\text{MAD}=\\dfrac{1}{n}\\sum|x_i-\\bar x|$",
+   "asked": [
+    "22-2b"
+   ],
+   "how": "Sum, divide by n. Sort for the median. Count for the mode. Write the deviations in a column, then square them and take absolute values."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Sample mean",
+    "latex": "$\\bar x=\\dfrac{1}{n}\\sum_{i=1}^{n}x_i$",
+    "symbols": "x_i data values; n sample size"
+   },
+   {
+    "name": "Sample variance",
+    "latex": "$s^2=\\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar x)^2$",
+    "symbols": "n-1 gives the unbiased estimate"
+   },
+   {
+    "name": "Mean absolute deviation",
+    "latex": "$\\text{MAD}=\\dfrac{1}{n}\\sum_{i=1}^{n}|x_i-\\bar x|$",
+    "symbols": "same units as the data"
+   },
+   {
+    "name": "One-sample z test",
+    "latex": "$z=\\dfrac{\\bar x-\\mu_0}{\\sigma/\\sqrt{n}}$",
+    "symbols": "mu0 hypothesised mean; sigma known"
+   },
+   {
+    "name": "Two-sample z test",
+    "latex": "$z=\\dfrac{\\bar x_1-\\bar x_2}{\\sigma\\sqrt{1/n_1+1/n_2}}$",
+    "symbols": "x1, x2 sample means; n1, n2 sizes; sigma common known sd"
+   },
+   {
+    "name": "Chi-square test on variance",
+    "latex": "$\\chi^2=\\dfrac{(n-1)s^2}{\\sigma_0^2}$",
+    "symbols": "s^2 sample variance; sigma0^2 hypothesised variance; df = n-1"
+   },
+   {
+    "name": "Power",
+    "latex": "$\\text{Power}=1-\\beta$",
+    "symbols": "beta = P(Type II error) = P(fail to reject H0 | H1 true)"
+   },
+   {
+    "name": "Min-max scaling",
+    "latex": "$x'=\\dfrac{x-x_{\\min}}{x_{\\max}-x_{\\min}}$",
+    "symbols": "output in [0, 1]"
+   },
+   {
+    "name": "Standardisation",
+    "latex": "$z=\\dfrac{x-\\mu}{\\sigma}$",
+    "symbols": "mean 0, sd 1 after scaling"
+   },
+   {
+    "name": "Robust scaling",
+    "latex": "$x'=\\dfrac{x-\\text{median}}{\\text{IQR}}$",
+    "symbols": "IQR = Q3 - Q1"
+   },
+   {
+    "name": "Unit vector scaling",
+    "latex": "$x'=\\dfrac{x}{\\lVert x\\rVert}$",
+    "symbols": "length of the row vector becomes 1"
+   },
+   {
+    "name": "PCA covariance",
+    "latex": "$S=\\dfrac{1}{n-1}X_c^{T}X_c$",
+    "symbols": "X_c centred data; eigenvectors of S are the principal axes"
+   },
+   {
+    "name": "LDA direction",
+    "latex": "$w=S_W^{-1}(m_1-m_2)$",
+    "symbols": "S_W within-class scatter; m1, m2 class means"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Type I error",
+    "def": "Rejecting H0 when H0 is true. Probability = alpha."
+   },
+   {
+    "term": "Type II error",
+    "def": "Failing to reject H0 when H1 is true. Probability = beta."
+   },
+   {
+    "term": "Level of significance",
+    "def": "alpha, the Type I error probability fixed before the test."
+   },
+   {
+    "term": "Power",
+    "def": "1 - beta, the probability of correctly rejecting H0 when H1 is true."
+   },
+   {
+    "term": "Missing values",
+    "def": "Blank cells in the data; handled by deletion or imputation (mean, median or mode)."
+   },
+   {
+    "term": "Feature scaling",
+    "def": "Putting features on comparable ranges so no feature dominates distances or gradients."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "2x2 table of decisions",
+    "hint": "rows: fail to reject / reject H0; columns: H0 true / H1 true; cells 1-alpha, beta, alpha, 1-beta"
+   },
+   {
+    "title": "Normal curve with one-tailed critical value",
+    "hint": "shade the upper tail beyond z_alpha; mark the test z outside it"
+   },
+   {
+    "title": "Box plot",
+    "hint": "min, Q1, median, Q3, max; outliers as dots beyond 1.5 IQR"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What is a Type I error?",
+    "a": "Rejecting H0 when H0 is true; probability alpha."
+   },
+   {
+    "q": "What is power?",
+    "a": "1 - beta: the chance of rejecting H0 when H1 is true."
+   },
+   {
+    "q": "Why divide by n-1 in the sample variance?",
+    "a": "It corrects the bias from using the sample mean; the estimate is unbiased."
+   },
+   {
+    "q": "Why is the median robust?",
+    "a": "It depends only on the middle value(s), not on how large the extremes are."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Two-sample z test (22-2a style)",
+    "steps": [
+     "H0 mu1 = mu2; H1 mu1 > mu2 (one-tailed)",
+     "alpha and critical value or P-value",
+     "standard error sigma sqrt(1/n1 + 1/n2)",
+     "z = (x1 - x2) / SE, substitute",
+     "compare, decide, conclude in plain words"
+    ],
+    "keywords": [
+     "H0",
+     "H1",
+     "one-tailed",
+     "known sigma",
+     "P-value",
+     "reject / fail to reject"
+    ]
+   },
+   {
+    "title": "Chi-square test on variance (24-2a style)",
+    "steps": [
+     "H0 sigma^2 = 0.01; H1 sigma^2 > 0.01 (upper tail)",
+     "df = n - 1",
+     "chi2 = (n-1) s^2 / sigma0^2",
+     "compare with table chi2 at alpha",
+     "decide and conclude"
+    ],
+    "keywords": [
+     "chi-square",
+     "n-1",
+     "upper tail",
+     "normal population"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write H0 and H1 and say one- or two-tailed, with the reason",
+   "Write the test statistic formula before substituting",
+   "Show the standard error or the denominator",
+   "Compare with the critical value and say reject or fail to reject",
+   "Give a one-line plain-English conclusion"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★ z tests: 3x in the source (23-2a, 25-2a, m26b-1) plus 22-2a two-sample",
+   "sub": [
+    "25-2a has the theory (errors, alpha, power) and the one-tailed SAT test; write theory first",
+    "23-2a two-tailed mean test; m26b-1 two-tailed with 16 lectures",
+    "22-2a two-sample z test with known sigma, one-tailed, P = 1 - 0.994132"
+   ]
+  },
+  {
+   "h": "★★ Chi-square test on variance: 1x (24-2a), upper tail, critical 30.14",
+   "sub": [
+    "chi2 = 19 x 0.0153 / 0.01 = 29.07 < 30.14, fail to reject"
+   ]
+  },
+  {
+   "h": "★ Descriptive statistics + 8 plots: 1x (22-2b, 10 + 4 marks)",
+   "sub": [
+    "mean, median, mode, variance, MAD with formulas, one worked example, properties; then one line per plot"
+   ]
+  }
+ ]
+}

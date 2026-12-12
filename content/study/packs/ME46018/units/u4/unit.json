@@ -1,0 +1,329 @@
+{
+ "id": "u4",
+ "no": 4,
+ "title": "Clutch, Electrical & Miscellaneous",
+ "syllabus": "Clutch: driven plate, cushioning/torsional damping, materials, diaphragm/multiplate/automatic clutches. Electrical: starting, charging, lighting/wiring. General: A/C, inspection, Motor Vehicles Acts, emissions/controls.",
+ "blurb": "Mostly list-and-describe theory plus one repeated 7-mark clutch drawing; the clutch sketch is the unit's safest 7 marks.",
+ "weight": "Q4 slot: 2+2+3 marks and an open mark cell, then a 7-mark OR pair. The single plate dry clutch drawing appeared in 2023, 2024 and 2025.",
+ "topicOrder": [
+  "u4-t1",
+  "u4-t2",
+  "u4-t3",
+  "u4-t4",
+  "u4-t5",
+  "u4-t6",
+  "u4-t7",
+  "u4-t8"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Clutch torque capacity",
+   "formula": "$T=z\\mu W R_m$",
+   "asked": [],
+   "how": "Count active friction faces z (2 for one disc), multiply by mu, clamp force and mean radius. Not asked 2023-2025; only a formula line in the clutch answer."
+  },
+  {
+   "id": "N2",
+   "name": "Starter pinion and ring gear ratio",
+   "formula": "$i=\\frac{Z_{ring}}{Z_{pinion}}$",
+   "asked": [
+    "24-4b"
+   ],
+   "how": "Crank speed = pinion speed / i, crank torque = i x pinion torque (ideal). The paper question is theory; the ratio is its supporting number."
+  },
+  {
+   "id": "N3",
+   "name": "Wiring load current and drop",
+   "formula": "$I=\\frac{P}{V},\\ \\Delta V=IR$",
+   "asked": [],
+   "how": "Total watts / 12 V gives current; I x R is the voltage lost across a bad joint. Syllabus only."
+  },
+  {
+   "id": "N4",
+   "name": "A/C energy balance and COP",
+   "formula": "$Q_{cond}=Q_{evap}+W,\\ COP=\\frac{Q_{evap}}{W}$",
+   "asked": [],
+   "how": "Condenser heat = evaporator heat + compressor work. Syllabus only."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Clutch torque capacity",
+    "latex": "$T=z\\mu W R_m$",
+    "symbols": "z active faces, mu friction coefficient, W clamp force (N), Rm mean friction radius (m), T in N m"
+   },
+   {
+    "name": "Starter reduction",
+    "latex": "$N_{crank}=\\frac{N_{pinion}}{i},\\ T_{crank}=iT_{pinion}$",
+    "symbols": "i ring-gear teeth over pinion teeth; ideal, no losses"
+   },
+   {
+    "name": "Fluid coupling slip",
+    "latex": "$s=\\frac{N_p-N_t}{N_p}$",
+    "symbols": "Np pump speed, Nt turbine speed in rpm; efficiency about 1 - s"
+   },
+   {
+    "name": "Wiring current",
+    "latex": "$I=\\frac{P}{V}$",
+    "symbols": "P load watts, V supply volts, I amps"
+   },
+   {
+    "name": "A/C COP",
+    "latex": "$COP=\\frac{Q_{evap}}{W_{comp}}$",
+    "symbols": "heat absorbed at evaporator over compressor work, both in kW"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Friction clutch",
+    "def": "Connects and disconnects engine from gearbox by friction between surfaces pressed together; allows smooth take-up and gear changes."
+   },
+   {
+    "term": "Axial cushioning",
+    "def": "Wavy spring segments between the two linings flatten progressively so the clutch does not grab."
+   },
+   {
+    "term": "Torsional damping",
+    "def": "Circumferential coil springs and friction washers in the hub absorb engine torque pulses."
+   },
+   {
+    "term": "Overrunning clutch (starter)",
+    "def": "Lets the starter pinion drive the ring gear but free-wheel when the engine fires."
+   },
+   {
+    "term": "Regenerative braking",
+    "def": "Electric machine acts as a generator during braking and returns part of the kinetic energy to the battery."
+   },
+   {
+    "term": "Hybrid vehicle",
+    "def": "Vehicle using an engine, electric machine and battery together."
+   },
+   {
+    "term": "Warning lamp vs indicator",
+    "def": "Warning lamp reports a fault; indicator reports a normal operating state."
+   },
+   {
+    "term": "Catalytic converter",
+    "def": "Exhaust catalyst that converts CO, HC and NOx to CO2, H2O and N2."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Single plate dry clutch (7 marks, 2023, 2024, 2025)",
+    "figure": "u4-f1",
+    "marks": "7",
+    "hint": "Lab Exp 2 diaphragm pull-type section: flywheel, driven plate, linings, pressure plate, diaphragm spring, cover, release bearing, input shaft"
+   },
+   {
+    "title": "Starter motor mounting around flywheel (2025)",
+    "figure": "u4-f7",
+    "marks": "2",
+    "hint": "Pinion meshing ring gear, solenoid, shift lever, starter on bell housing"
+   },
+   {
+    "title": "Hybrid schematics (2023, 2024)",
+    "figure": "u4-f15",
+    "marks": "3",
+    "hint": "Series, parallel and series-parallel block diagrams with regeneration arrow"
+   },
+   {
+    "title": "Power flow for rear wheel drive (2023, unit 5 topic)",
+    "figure": "u5-f1",
+    "marks": "7",
+    "hint": "Lab Exp 3 Fig 1: engine, flywheel, clutch, gearbox, propeller shaft, differential, axle, wheel"
+   },
+   {
+    "title": "A/C vapour-compression cycle",
+    "figure": "u4-f18",
+    "marks": "3",
+    "hint": "Compressor, condenser, receiver-drier, expansion valve, evaporator with arrows"
+   }
+  ],
+  "repeatedPYQs": [
+   {
+    "pyq": "23-4d",
+    "note": "single plate dry clutch construction, 7 marks, repeated exactly in 24-4e and 25-4e"
+   },
+   {
+    "pyq": "23-4a",
+    "note": "dashboard indicators, repeated in 24-4c and 25-4c"
+   },
+   {
+    "pyq": "23-4b",
+    "note": "tail pipe emissions, repeated in 25-4a"
+   },
+   {
+    "pyq": "23-4c",
+    "note": "hybrid power drive, extended to hybrid concepts in 24-4d"
+   },
+   {
+    "pyq": "24-4b",
+    "note": "starter torque and speed, extended to starter mounting in 25-4b"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "List tail pipe emissions.",
+    "a": "CO, unburned HC, NOx, particulate matter, CO2."
+   },
+   {
+    "q": "What is the torque and speed requirement of a starter?",
+    "a": "High torque to beat compression and friction, at low crank speed of about 200 to 250 rpm; obtained through a pinion to ring-gear reduction."
+   },
+   {
+    "q": "Why is a series motor used for the starter?",
+    "a": "It gives maximum torque at zero speed."
+   },
+   {
+    "q": "What does the overrunning clutch do?",
+    "a": "Allows the pinion to free-wheel after the engine fires so the armature is not over-speeded."
+   },
+   {
+    "q": "Difference between warning lamp and indicator?",
+    "a": "A warning lamp shows a fault; an indicator shows a normal state."
+   },
+   {
+    "q": "What does the battery lamp mean?",
+    "a": "A fault in the charging system, not a state of charge reading."
+   },
+   {
+    "q": "Define regenerative braking.",
+    "a": "The motor works as a generator during braking and stores energy in the battery."
+   },
+   {
+    "q": "Why does the driven plate have cushioning segments?",
+    "a": "They flatten gradually for smooth take-up and prevent grab."
+   },
+   {
+    "q": "What is a hydrokinetic coupling?",
+    "a": "Impeller and turbine in oil transmitting torque by fluid circulation with slip."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Single plate dry clutch construction",
+    "steps": [
+     "Purpose line",
+     "Flywheel, cover, pressure plate and spring",
+     "Driven plate with two linings, cushion, hub dampers",
+     "Splined input shaft and release bearing with fork",
+     "Torque path and release arrows",
+     "Engaged and disengaged working",
+     "Torque formula"
+    ],
+    "keywords": [
+     "flywheel",
+     "pressure plate",
+     "diaphragm spring",
+     "friction lining",
+     "splined hub",
+     "release bearing",
+     "torsional damper"
+    ]
+   },
+   {
+    "title": "Power flow engine to wheels, rear wheel drive",
+    "steps": [
+     "Engine and flywheel",
+     "Clutch",
+     "Gearbox",
+     "Propeller shaft with universal joints",
+     "Final drive pinion and crown wheel",
+     "Differential",
+     "Half shafts to wheels"
+    ],
+    "keywords": [
+     "propeller shaft",
+     "universal joint",
+     "crown wheel",
+     "differential",
+     "half shaft"
+    ]
+   },
+   {
+    "title": "Epicyclic gear train and automatic transmission use",
+    "steps": [
+     "Sun, planets, carrier, annulus",
+     "Held, input, output members",
+     "Reduction, direct, overdrive, reverse",
+     "Clutches and brakes select members",
+     "Torque converter in front"
+    ],
+    "keywords": [
+     "sun",
+     "planet",
+     "carrier",
+     "annulus",
+     "brake band",
+     "clutch pack"
+    ]
+   }
+  ],
+  "numericalPatterns": [
+   {
+    "type": "N1",
+    "recipe": "T = z mu W Rm with z = 2 for one disc."
+   },
+   {
+    "type": "N2",
+    "recipe": "Ratio = ring teeth / pinion teeth; divide speed, multiply torque."
+   },
+   {
+    "type": "N3",
+    "recipe": "I = P / V, drop = I x R."
+   },
+   {
+    "type": "N4",
+    "recipe": "Condenser heat = evaporator heat + work."
+   }
+  ],
+  "checklist": [
+   "Draw the single plate clutch neatly with 7+ labels; it came in 2023, 2024 and 2025",
+   "Know the grouped dashboard list and the five tail-pipe emissions cold",
+   "Starter: mounting sketch and torque-speed requirement with gear ratio",
+   "Hybrid: series, parallel, series-parallel sketches plus regeneration",
+   "Epicyclic, fluid coupling and power flow questions sit in the Q4 slot but belong to unit 5",
+   "Mark cells are blank for 24-4d and 25-4d, so write a full short answer"
+  ]
+ },
+ "crisp": [
+  {
+   "h": "Single plate dry clutch (7m, ×3): flywheel, clutch plate (friction lining on both faces, splined hub with damper springs), pressure plate, springs (coil or diaphragm), cover, release levers, thrust bearing, clutch shaft.",
+   "sub": [
+    "Pedal up: springs clamp the plate, so it's engaged.",
+    "Pedal down: the bearing pushes the levers, the plate frees, so it's disengaged.",
+    "Torque: $T = z\\mu W R_m$ (z = 2 faces)."
+   ]
+  },
+  {
+   "h": "Hybrid concepts (7m, ×2):",
+   "sub": [
+    "Series: the engine only drives a generator, and the motor drives the wheels.",
+    "Parallel: engine and motor both drive the wheels.",
+    "Series-parallel: a power-split device does both.",
+    "Also: mild / full / plug-in hybrids, and regenerative braking."
+   ]
+  },
+  {
+   "h": "Dashboard indicators (3m, ×3):",
+   "sub": [
+    "Safety and warning: oil pressure, temperature, battery charge, brake/ABS, seat belt, airbag, check engine.",
+    "Operation: speedometer, tachometer, fuel gauge, odometer, turn indicators, headlamp beam."
+   ]
+  },
+  {
+   "h": "Tailpipe emissions (2m, ×2): CO (rich mixture), HC (unburnt fuel), NOx (high temperature, peaks just lean of the correct mixture), particulates (diesel), CO₂.",
+   "sub": []
+  },
+  {
+   "h": "Starter motor (2m): high torque at about 100-250 rpm cranking speed, from a series DC motor through a pinion-to-ring-gear reduction of about 10-15:1. The solenoid and shift lever engage the pinion, and an overrunning clutch protects the motor.",
+   "sub": []
+  },
+  {
+   "h": "Epicyclic (7m): hold one member, drive one, take output from the third. Ring held gives reduction, sun held gives overdrive, carrier held gives reverse, two locked gives direct drive. Automatic gearboxes switch members with clutches and bands.",
+   "sub": []
+  }
+ ]
+}

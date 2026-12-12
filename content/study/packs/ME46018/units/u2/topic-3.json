@@ -1,0 +1,1078 @@
+{
+ "id": "u2-t3",
+ "unit": "u2",
+ "order": 3,
+ "title": "Steering ratio, gearboxes and power steering",
+ "priority": "high",
+ "intro": {
+  "what": "The steering ratio tells you how many degrees you turn the steering wheel for each degree the road wheels turn. The steering box is the gearbox that applies it, and power steering adds hydraulic force on top.",
+  "why": "A 2-mark ratio and turns numerical was asked in both 2024 and 2025 (same idea, reversed). It is the easiest mark in the unit if you write the sweep assumption.",
+  "where": "Every steering box and rack. Cars are around 15:1 with about 3 turns lock to lock; heavy trucks are about 30:1 with 6 to 7 turns.",
+  "learn": [
+   "define the steering ratio and use it both ways, turns to ratio and ratio to turns",
+   "state and justify the road-wheel sweep assumption",
+   "use the efficiency to find output torque",
+   "describe the recirculating ball box and the rack and pinion",
+   "explain how hydraulic power steering adds force, using the lab journal drawing"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The ratio is a gear ratio",
+   "body": [
+    "Gears let you trade distance for force. Turn a small handle a long way and a big load moves a short way. Steering uses the same trick.",
+    "If the ratio is 20:1, the steering wheel must turn 20 degrees for the road wheels to turn 1 degree. The torque at the wheels is then about 20 times the torque from your hands, less friction losses."
+   ],
+   "analogy": "A low gear on a bicycle: lots of pedalling, little distance, but you can climb a hill.",
+   "terms": [
+    {
+     "t": "steering ratio i",
+     "d": "steering wheel angle divided by road-wheel (or drop-arm) angle"
+    },
+    {
+     "t": "torque",
+     "d": "turning effect: force times the distance from the axis"
+    }
+   ]
+  },
+  {
+   "h": "Why not just make the ratio huge?",
+   "body": [
+    "A high ratio makes steering light, but the driver must wind the wheel many turns to go from one side to the other. A slow response is dangerous in a quick manoeuvre.",
+    "A low ratio gives quick steering but heavy effort. Designers pick a compromise; heavy trucks pick a high ratio and power assistance."
+   ],
+   "analogy": "A long lever lifts easily but moves slowly.",
+   "terms": [
+    {
+     "t": "lock to lock",
+     "d": "the steering wheel turns needed from one extreme steering position to the other"
+    }
+   ]
+  },
+  {
+   "h": "Turns and ratio are not the same thing",
+   "body": [
+    "The ratio alone cannot tell you the number of turns. You also need how far the road wheels swing in total.",
+    "The textbook example uses 80 degrees lock to lock: 40 degrees each side of straight ahead. This is an example assumption, not a rule for all cars. When the paper does not give it, write the assumption before your numbers.",
+    "Turns lock to lock N = i times sweep divided by 360, because one turn is 360 degrees."
+   ],
+   "analogy": "To know how long a journey takes you need both the speed and the distance.",
+   "terms": [
+    {
+     "t": "sweep",
+     "d": "total angle through which the road wheels turn from one lock to the other"
+    }
+   ]
+  },
+  {
+   "h": "Steering gearboxes and efficiency",
+   "body": [
+    "The steering box is a reduction gear. Common kinds are the screw and nut, the recirculating ball, the worm and roller, and the rack and sector or rack and pinion.",
+    "In a recirculating ball box, a nut rides on a screw with steel balls rolling in the groove between them. The balls leave one end of the nut, travel through a return tube and re-enter at the other end. Rolling instead of sliding cuts friction. The nut has teeth that turn a sector shaft, which swings the drop arm.",
+    "Forward efficiency is output work divided by input work when the driver steers. Reverse efficiency is the same when the road pushes back through the box. You want a high forward efficiency for light steering and a moderate reverse efficiency, so road shocks are partly damped but the wheels can still self-centre."
+   ],
+   "analogy": "A ball-bearing screw: the balls make sliding friction into rolling friction.",
+   "terms": [
+    {
+     "t": "recirculating ball",
+     "d": "steering box whose screw and nut act through circulating steel balls"
+    },
+    {
+     "t": "forward efficiency",
+     "d": "output work over input work, wheel to road wheels"
+    },
+    {
+     "t": "reverse efficiency",
+     "d": "output work over input work when the road drives the steering back"
+    }
+   ]
+  },
+  {
+   "h": "Power assisted steering",
+   "body": [
+    "At parking speed the tyres grip the ground hard and the effort is large. A hydraulic system adds force so the driver does not need a huge ratio and many turns.",
+    "In the lab journal drawing an engine-driven pump sends oil from a reservoir to a control (reaction) valve. When the driver turns the wheel, the valve sends oil to one side of a power piston in a cylinder fixed to the rack. The pressure difference pushes the rack and adds to the driver's force. When the driver stops steering, the valve returns to centre and the assistance stops.",
+    "The mechanical connection remains, so the car can still be steered if the pump fails, though with much higher effort."
+   ],
+   "analogy": "A helper pushing the other end of the same lever whenever you push.",
+   "terms": [
+    {
+     "t": "power piston",
+     "d": "piston in the power cylinder, attached to the rack; oil pressure on it provides the assistance"
+    },
+    {
+     "t": "control valve",
+     "d": "valve that directs pump oil to the correct side of the power piston depending on the driver's input"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f6",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 410 190' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='6' y='40' width='84' height='62' rx='6' fill='var(--c2)'/><rect x='108' y='40' width='84' height='62' rx='6' fill='var(--c3)'/><rect x='210' y='40' width='84' height='62' rx='6' fill='var(--c2)'/><rect x='312' y='40' width='84' height='62' rx='6' fill='var(--c4)'/><text x='14' y='62' stroke='none' fill='currentColor'>Steering</text><text x='14' y='76' stroke='none' fill='currentColor'>wheel</text><text x='14' y='92' stroke='none' fill='currentColor' font-size='9'>turns N</text><text x='116' y='62' stroke='none' fill='currentColor'>Steering box</text><text x='116' y='76' stroke='none' fill='currentColor'>ratio i</text><text x='116' y='92' stroke='none' fill='currentColor' font-size='9'>efficiency</text><text x='218' y='62' stroke='none' fill='currentColor'>Drop arm,</text><text x='218' y='76' stroke='none' fill='currentColor'>drag link,</text><text x='218' y='92' stroke='none' fill='currentColor' font-size='9'>steering arm</text><text x='320' y='62' stroke='none' fill='currentColor'>Road wheels</text><text x='320' y='76' stroke='none' fill='currentColor'>sweep</text><text x='320' y='92' stroke='none' fill='currentColor' font-size='9'>80 deg total</text><line x1='90' y1='71' x2='108' y2='71' marker-end='url(#a)'/><line x1='192' y1='71' x2='210' y2='71' marker-end='url(#a)'/><line x1='294' y1='71' x2='312' y2='71' marker-end='url(#a)'/><defs><marker id='a' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0 0 L6 3 L0 6 z' fill='currentColor'/></marker></defs><text x='12' y='135' stroke='none' fill='currentColor'>wheel angle = i x road-wheel angle</text><text x='12' y='155' stroke='none' fill='currentColor'>turns lock to lock N = i x sweep / 360</text><text x='12' y='175' stroke='none' fill='currentColor'>output torque = input torque x i x efficiency</text><text x='12' y='20' stroke='none' fill='currentColor' font-weight='bold'>Angle goes down, torque goes up</text></svg>",
+   "alt": "Flow chart: steering wheel, steering box with ratio and efficiency, linkage, road wheels, with the three working relations written below",
+   "caption": "Ratio flow chart: where the turns, the ratio and the efficiency enter.",
+   "explain": [
+    "Left to right is the path of the movement: steering wheel, steering box, linkage, road wheels.",
+    "The box is where the ratio i is applied: the steering wheel angle is i times the road-wheel angle.",
+    "The 80 degree total sweep is the example assumption of the textbook; the paper does not give it, so write it down.",
+    "Torque travels the same way: it is multiplied by i and reduced by the efficiency of the box."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f7",
+   "kind": "img",
+   "src": "img/notebook/nb11.jpg",
+   "alt": "Hand-drawn power-assisted steering with rack and pinion, control valve, power piston and cylinder, reservoir and pump labelled",
+   "caption": "Lab journal drawing: hydraulic power-assisted rack and pinion steering.",
+   "explain": [
+    "The rack and pinion sit in the middle, with a track rod running out to each of the two wheels (drawn at left and right).",
+    "The control (reaction) valve is the vertical housing on the pinion at the top of the rack housing.",
+    "The power piston and cylinder are labelled on the right half of the rack housing, with pipes leading to both ends.",
+    "At the bottom right are the reservoir and the pump; pipes from them run up to the valve and the cylinder.",
+    "A pressure gauge and shut-off valve are drawn on the pipe at the top left; the label at the top edge of the scan is cut off, so read it only as 'shut off valve'."
+   ],
+   "source": "lab journal drawing, power assisted steering; steering types theory in lab manual Exp 3 p12"
+  },
+  {
+   "id": "u2-f8",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 170' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='40' y1='20' x2='40' y2='170' stroke-width='1.5'/><rect x='40' y='35' width='107' height='34' fill='var(--c2)'/><rect x='40' y='95' width='249' height='34' fill='var(--c4)'/><text x='155' y='57' stroke='none' fill='currentColor'>i = 12: 2.67 turns lock to lock</text><text x='170' y='117' stroke='none' fill='currentColor'>i = 28: 6.22 turns lock to lock</text><text x='40' y='155' stroke='none' fill='currentColor' font-size='10'>bar length 40 px per turn; same 80 degree road-wheel sweep for both</text><text x='40' y='15' stroke='none' fill='currentColor' font-size='10'>more ratio = more turns = lighter steering but slower response</text></svg>",
+   "alt": "Two horizontal bars comparing steering wheel turns lock to lock for ratio 12 and ratio 28",
+   "caption": "Bigger ratio, more steering wheel turns for the same road-wheel sweep.",
+   "explain": [
+    "Both bars use the same 80 degree sweep of the road wheels, 40 degrees each side.",
+    "Ratio 12 needs 80 x 12 / 360 = 2.67 turns lock to lock.",
+    "Ratio 28 needs 80 x 28 / 360 = 6.22 turns lock to lock.",
+    "These are the Heisler p311 numbers. From straight ahead to one lock it is half of each: 1.33 and 3.11 turns."
+   ],
+   "source": "Heisler p311 numbers, own bar chart"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Steering box: input shaft with a reduction gear train (worm and sector, screw and nut, recirculating ball, or rack and pinion) and an output shaft carrying the drop arm.",
+   "Recirculating ball box: screw on the input shaft, a nut with a ball groove, balls and a return tube, and a toothed nut meshing with the sector on the output shaft.",
+   "Power steering: pump driven by the engine, oil reservoir, control (reaction) valve on the pinion input, double-acting power cylinder with the piston fixed to the rack, pipes."
+  ],
+  "working": [
+   "The driver turns the steering wheel; the box reduces the rotation by the ratio i and multiplies torque.",
+   "With no power assistance, all the torque comes from the driver, reduced by the efficiency of the box.",
+   "With power assistance, when the driver turns the wheel the control valve opens one side of the power cylinder to the pump pressure and the other side to the reservoir.",
+   "The pressure difference across the piston pushes the rack in the steering direction and adds to the driver's force.",
+   "When the driver stops turning, the valve recentres, both sides are connected to the reservoir and the assistance stops."
+  ],
+  "types": [
+   {
+    "name": "Steering box types",
+    "desc": "Screw and nut, cam and peg, worm and roller, recirculating ball, rack and sector; all are reduction gears with different efficiencies, listed by Heisler (printed pp311-318)."
+   },
+   {
+    "name": "Rack and pinion",
+    "desc": "Pinion on the column meshes with a rack across the car; compact and direct."
+   },
+   {
+    "name": "Hydraulic power steering",
+    "desc": "Engine-driven pump, valve and power piston add force; lab journal drawing shows it with a rack and pinion."
+   }
+  ],
+  "functions": [
+   "Reduce the rotation and multiply the torque.",
+   "Keep driver effort acceptable.",
+   "Provide some feedback and allow the wheels to self-centre.",
+   "Power assistance: cut effort at low speed and parking."
+  ],
+  "advantages": [
+   "Higher ratio means lighter steering.",
+   "Recirculating ball: low friction and long life.",
+   "Power assistance: fewer turns and lower effort (the book quotes about 3.5 to 4 turns lock to lock for manual against about 2.5 to 3 for power assisted)."
+  ],
+  "disadvantages": [
+   "Higher ratio means more turns and slower response.",
+   "Low reverse efficiency destroys self-centring.",
+   "Power steering needs a pump and can lose road feel if over-assisted."
+  ],
+  "applications": [
+   "Cars: rack and pinion with or without power assistance.",
+   "Trucks and buses: recirculating ball box with power assistance."
+  ],
+  "terms": [
+   "steering ratio",
+   "lock to lock",
+   "sweep",
+   "forward efficiency",
+   "reverse efficiency",
+   "recirculating ball",
+   "rack and pinion",
+   "control valve",
+   "power piston",
+   "reservoir",
+   "pump"
+  ]
+ },
+ "definitions": {
+  "dense": "Angular reduction between the steering wheel rotation and the output (drop arm or road wheel) rotation, i = steering wheel angle / output angle.",
+  "book": "Heisler (printed p311): steering ratio is the angle turned by the steering wheel divided by the angle turned by the drop arm; the example uses 80 degrees of road wheel sweep lock to lock.",
+  "simple": "How many degrees you turn the wheel for each degree the road wheels turn.",
+  "real": "A car is around 15:1 with about 3 turns lock to lock. A heavy truck is around 30:1 with 6 to 7 turns, because the driver needs more torque multiplication."
+ },
+ "formulas": [
+  {
+   "id": "u2-t3-F1",
+   "name": "Turns lock to lock and steering ratio",
+   "latex": "$$N=\\frac{i\\,\\theta_s}{360},\\qquad i=\\frac{360\\,N}{\\theta_s}$$",
+   "symbols": [
+    {
+     "sym": "$N$",
+     "meaning": "steering wheel turns lock to lock",
+     "unit": "turns"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "overall steering ratio, steering wheel angle over road-wheel angle",
+     "unit": "none (x : 1)"
+    },
+    {
+     "sym": "$\\theta_s$",
+     "meaning": "total road-wheel sweep lock to lock",
+     "unit": "degree"
+    }
+   ],
+   "when": "A ratio is given and turns are asked, or turns are given and the ratio is asked.",
+   "conditions": "State the sweep. Use 80 degrees (40 degrees each side) when the paper gives none, and write that it is an assumption.",
+   "mistakes": [
+    "Treating number of turns as the ratio.",
+    "Forgetting to state the sweep.",
+    "Giving lock to lock when straight ahead to lock was asked (half)."
+   ]
+  },
+  {
+   "id": "u2-t3-F2",
+   "name": "Output torque through the steering box",
+   "latex": "$$T_{out}=T_{in}\\,i\\,\\eta_f$$",
+   "symbols": [
+    {
+     "sym": "$T_{in}$",
+     "meaning": "torque applied at the steering wheel",
+     "unit": "N m"
+    },
+    {
+     "sym": "$i$",
+     "meaning": "ratio of the box",
+     "unit": "none"
+    },
+    {
+     "sym": "$\\eta_f$",
+     "meaning": "forward efficiency (fraction, 0 to 1)",
+     "unit": "none"
+    },
+    {
+     "sym": "$T_{out}$",
+     "meaning": "torque at the output (drop arm)",
+     "unit": "N m"
+    }
+   ],
+   "when": "To find how much torque the box delivers, or how much the driver must apply.",
+   "conditions": "Ideal static estimate; real boxes have efficiency depending on the mechanism.",
+   "mistakes": [
+    "Forgetting the efficiency.",
+    "Using the reverse efficiency instead of the forward one."
+   ]
+  },
+  {
+   "id": "u2-t3-F3",
+   "name": "Ideal hydraulic assist force",
+   "latex": "$$F_{assist}=\\Delta p\\,A$$",
+   "symbols": [
+    {
+     "sym": "$\\Delta p$",
+     "meaning": "pressure difference across the power piston",
+     "unit": "Pa"
+    },
+    {
+     "sym": "$A$",
+     "meaning": "effective piston area",
+     "unit": "m^2"
+    }
+   ],
+   "when": "To estimate the force that power assistance adds at the rack.",
+   "conditions": "Use the effective area; the piston rod reduces the area on one side. This force acts at the rack, not at the steering wheel rim.",
+   "mistakes": [
+    "Leaving the area in mm^2 against the pressure in Pa.",
+    "Treating the result as a force at the rim of the steering wheel."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t3-e1",
+   "level": "easy",
+   "question": "A steering box has a ratio of 18:1. The road wheels sweep 80 degrees from lock to lock. How many steering wheel turns lock to lock?",
+   "given": [
+    {
+     "sym": "$i$",
+     "val": "18",
+     "unit": ""
+    },
+    {
+     "sym": "$\\theta_s$",
+     "val": "80",
+     "unit": "degree"
+    }
+   ],
+   "find": "turns lock to lock",
+   "formulaRef": "u2-t3-F1",
+   "why": "Ratio and sweep are known, so the turns follow directly.",
+   "steps": [
+    {
+     "say": "Steering wheel angle for the full sweep:",
+     "latex": "$$\\theta_{sw}=i\\,\\theta_s=18\\times80=1440^\\circ$$"
+    },
+    {
+     "say": "Divide by 360 degrees per turn:",
+     "latex": "$$N=\\frac{\\theta_{sw}}{360}=\\frac{1440}{360}=4\\ \\mathrm{turns}$$"
+    }
+   ],
+   "answer": {
+    "text": "4 turns lock to lock (2 turns from straight ahead to one lock)."
+   },
+   "interpret": "A driver winds the wheel 4 full turns to go from extreme left to extreme right.",
+   "check": [
+    {
+     "name": "N",
+     "py": "18*80/360",
+     "expect": 4.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "own; earlier unit2.html example"
+  },
+  {
+   "id": "u2-t3-e2",
+   "level": "exam",
+   "question": "What would be the number of turns of the steering wheel if the steering ratio of a gearbox is 25 and 50 respectively? (2025 end-sem wording)",
+   "given": [
+    {
+     "sym": "$i$",
+     "val": "25 and 50",
+     "unit": ""
+    },
+    {
+     "sym": "$\\theta_s$",
+     "val": "80 (assumed, 40 each side)",
+     "unit": "degree"
+    }
+   ],
+   "find": "turns lock to lock for each ratio",
+   "formulaRef": "u2-t3-F1",
+   "why": "The paper does not give the sweep, so assume the textbook 80 degrees and say so.",
+   "steps": [
+    {
+     "say": "State the assumption: road wheels sweep 80 degrees lock to lock."
+    },
+    {
+     "say": "Ratio 25:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{25\\times80}{360}=5.56\\ \\mathrm{turns}$$"
+    },
+    {
+     "say": "Ratio 50:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{50\\times80}{360}=11.11\\ \\mathrm{turns}$$"
+    },
+    {
+     "say": "From straight ahead to one lock it is half:",
+     "latex": "$$\\frac{N}{2}=\\frac{5.56}{2}=2.78\\ \\mathrm{and}\\ \\frac{11.11}{2}=5.56\\ \\mathrm{turns}$$"
+    }
+   ],
+   "answer": {
+    "text": "5.56 turns for ratio 25 and 11.11 turns for ratio 50 lock to lock (assuming an 80 degree sweep)."
+   },
+   "interpret": "Doubling the ratio doubles the turns: half the effort per degree but twice the winding.",
+   "check": [
+    {
+     "name": "N25",
+     "py": "25*80/360",
+     "expect": 5.556,
+     "tol": 0.01
+    },
+    {
+     "name": "N50",
+     "py": "50*80/360",
+     "expect": 11.111,
+     "tol": 0.01
+    },
+    {
+     "name": "half25",
+     "py": "25*80/360/2",
+     "expect": 2.778,
+     "tol": 0.01
+    }
+   ],
+   "source": "2025 end-sem Q2(b)"
+  },
+  {
+   "id": "u2-t3-e3",
+   "level": "exam",
+   "question": "Determine the steering ratio when the steering wheel makes 3.5 turns and 8 turns from end to end. (2024 end-sem wording, condensed)",
+   "given": [
+    {
+     "sym": "$N$",
+     "val": "3.5 and 8",
+     "unit": "turns"
+    },
+    {
+     "sym": "$\\theta_s$",
+     "val": "80 (assumed)",
+     "unit": "degree"
+    }
+   ],
+   "find": "steering ratio",
+   "formulaRef": "u2-t3-F1",
+   "why": "Turns are given; the ratio follows from i = 360 N / sweep.",
+   "steps": [
+    {
+     "say": "State the assumption: 80 degrees lock to lock."
+    },
+    {
+     "say": "For 3.5 turns:",
+     "latex": "$$i=\\frac{360\\,N}{\\theta_s}=\\frac{360\\times3.5}{80}=15.75$$"
+    },
+    {
+     "say": "For 8 turns:",
+     "latex": "$$i=\\frac{360\\,N}{\\theta_s}=\\frac{360\\times8}{80}=36$$"
+    }
+   ],
+   "answer": {
+    "text": "15.75:1 and 36:1 (with an 80 degree sweep)."
+   },
+   "interpret": "A passenger car is near 15:1; 36:1 is a heavy truck type of steering.",
+   "check": [
+    {
+     "name": "i1",
+     "py": "360*3.5/80",
+     "expect": 15.75,
+     "tol": 0.001
+    },
+    {
+     "name": "i2",
+     "py": "360*8/80",
+     "expect": 36.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "2024 end-sem Q2(b)"
+  },
+  {
+   "id": "u2-t3-e4",
+   "level": "easy",
+   "question": "A driver applies 5 N m to a steering wheel. The box has ratio 20:1 and forward efficiency 0.8. What torque comes out at the output shaft?",
+   "given": [
+    {
+     "sym": "$T_{in}$",
+     "val": "5",
+     "unit": "N m"
+    },
+    {
+     "sym": "$i$",
+     "val": "20",
+     "unit": ""
+    },
+    {
+     "sym": "$\\eta_f$",
+     "val": "0.8",
+     "unit": ""
+    }
+   ],
+   "find": "output torque",
+   "formulaRef": "u2-t3-F2",
+   "why": "Ratio multiplies the torque and efficiency takes friction losses off.",
+   "steps": [
+    {
+     "say": "Frictionless output would be:",
+     "latex": "$$T_{out}=T_{in}\\,i=5\\times20=100\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "With efficiency:",
+     "latex": "$$T_{out}=T_{in}\\,i\\,\\eta=5\\times20\\times0.8=80\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "80 N m"
+   },
+   "interpret": "The box loses 20 N m to friction. This is a road-wheel side torque, not the driver's wheel rim torque.",
+   "check": [
+    {
+     "name": "Tout",
+     "py": "5*20*0.8",
+     "expect": 80.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "own; earlier unit2.html example"
+  },
+  {
+   "id": "u2-t3-e5",
+   "level": "exam",
+   "question": "A steering gearbox gives a 12:1 overall angular ratio. The road wheels swing 40 degrees either side of straight ahead. Find the steering wheel turns lock to lock and from straight ahead to full lock. Repeat for 28:1.",
+   "given": [
+    {
+     "sym": "$i$",
+     "val": "12 and 28",
+     "unit": ""
+    },
+    {
+     "sym": "$\\theta_s$",
+     "val": "80",
+     "unit": "degree"
+    }
+   ],
+   "find": "turns for each ratio",
+   "formulaRef": "u2-t3-F1",
+   "why": "Same relation with the book's own numbers.",
+   "steps": [
+    {
+     "say": "Ratio 12 lock to lock:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{12\\times80}{360}=2.667\\ \\mathrm{turns}$$"
+    },
+    {
+     "say": "Straight ahead to full lock is half:",
+     "latex": "$$\\frac{N}{2}=\\frac{2.667}{2}=1.333\\ \\mathrm{turns}$$"
+    },
+    {
+     "say": "Ratio 28 lock to lock:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{28\\times80}{360}=6.222\\ \\mathrm{turns}$$"
+    },
+    {
+     "say": "Half of that:",
+     "latex": "$$\\frac{N}{2}=\\frac{6.222}{2}=3.111\\ \\mathrm{turns}$$"
+    }
+   ],
+   "answer": {
+    "text": "Ratio 12: 2.67 turns lock to lock, 1.33 to full lock. Ratio 28: 6.22 turns lock to lock, 3.11 to full lock."
+   },
+   "interpret": "The book prints 2.66 for the first value; the exact value is 2.667, so the book truncated it.",
+   "check": [
+    {
+     "name": "N12",
+     "py": "12*80/360",
+     "expect": 2.667,
+     "tol": 0.005
+    },
+    {
+     "name": "N12 half",
+     "py": "12*80/360/2",
+     "expect": 1.333,
+     "tol": 0.005
+    },
+    {
+     "name": "N28",
+     "py": "28*80/360",
+     "expect": 6.222,
+     "tol": 0.005
+    },
+    {
+     "name": "N28 half",
+     "py": "28*80/360/2",
+     "expect": 3.111,
+     "tol": 0.005
+    }
+   ],
+   "source": "Heisler p311"
+  },
+  {
+   "id": "u2-t3-e6",
+   "level": "exam",
+   "question": "The pressure difference across a power piston is 4 MPa and the effective piston area is 600 mm^2. Find the ideal assist force at the rack.",
+   "given": [
+    {
+     "sym": "$\\Delta p$",
+     "val": "4",
+     "unit": "MPa"
+    },
+    {
+     "sym": "$A$",
+     "val": "600",
+     "unit": "mm^2"
+    }
+   ],
+   "find": "assist force",
+   "formulaRef": "u2-t3-F3",
+   "why": "Force is pressure times area; convert both to SI first.",
+   "steps": [
+    {
+     "say": "Convert units:",
+     "latex": "$$4\\ \\mathrm{MPa}=4\\times10^6\\ \\mathrm{Pa},\\quad 600\\ \\mathrm{mm^2}=600\\times10^{-6}\\ \\mathrm{m^2}$$"
+    },
+    {
+     "say": "Force:",
+     "latex": "$$F=p\\,A=4\\times10^6\\times600\\times10^{-6}=2400\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "2400 N at the rack."
+   },
+   "interpret": "This adds to the driver's rack force. It is not 2400 N at the steering wheel rim.",
+   "check": [
+    {
+     "name": "F",
+     "py": "4e6*600e-6",
+     "expect": 2400.0,
+     "tol": 0.01
+    }
+   ],
+   "source": "instinct-notebook.txt Unit 2 topic 11 (constructed example)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Write the relation N = i x sweep / 360 (or its inverse), state the assumption of 80 degrees lock to lock, substitute, and give each answer with units. Two lines of working earn both marks.",
+   "keywords": [
+    "steering ratio",
+    "lock to lock",
+    "80 degrees",
+    "i = 360 N / sweep"
+   ],
+   "drawing": "none needed; a small flow chart is optional"
+  },
+  "three": {
+   "format": "Define the ratio, state the formula, one example, and name the trade-off: higher ratio gives lighter steering but more turns.",
+   "keywords": [
+    "torque multiplication",
+    "forward efficiency",
+    "reverse efficiency",
+    "self-centring"
+   ],
+   "drawing": "u2-f6 (flow chart)"
+  },
+  "seven": {
+   "format": "Power steering (not asked in 2023 to 2025 end-sems but in the syllabus): draw the lab journal diagram with pump, reservoir, control valve, power piston and cylinder and rack and pinion; add 4 to 5 lines of working and the fail-safe point.",
+   "keywords": [
+    "pump",
+    "reservoir",
+    "control (reaction) valve",
+    "power piston",
+    "cylinder",
+    "rack and pinion",
+    "assist",
+    "mechanical link"
+   ],
+   "drawing": "u2-f7 (lab journal)",
+   "structure": [
+    "definition and purpose",
+    "labelled diagram",
+    "working in numbered steps",
+    "advantages and the mechanical fail-safe line"
+   ]
+  },
+  "mistakes": [
+   "Not stating the 80 degree sweep.",
+   "Giving turns when ratio was asked or the other way round.",
+   "Confusing lock to lock with straight ahead to lock.",
+   "Leaving out the efficiency in torque questions."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t3-s1",
+    "marks": 2,
+    "q": "Define the steering ratio.",
+    "a": "Steering wheel angle divided by the angle turned by the drop arm or road wheel."
+   },
+   {
+    "id": "u2-t3-s2",
+    "marks": 2,
+    "q": "What is the trade-off of a higher steering ratio?",
+    "a": "Less steering effort, but more steering wheel turns and slower response."
+   },
+   {
+    "id": "u2-t3-s3",
+    "marks": 3,
+    "q": "Why must the reverse efficiency of a steering box not be too low?",
+    "a": "The self-aligning torque from the wheels could not turn the steering wheel back, so the wheels would not self-centre."
+   },
+   {
+    "id": "u2-t3-s4",
+    "marks": 3,
+    "q": "Explain how hydraulic power steering adds force.",
+    "a": "Pump oil goes through the control valve to one side of the power piston fixed to the rack. The pressure difference pushes the rack and adds to the driver's force. When steering stops the valve recentres and assistance stops."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t3-m1",
+    "marks": 1,
+    "q": "Lock-to-lock turns of the steering wheel are given by",
+    "options": [
+     "i x sweep / 360",
+     "360 / (i x sweep)",
+     "i / sweep",
+     "sweep / 360"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: wheel angle = i x sweep, divide by 360 for turns.",
+     "This inverts the relation.",
+     "It misses the 360 degrees per turn.",
+     "It leaves out the ratio."
+    ]
+   },
+   {
+    "id": "u2-t3-m2",
+    "marks": 1,
+    "q": "A steering box has ratio 20. A driver applies 10 N m with forward efficiency 0.75. Output torque is",
+    "options": [
+     "200 N m",
+     "150 N m",
+     "13.3 N m",
+     "7.5 N m"
+    ],
+    "answer": 1,
+    "why": [
+     "That ignores the efficiency.",
+     "Correct: 10 x 20 x 0.75 = 150 N m.",
+     "That is dividing by 0.75 and ignoring the ratio.",
+     "That multiplies by efficiency only."
+    ]
+   },
+   {
+    "id": "u2-t3-m3",
+    "marks": 1,
+    "q": "In a hydraulic power steering system the part that decides which side of the piston receives oil is the",
+    "options": [
+     "pump",
+     "reservoir",
+     "control valve",
+     "tie rod"
+    ],
+    "answer": 2,
+    "why": [
+     "The pump provides pressure only.",
+     "The reservoir stores oil.",
+     "Correct: the control valve routes oil according to the driver's input.",
+     "The tie rod is a mechanical link."
+    ]
+   },
+   {
+    "id": "u2-t3-m4",
+    "marks": 1,
+    "q": "A ratio of 15.75:1 and an 80 degree sweep give lock to lock turns of",
+    "options": [
+     "3.5",
+     "7",
+     "1.75",
+     "4.4"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 15.75 x 80 / 360 = 3.5.",
+     "That is double.",
+     "That is half.",
+     "That would need a ratio near 20."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t3-n1",
+    "marks": 2,
+    "level": "easy",
+    "source": "Heisler p311",
+    "question": "A gearbox has a 12:1 overall ratio and the road wheels swing 40 degrees either side. Find the turns lock to lock and straight ahead to full lock.",
+    "given": [],
+    "find": "turns",
+    "steps": [
+     {
+      "say": "Lock to lock:",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{12\\times80}{360}=2.667$$"
+     },
+     {
+      "say": "One side:",
+      "latex": "$$\\frac{N}{2}=\\frac{2.667}{2}=1.333$$"
+     }
+    ],
+    "answer": {
+     "text": "2.67 turns lock to lock and 1.33 turns to full lock."
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "12*80/360",
+      "expect": 2.667,
+      "tol": 0.005
+     },
+     {
+      "name": "half",
+      "py": "12*80/360/2",
+      "expect": 1.333,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Turns lock to lock",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t3-n2",
+    "marks": 2,
+    "level": "easy",
+    "source": "Heisler p311",
+    "question": "The same 80 degree sweep with a 28:1 ratio. Find the turns lock to lock and straight ahead to full lock.",
+    "given": [],
+    "find": "turns",
+    "steps": [
+     {
+      "say": "Lock to lock:",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{28\\times80}{360}=6.222$$"
+     },
+     {
+      "say": "One side:",
+      "latex": "$$\\frac{N}{2}=\\frac{6.222}{2}=3.111$$"
+     }
+    ],
+    "answer": {
+     "text": "6.22 turns lock to lock and 3.11 turns to full lock."
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "28*80/360",
+      "expect": 6.222,
+      "tol": 0.005
+     },
+     {
+      "name": "half",
+      "py": "28*80/360/2",
+      "expect": 3.111,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Turns lock to lock",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t3-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A truck needs 5 turns lock to lock and its road wheels sweep 80 degrees. Find the ratio. If 120 N m is needed at the box output and the forward efficiency is 0.75 at a ratio of 15, find the driver's input torque.",
+    "given": [],
+    "find": "ratio, and input torque",
+    "steps": [
+     {
+      "say": "Ratio:",
+      "latex": "$$i=\\frac{360\\,N}{\\theta_s}=\\frac{360\\times5}{80}=22.5$$"
+     },
+     {
+      "say": "Input torque for 120 N m output:",
+      "latex": "$$T_{in}=\\frac{T_{out}}{i\\,\\eta}=\\frac{120}{15\\times0.75}=10.67\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "Ratio 22.5:1; input torque 10.7 N m."
+    },
+    "check": [
+     {
+      "name": "i",
+      "py": "360*5/80",
+      "expect": 22.5,
+      "tol": 0.001
+     },
+     {
+      "name": "Tin",
+      "py": "120/(15*0.75)",
+      "expect": 10.667,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Steering ratio",
+      "latex": "$$i=\\frac{360\\,N}{\\theta_s}$$"
+     },
+     {
+      "name": "Input torque needed",
+      "latex": "$$T_{in}=\\frac{T_{out}}{i\\,\\eta}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t3-n4",
+    "marks": 2,
+    "level": "easy",
+    "question": "A 20:1 box is used on a car with 76 degrees lock to lock sweep. Find the turns lock to lock.",
+    "given": [],
+    "find": "turns",
+    "steps": [
+     {
+      "say": "Use N = i x sweep / 360:",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{20\\times76}{360}=4.22$$"
+     }
+    ],
+    "answer": {
+     "text": "4.22 turns lock to lock."
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "20*76/360",
+      "expect": 4.222,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Turns lock to lock",
+      "latex": "$$N=\\frac{i\\,\\theta_s}{360}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Steering ratio = steering wheel angle / road-wheel angle; turns lock to lock N = i x sweep / 360.",
+   "The ratio alone cannot give the turns: state the sweep (the textbook example is 80 degrees, 40 each side).",
+   "Output torque = input torque x i x forward efficiency; a higher ratio is lighter but needs more turns.",
+   "Forward efficiency should be high; reverse efficiency should be moderate so shocks are damped and the wheels still self-centre.",
+   "Hydraulic power steering: pump and reservoir, control valve and a power piston on the rack add force, and the mechanical link remains as a fail-safe."
+  ],
+  "formulas": [
+   "u2-t3-F1",
+   "u2-t3-F2"
+  ],
+  "mustDraw": [
+   "u2-f7",
+   "u2-f6"
+  ],
+  "oneMinute": "i = steering wheel angle / road-wheel angle. N = i x sweep / 360 and i = 360 N / sweep, with an assumed 80 degree sweep. 25 gives 5.56 turns, 50 gives 11.11. 3.5 turns gives 15.75, 8 turns gives 36. Torque out = in x i x efficiency. Recirculating ball uses rolling balls to cut friction. Power steering: pump, control valve, power piston add force."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, steering gearboxes and power assistance",
+    "page": "printed pp311-326 (PDF pages 320-335)"
+   },
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 3 steering types",
+    "page": "p11-p12"
+   }
+  ],
+  "yt": [
+   {
+    "id": "VrBeL9pp0lg",
+    "label": "Steering basics"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "25-2b",
+  "24-2b"
+ ],
+ "sources": [
+  "Heisler printed pp311-326",
+  "book-numericals-u2.json bk-u2-1 to bk-u2-4",
+  "lab journal power steering drawing",
+  "unit2.html topic 3",
+  "instinct-notebook.txt Unit 2 topics 3 and 11"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g6",
+   "concept": "Recirculating ball steering gear",
+   "search": "recirculating ball steering gear cutaway",
+   "items": [
+    {
+     "file": "img/web/u2/recirculating-ball-diagram.png",
+     "alt": "Diagram of the worm gear, ball nut with recirculating balls, sector gear and pitman arm",
+     "caption": "Balls roll between the worm thread and the ball nut and return through the tubes at the top, which cuts friction.",
+     "credit": {
+      "title": "File:Recirculating Ball Diagram.svg",
+      "author": "LBuwBsCY15V",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Recirculating_Ball_Diagram.svg"
+     }
+    },
+    {
+     "file": "img/web/u2/ball-screw-nut-recirculating.jpg",
+     "alt": "Ball screw nut taken apart on a table showing return tubes, a clamp plate, and a few loose steel balls beside it",
+     "caption": "A ball screw nut opened up: you can see the steel balls and the curved return tubes. A steering box uses the same ball recirculation idea.",
+     "credit": {
+      "title": "File:BallScrewNut-showing-balls-recirculating-tubes.jpg",
+      "author": "No machine-readable author provided. Graibeard assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BallScrewNut-showing-balls-recirculating-tubes.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g7",
+   "concept": "Hydraulic power steering",
+   "search": "hydraulic power steering system pump rack diagram",
+   "items": [
+    {
+     "file": "img/web/u2/power-steering-box-mb5.jpg",
+     "alt": "Line drawing titled Hydraulic Power Steering System: steering wheel, column with universal joints, fluid reservoir, pump, hoses and steering gear, parts numbered",
+     "caption": "Follow the hoses between the reservoir, the pump and the steering gear. Part numbers have no key here.",
+     "credit": {
+      "title": "File:MB-5 Power Steering.jpg",
+      "author": "Tkmined",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:MB-5_Power_Steering.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/power-steering-rack.jpg",
+     "alt": "Photo of a removed power steering rack with two rubber boots, a valve housing on top and a hydraulic pipe running along it",
+     "caption": "A hydraulic rack: the valve housing on top and the pipe along the rack bring fluid pressure to assist the rack movement.",
+     "credit": {
+      "title": "File:Power steering rack.jpg",
+      "author": "l0lnix",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Power_steering_rack.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g8",
+   "concept": "Electric power steering (column motor)",
+   "search": "electric power steering EPS column motor",
+   "items": [
+    {
+     "file": "img/web/u2/prius-power-steering.jpg",
+     "alt": "Steering column unit with an electric motor and gear housing and a universal joint on the lower shaft",
+     "caption": "The motor mounted on the column gives the assist, so no hydraulic pump or hoses are needed.",
+     "credit": {
+      "title": "File:PriusPowerSteering.jpg",
+      "author": "Unknown (see Commons file page)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:PriusPowerSteering.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/epas-column.jpg",
+     "alt": "Steering column with a large cylindrical motor at the lower right, switch stalks, ignition lock with key and wiring",
+     "caption": "A modern column assembly: the cylinder at the lower right is the assist motor.",
+     "credit": {
+      "title": "File:EPAS power steering column.jpg",
+      "author": "Samf4u",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:EPAS_power_steering_column.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

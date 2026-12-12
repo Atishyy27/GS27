@@ -1,0 +1,704 @@
+{
+ "id": "u1-t5",
+ "unit": "u1",
+ "order": 5,
+ "title": "Vehicle motions and cornering acceleration",
+ "priority": "medium",
+ "intro": {
+  "what": "The three rotations of a vehicle body (roll, pitch, yaw) and the sideways acceleration in a turn.",
+  "why": "2023 asked for the roll, pitch and yaw sketch (2 marks) and 2025 asked for lateral acceleration in g (2 marks). Both are quick marks.",
+  "where": "Handling, suspension and stability design.",
+  "learn": [
+   "draw a car with x, y, z axes and mark roll, pitch, yaw",
+   "say which axis each motion turns about",
+   "calculate lateral acceleration $v^2/R$ in m/s^2 and g"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Three axes",
+   "body": [
+    "Fix three lines through the CG: x runs forward, y runs across the car to the side, z goes straight up.",
+    "Any rotation of the body can be described by turning about these three lines."
+   ],
+   "analogy": "An aircraft: it rolls its wings, pitches its nose and yaws its heading.",
+   "terms": [
+    {
+     "t": "longitudinal axis (x)",
+     "d": "front to back through the CG"
+    },
+    {
+     "t": "transverse axis (y)",
+     "d": "side to side through the CG"
+    },
+    {
+     "t": "vertical axis (z)",
+     "d": "up and down through the CG"
+    }
+   ]
+  },
+  {
+   "h": "Roll, pitch, yaw",
+   "body": [
+    "**Roll** is rotation about x: the body leans sideways in a corner.",
+    "**Pitch** is rotation about y: the nose dives in braking and squats in acceleration.",
+    "**Yaw** is rotation about z: the car turns or spins when seen from above."
+   ],
+   "analogy": "Roll: leaning bike. Pitch: nodding head. Yaw: shaking head no.",
+   "terms": [
+    {
+     "t": "roll",
+     "d": "leaning about the front-back axis"
+    },
+    {
+     "t": "pitch",
+     "d": "nodding about the side-to-side axis"
+    },
+    {
+     "t": "yaw",
+     "d": "turning about the vertical axis"
+    }
+   ]
+  },
+  {
+   "h": "Why you are pushed outward in a turn",
+   "body": [
+    "To turn, the car must be pulled toward the centre of the circle. That inward acceleration is $v^2/R$.",
+    "Your body wants to go straight, so you feel pushed outward against the door. That outward push is what causes roll."
+   ],
+   "analogy": "Swinging a bucket on a rope: the rope must pull inward.",
+   "terms": [
+    {
+     "t": "lateral acceleration",
+     "d": "sideways acceleration toward the centre of the turn"
+    },
+    {
+     "t": "radius R",
+     "d": "radius of the turn"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f14",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#000\"/></marker> <marker id=\"r\" markerUnits=\"userSpaceOnUse\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,1 L12,6 L0,11 z\" fill=\"#000\"/></marker></defs> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Vehicle axes through the CG: roll, pitch and yaw</text> <g fill=\"#eee\" stroke=\"#000\" stroke-width=\"1.5\"> <path d=\"M170,295 L170,262 L215,250 L245,222 L335,222 L365,250 L400,258 L400,295 Z\"/> <circle cx=\"215\" cy=\"297\" r=\"20\" fill=\"#ccc\"/><circle cx=\"355\" cy=\"297\" r=\"20\" fill=\"#ccc\"/> </g> <g stroke=\"#000\" stroke-width=\"2\" fill=\"none\"> <line x1=\"285\" y1=\"270\" x2=\"470\" y2=\"270\" marker-end=\"url(#a)\"/> <line x1=\"285\" y1=\"270\" x2=\"285\" y2=\"82\" marker-end=\"url(#a)\"/> <line x1=\"285\" y1=\"270\" x2=\"423\" y2=\"166\" marker-end=\"url(#a)\"/> <line x1=\"285\" y1=\"270\" x2=\"150\" y2=\"270\" stroke-dasharray=\"5,4\" stroke-width=\"1\"/> </g> <g stroke=\"#000\" stroke-width=\"2.5\" fill=\"none\"> <path d=\"M445,228 A14,42 0 1 1 431,270\" marker-end=\"url(#r)\"/> <path d=\"M423,132 A34,34 0 1 1 389,166\" marker-end=\"url(#r)\" transform=\"translate(0,0)\"/> <path d=\"M335,110 A50,14 0 1 0 285,124\" marker-end=\"url(#r)\"/> </g> <circle cx=\"285\" cy=\"270\" r=\"5\"/> <g stroke=\"#000\" stroke-width=\"1\" fill=\"none\"> <line x1=\"262\" y1=\"285\" x2=\"281\" y2=\"274\"/> <line x1=\"335\" y1=\"173\" x2=\"355\" y2=\"215\"/> <line x1=\"466\" y1=\"292\" x2=\"458\" y2=\"290\"/> <line x1=\"442\" y1=\"132\" x2=\"452\" y2=\"145\"/> <line x1=\"342\" y1=\"108\" x2=\"330\" y2=\"115\"/> </g> <text x=\"258\" y=\"298\" text-anchor=\"end\" font-weight=\"bold\">CG</text> <text x=\"476\" y=\"264\" font-weight=\"bold\">x</text> <text x=\"476\" y=\"280\" font-size=\"12\">longitudinal</text> <text x=\"476\" y=\"294\" font-size=\"12\">(forward)</text> <text x=\"293\" y=\"90\" font-weight=\"bold\">z</text> <text x=\"305\" y=\"90\" font-size=\"12\">vertical</text> <text x=\"428\" y=\"168\" font-weight=\"bold\" display=\"none\">y</text> <text x=\"298\" y=\"152\" font-weight=\"bold\">y</text> <text x=\"310\" y=\"152\" font-size=\"12\">lateral</text> <text x=\"298\" y=\"168\" font-size=\"12\">(to the left)</text> <text x=\"470\" y=\"312\" font-size=\"12\">Roll about x</text> <text x=\"456\" y=\"126\" font-size=\"12\">Pitch about y</text> <text x=\"346\" y=\"108\" font-size=\"12\">Yaw about z</text> <text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"12\">Side view: x forward, z up; y points into the page (drawn oblique).</text> </svg>",
+   "alt": "Side view of a car with three labelled axes through the CG: x longitudinal forward, y lateral drawn oblique into the page, z vertical, each with a curved arrow showing roll, pitch or yaw about that axis.",
+   "caption": "Vehicle axes through the CG with the rotation about each: roll about x, pitch about y, yaw about z. Draw this for the 2-mark question.",
+   "explain": [
+    "x axis: longitudinal, along the car pointing forward. Rotation about x is roll (body leaning sideways).",
+    "y axis: lateral, across the car to the left (drawn oblique because it points into the page). Rotation about y is pitch (nose up or down).",
+    "z axis: vertical through the CG. Rotation about z is yaw (the car turning left or right).",
+    "All three axes cross at the CG. Each curved arrow is drawn around its own axis, at the end of that axis, with its name beside it."
+   ],
+   "source": "own schematic; definitions from lab notes and class notes"
+  },
+  {
+   "id": "u1-f15",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 260' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><path d='M60 230 A190 190 0 0 1 430 100' stroke-dasharray='6 3'/><rect x='235' y='72' width='50' height='26' rx='6' fill='var(--c1)' transform='rotate(20 260 85)'/><line x1='260' y1='85' x2='235' y2='160' stroke-width='3'/><line x1='260' y1='85' x2='320' y2='65' stroke-width='3'/><circle cx='235' cy='160' r='4' fill='currentColor'/><line x1='235' y1='160' x2='235' y2='230' stroke-dasharray='4 3'/></g><g font-size='12' fill='currentColor'><text x='325' y='65'>speed v (tangent)</text><text x='245' y='130'>a = v^2 / R toward the centre</text><text x='240' y='160'>centre</text><text x='150' y='210'>radius R</text></g></svg>",
+   "alt": "Car on a circular path",
+   "caption": "Top view of a car on a circular path: velocity along the tangent, acceleration toward the centre, magnitude $v^2/R$.",
+   "explain": [
+    "Dashed arc is the path with radius R.",
+    "Velocity v is tangent to the path.",
+    "Acceleration points to the centre.",
+    "$a = v^2/R$."
+   ],
+   "source": "own schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Axes fixed to the body at the CG; positive directions: x forward, y to the side, z up.",
+   "Roll resisted by roll stiffness of springs and anti-roll bar (unit 2)."
+  ],
+  "working": [
+   "Steering makes the car follow a curve.",
+   "Centripetal acceleration $v^2/R$ is supplied by tyre side forces.",
+   "Body CG is above the roll axis, so a roll moment appears and the body rolls outward.",
+   "Braking pitches the body forward; acceleration pitches it back; steering input yaws it."
+  ],
+  "types": [
+   {
+    "name": "Roll",
+    "desc": "about the longitudinal axis"
+   },
+   {
+    "name": "Pitch",
+    "desc": "about the transverse axis"
+   },
+   {
+    "name": "Yaw",
+    "desc": "about the vertical axis"
+   }
+  ],
+  "functions": [
+   "Describe handling and stability.",
+   "Set suspension and anti-roll bar design targets."
+  ],
+  "advantages": [
+   "Simple three-axis description."
+  ],
+  "disadvantages": [
+   "Real motion couples all three together."
+  ],
+  "applications": [
+   "Handling analysis",
+   "Rollover checks"
+  ],
+  "terms": [
+   "roll",
+   "pitch",
+   "yaw",
+   "lateral acceleration",
+   "centripetal",
+   "radius",
+   "roll axis"
+  ],
+  "gap": "Class notes p8-p9 contain roll stiffness and roll-moment equations with unclear symbols; they are not reproduced here."
+ },
+ "definitions": {
+  "dense": "Lateral acceleration is the component of vehicle acceleration perpendicular to its heading, equal to $v^2/R$ in steady cornering of path radius R.",
+  "book": "Rolling is rotation about the longitudinal axis, pitching about the transverse axis and yawing about the vertical axis (instinct notebook unit 1, class definitions).",
+  "simple": "The sideways acceleration you feel in a turn.",
+  "real": "The lean you feel pushing you against the door when a car turns sharply."
+ },
+ "formulas": [
+  {
+   "id": "u1-t5-F1",
+   "name": "Lateral (centripetal) acceleration",
+   "latex": "$$a_y = \\frac{v^2}{R},\\qquad \\frac{a_y}{g} = \\frac{v^2}{gR}$$",
+   "symbols": [
+    {
+     "sym": "$v$",
+     "meaning": "speed",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "turn radius",
+     "unit": "m"
+    },
+    {
+     "sym": "$g$",
+     "meaning": "gravity",
+     "unit": "m/s^2"
+    }
+   ],
+   "when": "Steady circular turn.",
+   "conditions": "Constant speed and radius. Convert km/h by dividing by 3.6.",
+   "mistakes": [
+    "Using km/h directly.",
+    "Forgetting to divide by 9.81 for g."
+   ]
+  },
+  {
+   "id": "u1-t5-F2",
+   "name": "Lateral load transfer (rigid body)",
+   "latex": "$$\\Delta W_y = W\\,\\frac{a_y}{g}\\,\\frac{h}{t}$$",
+   "symbols": [
+    {
+     "sym": "$t$",
+     "meaning": "track width",
+     "unit": "m"
+    },
+    {
+     "sym": "$h$",
+     "meaning": "CG height",
+     "unit": "m"
+    }
+   ],
+   "when": "Estimating load moved to the outside wheels.",
+   "conditions": "Derived here with the same moment method as topic 3; class notes p8-p9 give the full roll-based equations.",
+   "mistakes": [
+    "Using wheelbase instead of track."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u1-t5-e1",
+   "level": "easy",
+   "question": "A car goes round a 30 m radius bend at 54 km/h. Find the lateral acceleration in m/s^2 and in g.",
+   "given": [
+    {
+     "sym": "$v$",
+     "val": "54",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$R$",
+     "val": "30",
+     "unit": "m"
+    }
+   ],
+   "find": "$a_y$",
+   "formulaRef": "u1-t5-F1",
+   "why": "A body moving on a circle is always accelerating toward the centre by $v^2/R$.",
+   "steps": [
+    {
+     "say": "Convert speed.",
+     "latex": "$$v=\\frac{V}{3.6}=54/3.6=15\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Lateral acceleration.",
+     "latex": "$$a_y = \\frac{v^2}{R} = \\frac{15^2}{30} = 7.5\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "In g.",
+     "latex": "$$\\frac{a_y}{g}=\\frac{7.5}{9.81}=0.76\\,g$$"
+    }
+   ],
+   "answer": {
+    "text": "7.5 m/s^2 = 0.76 g"
+   },
+   "interpret": "0.76 g is a very hard bend: passengers are pushed hard against the door.",
+   "check": [
+    {
+     "name": "ay",
+     "py": "(54/3.6)**2/30",
+     "expect": 7.5,
+     "tol": 0.01
+    },
+    {
+     "name": "g",
+     "py": "(54/3.6)**2/30/9.81",
+     "expect": 0.764526,
+     "tol": 0.005
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t5-e2",
+   "level": "exam",
+   "question": "Find the lateral acceleration in g for a vehicle at 72 km/h turning on a 50 m radius, and the speed at which the same bend gives 0.3 g.",
+   "given": [
+    {
+     "sym": "$v$",
+     "val": "72",
+     "unit": "km/h"
+    },
+    {
+     "sym": "$R$",
+     "val": "50",
+     "unit": "m"
+    }
+   ],
+   "find": "$a_y$ and $v$ for 0.3 g",
+   "formulaRef": "u1-t5-F1",
+   "why": "Same relation used both ways: forward and inverted.",
+   "steps": [
+    {
+     "say": "Convert.",
+     "latex": "$$v=\\frac{V}{3.6}=72/3.6=20\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Lateral acceleration.",
+     "latex": "$$a_y=\\frac{v^2}{R}=\\frac{20^2}{50}=8\\ \\mathrm{m/s^2},\\quad \\frac{a_y}{g}=\\frac{8}{9.81}=0.82\\,g$$"
+    },
+    {
+     "say": "Invert for 0.3 g.",
+     "latex": "$$v = \\sqrt{a_y R} = \\sqrt{0.3\\times9.81\\times50} = 12.13\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Back to km/h.",
+     "latex": "$$V=3.6\\,v=12.13\\times3.6=43.7\\ \\mathrm{km/h}$$"
+    }
+   ],
+   "answer": {
+    "text": "0.82 g; 43.7 km/h gives 0.3 g"
+   },
+   "interpret": "Lateral acceleration grows with the square of speed: halving speed cuts it to a quarter.",
+   "check": [
+    {
+     "name": "ay g",
+     "py": "(72/3.6)**2/50/9.81",
+     "expect": 0.815494,
+     "tol": 0.005
+    },
+    {
+     "name": "v kmh",
+     "py": "sqrt(0.3*9.81*50)*3.6",
+     "expect": 43.669944,
+     "tol": 0.05
+    }
+   ],
+   "source": "earlier unit1.html; PYQ 25-1b uses the same method"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "For the sketch: car outline with x, y, z axes and arrows labelled roll, pitch, yaw. For the numerical: convert, apply $v^2/R$, answer in g.",
+   "keywords": [
+    "roll",
+    "pitch",
+    "yaw",
+    "longitudinal axis",
+    "transverse axis",
+    "vertical axis"
+   ],
+   "drawing": "Roll, pitch, yaw axes (u1-f14)"
+  },
+  "three": {
+   "format": "Sketch plus one line each on cause: cornering, braking and steering.",
+   "keywords": [
+    "roll",
+    "pitch",
+    "yaw"
+   ],
+   "drawing": "u1-f14"
+  },
+  "seven": {
+   "format": "Not a typical 7-mark topic; use as part of a longer ride and handling answer.",
+   "keywords": [
+    "roll",
+    "pitch",
+    "yaw",
+    "lateral acceleration"
+   ],
+   "drawing": "u1-f14",
+   "structure": [
+    "axes sketch",
+    "definitions",
+    "cause of each",
+    "formula for lateral acceleration"
+   ]
+  },
+  "mistakes": [
+   "Swapping pitch and roll axes.",
+   "Writing a_y = v/R.",
+   "Not converting km/h."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t5-s1",
+    "marks": 2,
+    "q": "Define roll, pitch and yaw.",
+    "a": "Roll is rotation about the longitudinal axis, pitch about the transverse axis and yaw about the vertical axis."
+   },
+   {
+    "id": "u1-t5-s2",
+    "marks": 2,
+    "q": "What causes pitching?",
+    "a": "Braking pitches the nose down and acceleration lifts it, due to weight transfer."
+   },
+   {
+    "id": "u1-t5-s3",
+    "marks": 2,
+    "q": "Give the formula for lateral acceleration in a turn.",
+    "a": "$a_y = v^2/R$, divide by 9.81 for g."
+   },
+   {
+    "id": "u1-t5-s4",
+    "marks": 3,
+    "q": "Why does lateral acceleration rise sharply with speed?",
+    "a": "It varies as the square of speed; doubling speed on the same radius makes it four times larger."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t5-m1",
+    "marks": 1,
+    "q": "Rolling is rotation about the",
+    "options": [
+     "vertical axis",
+     "transverse axis",
+     "longitudinal axis",
+     "wheel axis"
+    ],
+    "answer": 2,
+    "why": [
+     "That is yaw.",
+     "That is pitch.",
+     "Correct.",
+     "Not a body axis."
+    ]
+   },
+   {
+    "id": "u1-t5-m2",
+    "marks": 1,
+    "q": "Yaw is best seen from",
+    "options": [
+     "the side",
+     "above",
+     "the front only",
+     "below only"
+    ],
+    "answer": 1,
+    "why": [
+     "Side view shows pitch.",
+     "Correct: turning about the vertical axis.",
+     "Front view shows roll.",
+     "Same as above, not special."
+    ]
+   },
+   {
+    "id": "u1-t5-m3",
+    "marks": 1,
+    "q": "Lateral acceleration at 10 m/s on a 20 m radius is",
+    "options": [
+     "5 m/s2",
+     "0.5 m/s2",
+     "50 m/s2",
+     "2 m/s2"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 100/20.",
+     "Wrong decimal.",
+     "Multiplied instead of divided.",
+     "Used v/R x 4."
+    ]
+   },
+   {
+    "id": "u1-t5-m4",
+    "marks": 1,
+    "q": "If speed doubles on the same bend, lateral acceleration is",
+    "options": [
+     "doubled",
+     "halved",
+     "four times",
+     "unchanged"
+    ],
+    "answer": 2,
+    "why": [
+     "It is squared.",
+     "It goes up.",
+     "Correct.",
+     "It changes."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t5-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A car negotiates a curve of radius 100 m at 90 km/h. Find the lateral acceleration in g.",
+    "given": [],
+    "find": "$a_y/g$",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v=\\frac{V}{3.6}=90/3.6=25\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Acceleration.",
+      "latex": "$$a_y=\\frac{v^2}{R}=25^2/100=6.25\\ \\mathrm{m/s^2},\\quad \\frac{a_y}{g}=0.64\\,g$$"
+     }
+    ],
+    "answer": {
+     "text": "0.64 g"
+    },
+    "check": [
+     {
+      "name": "g",
+      "py": "(90/3.6)**2/100/9.81",
+      "expect": 0.637105,
+      "tol": 0.005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Lateral acceleration",
+      "latex": "$$a_y=\\frac{v^2}{R}$$"
+     },
+     {
+      "name": "Lateral acceleration in g",
+      "latex": "$$\\frac{a_y}{g}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t5-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "What radius is needed to keep lateral acceleration below 0.4 g at 108 km/h?",
+    "given": [],
+    "find": "$R$",
+    "steps": [
+     {
+      "say": "Speed.",
+      "latex": "$$v = 30\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Rearrange.",
+      "latex": "$$R = \\frac{v^2}{a_y} = \\frac{900}{0.4\\times9.81} = 229\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "R = 229 m"
+    },
+    "check": [
+     {
+      "name": "R",
+      "py": "30**2/(0.4*9.81)",
+      "expect": 229.357798,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Turn radius",
+      "latex": "$$R=\\frac{v^2}{a_y}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t5-n3",
+    "marks": 3,
+    "level": "hard",
+    "question": "A vehicle weighing 14000 N has CG height 0.55 m and track 1.5 m. Find the total lateral load transfer from the inner to the outer wheels at 0.5 g, treating the body as rigid.",
+    "given": [],
+    "find": "$\\Delta W_y$",
+    "steps": [
+     {
+      "say": "Moments about the outer tyre contact line.",
+      "latex": "$$\\Delta W_y = W\\frac{a_y}{g}\\frac{h}{t}$$"
+     },
+     {
+      "say": "Substitute.",
+      "latex": "$$\\Delta W_y = 14000\\times0.5\\times\\frac{0.55}{1.5} = 2567\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "2567 N moves to the outside wheels"
+    },
+    "check": [
+     {
+      "name": "dWy",
+      "py": "14000*0.5*0.55/1.5",
+      "expect": 2566.666667,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Lateral load transfer",
+      "latex": "$$\\Delta W_y=W\\frac{a_y}{g}\\frac{h}{t}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Roll is about x (longitudinal), pitch about y (transverse), yaw about z (vertical).",
+   "Braking pitches the nose down, cornering rolls the body outward, steering yaws it.",
+   "Lateral acceleration = v squared over R.",
+   "Divide by 9.81 to express it in g.",
+   "Convert km/h to m/s first (divide by 3.6)."
+  ],
+  "formulas": [
+   "u1-t5-F1"
+  ],
+  "mustDraw": [
+   "u1-f14"
+  ],
+  "oneMinute": "Draw a car with three axes: x forward (roll), y sideways (pitch), z vertical (yaw). Cornering: a = v^2/R. 60 km/h, 40 m: v = 16.67 m/s, a = 6.94 m/s^2 = 0.71 g."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "notes",
+    "label": "Class notes roll",
+    "page": "p8-p9"
+   }
+  ],
+  "yt": [
+   {
+    "id": "1GEQwWGUEBI",
+    "label": "Roll, pitch and yaw motion"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "23-1b",
+  "25-1b"
+ ],
+ "sources": [
+  "instinct notebook unit 1",
+  "earlier unit1.html",
+  "class notes p8-p9"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t5-g1",
+   "concept": "Understeer and oversteer in a corner",
+   "search": "understeer oversteer diagram",
+   "items": [
+    {
+     "file": "img/web/u1/handling-understeer-diagram.png",
+     "alt": "Understeer: car runs wide of the intended line",
+     "caption": "Red is the actual path, green the intended path: the front tyres slide first.",
+     "credit": {
+      "title": "File:Understeer-right-hand-drive.svg",
+      "author": "Den Hieperboree at Dutch Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Understeer-right-hand-drive.svg"
+     }
+    },
+    {
+     "file": "img/web/u1/handling-oversteer-diagram.png",
+     "alt": "Oversteer: rear swings out, car turns tighter",
+     "caption": "Red is the actual path, green the intended path: the rear tyres slide first.",
+     "credit": {
+      "title": "File:Oversteer-right-hand-drive.svg",
+      "author": "Den Hieperboree at Dutch Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Oversteer-right-hand-drive.svg"
+     }
+    },
+    {
+     "file": "img/web/u1/handling-drift-cls55.jpg",
+     "alt": "Mercedes CLS 55 AMG sliding on a wet skid pan",
+     "caption": "A real car at the limit of rear grip on a wet surface.",
+     "credit": {
+      "title": "File:Mercedes AMG CLS 55 - Demonstration of drifting 1b.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes_AMG_CLS_55_-_Demonstration_of_drifting_1b.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t5-g2",
+   "concept": "Anti-roll bar (stabiliser bar)",
+   "search": "anti roll bar stabiliser bar suspension diagram",
+   "items": [
+    {
+     "file": "img/web/u1/arb-alfetta.jpg",
+     "alt": "Alfetta front suspension with the anti-roll bar highlighted in red",
+     "caption": "The bar joins left and right wheels; body roll twists it and resists the roll.",
+     "credit": {
+      "title": "File:Alfetta front suspension antiroll.jpg",
+      "author": "Evan Mason",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfetta_front_suspension_antiroll.jpg"
+     }
+    },
+    {
+     "file": "img/web/u1/arb-diagram.png",
+     "alt": "Anti-roll bar geometry and stiffness equation",
+     "caption": "Stiffness rises with the fourth power of bar diameter d and falls with arm length R squared.",
+     "credit": {
+      "title": "File:Antiroll Bar.svg",
+      "author": "Evan Mason",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Antiroll_Bar.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

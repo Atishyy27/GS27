@@ -1,0 +1,121 @@
+{
+ "id": "u3",
+ "no": 3,
+ "title": "Beams, trusses, frames",
+ "syllabus": "Beam element, thin beam approximation, Euler Bernoulli's beam element, Shear locking, Timoshenko beam element for thick beam, shape functions, Applications to truss and frame problems.",
+ "blurb": "Truss elements in global axes and the Euler-Bernoulli beam element with Hermite shape functions.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (attempt any two of parts (a), (b), (c), 7 marks each).",
+ "topicOrder": [
+  "u3-t1",
+  "u3-t2"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Truss member in global coordinates",
+   "formula": "$\\sigma=\\frac{E}{L}\\left(-cu_1-sv_1+cu_2+sv_2\\right)$",
+   "asked": [],
+   "how": "Get L, c and s from the member angle, build the 4x4 global matrix, assemble, solve, then find the stress."
+  },
+  {
+   "id": "N2",
+   "name": "Beam element stiffness",
+   "formula": "$[k]=\\frac{EI}{L^3}\\begin{bmatrix}12&6L&-12&6L\\\\6L&4L^2&-6L&2L^2\\\\-12&-6L&12&-6L\\\\6L&2L^2&-6L&4L^2\\end{bmatrix}$",
+   "asked": [],
+   "how": "Write EI/L^3, fill the 4x4 matrix in DOF order v1, theta1, v2, theta2, assemble and apply boundary conditions."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Truss element in global coordinates",
+    "latex": "$[k]=\\frac{AE}{L}\\begin{bmatrix}c^2&cs&-c^2&-cs\\\\cs&s^2&-cs&-s^2\\\\-c^2&-cs&c^2&cs\\\\-cs&-s^2&cs&s^2\\end{bmatrix}$",
+    "symbols": "c = cos theta, s = sin theta, theta measured from global x"
+   },
+   {
+    "name": "Euler-Bernoulli beam element",
+    "latex": "$[k]=\\frac{EI}{L^3}\\begin{bmatrix}12&6L&-12&6L\\\\6L&4L^2&-6L&2L^2\\\\-12&-6L&12&-6L\\\\6L&2L^2&-6L&4L^2\\end{bmatrix}$",
+    "symbols": "EI bending stiffness; L length; DOF order v1, theta1, v2, theta2"
+   },
+   {
+    "name": "Truss axial stress",
+    "latex": "$\\sigma=\\frac{E}{L}\\left(-cu_1-sv_1+cu_2+sv_2\\right)$",
+    "symbols": "u, v nodal displacements in global x and y"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Direction cosine",
+    "def": "Cosine of the angle between a bar and a global axis."
+   },
+   {
+    "term": "Thin beam",
+    "def": "A beam in which shear deformation is neglected (Euler-Bernoulli theory)."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Truss member in global axes",
+    "hint": "mark theta, c, s, both nodes and their DOF"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Give c and s for a bar at angle theta.",
+    "a": "c = cos theta, s = sin theta."
+   },
+   {
+    "q": "Which beam theory neglects shear deformation?",
+    "a": "Euler-Bernoulli (thin beam) theory."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Truss element in global coordinates",
+    "steps": [
+     "write length, c and s",
+     "write the local stiffness AE/L",
+     "transform to the global 4x4 matrix",
+     "assemble with connectivity",
+     "apply supports and solve",
+     "compute axial stress"
+    ],
+    "keywords": [
+     "direction cosine",
+     "transformation",
+     "global stiffness",
+     "axial stress"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write c and s from the angle first",
+   "Use the 4x4 global matrix for each truss member",
+   "Mark the DOF order on each element",
+   "State the sign convention for stress (tension positive)"
+  ]
+ },
+ "map": [
+  {
+   "h": "★ Beam with UDL, two elements: 3x + MST-II",
+   "sub": [
+    "2023 Q3(a), 2024 Q3(a), 2025 Q3(c), MST-II Q1 OR",
+    "Hermite k, loads qL/2, qL^2/12, apply BCs, solve slopes/deflection"
+   ]
+  },
+  {
+   "h": "★ Hermite beam shape functions: 2x word for word",
+   "sub": [
+    "2023 Q3(c), 2024 Q3(b)",
+    "Four cubics, plot, slope DOF"
+   ]
+  },
+  {
+   "h": "★★ Truss: 2025 x2 + both MSTs (MST-II reused 2025 Q3(b) word for word)",
+   "sub": [
+    "2025 Q3(a) derive global k, 2025 Q3(b) numerical = MST-II Q1, MST-I Q3",
+    "Sir's layout: two 4x4 k, assemble, strike supports, solve, stress"
+   ]
+  }
+ ]
+}

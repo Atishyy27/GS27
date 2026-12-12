@@ -1,0 +1,202 @@
+{
+ "id": "u5-t2",
+ "unit": "u5",
+ "order": 2,
+ "priority": "high",
+ "title": "SIMPLE algorithm (flow chart, steps) and 1-D duct numericals",
+ "intro": {
+  "what": "SIMPLE is the guess-and-correct loop that uses the equations of topic 1: guess P*, solve for u*, solve for P', update, check, repeat. The 1-D duct numericals (3 nodes, 4 nodes, tapering duct) are one cycle of this loop.",
+  "why": "The April 2025 paper (the only past end-sem I have) asks the SIMPLE flow chart in 5(a) and one duct numerical in 5(b) or 5(c). Assignment 3 Q4 to Q6 repeat these, so the same three problems cover the whole unit.",
+  "learn": [
+   "the five SIMPLE steps and the flow chart",
+   "the salient features, including under-relaxation",
+   "the 3-node, 4-node and tapering duct numericals in sir's layout",
+   "the shortcut check that the final answer does not depend on the guessed pressure"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What SIMPLE is",
+   "body": [
+    "SIMPLE = Semi-Implicit Method for Pressure-Linked Equations (Patankar and Spalding, 1972). It is a guess-and-correct procedure to calculate pressure on a staggered grid.",
+    "Idea in one line: a wrong pressure gives a velocity that does not conserve mass; the pressure-correction equation tells us how to fix the pressure until it does."
+   ]
+  },
+  {
+   "h": "The five steps (sir's flow chart)",
+   "body": [
+    "Step I: guess the pressure field P* (and the velocity field u*).",
+    "Step II: solve the discretised momentum equation for u*: u_e* = (sum a_nb u_nb* + b)/a_e + d_e [P_P* - P_E*] (sir's flow chart writes the source term b at the end of the line).",
+    "Step III: solve the pressure-correction equation [CAP] P_P' = [CAE] P_E' + [CAW] P_W' + Su (CAE = rho_e d_e, CAW = rho_w d_w, CAP = CAE + CAW, Su = rho_w u_w* - rho_e u_e*).",
+    "Step IV: update P = P* + P' and u_e = u_e* + d_e [P_P' - P_E'].",
+    "Step V: check convergence, b = u_w - u_e = 0. If not, set P* = P, u* = u and go back to Step II."
+   ]
+  },
+  {
+   "h": "Salient features of SIMPLE (sir's page 7)",
+   "body": [
+    "It is a semi-implicit scheme.",
+    "It exaggerates the pressure correction P', because the neighbour velocity corrections are neglected.",
+    "It is the incompressible version: the effect of density on the pressure correction is not considered.",
+    "It uses a relaxation parameter for the velocity and pressure correction equations: new = alpha x calculated + (1 - alpha) x old. alpha < 1 is under-relaxation, alpha > 1 is over-relaxation. Sir's notes give no reason in words; the usual purpose is to keep the iteration from diverging because P' is exaggerated.",
+    "Boundary conditions: d_e = 0 where u is given, P' = 0 where P is given."
+   ]
+  },
+  {
+   "h": "How to write the numerical in sir's layout",
+   "body": [
+    "Step I: GDE (mass and x-momentum). Step II: boundary conditions. Step III: discretise the domain (staggered figure), the velocity-correction equation, the pressure-correction equation and the table of coefficients. Step IV: discretise the BCs.",
+    "Step V: solve with SIMPLE: guess P* = 0 at the unknown nodes; u_i* = u-hat_i + d_i [P*_(I-1) - P*_I] (the given velocity is u-hat, and the outlet node has the given P); coefficient table; write the equations, matrix, Gauss elimination (forward, then backward); update P = P* + P' and u = u* + d [P' - P']; check b = 0; final table.",
+    "Tapering duct: the same layout, but CAW = A_w d_w, CAE = A_e d_e, Su = A_w u_w* - A_e u_e* because the mass flow is rho u A."
+   ]
+  },
+  {
+   "h": "Worked example in short (25-5b: 3 nodes) and the shortcut check",
+   "body": [
+    "u_1 = 15 m/s, P_C = 10 Pa, d_2 = 2.5, d_3 = 7.5, guess u-hat = 5, 5. u_2* = 5, u_3* = -70. Su = 10, 75. Equations P_1' - P_2' = 4 and -P_1' + 4P_2' = 30 give P_2' = 11.333, P_1' = 15.333. u_2 = 5 + 2.5 x 4 = 15, u_3 = -70 + 7.5 x 11.333 = 15.",
+    "Shortcut check: in a constant-area duct continuity forces u = 15 everywhere. Then u_i = u-hat_i + d_i (P_(i-1) - P_i) gives the pressure drops (15 - 5)/7.5 = 1.333 and (15 - 5)/2.5 = 4. From P_C = 10: P_B = 11.333, P_A = 15.333. The guess P* never appears, so the answer does not depend on it.",
+    "The 4-node problem (25-5c) has d = 1.0 (not printed) and gives P = 4, 2, 3 Pa with u = 10 m/s. The tapering duct gives P = 50.833, 50.667 Pa and u_2 = 6.25, u_3 = 8.333 m/s."
+   ]
+  },
+  {
+   "h": "In the syllabus but not in sir's notes",
+   "body": [
+    "SIMPLER (SIMPLE-Revised), SIMPLEC (SIMPLE-Consistent), PISO (pressure implicit with splitting of operators) and the turbulence models are in the syllabus, but not in sir's 11 pages of Unit V. They are variants and add-ons to SIMPLE; do not write detailed content from this site. Use your own class notes for them."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f2",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 560\" font-family=\"Arial\" font-size=\"13\"><rect width=\"640\" height=\"560\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#333\"/></marker></defs><rect x=\"230\" y=\"8\" width=\"100\" height=\"26\" rx=\"13\" fill=\"#e8f5e9\" stroke=\"#2e7d32\"/><text x=\"280\" y=\"26\" text-anchor=\"middle\">Start</text><line x1=\"280\" y1=\"34\" x2=\"280\" y2=\"52\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"90\" y=\"52\" width=\"380\" height=\"52\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"280\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\">Step I: initial guess P*, u*</text><text x=\"280\" y=\"92\" text-anchor=\"middle\">guess the pressure field P* (u* from it)</text><line x1=\"280\" y1=\"104\" x2=\"280\" y2=\"124\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"90\" y=\"124\" width=\"380\" height=\"56\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"280\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\">Step II: solve discretised momentum eq</text><text x=\"280\" y=\"164\" text-anchor=\"middle\">u_e* = (sum a_nb u_nb)/a_e + d_e [P_P* - P_E*]</text><line x1=\"280\" y1=\"180\" x2=\"280\" y2=\"200\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"90\" y=\"200\" width=\"380\" height=\"56\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"280\" y=\"220\" text-anchor=\"middle\" font-weight=\"bold\">Step III: solve pressure-correction eq</text><text x=\"280\" y=\"240\" text-anchor=\"middle\">[CAP] P_P' = [CAE] P_E' + [CAW] P_W' + Su</text><line x1=\"280\" y1=\"256\" x2=\"280\" y2=\"276\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"90\" y=\"276\" width=\"380\" height=\"56\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"280\" y=\"296\" text-anchor=\"middle\" font-weight=\"bold\">Step IV: update pressure and velocity</text><text x=\"280\" y=\"316\" text-anchor=\"middle\">P = P* + P' ;  u_e = u_e* + d_e [P_P' - P_E']</text><line x1=\"280\" y1=\"332\" x2=\"280\" y2=\"352\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"90\" y=\"352\" width=\"380\" height=\"52\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"280\" y=\"372\" text-anchor=\"middle\" font-weight=\"bold\">Step V: check for convergence</text><text x=\"280\" y=\"392\" text-anchor=\"middle\">b = u_w - u_e = 0 ?  (mass imbalance)</text><line x1=\"280\" y1=\"404\" x2=\"280\" y2=\"430\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"422\" fill=\"#2e7d32\" font-weight=\"bold\">YES</text><rect x=\"230\" y=\"430\" width=\"100\" height=\"26\" rx=\"13\" fill=\"#ffebee\" stroke=\"#c62828\"/><text x=\"280\" y=\"448\" text-anchor=\"middle\">Stop</text><path d=\"M470 378 L580 378 L580 80 L470 80\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"590\" y=\"230\" fill=\"#c62828\" font-weight=\"bold\" transform=\"rotate(90 590 230)\">NO</text><text x=\"520\" y=\"396\" fill=\"#c62828\" text-anchor=\"middle\">set P* = P, u* = u</text><text x=\"520\" y=\"412\" fill=\"#c62828\" text-anchor=\"middle\">and go back to Step II</text><text x=\"320\" y=\"500\" text-anchor=\"middle\" fill=\"#333\">SIMPLE = Semi-Implicit Method for Pressure-Linked Equations</text><text x=\"320\" y=\"520\" text-anchor=\"middle\" fill=\"#333\">(Patankar and Spalding, 1972)</text></svg>",
+   "alt": "SIMPLE flow chart: Start, guess, momentum, pressure correction, update, convergence check with loop back",
+   "caption": "SIMPLE flow chart (own drawing following sir's page 31): five steps and the loop back from the convergence test.",
+   "explain": [
+    "Read from the top: guess P*, get u* from momentum, get P' from continuity, update P and u, then test the mass imbalance b.",
+    "If b is not zero, the updated P and u become the new guess (P* = P, u* = u) and the loop restarts at Step II.",
+    "When b = u_w - u_e = 0 at every node the flow is mass-conserving and the loop stops."
+   ],
+   "source": "own drawing, after sir's Unit V page 6 and April 2025 solution page 31"
+  }
+ ],
+ "definitions": {
+  "dense": "SIMPLE (Semi-Implicit Method for Pressure-Linked Equations, Patankar and Spalding 1972) is a guess-and-correct procedure for the pressure on a staggered grid: guess P*, solve the momentum equation for u*, solve the pressure-correction equation for P', update P = P* + P' and u = u* + d (P' difference), and repeat until the mass imbalance b = u_w - u_e is zero.",
+  "book": "Under-relaxation: phi_new = alpha phi_calculated + (1 - alpha) phi_old; alpha < 1 under-relaxation, alpha > 1 over-relaxation. Sir's notes list it as a feature of SIMPLE for the velocity and pressure correction equations.",
+  "simple": "Guess the pressure, see which way the flow breaks mass balance, fix the pressure, and repeat.",
+  "real": "Like tuning a tap on a water network: you set a guess, check each junction for in-flow = out-flow, and adjust until all junctions balance."
+ },
+ "exam": {
+  "two": "Expand SIMPLE (Semi-Implicit Method for Pressure-Linked Equations) and name its five steps in order.",
+  "three": "Draw the flow chart with the equation in each box, and add the loop back (set P* = P, u* = u).",
+  "seven": "Flow chart with the five boxes and equations, then the salient features (semi-implicit, exaggerated P', incompressible version, relaxation, BC for u' and P'), or a full duct numerical in sir's layout with GDE, BCs, domain figure, coefficient table, Gauss elimination, update, check and final table.",
+  "mistakes": [
+   "using u* = guessed velocity without adding d (P* difference), which loses u_3* = -70",
+   "leaving out d_1 = 0 or P'_outlet = 0",
+   "using CAW and CAE the wrong way round in the matrix (the matrix has -CAW to the left and -CAE to the right)",
+   "forgetting the loop arrow and the convergence test b = 0 in the flow chart",
+   "dropping the areas from the coefficients in a tapering duct"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t2-s1",
+    "marks": 2,
+    "q": "What does SIMPLE stand for?",
+    "a": "Semi-Implicit Method for Pressure-Linked Equations (Patankar and Spalding, 1972)."
+   },
+   {
+    "id": "u5-t2-s2",
+    "marks": 3,
+    "q": "Name the five steps of SIMPLE.",
+    "a": "I guess P*, u*; II solve momentum for u*; III solve the pressure-correction equation for P'; IV update P = P* + P' and u; V check convergence b = u_w - u_e = 0, else set P* = P, u* = u and repeat from II."
+   },
+   {
+    "id": "u5-t2-s3",
+    "marks": 3,
+    "q": "Give three salient features of SIMPLE.",
+    "a": "Semi-implicit; exaggerates the pressure correction (neighbour corrections neglected); incompressible version with a relaxation parameter; d = 0 where u is given and P' = 0 where P is given."
+   },
+   {
+    "id": "u5-t2-s4",
+    "marks": 2,
+    "q": "Write the under-relaxation formula.",
+    "a": "phi_new = alpha phi_calculated + (1 - alpha) phi_old, with alpha < 1 for under-relaxation."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t2-m1",
+    "marks": 1,
+    "q": "In SIMPLE the corrected pressure is",
+    "options": [
+     "P = P* - P'",
+     "P = P* + P'",
+     "P = P' only",
+     "P = P* x P'"
+    ],
+    "answer": 1,
+    "why": [
+     "The correction is added, not subtracted.",
+     "Correct: P = P* + P'.",
+     "Only when P* = 0.",
+     "No product is used."
+    ]
+   },
+   {
+    "id": "u5-t2-m2",
+    "marks": 1,
+    "q": "For the pressure-correction equation of a constant-density duct, Su at a node equals",
+    "options": [
+     "u_e* - u_w*",
+     "u_w* - u_e*",
+     "u_w* + u_e*",
+     "d_w - d_e"
+    ],
+    "answer": 1,
+    "why": [
+     "This has the wrong sign.",
+     "Correct: Su = u_w* - u_e*, the mass imbalance.",
+     "A sum is not a mass imbalance.",
+     "Those are coefficients, not the source."
+    ]
+   },
+   {
+    "id": "u5-t2-m3",
+    "marks": 1,
+    "q": "SIMPLE has converged when",
+    "options": [
+     "P' = P*",
+     "b = u_w - u_e = 0 at every node",
+     "d = 0 everywhere",
+     "u* = 0"
+    ],
+    "answer": 1,
+    "why": [
+     "Not a convergence test.",
+     "Correct: mass imbalance is zero.",
+     "d = 0 only at specified-velocity boundaries.",
+     "u* is a guess, not the test."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "SIMPLE guesses P*, solves momentum for u*, solves the pressure correction P', updates, and loops until b = 0.",
+   "Update rules: P = P* + P' and u = u* + d (P' difference); the pressure-correction table is CAW = d_w, CAE = d_e, CAP = d_e + d_w, Su = u_w* - u_e*.",
+   "Duct numericals: u_i* = u-hat_i + d_i [P*_(I-1) - P*_I] with P* = 0 and the outlet P given; d_1 = 0 and P'_outlet = 0.",
+   "Answers: 25-5b gives P = 15.333, 11.333 Pa and u = 15 m/s; 25-5c gives P = 4, 2, 3 Pa and u = 10 m/s; the tapering duct gives P = 50.833, 50.667 Pa and u = 6.25, 8.333 m/s.",
+   "The final answer does not depend on the guessed pressure; SIMPLER, SIMPLEC, PISO and turbulence models are in the syllabus but not in sir's notes."
+  ]
+ },
+ "pyqRefs": [
+  "25-5a",
+  "25-5b",
+  "25-5c",
+  "a3-04",
+  "a3-05",
+  "a3-06"
+ ]
+}

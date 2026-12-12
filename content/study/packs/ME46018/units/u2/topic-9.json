@@ -1,0 +1,879 @@
+{
+ "id": "u2-t9",
+ "unit": "u2",
+ "order": 9,
+ "title": "Suspension types and Hotchkiss drive",
+ "priority": "high",
+ "intro": {
+  "what": "The suspension is the system of springs, dampers and locating links that carries the body, isolates it from road bumps and keeps the wheels located. Rigid-axle systems tie both wheels on an axle together; independent systems let each wheel move alone. A Hotchkiss drive is a live axle on leaf springs.",
+  "why": "A 3-mark sketch of a coil spring on a rear axle was asked in 2023, a 2-mark desired natural frequency in 2023, and the layouts of rigid and independent suspensions are the 7-mark roll-centre sketches.",
+  "where": "Trucks and buses: leaf springs on a beam axle. Cars: MacPherson struts at the front and a torsion beam or multi-link at the rear.",
+  "learn": [
+   "compare a rigid axle and an independent suspension",
+   "draw and label a leaf spring and explain the Hotchkiss drive",
+   "sketch a coil spring on a rear axle with its locating links",
+   "describe the torsion beam, double wishbone, MacPherson and semi-trailing arrangements",
+   "state the desired natural frequency and compute static deflection or frequency"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What the suspension is for",
+   "body": [
+    "The road is bumpy. If the wheels were bolted straight to the body you would feel every bump, and the tyres would leave the road on rough ground.",
+    "Springs absorb the bumps. Dampers stop the springs bouncing on for ever. Links keep each wheel in the right place. Together they give comfort, handling and safety."
+   ],
+   "analogy": "Your legs: knees are springs and muscles are dampers.",
+   "terms": [
+    {
+     "t": "spring",
+     "d": "elastic part that takes up bumps and supports the load"
+    },
+    {
+     "t": "damper (shock absorber)",
+     "d": "part that removes the energy of oscillation"
+    },
+    {
+     "t": "unsprung mass",
+     "d": "wheels, axle and parts that move with them, not carried by the springs"
+    }
+   ]
+  },
+  {
+   "h": "Rigid axle or independent?",
+   "body": [
+    "In a rigid (dependent, beam or live) axle both wheels sit on one solid beam. When one wheel hits a bump the whole axle tilts and the other wheel is disturbed. A live axle also carries the final drive, so its unsprung mass is high. It is simple, strong and cheap.",
+    "In an independent suspension each wheel is connected to the body separately. One wheel's bump does not tilt the opposite wheel. Unsprung mass is lower and camber control is better, so ride and grip improve. Anti-roll bars and the body still couple the two sides a little."
+   ],
+   "analogy": "Rigid axle: two kids on one plank. Independent: two kids on two separate stools.",
+   "terms": [
+    {
+     "t": "live axle",
+     "d": "a rigid axle that also carries the drive to the wheels"
+    },
+    {
+     "t": "independent suspension",
+     "d": "each wheel moves without forcing the opposite wheel to move"
+    }
+   ]
+  },
+  {
+   "h": "The leaf spring and Hotchkiss drive",
+   "body": [
+    "A semi-elliptic leaf spring is a stack of curved steel strips. The longest strip, the master leaf, has an eye at each end. The shorter, graduated leaves add stiffness. A centre bolt holds the stack together and clips keep the leaves in line (rebound clips).",
+    "As the spring flexes its length changes. So one eye is fixed to the body bracket and the other end hangs from a swinging shackle.",
+    "In a Hotchkiss drive, the live axle is clamped near the middle of two longitudinal leaf springs. The leaves carry the vertical load and also transmit the driving and braking forces, the torque reaction and sideways forces to the body."
+   ],
+   "analogy": "A diving board: curved, springy, fixed at one end with a free sliding end.",
+   "terms": [
+    {
+     "t": "master leaf",
+     "d": "the longest leaf, with an eye at each end"
+    },
+    {
+     "t": "shackle",
+     "d": "swinging link at one end of a leaf spring allowing length change"
+    },
+    {
+     "t": "centre bolt",
+     "d": "bolt through the middle holding the leaves together"
+    },
+    {
+     "t": "rebound clip",
+     "d": "clip keeping the leaves aligned when the spring rebounds"
+    }
+   ]
+  },
+  {
+   "h": "A coil spring on a rear axle needs links",
+   "body": [
+    "A coil spring only supports vertical load. It cannot stop the axle sliding forward, backward or sideways, and it cannot take the driving torque.",
+    "So a coil-sprung rear axle needs trailing or torque arms (fore and aft location, taking drive and braking force) and a Panhard rod or Watt linkage (sideways location). The damper stands beside or inside the spring.",
+    "In an exam sketch a free coil alone is not a suspension layout; show the axle, the body, the coil seats and the locating links."
+   ],
+   "analogy": "A pogo stick supports you but cannot keep you from wandering sideways.",
+   "terms": [
+    {
+     "t": "trailing arm",
+     "d": "link from the body to the axle that locates it fore and aft"
+    },
+    {
+     "t": "Panhard rod",
+     "d": "a rod fixing the axle sideways relative to the body"
+    },
+    {
+     "t": "Watt linkage",
+     "d": "two links and a central lever for sideways location"
+    }
+   ]
+  },
+  {
+   "h": "Torsion beam and the independent types",
+   "body": [
+    "Torsion beam (lab journal): two swing arms are joined by a cross torsion beam; the arms pivot on bushings at the body. Because the beam twists when one wheel moves relative to the other, it is a half-way design between rigid and independent.",
+    "Double wishbone: two A-shaped arms give good control of wheel movement and camber. MacPherson strut: a strut plus a lower control arm, compact and cost effective on front wheels. Semi-trailing arm: the arm pivots on an oblique axis, so camber and toe change as the wheel moves.",
+    "Multi-link (from the lab manual): a complex layout with several control arms."
+   ],
+   "analogy": "Torsion beam: two doors joined by a twisting bar.",
+   "terms": [
+    {
+     "t": "torsion beam",
+     "d": "cross beam that twists when the two wheels move differently"
+    },
+    {
+     "t": "swing arm",
+     "d": "arm pivoted on the body that carries the wheel on an arc"
+    },
+    {
+     "t": "bushing",
+     "d": "rubber mounting at an arm pivot"
+    }
+   ]
+  },
+  {
+   "h": "How soft should a suspension be?",
+   "body": [
+    "The natural frequency of the body on its springs should be about 1 to 1.5 Hz, which is close to a walking pace and comfortable for people. The rear is made about 10 to 20 percent higher than the front so that pitching dies out quickly.",
+    "The wheel itself bounces much faster, around 10 to 12 Hz (wheel hop). Name the body mode in the exam, not the wheel hop.",
+    "Static deflection x of the spring under load gives frequency f = (1/2 pi) sqrt(g / x). A deflection of 0.25 m gives about 1 Hz."
+   ],
+   "analogy": "A swing that goes back and forth once per second.",
+   "terms": [
+    {
+     "t": "natural frequency",
+     "d": "frequency at which the sprung mass would oscillate freely on its spring"
+    },
+    {
+     "t": "static deflection",
+     "d": "compression of the spring under the static load"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f24",
+   "kind": "img",
+   "src": "img/notebook/nb07.jpg",
+   "alt": "Hand-drawn leaf spring with shackle, spring eye, centre bolt, rebound clip and master leaf labelled",
+   "caption": "Lab journal drawing: labelled leaf spring.",
+   "explain": [
+    "The long curved top strip is the master leaf. At its left end it curls into an eye.",
+    "At the right end the master leaf eye is joined to a shackle, the swinging link that allows the spring length to change.",
+    "Several shorter leaves are stacked below the master leaf, getting shorter downward.",
+    "The centre bolt runs vertically through the middle of the stack.",
+    "Two rebound clips wrap around the leaves on either side of the centre bolt."
+   ],
+   "source": "lab journal drawing, leaf spring"
+  },
+  {
+   "id": "u2-f25",
+   "kind": "img",
+   "src": "img/notebook/nb04.jpg",
+   "alt": "Hand-drawn torsion beam suspension system with bushings, torsion beam, swing arms and wheels labelled",
+   "caption": "Lab journal drawing: torsion beam suspension system.",
+   "explain": [
+    "The long horizontal bar in the middle is the torsion beam.",
+    "Two vertical swing arms are joined to its ends. A wheel is drawn at the outer side of each arm.",
+    "At the top of each swing arm is a bushing, drawn as a small block on a dashed line (the pivot axis).",
+    "The word Multilink at the bottom edge is the caption of the next drawing, which is cut off in the scan."
+   ],
+   "source": "lab journal drawing, torsion beam suspension system"
+  },
+  {
+   "id": "u2-f26",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 255' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='20' y='40' width='160' height='40' rx='3' fill='var(--c2)' fill-opacity='0.5'/><rect x='6' y='150' width='16' height='60' fill='var(--c4)'/><rect x='178' y='150' width='16' height='60' fill='var(--c4)'/><line x1='22' y1='185' x2='178' y2='185' stroke-width='6'/><path d='M55 80 L63 88.75 L47 97.5 L63 106.25 L47 115 L63 123.75 L47 132.5 L63 141.25 L47 150 L63 158.75 L47 167.5 L63 176.25 L47 185 L55 185' stroke='var(--c3)'/><path d='M145 80 L153 88.75 L137 97.5 L153 106.25 L137 115 L153 123.75 L137 132.5 L153 141.25 L137 150 L153 158.75 L137 167.5 L153 176.25 L137 185 L145 185' stroke='var(--c3)'/><line x1='85' y1='80' x2='85' y2='185' stroke-width='5' stroke='var(--c5)'/><line x1='115' y1='80' x2='115' y2='185' stroke-width='5' stroke='var(--c5)'/><line x1='28' y1='172' x2='155' y2='80' stroke='var(--c1)' stroke-width='3'/><text x='60' y='62' stroke='none' fill='currentColor'>body</text><text x='12' y='30' stroke='none' fill='currentColor' font-weight='bold'>Rear view</text><text x='28' y='232' stroke='none' fill='currentColor' font-size='9'>coil springs on seats, dampers inside,</text><text x='28' y='243' stroke='none' fill='currentColor' font-size='9'>Panhard rod (colour) holds the axle sideways</text><rect x='225' y='45' width='170' height='24' rx='3' fill='var(--c2)' fill-opacity='0.5'/><line x1='215' y1='225' x2='395' y2='225' stroke-width='1'/><circle cx='335' cy='190' r='35' fill='var(--c4)' fill-opacity='0.5'/><circle cx='335' cy='190' r='5' fill='currentColor'/><line x1='255' y1='69' x2='255' y2='115' stroke-width='3'/><line x1='255' y1='115' x2='335' y2='190' stroke='var(--c1)' stroke-width='4'/><circle cx='255' cy='115' r='4' fill='currentColor'/><path d='M335 69 L343 76.1667 L327 83.3333 L343 90.5 L327 97.6667 L343 104.833 L327 112 L343 119.167 L327 126.333 L343 133.5 L327 140.667 L343 147.833 L327 155 L335 155' stroke='var(--c3)'/><text x='222' y='30' stroke='none' fill='currentColor' font-weight='bold'>Side view</text><text x='265' y='140' stroke='none' fill='var(--c1)' font-size='10'>trailing arm</text><text x='350' y='120' stroke='none' fill='currentColor' font-size='10'>coil spring</text><text x='238' y='62' stroke='none' fill='currentColor' font-size='10'>body</text><text x='222' y='243' stroke='none' fill='currentColor' font-size='9'>arm takes drive and brake forces</text></svg>",
+   "alt": "Two schematic views of a coil-sprung rigid rear axle: rear view with coil springs, dampers and a Panhard rod, and side view with a trailing arm",
+   "caption": "Coil spring on a rear axle, with the links that locate the axle (answer sketch for 23-2c).",
+   "explain": [
+    "Left, rear view: the body at the top, a rigid axle with a wheel at each end, two coil springs between body and axle with the dampers inside them.",
+    "A Panhard rod (coloured line) runs from the axle on one side up to the body on the other side. It stops the axle moving sideways.",
+    "Right, side view: the coil spring stands on the axle and carries the body load. A trailing arm from a body bracket to the axle takes the drive and braking forces.",
+    "A coil spring alone only carries the vertical load. Without the arm and the rod the axle would wander.",
+    "This is a simplified schematic made for the answer, not a drawing of a particular car."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f27",
+   "kind": "img",
+   "src": "img/notes/p14.jpg",
+   "alt": "Class notes page on rigid axle suspension with a semi-elliptic leaf spring sketch, a Panhard rod sketch and a short and long arm independent suspension",
+   "caption": "Teacher's class notes (14/8/25 on the page): rigid axle and leaf spring.",
+   "explain": [
+    "Top: the semi-elliptic spring with its master leaf, a shackle, and graduated leaves for stiffness; the note mentions progressive and variable rate.",
+    "Next: over-slung and under-slung leaf springs (the spring can be mounted above or below the axle).",
+    "Middle: a rigid axle sketch with a Panhard rod, noted as for preventing lateral movement, and a trailing rod.",
+    "Bottom: independent suspension with short and long arms, double wishbone, and the heading for MacPherson strut type suspension.",
+    "The handwriting is rough: use it as the teacher's order of topics, not as a label list."
+   ],
+   "source": "class notes p14"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Semi-elliptic leaf spring: master leaf with eyes, graduated leaves, centre bolt, rebound clips, spring clamps to the axle, fixed eye pin on the body and a swinging shackle at the other end.",
+   "Hotchkiss drive: the live axle with its final drive clamped to the middle of two longitudinal leaf springs.",
+   "Coil-sprung rear axle: axle, coil springs on seats between axle and body, telescopic dampers, trailing or torque arms and a Panhard rod or Watt linkage.",
+   "Torsion beam: two swing arms on pivot bushings joined by a cross torsion beam."
+  ],
+  "working": [
+   "A wheel hits a bump and the axle or arm moves up; the spring is compressed and stores the energy.",
+   "The damper removes the energy of the oscillation.",
+   "The links hold the wheel position: leaf springs, trailing arms or swing arms fore and aft, a Panhard rod or the shape of the leaf spring sideways.",
+   "In a Hotchkiss drive the leaves also carry the drive and brake thrust and the torque reaction to the body."
+  ],
+  "types": [
+   {
+    "name": "Rigid (dependent) axle",
+    "desc": "Both wheels on one beam; live axle with final drive; leaf spring or coil spring with locating links."
+   },
+   {
+    "name": "Independent suspension",
+    "desc": "Each wheel is separate: double wishbone (precise control, high performance), MacPherson strut (cost effective, front wheels), semi-trailing arm, multi-link."
+   },
+   {
+    "name": "Torsion beam",
+    "desc": "Swing arms joined by a twisting beam; compact rear suspension."
+   },
+   {
+    "name": "Modern hydraulic and air systems",
+    "desc": "Hydraulic fluid and air combination with a sealed fixed mass of air, without an air compressor (lab manual)."
+   }
+  ],
+  "functions": [
+   "Support the sprung mass.",
+   "Isolate the body from road shock and vibration.",
+   "Locate the wheels and take the drive, braking and side forces.",
+   "Keep tyres in contact with the road."
+  ],
+  "advantages": [
+   "Rigid axle: simple, strong and cheap.",
+   "Independent: lower unsprung mass, no coupling between the two sides, good camber control."
+  ],
+  "disadvantages": [
+   "Rigid axle: high unsprung mass and bump on one side disturbs the other.",
+   "Independent: more parts and cost."
+  ],
+  "applications": [
+   "Trucks and buses: leaf springs on a beam axle.",
+   "Cars: MacPherson front, torsion beam or multi-link rear."
+  ],
+  "terms": [
+   "rigid axle",
+   "live axle",
+   "independent suspension",
+   "Hotchkiss drive",
+   "leaf spring",
+   "master leaf",
+   "shackle",
+   "coil spring",
+   "trailing arm",
+   "Panhard rod",
+   "torsion beam",
+   "double wishbone",
+   "MacPherson strut",
+   "semi-trailing arm",
+   "natural frequency"
+  ]
+ },
+ "definitions": {
+  "dense": "The system of springs, dampers and locating links that supports the sprung mass, isolates road input and locates the wheels.",
+  "book": "Heisler (printed pp377-402): rigid (beam or live) axle against independent (double wishbone, MacPherson, semi-trailing); the Hotchkiss drive is a live axle on longitudinal leaf springs.",
+  "simple": "Springs hold the car up, dampers stop the bouncing, links stop the wheel wandering.",
+  "real": "Trucks: leaf springs on a beam axle (cheap, strong). Cars: MacPherson front and torsion beam or multi-link rear."
+ },
+ "formulas": [
+  {
+   "id": "u2-t9-F1",
+   "name": "Natural frequency from static deflection",
+   "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}$$",
+   "symbols": [
+    {
+     "sym": "$g$",
+     "meaning": "gravitational acceleration, 9.81",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$x$",
+     "meaning": "static deflection of the spring under its load",
+     "unit": "m"
+    },
+    {
+     "sym": "$f$",
+     "meaning": "natural frequency",
+     "unit": "Hz"
+    }
+   ],
+   "when": "A deflection is given and the frequency is asked, or the reverse (x = g / (2 pi f)^2).",
+   "conditions": "Undamped single spring and mass; linear spring.",
+   "mistakes": [
+    "Using millimetres for x.",
+    "Forgetting the 2 pi."
+   ]
+  },
+  {
+   "id": "u2-t9-F2",
+   "name": "Natural frequency from spring rate and mass",
+   "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$$",
+   "symbols": [
+    {
+     "sym": "$k$",
+     "meaning": "spring rate",
+     "unit": "N/m"
+    },
+    {
+     "sym": "$m$",
+     "meaning": "sprung mass carried by the spring",
+     "unit": "kg"
+    }
+   ],
+   "when": "Spring rate and mass are given.",
+   "conditions": "Same as above; k/m = g/x.",
+   "mistakes": [
+    "Using N/mm for k.",
+    "Using the whole car mass for one wheel."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t9-e1",
+   "level": "easy",
+   "question": "A suspension spring deflects 0.25 m under the static load. Find the natural frequency of the body on it.",
+   "given": [
+    {
+     "sym": "$x$",
+     "val": "0.25",
+     "unit": "m"
+    }
+   ],
+   "find": "natural frequency",
+   "formulaRef": "u2-t9-F1",
+   "why": "The deflection is given, so use f = (1/2 pi) sqrt(g/x).",
+   "steps": [
+    {
+     "say": "Substitute:",
+     "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}=\\frac{1}{2\\pi}\\sqrt{\\frac{9.81}{0.25}}=\\frac{1}{2\\pi}\\times6.264=0.997\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "About 1.0 Hz"
+   },
+   "interpret": "A static deflection of about 0.25 m is what gives the comfortable 1 Hz of the body.",
+   "check": [
+    {
+     "name": "f",
+     "py": "sqrt(9.81/0.25)/(2*pi)",
+     "expect": 0.997,
+     "tol": 0.001
+    }
+   ],
+   "source": "unit2.html (2023 Q2(b) basis)"
+  },
+  {
+   "id": "u2-t9-e2",
+   "level": "exam",
+   "question": "A car has a front natural frequency of 1.1 Hz and the rear is made 15 percent higher. Find the rear frequency and the static deflection of the front and rear springs.",
+   "given": [
+    {
+     "sym": "$f_f$",
+     "val": "1.1",
+     "unit": "Hz"
+    },
+    {
+     "sym": "$f_r$",
+     "val": "1.15 x f_f",
+     "unit": ""
+    }
+   ],
+   "find": "f_r and the deflections",
+   "formulaRef": "u2-t9-F1",
+   "why": "Rear frequency first, then invert the formula for the deflection.",
+   "steps": [
+    {
+     "say": "Rear frequency:",
+     "latex": "$$f_r=1.15\\,f_f=1.15\\times1.1=1.265\\ \\mathrm{Hz}$$"
+    },
+    {
+     "say": "Invert f = (1/2 pi) sqrt(g/x):",
+     "latex": "$$x=\\frac{g}{(2\\pi f)^2}$$"
+    },
+    {
+     "say": "Front deflection:",
+     "latex": "$$x_f=\\frac{g}{(2\\pi f_f)^2}=\\frac{9.81}{(2\\pi\\times1.1)^2}=0.205\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Rear deflection:",
+     "latex": "$$x_r=\\frac{g}{(2\\pi f_r)^2}=\\frac{9.81}{(2\\pi\\times1.265)^2}=0.155\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "Rear 1.265 Hz; front deflection 0.205 m and rear 0.155 m."
+   },
+   "interpret": "The higher rear frequency needs a stiffer, less deflecting rear spring.",
+   "check": [
+    {
+     "name": "fr",
+     "py": "1.15*1.1",
+     "expect": 1.265,
+     "tol": 0.0001
+    },
+    {
+     "name": "xf",
+     "py": "9.81/(2*pi*1.1)**2",
+     "expect": 0.2054,
+     "tol": 0.0005
+    },
+    {
+     "name": "xr",
+     "py": "9.81/(2*pi*1.265)**2",
+     "expect": 0.1553,
+     "tol": 0.0005
+    }
+   ],
+   "source": "own; class-note basis for 1 to 1.5 Hz and rear 10 to 20 percent higher"
+  },
+  {
+   "id": "u2-t9-e3",
+   "level": "exam",
+   "question": "A quarter of a car, a sprung mass of 400 kg, rests on a spring of rate 20 kN/m. Find the natural frequency and the static deflection.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "400",
+     "unit": "kg"
+    },
+    {
+     "sym": "$k$",
+     "val": "20",
+     "unit": "kN/m"
+    }
+   ],
+   "find": "f and x",
+   "formulaRef": "u2-t9-F2",
+   "why": "Spring rate and mass give the frequency; the static deflection is m g / k.",
+   "steps": [
+    {
+     "say": "Convert 20 kN/m to 20 000 N/m."
+    },
+    {
+     "say": "Frequency:",
+     "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}=\\frac{1}{2\\pi}\\sqrt{\\frac{20000}{400}}=\\frac{1}{2\\pi}\\times7.071=1.125\\ \\mathrm{Hz}$$"
+    },
+    {
+     "say": "Static deflection:",
+     "latex": "$$x=\\frac{m g}{k}=\\frac{400\\times9.81}{20000}=0.196\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "f = 1.125 Hz, x = 0.196 m."
+   },
+   "interpret": "1.125 Hz is inside the 1 to 1.5 Hz comfort band.",
+   "check": [
+    {
+     "name": "f",
+     "py": "sqrt(20000/400)/(2*pi)",
+     "expect": 1.1254,
+     "tol": 0.001
+    },
+    {
+     "name": "x",
+     "py": "400*9.81/20000",
+     "expect": 0.1962,
+     "tol": 0.0005
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Desired natural frequency (2023): about 1 to 1.5 Hz for the body (sprung mass), with the rear 10 to 20 percent higher than the front; wheel hop is a different mode near 10 to 12 Hz. Optionally add f = (1/2 pi) sqrt(g/x).",
+   "keywords": [
+    "1 to 1.5 Hz",
+    "sprung mass",
+    "rear higher",
+    "comfort"
+   ],
+   "drawing": "none"
+  },
+  "three": {
+   "format": "Coil spring on a rear axle (2023): draw the rear view with body, axle, coil springs on seats, dampers and a Panhard rod, and the side view with a trailing arm. Label every part and say in one line that the coil takes only vertical load.",
+   "keywords": [
+    "coil spring",
+    "spring seat",
+    "damper",
+    "axle",
+    "trailing arm",
+    "Panhard rod",
+    "body"
+   ],
+   "drawing": "u2-f26"
+  },
+  "seven": {
+   "format": "A suspension comparison or layout: draw and label the leaf spring with the Hotchkiss drive description, or the torsion beam, plus the rigid versus independent comparison table in 4 rows.",
+   "keywords": [
+    "rigid axle",
+    "independent",
+    "Hotchkiss",
+    "leaf spring",
+    "shackle",
+    "master leaf",
+    "unsprung mass"
+   ],
+   "drawing": "u2-f24 for the leaf spring, u2-f25 for the torsion beam",
+   "structure": [
+    "definition",
+    "labelled diagram",
+    "working and Hotchkiss drive or locating links",
+    "advantages and disadvantages, applications"
+   ]
+  },
+  "mistakes": [
+   "Drawing a coil spring alone without locating links.",
+   "Stating a single frequency for wheel hop and body.",
+   "Forgetting the shackle in a leaf spring.",
+   "Calling an independent suspension completely free of influence from the other wheel."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t9-s1",
+    "marks": 2,
+    "q": "Why does a leaf spring need a shackle?",
+    "a": "The spring length changes as it flexes; the shackle at one end swings and allows that change."
+   },
+   {
+    "id": "u2-t9-s2",
+    "marks": 2,
+    "q": "What is the desired natural frequency of a suspension spring?",
+    "a": "About 1 to 1.5 Hz for the body (sprung mass), the rear 10 to 20 percent higher than the front. Wheel hop is a separate mode near 10 to 12 Hz."
+   },
+   {
+    "id": "u2-t9-s3",
+    "marks": 3,
+    "q": "What does a coil-sprung rigid axle need that a leaf-sprung one does not?",
+    "a": "Separate locating links: trailing or torque arms for fore and aft, and a Panhard rod or Watt linkage for sideways, because the coil spring takes vertical load only."
+   },
+   {
+    "id": "u2-t9-s4",
+    "marks": 3,
+    "q": "Give two advantages of independent suspension over a rigid axle.",
+    "a": "Lower unsprung mass, and one wheel's bump does not disturb the other; better camber control, so better ride and grip."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t9-m1",
+    "marks": 1,
+    "q": "In a Hotchkiss drive the live axle is located by",
+    "options": [
+     "longitudinal leaf springs",
+     "a torsion beam",
+     "MacPherson struts",
+     "double wishbones"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: Hotchkiss drive uses longitudinal semi-elliptic leaf springs.",
+     "Torsion beam is a different layout.",
+     "Struts belong to independent suspension.",
+     "Wishbones belong to independent suspension."
+    ]
+   },
+   {
+    "id": "u2-t9-m2",
+    "marks": 1,
+    "q": "The master leaf of a leaf spring is",
+    "options": [
+     "the shortest leaf",
+     "the longest leaf with an eye at each end",
+     "the centre bolt",
+     "the clip"
+    ],
+    "answer": 1,
+    "why": [
+     "It is the longest.",
+     "Correct.",
+     "The centre bolt holds the leaves together.",
+     "The clip keeps leaves aligned."
+    ]
+   },
+   {
+    "id": "u2-t9-m3",
+    "marks": 1,
+    "q": "A spring that deflects 0.25 m under load gives a natural frequency of about",
+    "options": [
+     "0.5 Hz",
+     "1 Hz",
+     "5 Hz",
+     "10 Hz"
+    ],
+    "answer": 1,
+    "why": [
+     "That would need about 1 m of deflection.",
+     "Correct: sqrt(9.81/0.25)/(2 pi) = 0.997.",
+     "That would need about 10 mm of deflection.",
+     "That is the wheel hop frequency range."
+    ]
+   },
+   {
+    "id": "u2-t9-m4",
+    "marks": 1,
+    "q": "Which part prevents sideways movement of a coil-sprung rigid axle?",
+    "options": [
+     "Panhard rod",
+     "centre bolt",
+     "rebound clip",
+     "shackle"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "The centre bolt belongs to the leaf spring.",
+     "The rebound clip belongs to the leaf spring.",
+     "The shackle belongs to the leaf spring."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t9-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A spring deflects 0.30 m under static load. Find the natural frequency.",
+    "given": [],
+    "find": "f",
+    "steps": [
+     {
+      "say": "Substitute:",
+      "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}=\\frac{1}{2\\pi}\\sqrt{\\frac{9.81}{0.30}}=0.910\\ \\mathrm{Hz}$$"
+     }
+    ],
+    "answer": {
+     "text": "0.91 Hz"
+    },
+    "check": [
+     {
+      "name": "f",
+      "py": "sqrt(9.81/0.30)/(2*pi)",
+      "expect": 0.9101,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Natural frequency from deflection",
+      "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t9-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "What static deflection gives a natural frequency of 1.3 Hz?",
+    "given": [],
+    "find": "x",
+    "steps": [
+     {
+      "say": "Invert the formula:",
+      "latex": "$$x=\\frac{g}{(2\\pi f)^2}=\\frac{9.81}{(2\\pi\\times1.3)^2}=0.147\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "0.147 m (147 mm)"
+    },
+    "check": [
+     {
+      "name": "x",
+      "py": "9.81/(2*pi*1.3)**2",
+      "expect": 0.147,
+      "tol": 0.0005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Deflection from frequency",
+      "latex": "$$x=\\frac{g}{(2\\pi f)^2}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t9-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 350 kg quarter-car mass sits on an 18 kN/m spring. Find the natural frequency.",
+    "given": [],
+    "find": "f",
+    "steps": [
+     {
+      "say": "Convert 18 kN/m to 18 000 N/m, then:",
+      "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}=\\frac{1}{2\\pi}\\sqrt{\\frac{18000}{350}}=1.141\\ \\mathrm{Hz}$$"
+     }
+    ],
+    "answer": {
+     "text": "1.14 Hz"
+    },
+    "check": [
+     {
+      "name": "f",
+      "py": "sqrt(18000/350)/(2*pi)",
+      "expect": 1.1414,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Natural frequency from stiffness",
+      "latex": "$$f=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A rigid axle ties both wheels together and (if live) carries the final drive, so unsprung mass is high; an independent suspension lets each wheel move alone.",
+   "A Hotchkiss drive is a live axle on longitudinal semi-elliptic leaf springs, which carry vertical load plus drive, brake and side forces; one eye is fixed and the other end has a shackle.",
+   "A coil spring carries vertical load only, so a coil-sprung rear axle needs trailing or torque arms and a Panhard rod or Watt linkage.",
+   "Torsion beam, double wishbone, MacPherson, semi-trailing arm and multi-link are the layouts to name and sketch.",
+   "Desired body natural frequency is about 1 to 1.5 Hz, rear 10 to 20 percent higher than the front; f = (1/2 pi) sqrt(g/x)."
+  ],
+  "formulas": [
+   "u2-t9-F1",
+   "u2-t9-F2"
+  ],
+  "mustDraw": [
+   "u2-f24",
+   "u2-f26",
+   "u2-f25"
+  ],
+  "oneMinute": "Rigid axle: one beam, high unsprung mass. Independent: each wheel alone. Hotchkiss: live axle on leaf springs; master leaf, centre bolt, rebound clips, fixed eye, swinging shackle. Coil on a rear axle: add trailing arms and a Panhard rod. Body frequency 1 to 1.5 Hz, rear 10 to 20 percent higher; f = sqrt(g/x)/(2 pi)."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 2 suspension types",
+    "page": "p9-p10"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler, suspension types and springs",
+    "page": "printed pp377-402 (PDF pages 386-411)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes: rigid axle suspension",
+    "page": "p14"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-2b",
+  "23-2c",
+  "24-2e"
+ ],
+ "sources": [
+  "lab manual Exp 2 p9-p10",
+  "lab journal leaf spring and torsion beam drawings",
+  "class notes p14",
+  "Heisler printed pp377-402",
+  "unit2.html topic 9",
+  "instinct-notebook.txt Unit 2 topics 10 and 14"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g22",
+   "concept": "Leaf spring and Hotchkiss drive (rigid axle)",
+   "search": "Hotchkiss drive leaf spring rear axle",
+   "items": [
+    {
+     "file": "img/web/u2/leaf-spring-torque-reaction.jpg",
+     "alt": "Old illustration of a semi-elliptic leaf spring under a frame member with an axle tube and differential housing, dashed outlines showing the deflected spring",
+     "caption": "The spring carries the axle and takes the drive and brake reaction; the dashed outline shows how it bends.",
+     "credit": {
+      "title": "File:Leaf spring, showing torque reaction effects (Manual of Driving and Maintenance).jpg",
+      "author": "Andy Dingley (scanner)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Leaf_spring,_showing_torque_reaction_effects_(Manual_of_Driving_and_Maintenance).jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/leaf-spring-shapes.jpg",
+     "alt": "Old drawings of leaf spring outlines labelled A to F with dimension lines, including semi-elliptic and full elliptic forms",
+     "caption": "Different leaf spring outlines. Letters A to F have no legend in the image.",
+     "credit": {
+      "title": "File:Leaf spring shapes.jpg",
+      "author": "Rankin Kennedy C.E.",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Leaf_spring_shapes.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g23",
+   "concept": "Torsion beam (twist beam) axle",
+   "search": "torsion beam rear axle twist beam",
+   "items": [
+    {
+     "file": "img/web/u2/twist-beam-rear.jpg",
+     "alt": "3D drawing of a cross beam joining two trailing arms with a hub disc at each end, and a green thin bar inside the beam",
+     "caption": "One beam joins the two wheel arms and twists when one wheel moves relative to the other.",
+     "credit": {
+      "title": "File:Twistbeam-suspension-rest.JPG",
+      "author": "Springs",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Twistbeam-suspension-rest.JPG"
+     }
+    },
+    {
+     "file": "img/web/u2/torsion-beam-2.jpg",
+     "alt": "Underside photo of a rear wheel with drum brake, a coil spring around a damper and an arm leading to the crossmember",
+     "caption": "Real rear axle: arm to the wheel, coil spring with damper, and the beam going across to the other side.",
+     "credit": {
+      "title": "File:Torsion beam 2.jpg",
+      "author": "Cancun",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Torsion_beam_2.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g24",
+   "concept": "Air spring (air suspension)",
+   "search": "air suspension air spring cutaway",
+   "items": [
+    {
+     "file": "img/web/u2/air-spring-section.png",
+     "alt": "Cutaway 3D model of a rubber air bellows with a piston and a top plate",
+     "caption": "The rubber sleeve holds air; the piston rolls inside it as the suspension moves.",
+     "credit": {
+      "title": "File:Lufe schnitt.png",
+      "author": "Jan Müller",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lufe_schnitt.png"
+     }
+    },
+    {
+     "file": "img/web/u2/air-spring-photo.jpg",
+     "alt": "Cutaway of a large air spring on a stand with a thick rubber bellow around a plate, labels A to E in yellow",
+     "caption": "A railway air spring cut open, used as an example of the same bellows idea. Labels A to E have no key in the image.",
+     "credit": {
+      "title": "File:Air spring.JPG",
+      "author": "Toshinori baba",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_spring.JPG"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,597 @@
+{
+ "id": "u5-t4",
+ "unit": "u5",
+ "order": 4,
+ "title": "Splitter, range change, overdrive and epicyclic gears",
+ "priority": "high",
+ "intro": {
+  "what": "A splitter and a range-change box are extra gear stages added to a main gearbox to give more ratios. Overdrive is a gear stage whose output turns faster than its input. An epicyclic (planetary) gear train is a compact set of gears used in overdrive and automatic transmissions.",
+  "why": "Heavy vehicles need many closely spaced ratios. Automatics change ratio by holding or locking parts of a planetary set, with no sliding gears.",
+  "where": "2024 Q5a (splitter and range change, 2 marks) and 2025 Q4d (epicyclic gear train and its use in automatic transmission).",
+  "learn": [
+   "tell splitter from range change in two lines",
+   "explain overdrive and say what it does to engine rpm",
+   "draw a simple epicyclic train and list the ratios from its constraints"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why add extra ratios",
+   "body": [
+    "A truck with a heavy load has little spare power. If an upshift drops the engine speed too far, the engine loses its good torque range and the truck slows.",
+    "Closer ratio steps keep the engine in its useful range. A splitter or a range-change box adds those steps without making the main box huge."
+   ],
+   "terms": [
+    {
+     "t": "ratio step",
+     "d": "the jump in ratio between neighbouring gears"
+    }
+   ]
+  },
+  {
+   "h": "Splitter vs range change",
+   "body": [
+    "A splitter puts a small extra ratio between the main gears, so each main gear gets a low and a high setting. Four main gears with a two-speed splitter give 1L, 1H, 2L, 2H, 3L, 3H, 4L, 4H: eight closer steps.",
+    "A range change gives a low group and a high group of the main gears: 1L, 2L, 3L, 4L, then 1H, 2H, 3H, 4H. It extends the overall span, so a low range helps in difficult conditions.",
+    "A four-speed main box with both a two-speed splitter and a two-speed range can give 4 x 2 x 2 = 16 combinations."
+   ],
+   "analogy": "A splitter is like adding half-gears between each gear on a bicycle. A range change is like a second set of low and high gears on top.",
+   "terms": [
+    {
+     "t": "splitter",
+     "d": "auxiliary stage that divides each main step into smaller steps"
+    },
+    {
+     "t": "range change",
+     "d": "auxiliary stage that gives a low group and a high group of main ratios"
+    }
+   ]
+  },
+  {
+   "h": "Overdrive",
+   "body": [
+    "Overdrive means the output turns faster than the input, so ratio i = input/output is less than 1. At a fixed road speed the engine runs slower.",
+    "Slower engine speed usually means less noise and wear, but not always better fuel use or higher top speed; that depends on the engine load and its power at that speed."
+   ]
+  },
+  {
+   "h": "The epicyclic gear train",
+   "body": [
+    "A planetary set has a central sun gear, planet gears carried on a rotating carrier, and an outer ring gear (annulus) with teeth inside. The planets mesh with the sun and with the ring.",
+    "Drive one member, hold another and take the output from the third and you get a fixed ratio. Hold a different member and the ratio changes. In an automatic gearbox brakes hold members and clutches join members, so the ratio changes without sliding gears."
+   ],
+   "analogy": "Like the solar system model: sun in the middle, planets orbiting on arms, an outer track around them.",
+   "terms": [
+    {
+     "t": "sun gear",
+     "d": "central gear"
+    },
+    {
+     "t": "planet carrier",
+     "d": "arm holding the planet gears; its rotation is the planets going round the sun"
+    },
+    {
+     "t": "annulus (ring) gear",
+     "d": "outer gear with teeth on the inside"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f12",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 440 265' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><rect x='10' y='10' width='140' height='50' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='80' y='32' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Sun held</text><text x='80' y='49' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>carrier in, ring out</text><text x='220' y='40' text-anchor='start' fill='currentColor' stroke='none' font-size='11'>overdrive: n_r/n_c = 1 + Zs/Zr</text><rect x='10' y='75' width='140' height='50' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='80' y='97' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Ring held</text><text x='80' y='114' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>sun in, carrier out</text><text x='220' y='105' text-anchor='start' fill='currentColor' stroke='none' font-size='11'>reduction: n_c/n_s = Zs/(Zs+Zr)</text><rect x='10' y='140' width='140' height='50' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='80' y='162' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Carrier held</text><text x='80' y='179' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>sun in, ring out</text><text x='220' y='170' text-anchor='start' fill='currentColor' stroke='none' font-size='11'>reverse: n_r/n_s = -Zs/Zr</text><rect x='10' y='205' width='140' height='50' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='80' y='227' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Any two locked together</text><text x='80' y='244' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>third member joins them</text><text x='220' y='235' text-anchor='start' fill='currentColor' stroke='none' font-size='11'>direct drive: ratio 1</text></svg>",
+   "alt": "Four boxes listing the constraints of a simple epicyclic set and the resulting ratio",
+   "caption": "What one simple planetary set can do depending on which member is held.",
+   "explain": [
+    "Each row names the held member, which member is the input and which the output.",
+    "Sun held: carrier in, ring out gives output faster than input (overdrive).",
+    "Ring held: sun in, carrier out gives a reduction.",
+    "Carrier held: sun in, ring out reverses direction. Locking any two members gives direct drive."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Splitter: a two-speed gear set in series with the main box, either before or after it, giving two close ratios per main gear.",
+   "Range change: a two-speed auxiliary box giving high and low groups.",
+   "Overdrive: epicyclic unit with the carrier as input, the annulus as output and the sun gear held by a clutch.",
+   "Epicyclic train: sun, planets on a carrier (3 shown in typical drawings), internally toothed annulus, brake bands and clutches."
+  ],
+  "working": [
+   "Splitter and range change: the driver or a control system selects L or H in the auxiliary box, multiplying the main ratio by the auxiliary ratio.",
+   "Overdrive: with the sun held, planets walk around the sun and drive the annulus faster than the carrier.",
+   "Automatic: clutches couple members and brakes hold members to select reduction, direct drive or reverse.",
+   "Ratios follow the Willis relation for the set."
+  ],
+  "types": [
+   {
+    "name": "Splitter gearbox",
+    "desc": "close steps between main gears"
+   },
+   {
+    "name": "Range-change gearbox",
+    "desc": "two groups of main ratios, wide span"
+   },
+   {
+    "name": "Epicyclic overdrive",
+    "desc": "carrier in, ring out, sun held"
+   },
+   {
+    "name": "Epicyclic automatic transmission",
+    "desc": "clutches and brakes constrain one or more planetary sets"
+   }
+  ],
+  "functions": [
+   "increase number of ratios",
+   "keep engine in its efficient range",
+   "give overdrive or reverse in a compact set",
+   "shift without sliding gear teeth"
+  ],
+  "advantages": [
+   "compact; coaxial input and output",
+   "several ratios from few gears",
+   "smooth shifts in automatics"
+  ],
+  "disadvantages": [
+   "more parts, cost and complexity",
+   "extra losses in auxiliary stages",
+   "brakes and clutches wear"
+  ],
+  "applications": [
+   "heavy trucks (splitter, range)",
+   "overdrive in cars",
+   "automatic transmissions"
+  ],
+  "terms": [
+   "splitter",
+   "range change",
+   "overdrive",
+   "sun gear",
+   "planet carrier",
+   "annulus",
+   "brake band",
+   "clutch",
+   "direct drive"
+  ]
+ },
+ "definitions": {
+  "dense": "A splitter gear is an auxiliary stage dividing each main gearbox step into two smaller steps; a range-change gear is an auxiliary stage that selects a low or high group of the main gearbox ratios. An epicyclic train is a sun, planet carrier and annulus gear set whose ratio depends on which member is driven, held or output.",
+  "book": "Heisler pp77-82 (splitter and range change), pp85-89 and 117-123 (overdrive, epicyclic); a ratio of about 1.25 for a splitter is Heisler's design example, not a definition (paraphrased).",
+  "simple": "Splitter: gives in-between gears. Range change: gives a low set and a high set of gears. Epicyclic: gears that go around each other so one set gives many ratios.",
+  "real": "A splitter is like putting half-steps on a staircase; a range gear is like having two staircases, ground floor and first floor; an epicyclic set is like a roundabout of gears."
+ },
+ "formulas": [
+  {
+   "id": "u5-t4-F1",
+   "name": "Willis relation for a simple epicyclic set",
+   "latex": "$$\\frac{n_s-n_c}{n_r-n_c}=-\\frac{Z_r}{Z_s}$$",
+   "symbols": [
+    {
+     "sym": "$n_s,n_r,n_c$",
+     "meaning": "signed speeds of sun, ring and carrier",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$Z_s,Z_r$",
+     "meaning": "teeth on sun and ring",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Any simple planetary set; put one speed to zero for the held member.",
+   "conditions": "Use signs consistently; planet teeth Z_p = (Z_r - Z_s)/2.",
+   "mistakes": [
+    "forgetting the minus sign",
+    "using the planet teeth in the ratio"
+   ]
+  },
+  {
+   "id": "u5-t4-F2",
+   "name": "Standard cases",
+   "latex": "$$\\text{sun held: }\\frac{n_r}{n_c}=1+\\frac{Z_s}{Z_r}\\quad\\text{ring held: }\\frac{n_c}{n_s}=\\frac{Z_s}{Z_s+Z_r}\\quad\\text{carrier held: }\\frac{n_r}{n_s}=-\\frac{Z_s}{Z_r}$$",
+   "symbols": [
+    {
+     "sym": "$n_r/n_c$",
+     "meaning": "output over input speed (overdrive stage)",
+     "unit": "no unit"
+    }
+   ],
+   "when": "Quick ratio when one member is held.",
+   "conditions": "Ideal, no losses; carrier input and ring output for the first case.",
+   "mistakes": [
+    "swapping input and output",
+    "forgetting direct drive when two members are locked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t4-e1",
+   "level": "easy",
+   "question": "A four-speed main box has a two-speed splitter and a two-speed range change. How many ratios are available and how many with the splitter alone?",
+   "given": [],
+   "find": "number of ratios",
+   "formulaRef": "u5-t4-F2",
+   "why": "Each auxiliary stage multiplies the number of ratios by the number of its settings.",
+   "steps": [
+    {
+     "say": "Splitter alone.",
+     "latex": "$$n_{ratios}=n_{main}\\times n_{splitter}=4\\times 2=8$$"
+    },
+    {
+     "say": "Both.",
+     "latex": "$$n_{ratios}=n_{main}\\times n_{splitter}\\times n_{range}=4\\times 2\\times 2=16$$"
+    }
+   ],
+   "answer": {
+    "text": "8 with the splitter alone, 16 with splitter and range change"
+   },
+   "interpret": "These are the available combinations; the actual usable set depends on the design.",
+   "check": [
+    {
+     "name": "splitter",
+     "py": "4*2",
+     "expect": 8,
+     "tol": 0.016
+    },
+    {
+     "name": "both",
+     "py": "4*2*2",
+     "expect": 16,
+     "tol": 0.032
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u5-t4-e2",
+   "level": "exam",
+   "question": "A simple epicyclic overdrive has sun Zs = 21 teeth and ring Zr = 75 teeth. The carrier is the input at 3000 rpm and the sun is held. Find planet teeth, ring speed, the stage ratio and the percentage increase in speed.",
+   "given": [
+    {
+     "sym": "$Z_s$",
+     "val": "21",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_r$",
+     "val": "75",
+     "unit": ""
+    },
+    {
+     "sym": "$n_c$",
+     "val": "3000",
+     "unit": "rpm"
+    }
+   ],
+   "find": "Zp, n_r, ratio, percent increase",
+   "formulaRef": "u5-t4-F2",
+   "why": "Sun held, carrier in, ring out is the overdrive case.",
+   "steps": [
+    {
+     "say": "Planet teeth.",
+     "latex": "$$Z_p=\\frac{Z_r-Z_s}{2}=\\frac{75-21}{2}=27$$"
+    },
+    {
+     "say": "Ring speed.",
+     "latex": "$$n_r=n_c\\Big(1+\\frac{Z_s}{Z_r}\\Big)=3000\\Big(1+\\frac{21}{75}\\Big)=3840\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Stage ratio.",
+     "latex": "$$i=\\frac{n_c}{n_r}=\\frac{3000}{3840}=0.78125$$"
+    },
+    {
+     "say": "Increase over carrier speed.",
+     "latex": "$$\\frac{n_r-n_c}{n_c}\\times 100=\\frac{3840-3000}{3000}\\times 100=28\\%$$"
+    }
+   ],
+   "answer": {
+    "text": "Zp = 27, ring speed 3840 rpm, ratio 0.78125 (overdrive), speed up by 28 percent"
+   },
+   "interpret": "The percentage is output over input minus one; the ratio below 1 confirms overdrive.",
+   "check": [
+    {
+     "name": "Zp",
+     "py": "(75-21)/2",
+     "expect": 27.0,
+     "tol": 0.054
+    },
+    {
+     "name": "nr",
+     "py": "3000*(1+21/75)",
+     "expect": 3840.0,
+     "tol": 7.68
+    },
+    {
+     "name": "i",
+     "py": "3000/(3000*(1+21/75))",
+     "expect": 0.78125,
+     "tol": 0.001563
+    },
+    {
+     "name": "pct",
+     "py": "(3840-3000)/3000*100",
+     "expect": 28.0,
+     "tol": 0.056
+    }
+   ],
+   "source": "Heisler pp87-88 as cited in the notebook"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Splitter: auxiliary stage giving a smaller ratio step between main gears (4 x 2 = 8). Range change: auxiliary stage giving low and high groups (1L-4L then 1H-4H). Mention the difference in one line.",
+   "keywords": [
+    "close steps",
+    "low group",
+    "high group",
+    "auxiliary"
+   ],
+   "drawing": "Optional: list 1L 1H 2L 2H and 1L 2L 3L 4L 1H 2H."
+  },
+  "three": {
+   "format": "Define overdrive and describe its effect on engine rpm with one ratio example.",
+   "keywords": [
+    "output faster than input",
+    "ratio below 1"
+   ],
+   "drawing": "Small epicyclic sketch."
+  },
+  "seven": {
+   "format": "Draw the epicyclic gear train, list the members and show how holding different members gives reduction, direct drive and reverse; say how an automatic transmission uses clutches and brakes.",
+   "keywords": [
+    "sun",
+    "planet",
+    "carrier",
+    "annulus",
+    "brake",
+    "clutch",
+    "direct drive",
+    "reverse"
+   ],
+   "drawing": "Heisler Fig 3.27 epicyclic overdrive (u5-f11) and the constraint chart (u5-f12).",
+   "structure": [
+    "definition and parts",
+    "labelled drawing",
+    "table of held member, input, output, result",
+    "automatic transmission use",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "swapping splitter and range change",
+   "stating that overdrive always saves fuel",
+   "using wrong sign for reverse",
+   "saying planets drive the sun without naming the held member"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t4-s1",
+    "marks": 2,
+    "q": "Differentiate a splitter gear and a range-change gear.",
+    "a": "A splitter divides each main gear step into smaller steps (1L, 1H, 2L, 2H, ...). A range change gives a low group and a high group of the main gears (1L-4L, then 1H-4H) and extends the span."
+   },
+   {
+    "id": "u5-t4-s2",
+    "marks": 2,
+    "q": "What is overdrive?",
+    "a": "A stage whose output turns faster than its input (ratio below 1), so the engine runs slower at a given road speed."
+   },
+   {
+    "id": "u5-t4-s3",
+    "marks": 3,
+    "q": "List the parts of a simple epicyclic gear train.",
+    "a": "Sun gear, planet gears carried on a planet carrier, and an internally toothed annulus (ring) gear; plus clutches and brakes to hold or join members in an automatic."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t4-m1",
+    "marks": 1,
+    "q": "In a simple epicyclic set the carrier is input, the sun is held and the ring is output. The result is",
+    "options": [
+     "reduction",
+     "overdrive",
+     "reverse",
+     "neutral"
+    ],
+    "answer": 1,
+    "why": [
+     "Reduction occurs with ring held, sun in, carrier out.",
+     "Correct: n_r/n_c = 1 + Zs/Zr is above 1.",
+     "Reverse needs the carrier held.",
+     "Output is driven, so not neutral."
+    ]
+   },
+   {
+    "id": "u5-t4-m2",
+    "marks": 1,
+    "q": "Four main gears with a two-speed range change give",
+    "options": [
+     "4 ratios",
+     "6 ratios",
+     "8 ratios",
+     "16 ratios"
+    ],
+    "answer": 2,
+    "why": [
+     "That is the main box alone.",
+     "Wrong product.",
+     "Correct: 4 x 2 = 8.",
+     "16 needs both splitter and range."
+    ]
+   },
+   {
+    "id": "u5-t4-m3",
+    "marks": 1,
+    "q": "Which statement is true of overdrive?",
+    "options": [
+     "it always raises top speed",
+     "it always saves fuel",
+     "it makes the output faster than the input",
+     "it multiplies torque"
+    ],
+    "answer": 2,
+    "why": [
+     "Top speed depends on the power curve, not just the ratio.",
+     "Fuel use depends on load and efficiency.",
+     "Correct.",
+     "Torque is divided by the ratio, not multiplied."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t4-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A simple set has sun 30 teeth and ring 78 teeth. The sun is the input at 2400 rpm. Find the output speed with the ring held (carrier out) and with the carrier held (ring out).",
+    "given": [],
+    "find": "carrier speed and ring speed",
+    "steps": [
+     {
+      "say": "Ring held.",
+      "latex": "$$n_c=n_s\\frac{Z_s}{Z_s+Z_r}=2400\\times\\frac{30}{30+78}=666.7\\ \\mathrm{rpm}$$"
+     },
+     {
+      "say": "Carrier held.",
+      "latex": "$$n_r=-\\frac{Z_s}{Z_r}\\,n_s=-\\frac{30}{78}\\times 2400=-923.1\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "Ring held: carrier 666.7 rpm in the same direction (reduction 3.60:1). Carrier held: ring -923.1 rpm, opposite direction (reverse)."
+    },
+    "check": [
+     {
+      "name": "nc",
+      "py": "2400*30/(30+78)",
+      "expect": 666.666667,
+      "tol": 1.333333
+     },
+     {
+      "name": "nr",
+      "py": "-30/78*2400",
+      "expect": -923.076923,
+      "tol": 1.846154
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Ring held, carrier output",
+      "latex": "$$n_c=n_s\\frac{Z_s}{Z_s+Z_r}$$"
+     },
+     {
+      "name": "Carrier held, ring output",
+      "latex": "$$n_r=-\\frac{Z_s}{Z_r}\\,n_s$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A splitter divides main steps into smaller ones; a range change gives low and high groups of the main ratios.",
+   "Four main gears with a splitter and a range change give 4 x 2 x 2 = 16 combinations.",
+   "Overdrive has ratio below 1: output faster than input, engine slower at a given road speed.",
+   "An epicyclic set has sun, planets on a carrier and an annulus; holding or locking members gives reduction, direct drive, overdrive or reverse.",
+   "Automatic transmissions use clutches and brakes on planetary sets to change ratio without sliding gears."
+  ],
+  "formulas": [
+   "u5-t4-F1",
+   "u5-t4-F2"
+  ],
+  "mustDraw": [
+   "u5-f12"
+  ],
+  "oneMinute": "Splitter = small extra steps; range = low and high group. Overdrive i below 1. Epicyclic: sun, planet carrier, annulus. Sun held carrier in ring out: n_r = n_c(1+Zs/Zr). Ring held: n_c = n_s Zs/(Zs+Zr). Carrier held: reverse n_r = -n_s Zs/Zr. Lock two members: direct drive."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler splitter, range, overdrive and epicyclic",
+    "page": "printed p77-89, 117-123 (PDF p86-98, 126-132)"
+   },
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 5 transmission system",
+    "page": "p16"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-5a",
+  "25-4d"
+ ],
+ "sources": [
+  "Heisler p77-89, 117-123",
+  "instinct notebook Unit 5 sections 3 and 4",
+  "lab manual Exp 5 p16"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g8",
+   "concept": "Planetary (epicyclic) gear set: sun, planets, ring and carrier",
+   "search": "planetary gear set sun planet carrier ring gear diagram",
+   "items": [
+    {
+     "file": "img/web/u5/planetary-set-schematic.png",
+     "alt": "Cut-away drawing of a planetary gear set with coloured gears, and boxes marked R, C, S, Brake, Input and Output with arrows.",
+     "caption": "The R, C and S boxes stand for the three members (ring, carrier, sun); one is held by the brake while others are input and output.",
+     "credit": {
+      "title": "File:Planetary gear set schematic.svg",
+      "author": "DaveRcWiki",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Planetary_gear_set_schematic.svg"
+     }
+    },
+    {
+     "file": "img/web/u5/epicyclic-sun-three-planets.jpg",
+     "alt": "CAD drawing of a large sun gear in the centre meshing with three smaller planet gears, with a flat plate around them.",
+     "caption": "The sun is at the centre and the planets mesh with it. Count the planets.",
+     "credit": {
+      "title": "File:Epicyclic Gear Train.jpg",
+      "author": "P.A. Hilton",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Epicyclic_Gear_Train.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g9",
+   "concept": "Epicyclic gearing in real transmissions",
+   "search": "automatic transmission cutaway planetary gear set clutch packs",
+   "items": [
+    {
+     "file": "img/web/u5/automatic-transmission-cutaway.jpg",
+     "alt": "Cutaway photo of an automatic gearbox with the torque converter at the left and clutch packs and gear sets in the case.",
+     "caption": "Torque converter first, then the clutch packs and gear sets in line along one axis.",
+     "credit": {
+      "title": "File:ZF Automatik 6HP26.JPG",
+      "author": "Ralf Pfeifer",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ZF_Automatik_6HP26.JPG"
+     }
+    },
+    {
+     "file": "img/web/u5/lanchester-epicyclic-drawing.jpg",
+     "alt": "Old black-and-white engineering drawing of an epicyclic gearbox in two views, a section above and a plan below, with parts marked by letters.",
+     "caption": "An early epicyclic gearbox drawn in two views; letters mark the parts but no key is shown on the image.",
+     "credit": {
+      "title": "File:Lanchester epicyclic gearbox.jpg",
+      "author": "Rankin Kennedy C.E.",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanchester_epicyclic_gearbox.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

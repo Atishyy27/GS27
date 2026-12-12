@@ -1,0 +1,636 @@
+{
+ "id": "u5-t6",
+ "unit": "u5",
+ "order": 6,
+ "title": "Propeller shaft and joints",
+ "priority": "high",
+ "intro": {
+  "what": "The propeller shaft is the tube that carries drive from the gearbox to the rear axle. Universal joints, a sliding joint and, in some cars, constant-velocity joints let it work while the axle moves. A ball joint is a different part: it is a pivot in the suspension and steering.",
+  "why": "The rear axle moves up and down on its springs relative to the gearbox on its mount. Without joints and a sliding section the shaft would bend or jam.",
+  "where": "2023 Q5a (universal joint, CV joint, ball joint, 2 marks) and 2024 Q5b (propeller shaft layout for RWD, 2 marks).",
+  "learn": [
+   "draw the propeller shaft layout for a rear-wheel-drive car",
+   "say what a universal joint, a CV joint and a ball joint each do",
+   "compute the speed variation of a single Hooke joint"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why a plain rod will not do",
+   "body": [
+    "The gearbox is fixed to the body through rubber mounts. The rear axle hangs from springs and moves up and down over bumps.",
+    "The distance and the angle between them keep changing. A rigid straight rod cannot cope; it needs a joint at each end that allows tilting and a section that slides in and out."
+   ],
+   "terms": [
+    {
+     "t": "propeller shaft",
+     "d": "long hollow shaft carrying torque from the gearbox to the final drive"
+    }
+   ]
+  },
+  {
+   "h": "Universal joint (Hooke's joint)",
+   "body": [
+    "A universal joint is two forks (yokes) joined by a cross piece called the spider. It transmits rotation between two shafts at an angle.",
+    "One catch: when the shafts are at an angle a single joint does not turn the output at a steady speed even if the input is steady. The output speeds up and slows down twice per turn. With two joints in the right phase and with equal angles, the variations cancel."
+   ],
+   "analogy": "Like a hand turning a crank at an angle: the speed of the far end wobbles unless the other end undoes it.",
+   "terms": [
+    {
+     "t": "spider (cross)",
+     "d": "four-armed piece carrying the bearings of both yokes"
+    },
+    {
+     "t": "working angle",
+     "d": "angle between the two shafts at a joint"
+    }
+   ]
+  },
+  {
+   "h": "Constant-velocity (CV) joint",
+   "body": [
+    "A constant-velocity joint transmits exactly equal speed between two shafts at an angle, at every instant. A common form is the ball-type (Rzeppa) joint: balls in matching grooves of an inner and an outer part, held in the plane that bisects the shaft angle.",
+    "CV joints are used where the angle is large and changing, for example front-wheel-drive driveshafts which must also steer."
+   ]
+  },
+  {
+   "h": "Ball joint: a different job",
+   "body": [
+    "A ball joint is a steel ball on a pin in a socket. It carries the loads of a suspension arm or steering link while letting it swing and turn in all directions.",
+    "It does not transmit engine torque. Do not mix it up with the CV joint just because both contain balls."
+   ]
+  },
+  {
+   "h": "The slip joint",
+   "body": [
+    "The splined slip joint on one end lets the shaft change its length as the axle moves. Splines let it slide while still transmitting torque."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f15",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 165' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f15' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='50' width='70' height='50' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='45' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Gearbox</text><rect x='100' y='70' width='40' height='10' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='120' y='63' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>slip joint</text><circle cx='100' cy='75' r='7' fill='var(--c2)'/><circle cx='300' cy='75' r='7' fill='var(--c2)'/><line x1='100' y1='75' x2='300' y2='75'/><text x='200' y='66' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>propeller shaft</text><text x='100' y='113' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>U-joint</text><text x='300' y='113' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>U-joint</text><rect x='307' y='45' width='70' height='60' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='342' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Differential</text><line x1='342' y1='20' x2='342' y2='45'/><line x1='342' y1='105' x2='342' y2='130'/><text x='342' y='15' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>axle shaft</text><text x='342' y='145' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>to wheels</text><text x='200' y='150' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>Gearbox on the rubber mounts, axle on springs: the angle and length change as the car moves</text></svg>",
+   "alt": "Propeller shaft layout for rear-wheel drive: gearbox, slip joint, universal joint, shaft, universal joint, differential and axle shafts",
+   "caption": "Propeller shaft layout for a rear-wheel-drive car (side view).",
+   "explain": [
+    "Left: gearbox output.",
+    "A sliding (slip) joint at the gearbox end lets the shaft length change as the axle moves up and down.",
+    "A universal joint at each end lets the shaft tilt.",
+    "Right: the differential on the rear axle, which drives the axle shafts to the wheels."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u5-f16",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Hooke's (universal) joint</text> <g fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"> <rect x=\"40\" y=\"203\" width=\"165\" height=\"14\" fill=\"#ddd\"/> <rect x=\"205\" y=\"150\" width=\"14\" height=\"120\" fill=\"#ddd\"/> <rect x=\"219\" y=\"150\" width=\"121\" height=\"12\" fill=\"#ddd\"/> <rect x=\"219\" y=\"258\" width=\"121\" height=\"12\" fill=\"#ddd\"/> <rect x=\"306\" y=\"136\" width=\"28\" height=\"14\" fill=\"#fff\"/><line x1=\"313.0\" y1=\"136\" x2=\"313.0\" y2=\"150\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"136\" x2=\"320.0\" y2=\"150\" stroke-width=\"1\"/><line x1=\"327.0\" y1=\"136\" x2=\"327.0\" y2=\"150\" stroke-width=\"1\"/> <rect x=\"306\" y=\"270\" width=\"28\" height=\"14\" fill=\"#fff\"/><line x1=\"313.0\" y1=\"270\" x2=\"313.0\" y2=\"284\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"270\" x2=\"320.0\" y2=\"284\" stroke-width=\"1\"/><line x1=\"327.0\" y1=\"270\" x2=\"327.0\" y2=\"284\" stroke-width=\"1\"/> <rect x=\"316\" y=\"150\" width=\"8\" height=\"120\" fill=\"#999\"/> <g transform=\"translate(320,210) rotate(30)\"> <rect x=\"124\" y=\"-7\" width=\"92\" height=\"14\" fill=\"#ddd\"/> <rect x=\"110\" y=\"-50\" width=\"14\" height=\"100\" fill=\"#ddd\"/> <rect x=\"18\" y=\"-14\" width=\"92\" height=\"28\" fill=\"#fff\" fill-opacity=\"0.6\"/> <circle r=\"18\" fill=\"#fff\" fill-opacity=\"0.6\"/><circle r=\"10\" fill=\"#bbb\"/> </g> <line x1=\"320\" y1=\"210\" x2=\"490\" y2=\"210\" stroke-dasharray=\"6,3\" stroke-width=\"1\"/> <line x1=\"320\" y1=\"210\" x2=\"471.6\" y2=\"297.5\" stroke-dasharray=\"6,3\" stroke-width=\"1\"/> <path d=\"M480,210 A160,160 0 0 1 458.6,290.0\" stroke-width=\"1.5\"/> <circle cx=\"320\" cy=\"210\" r=\"3\" fill=\"#000\"/> </g> <g stroke=\"#000\" stroke-width=\"1\" fill=\"none\"> <line x1=\"125\" y1=\"192\" x2=\"140\" y2=\"203\"/> <line x1=\"165\" y1=\"132\" x2=\"228\" y2=\"151\"/> <line x1=\"395\" y1=\"176\" x2=\"325\" y2=\"188\"/> <line x1=\"400\" y1=\"127\" x2=\"334\" y2=\"142\"/> <line x1=\"200\" y1=\"306\" x2=\"310\" y2=\"282\"/> <line x1=\"437\" y1=\"199\" x2=\"336\" y2=\"204\"/> <line x1=\"380\" y1=\"338\" x2=\"397\" y2=\"313\"/> <line x1=\"528\" y1=\"340\" x2=\"508\" y2=\"318\"/> <line x1=\"490\" y1=\"244\" x2=\"476\" y2=\"250\"/> </g> <text x=\"90\" y=\"188\">Input shaft</text> <text x=\"130\" y=\"128\" text-anchor=\"end\">Input yoke</text> <text x=\"400\" y=\"180\">Cross (spider)</text> <text x=\"406\" y=\"131\">Needle bearing (trunnion end)</text> <text x=\"196\" y=\"312\" text-anchor=\"end\">Needle bearing</text> <text x=\"442\" y=\"203\" font-size=\"12\">Output-yoke bearings (end view)</text> <text x=\"330\" y=\"352\">Output yoke</text> <text x=\"500\" y=\"360\">Output shaft</text> <text x=\"495\" y=\"242\" font-size=\"12\">Angle between</text> <text x=\"495\" y=\"257\" font-size=\"12\">shafts</text> <text x=\"500\" y=\"275\" font-style=\"italic\" font-size=\"16\">&#946;</text> </svg>",
+   "alt": "Plan view of a Hooke's joint: an input shaft with a fork-shaped yoke, a cross with needle bearing cups at the trunnion ends, and an output yoke and shaft set at an angle beta to the input shaft.",
+   "caption": "Hooke's (universal) joint, plan view: input yoke, cross (spider) with four needle bearings, output yoke, and the angle between the shafts.",
+   "explain": [
+    "The input shaft carries the input yoke, a fork whose two arms lie in the plane of the drawing. The needle bearing cups at the arm ends hold the two vertical trunnions of the cross.",
+    "The cross (spider) has four trunnions. The other two trunnions carry the output yoke; they point at right angles to the page, so they appear as the circle at the centre (front bearing seen end-on, the rear one hidden behind).",
+    "Each trunnion end runs in a needle bearing cup, which lets the yokes rotate on the cross as the angle changes. That gives four needle bearings in all.",
+    "The output yoke is fixed to the output shaft, which is inclined at angle beta to the input shaft (dashed line is the input axis extended).",
+    "With beta not zero, the output shaft speed rises and falls twice every revolution; the speed ratio is not constant."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u5-f17",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 320 130' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f17' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><polyline points='40.0,30.0 47.0,32.8 54.0,40.5 61.0,51.5 68.0,63.9 75.0,75.8 82.0,86.0 89.0,93.7 96.0,98.4 103.0,100.0 110.0,98.4 117.0,93.7 124.0,86.0 131.0,75.8 138.0,63.9 145.0,51.5 152.0,40.5 159.0,32.8 166.0,30.0 173.0,32.8 180.0,40.5 187.0,51.5 194.0,63.9 201.0,75.8 208.0,86.0 215.0,93.7 222.0,98.4 229.0,100.0 236.0,98.4 243.0,93.7 250.0,86.0 257.0,75.8 264.0,63.9 271.0,51.5 278.0,40.5 285.0,32.8 292.0,30.0' stroke='var(--c3)' stroke-width='2'/><line x1='40' y1='100' x2='40' y2='20'/><line x1='40' y1='100' x2='300' y2='100'/><line x1='40' y1='30' x2='300' y2='30'/><text x='25' y='35' text-anchor='middle' fill='currentColor' stroke='none' font-size='9'>1.155</text><text x='25' y='104' text-anchor='middle' fill='currentColor' stroke='none' font-size='9'>0.866</text><text x='170' y='118' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>input shaft angle (0 to 360 degrees)</text><text x='170' y='15' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>output speed / input speed for a 30 degree joint angle</text><line x1='40' y1='65' x2='300' y2='65' stroke-dasharray='3 3'/><text x='24' y='69' text-anchor='middle' fill='currentColor' stroke='none' font-size='9'>1</text></svg>",
+   "alt": "Plot of the ratio of output to input speed of a single Hooke joint at 30 degrees over one revolution, ranging from 0.866 to 1.155 twice per turn",
+   "caption": "Output/input speed ratio of one Hooke joint at 30 degrees: it rises and falls twice per input turn.",
+   "explain": [
+    "Horizontal axis: input shaft angle over one full turn.",
+    "Vertical axis: ratio of output speed to input speed; the dashed line is ratio 1.",
+    "The curve swings between cos(30 degrees) = 0.866 and 1/cos(30 degrees) = 1.155, twice per turn.",
+    "The shaft therefore never turns smoothly at the angle: two joints in phase cancel this."
+   ],
+   "source": "own plot of omega2/omega1 = cos b / (1 - sin^2 b cos^2 theta), derived from the standard Hooke joint relation"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Propeller shaft: hollow tube for stiffness and low mass, balanced to avoid vibration.",
+   "Universal joint: two yokes and a cross with needle-roller bearings in cups.",
+   "Slip joint: internal splines on the yoke sliding on external splines on the shaft.",
+   "CV joint: ball-type with inner race, outer race, cage and balls, in a greased boot.",
+   "Ball joint: ball stud in a socket with a grease or bearing liner."
+  ],
+  "working": [
+   "Drive passes from the gearbox output through the slip joint and first U-joint into the shaft.",
+   "Rotation is carried to the rear U-joint and then the final-drive pinion.",
+   "As the axle moves, the angles change and the slip joint lengthens or shortens the shaft.",
+   "In a single joint the output speed changes cyclically; the second joint in phase cancels it."
+  ],
+  "types": [
+   {
+    "name": "Universal (Hooke's) joint",
+    "desc": "cross and two yokes; speed varies with angle"
+   },
+   {
+    "name": "Constant velocity joint",
+    "desc": "ball type (Rzeppa) or other; equal speed at every angle"
+   },
+   {
+    "name": "Ball joint",
+    "desc": "suspension/steering pivot; does not transmit drive torque"
+   },
+   {
+    "name": "Slip joint",
+    "desc": "splined joint absorbing length change"
+   }
+  ],
+  "functions": [
+   "transmit torque across a changing angle",
+   "permit shaft length change",
+   "isolate axle movement from the gearbox"
+  ],
+  "advantages": [
+   "U-joints: simple, strong",
+   "CV: smooth drive at big angles"
+  ],
+  "disadvantages": [
+   "U-joint: speed fluctuation and vibration at large angle",
+   "CV: more complex and costly",
+   "slip joint: wear and clunk if not lubricated"
+  ],
+  "applications": [
+   "propeller shaft of rear-drive vehicles",
+   "driveshafts of front-drive cars (CV)",
+   "suspension and steering linkages (ball joints)"
+  ],
+  "terms": [
+   "propeller shaft",
+   "universal joint",
+   "spider",
+   "yoke",
+   "slip joint",
+   "CV joint",
+   "Rzeppa",
+   "ball joint",
+   "working angle"
+  ]
+ },
+ "definitions": {
+  "dense": "A universal joint is a cross-and-yoke coupling that transmits torque between two shafts whose axes intersect at an angle; a constant-velocity joint is a coupling that gives equal instantaneous angular speed on both sides at any angle; a ball joint is a ball-and-socket pivot for suspension and steering links.",
+  "book": "Heisler pp212-218 and 337-338: the Hooke joint output speed varies between N cos(beta) and N / cos(beta) (paraphrased).",
+  "simple": "Universal joint: bends the drive around an angle. CV joint: bends it without speed wobble. Ball joint: just a pivot, no drive.",
+  "real": "A universal joint is like your wrist turning a screwdriver at an angle; a ball joint is like your shoulder."
+ },
+ "formulas": [
+  {
+   "id": "u5-t6-F1",
+   "name": "Speed extremes of a single Hooke joint",
+   "latex": "$$N_{min}=N_{in}\\cos\\beta,\\qquad N_{max}=\\frac{N_{in}}{\\cos\\beta}$$",
+   "symbols": [
+    {
+     "sym": "$N_{in}$",
+     "meaning": "input speed (constant)",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$\\beta$",
+     "meaning": "angle between the shafts",
+     "unit": "degree"
+    },
+    {
+     "sym": "$N_{min},N_{max}$",
+     "meaning": "extreme output speeds",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Estimating the speed fluctuation of one joint.",
+   "conditions": "Constant input speed. The extremes occur 90 degrees of rotation apart; the output is not steady at either.",
+   "mistakes": [
+    "using sin instead of cos",
+    "treating the extremes as the steady output speed",
+    "thinking two joints always cancel; they must be in phase with equal angles"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t6-e1",
+   "level": "easy",
+   "question": "A single Hooke joint turns at 500 rpm input with a shaft angle of 30 degrees. Find the minimum and maximum output speeds.",
+   "given": [
+    {
+     "sym": "$N_{in}$",
+     "val": "500",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$\\beta$",
+     "val": "30",
+     "unit": "degree"
+    }
+   ],
+   "find": "N min and N max",
+   "formulaRef": "u5-t6-F1",
+   "why": "Use the extreme-speed formulas.",
+   "steps": [
+    {
+     "say": "Minimum.",
+     "latex": "$$N_{min}=N_{in}\\cos\\beta=500\\cos 30^\\circ=433.0\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Maximum.",
+     "latex": "$$N_{max}=\\frac{N_{in}}{\\cos\\beta}=\\frac{500}{\\cos 30^\\circ}=577.4\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "433.0 rpm to 577.4 rpm"
+   },
+   "interpret": "Even with a steady input the output swings between these twice per turn.",
+   "check": [
+    {
+     "name": "min",
+     "py": "500*cos(radians(30))",
+     "expect": 433.012702,
+     "tol": 0.866025
+    },
+    {
+     "name": "max",
+     "py": "500/cos(radians(30))",
+     "expect": 577.350269,
+     "tol": 1.154701
+    }
+   ],
+   "source": "Heisler model as cited in the notebook"
+  },
+  {
+   "id": "u5-t6-e2",
+   "level": "exam",
+   "question": "A propeller shaft joint runs at 2400 rpm and a working angle of 20 degrees. Find the extremes of the output speed and the total fluctuation as a percentage of the input speed. What angle would limit the maximum to 10 percent above the input?",
+   "given": [
+    {
+     "sym": "$N_{in}$",
+     "val": "2400",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$\\beta$",
+     "val": "20",
+     "unit": "degree"
+    }
+   ],
+   "find": "N min, N max, fluctuation percent, beta for 10 percent",
+   "formulaRef": "u5-t6-F1",
+   "why": "Max over input equals 1/cos beta.",
+   "steps": [
+    {
+     "say": "Extremes.",
+     "latex": "$$N_{min}=N_{in}\\cos\\beta=2400\\cos20^\\circ=2255.3,\\quad N_{max}=\\frac{N_{in}}{\\cos\\beta}=\\frac{2400}{\\cos20^\\circ}=2554.0\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Fluctuation.",
+     "latex": "$$\\frac{N_{max}-N_{min}}{N_{in}}\\times100=12.45\\%$$"
+    },
+    {
+     "say": "Angle for +10 percent.",
+     "latex": "$$\\frac{1}{\\cos\\beta}=1.10\\ \\Rightarrow\\ \\beta=\\cos^{-1}\\Big(\\frac{1}{1.10}\\Big)=24.62^\\circ$$"
+    }
+   ],
+   "answer": {
+    "text": "2255.3 to 2554.0 rpm, total fluctuation 12.45 percent of input; beta = 24.62 degrees for +10 percent"
+   },
+   "interpret": "Fluctuation grows quickly with angle, so propeller-shaft angles are kept small and two joints are used in phase.",
+   "check": [
+    {
+     "name": "min",
+     "py": "2400*cos(radians(20))",
+     "expect": 2255.26229,
+     "tol": 4.510525
+    },
+    {
+     "name": "max",
+     "py": "2400/cos(radians(20))",
+     "expect": 2554.026654,
+     "tol": 5.108053
+    },
+    {
+     "name": "fluct",
+     "py": "(2400/cos(radians(20))-2400*cos(radians(20)))/2400*100",
+     "expect": 12.448515,
+     "tol": 0.024897
+    },
+    {
+     "name": "beta",
+     "py": "degrees(acos(1/1.1))",
+     "expect": 24.619977,
+     "tol": 0.04924
+    }
+   ],
+   "source": "own, same formula"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define each joint in one line with a tiny sketch: universal (cross and yokes), CV (ball in grooves), ball joint (ball stud in socket).",
+   "keywords": [
+    "universal joint",
+    "constant velocity",
+    "ball joint",
+    "angle"
+   ],
+   "drawing": "Cross and yokes, grooved ball CV cup, spherical pin and socket."
+  },
+  "three": {
+   "format": "Explain why the propeller shaft needs a slip joint and a universal joint at each end, with the speed variation of a single joint.",
+   "keywords": [
+    "slip joint",
+    "spline",
+    "working angle"
+   ],
+   "drawing": "Propeller shaft layout."
+  },
+  "seven": {
+   "format": "Draw the propeller shaft layout for a RWD car and describe each part and why joints are needed.",
+   "keywords": [
+    "gearbox",
+    "slip joint",
+    "universal joint",
+    "propeller shaft",
+    "differential",
+    "rear axle"
+   ],
+   "drawing": "Lab manual power train (u5-f1) and the layout (u5-f15).",
+   "structure": [
+    "purpose",
+    "labelled layout",
+    "function of slip joint and U-joints",
+    "CV joint and speed fluctuation note",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "calling a ball joint a CV joint",
+   "omitting the slip joint",
+   "saying one joint always gives a smooth output",
+   "joining shafts with unequal angles when cancelling"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t6-s1",
+    "marks": 2,
+    "q": "What is a universal joint?",
+    "a": "A cross-and-yoke coupling that transmits torque between two shafts at an angle; the angle may change in service."
+   },
+   {
+    "id": "u5-t6-s2",
+    "marks": 2,
+    "q": "What is a CV joint and where is it used?",
+    "a": "A joint that transmits equal instantaneous speed at any angle, e.g. a ball-type Rzeppa joint on the driveshafts of front-wheel-drive cars."
+   },
+   {
+    "id": "u5-t6-s3",
+    "marks": 2,
+    "q": "What does a ball joint do?",
+    "a": "It is a ball-and-socket pivot in suspension and steering linkages, allowing angular movement while transmitting linkage forces; it does not carry engine torque."
+   },
+   {
+    "id": "u5-t6-s4",
+    "marks": 2,
+    "q": "Why does a propeller shaft have a slip joint?",
+    "a": "The axle moves relative to the gearbox, so the shaft length changes; the splined slip joint absorbs it."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t6-m1",
+    "marks": 1,
+    "q": "A single Hooke joint at a constant input speed gives an output that",
+    "options": [
+     "is perfectly steady",
+     "varies twice per turn",
+     "varies once per turn",
+     "is always faster"
+    ],
+    "answer": 1,
+    "why": [
+     "Only two joints in phase cancel the variation.",
+     "Correct.",
+     "Twice per turn.",
+     "It also goes slower."
+    ]
+   },
+   {
+    "id": "u5-t6-m2",
+    "marks": 1,
+    "q": "The joint that transmits no drive torque is the",
+    "options": [
+     "universal joint",
+     "CV joint",
+     "ball joint",
+     "slip joint"
+    ],
+    "answer": 2,
+    "why": [
+     "It transmits torque.",
+     "It transmits torque.",
+     "Correct: it is a suspension/steering pivot.",
+     "It transmits torque while sliding."
+    ]
+   },
+   {
+    "id": "u5-t6-m3",
+    "marks": 1,
+    "q": "The slip joint in a propeller shaft allows",
+    "options": [
+     "angular change",
+     "length change",
+     "speed multiplication",
+     "reverse"
+    ],
+    "answer": 1,
+    "why": [
+     "Universal joints take the angle.",
+     "Correct.",
+     "It does not change speed.",
+     "Not its job."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t6-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A single joint at 1800 rpm and 15 degrees. Find the minimum and maximum output speeds.",
+    "given": [],
+    "find": "N min, N max",
+    "steps": [
+     {
+      "say": "Minimum and maximum.",
+      "latex": "$$N_{min}=N_{in}\\cos\\beta=1800\\cos15^\\circ=1738.7,\\quad N_{max}=\\frac{N_{in}}{\\cos\\beta}=\\frac{1800}{\\cos15^\\circ}=1863.5\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "1738.7 rpm and 1863.5 rpm"
+    },
+    "check": [
+     {
+      "name": "min",
+      "py": "1800*cos(radians(15))",
+      "expect": 1738.666487,
+      "tol": 3.477333
+     },
+     {
+      "name": "max",
+      "py": "1800/cos(radians(15))",
+      "expect": 1863.497125,
+      "tol": 3.726994
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Minimum speed",
+      "latex": "$$N_{min}=N_{in}\\cos\\beta$$"
+     },
+     {
+      "name": "Maximum speed",
+      "latex": "$$N_{max}=\\frac{N_{in}}{\\cos\\beta}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The propeller shaft carries drive from gearbox to rear axle; U-joints at the ends and a slip joint take angle and length changes.",
+   "A universal joint is a cross and two yokes; a single joint gives a cyclic speed variation.",
+   "A CV joint gives equal speed at any angle, typically ball type on driveshafts.",
+   "A ball joint is a suspension or steering pivot and carries no drive torque.",
+   "Single-joint extremes are N cos beta and N / cos beta, and two joints in phase with equal angles cancel them."
+  ],
+  "formulas": [
+   "u5-t6-F1"
+  ],
+  "mustDraw": [
+   "u5-f15",
+   "u5-f1"
+  ],
+  "oneMinute": "Layout: gearbox, slip joint, U-joint, shaft, U-joint, differential. Universal joint: cross and two yokes, speed varies. CV joint: equal speed, ball type. Ball joint: suspension pivot, no torque. Extremes: N cos beta and N / cos beta."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 3 power train",
+    "page": "p13"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler joints",
+    "page": "printed p212-218, 337-338 (PDF p221-227, 346-347)"
+   }
+  ],
+  "yt": []
+ },
+ "gap": "No real drawing of the joints exists in the catalog; the layout reuses the lab power-train drawing (u5-f1) and own schematics are used for the joints.",
+ "pyqRefs": [
+  "23-5a",
+  "24-5b"
+ ],
+ "sources": [
+  "lab manual Exp 3 p6",
+  "Heisler p212-218, 337-338",
+  "instinct notebook Unit 5 section 8"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g12",
+   "concept": "Universal (Hooke's) joint",
+   "search": "universal joint cardan hooke joint yoke cross diagram",
+   "items": [
+    {
+     "file": "img/web/u5/universal-joint-line-drawing.png",
+     "alt": "Black-and-white line drawing of a universal joint: two U-shaped yokes joined by a cross piece, each with a shaft.",
+     "caption": "Two yokes at right angles to each other are joined by a cross; the shaft can bend at the joint.",
+     "credit": {
+      "title": "File:Universal Joint (PSF).png",
+      "author": "Pearson Scott Foresman",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Universal_Joint_(PSF).png"
+     }
+    },
+    {
+     "file": "img/web/u5/cardan-shaft-on-machine.jpg",
+     "alt": "Photo of a propeller shaft with a universal joint at each end, connected to a blue machine.",
+     "caption": "A joint at each end lets the shaft work at an angle between two units.",
+     "credit": {
+      "title": "File:Cardan Shaft.jpg",
+      "author": "IP83",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cardan_Shaft.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g13",
+   "concept": "Constant velocity (CV) joints",
+   "search": "constant velocity joint ball type tripod type driveshaft boot",
+   "items": [
+    {
+     "file": "img/web/u5/cv-joint-ball-render.png",
+     "alt": "3D render of a ball-type CV joint: a translucent housing and cage with several balls between two angled shafts.",
+     "caption": "Balls running between the housing and inner part let the shaft turn at an angle.",
+     "credit": {
+      "title": "File:Cv joint large.png",
+      "author": "Anrp",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Cv_joint_large.png"
+     }
+    },
+    {
+     "file": "img/web/u5/cv-half-axle-boot.jpg",
+     "alt": "Photo of a half axle with a ribbed rubber boot around the joint and a splined end.",
+     "caption": "The rubber boot holds grease around the joint.",
+     "credit": {
+      "title": "File:CV joint half axle.jpg",
+      "author": "BiH",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:CV_joint_half_axle.jpg"
+     }
+    },
+    {
+     "file": "img/web/u5/tripod-joint-section.png",
+     "alt": "Cross-section drawing of a tripod joint: a splined centre with three arms, each carrying a rolling part.",
+     "caption": "Three arms with rollers instead of balls: the tripod type of CV joint.",
+     "credit": {
+      "title": "File:Tripod half axle.png",
+      "author": "Martin Jediny",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tripod_half_axle.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g14",
+   "concept": "Slip joint (sliding spline) in the propeller shaft",
+   "search": "propeller shaft slip joint spline sliding sleeve",
+   "items": [
+    {
+     "file": "img/web/u5/propshaft-slip-joint-render.png",
+     "alt": "3D drawing of a shaft with a universal joint at each end and a transparent splined sliding section in the middle.",
+     "caption": "The splined middle section can slide in and out, so the shaft length can change as the axle moves.",
+     "credit": {
+      "title": "File:Cardan-joint spline-shaft 3D transparent.png",
+      "author": "Silberwolf",
+      "license": "CC BY-SA 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Cardan-joint_spline-shaft_3D_transparent.png"
+     }
+    }
+   ]
+  }
+ ]
+}

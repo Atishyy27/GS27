@@ -1,0 +1,449 @@
+{
+  "id": "u4-t2",
+  "unit": "u4",
+  "order": 2,
+  "title": "Sound and noise basics, decibels and the inverse square law",
+  "priority": "high",
+  "intro": {
+    "what": "Noise is unwanted sound. Sound is a pressure wave; we describe it by its pressure p, intensity I (power per area) and power W, and we state each on a decibel (dB) scale against a reference: SPL (20 micro-pascal), SIL (1e-12 W/m^2), SWL (1e-12 W).",
+    "why": "Every year there is one question of seven short definitions (2024, 2023, 2019, MST 2025, MST 2019) plus the 6 dB proof (2023). They are the easiest marks in the paper if the references are known.",
+    "learn": [
+      "write the three level formulas with their reference values",
+      "state 20 Hz to 20 kHz and 20 micro-pascal to 20 Pa (0 to 120 dB)",
+      "prove that doubling the distance drops the level by 6 dB",
+      "use the dB arithmetic: level = 10 log of a power ratio, 20 log of a pressure ratio"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Why a decibel scale",
+      "body": [
+        "The quietest sound we hear is 20 micro-pascal and the pain limit is 20 pascal: a ratio of one million. A log scale squeezes this to 0 to 120 dB.",
+        "Decibel is always a ratio. dB = 10 log10 (power ratio) or 20 log10 (pressure ratio), because power goes as pressure squared."
+      ]
+    },
+    {
+      "h": "The three levels",
+      "body": [
+        "SPL (sound pressure level) is what a microphone reads: L_p = 20 log10 (p / 2e-5 Pa). SIL (sound intensity level) uses intensity: L_I = 10 log10 (I / 1e-12 W/m^2). SWL (sound power level) belongs to the source: L_W = 10 log10 (W / 1e-12 W).",
+        "In a free field at 20 C air, intensity I = p^2 / (rho c), with rho c = 415 rayl, so SPL and SIL are almost equal. Power W = I x area."
+      ]
+    },
+    {
+      "h": "Decibel arithmetic you need",
+      "body": [
+        "Doubling the power adds 3 dB (10 log 2 = 3.01). Doubling the pressure adds 6 dB (20 log 2 = 6.02). Ten times the pressure adds 20 dB.",
+        "Two equal 90 dB sources together give 90 + 3 = 93 dB, not 180 dB; levels are not added directly, powers are.",
+        "Inverse square law: in a free field the intensity of a point source is W / (4 pi r^2). Double the distance and the area is 4 times larger, so the level drops 6 dB. For other distances use L2 = L1 - 20 log (r2 / r1)."
+      ]
+    },
+    {
+      "h": "Ranges to remember",
+      "body": [
+        "Frequency: 20 Hz to 20 kHz audible; below is infrasound, above is ultrasound.",
+        "Pressure: 20 micro-pascal (0 dB, threshold of hearing at 1 kHz) to 20 Pa (120 dB, threshold of pain)."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u4-f3",
+      "kind": "svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 215\" width=\"100%\" role=\"img\" font-family=\"sans-serif\" font-size=\"11\"><rect width=\"620\" height=\"215\" fill=\"#fff\"/><text x=\"20\" y=\"22\" font-weight=\"bold\">Point source in a free field: same power through a larger area</text><circle cx=\"120\" cy=\"150\" r=\"5\" fill=\"#c0392b\"/><text x=\"105\" y=\"175\">source W</text><circle cx=\"120\" cy=\"150\" r=\"50\" fill=\"none\" stroke=\"#1f6fb2\" stroke-width=\"1.5\"/><circle cx=\"120\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"#1f6fb2\" stroke-width=\"1.5\"/><line x1=\"120\" y1=\"150\" x2=\"170\" y2=\"150\" stroke=\"#345\"/><text x=\"136\" y=\"144\">r</text><line x1=\"120\" y1=\"150\" x2=\"120\" y2=\"50\" stroke=\"#345\" stroke-dasharray=\"4\"/><text x=\"124\" y=\"95\">2r</text><text x=\"260\" y=\"80\">Area of sphere = 4 pi r^2</text><text x=\"260\" y=\"105\">Double r: area x 4, so I falls to 1/4</text><text x=\"260\" y=\"130\">I = W / (4 pi r^2), p proportional to 1/r</text><text x=\"260\" y=\"155\" font-weight=\"bold\">Level falls by 20 log 2 = 6.02 dB</text><text x=\"260\" y=\"180\" fill=\"#555\">per doubling of distance (free field only)</text></svg>",
+      "alt": "Inverse square law: spherical spreading from a point source",
+      "caption": "A point source radiates through spheres of radius r and 2r. The area grows four times, so intensity falls to a quarter.",
+      "explain": [
+        "The same power W passes through every sphere around the source.",
+        "Area of a sphere is 4 pi r^2, so I = W / (4 pi r^2).",
+        "Doubling r makes the area 4 times larger, so I falls to I/4 and the level falls by 10 log 4 = 6.02 dB."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "SPL L_p = 20 log10 (p / 20 micro-pascal); SIL L_I = 10 log10 (I / 1e-12 W/m^2); SWL L_W = 10 log10 (W / 1e-12 W). Audible 20 Hz to 20 kHz, 20 micro-pascal (0 dB) to 20 Pa (120 dB). Inverse square law: level falls 6 dB per doubling of distance.",
+    "book": "Intensity of a point source in a free field I = W / 4 pi r^2 and I = p^2 / (rho c). Therefore L_p2 - L_p1 = -20 log10 (r2 / r1).",
+    "simple": "A decibel says how many times bigger a sound is on a log scale; moving twice as far from a small source makes it 6 dB quieter.",
+    "real": "Standing 10 m from a loudspeaker and then 20 m: you lose 6 dB; at 100 m you lose 20 dB."
+  },
+  "formulas": [
+    {
+      "id": "u4-t2-F1",
+      "name": "Sound pressure level",
+      "latex": "$$L_p=20\\log_{10}\\frac{p}{p_0},\\ \\ p_0=20\\ \\mu\\mathrm{Pa}$$",
+      "symbols": [
+        {
+          "sym": "$p$",
+          "meaning": "rms sound pressure",
+          "unit": "Pa"
+        },
+        {
+          "sym": "$p_0$",
+          "meaning": "reference pressure",
+          "unit": "Pa"
+        }
+      ],
+      "when": "SPL from pressure, or pressure from SPL.",
+      "conditions": "rms pressure.",
+      "mistakes": [
+        "10 log instead of 20 log for pressure"
+      ]
+    },
+    {
+      "id": "u4-t2-F2",
+      "name": "Intensity and power levels",
+      "latex": "$$L_I=10\\log_{10}\\frac{I}{I_0},\\ \\ L_W=10\\log_{10}\\frac{W}{W_0}$$",
+      "symbols": [
+        {
+          "sym": "$I_0$",
+          "meaning": "reference intensity 1e-12",
+          "unit": "W/m^2"
+        },
+        {
+          "sym": "$W_0$",
+          "meaning": "reference power 1e-12",
+          "unit": "W"
+        }
+      ],
+      "when": "Definitions and intensity problems.",
+      "conditions": "Free field for I = W / 4 pi r^2.",
+      "mistakes": [
+        "using 20 log for intensity"
+      ]
+    },
+    {
+      "id": "u4-t2-F3",
+      "name": "Inverse square law",
+      "latex": "$$L_2=L_1-20\\log_{10}\\frac{r_2}{r_1}$$",
+      "symbols": [
+        {
+          "sym": "$r$",
+          "meaning": "distance from source",
+          "unit": "m"
+        },
+        {
+          "sym": "$L$",
+          "meaning": "level at that distance",
+          "unit": "dB"
+        }
+      ],
+      "when": "Level at another distance.",
+      "conditions": "Point source in a free field (no reflections).",
+      "mistakes": [
+        "applying it in a reverberant room"
+      ]
+    },
+    {
+      "id": "u4-t2-F4",
+      "name": "Free-field level from power level",
+      "latex": "$$L_p=L_W-20\\log_{10}r-11\\ \\mathrm{dB}$$",
+      "symbols": [
+        {
+          "sym": "$L_W$",
+          "meaning": "source power level",
+          "unit": "dB"
+        },
+        {
+          "sym": "$r$",
+          "meaning": "distance",
+          "unit": "m"
+        }
+      ],
+      "when": "SPL at r from a point source of known power.",
+      "conditions": "Free field, omnidirectional source.",
+      "mistakes": [
+        "forgetting the 11 dB (10 log 4 pi = 10.99)"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u4-t2-e1",
+      "level": "easy",
+      "question": "A sound has p = 0.2 Pa. Find SPL. A second has p = 2 Pa. Find SPL and the difference. (Practice.)",
+      "given": [
+        {
+          "sym": "$p_1$",
+          "val": "0.2",
+          "unit": "Pa"
+        },
+        {
+          "sym": "$p_2$",
+          "val": "2",
+          "unit": "Pa"
+        }
+      ],
+      "find": "L_p1, L_p2",
+      "why": "Use the 20 log formula; ten times the pressure is 20 dB.",
+      "steps": [
+        {
+          "say": "First sound.",
+          "latex": "$$L_{p1}=20\\log_{10}\\frac{0.2}{2\\times10^{-5}}=80\\ \\mathrm{dB}$$"
+        },
+        {
+          "say": "Second sound.",
+          "latex": "$$L_{p2}=20\\log_{10}\\frac{2}{2\\times10^{-5}}=100\\ \\mathrm{dB}$$"
+        },
+        {
+          "say": "CHECK: pressure x 10 = +20 dB."
+        }
+      ],
+      "answer": {
+        "text": "80 dB and 100 dB"
+      },
+      "check": [
+        {
+          "name": "Lp1",
+          "py": "20*log10(0.2/20e-6)",
+          "expect": 80.0,
+          "tol": 1e-06
+        },
+        {
+          "name": "Lp2",
+          "py": "20*log10(2/20e-6)",
+          "expect": 100.0,
+          "tol": 1e-06
+        }
+      ],
+      "source": "practice example"
+    },
+    {
+      "id": "u4-t2-e2",
+      "level": "exam",
+      "question": "A point source of 1 W radiates in a free field. Find I and SIL at r = 10 m, and its SWL. Then find the SIL at 20 m. (Practice.)",
+      "given": [
+        {
+          "sym": "$W$",
+          "val": "1",
+          "unit": "W"
+        },
+        {
+          "sym": "$r$",
+          "val": "10",
+          "unit": "m"
+        }
+      ],
+      "find": "I, L_I, L_W, L_I at 20 m",
+      "why": "Spread power over the sphere; level of the intensity; then the inverse square law.",
+      "steps": [
+        {
+          "say": "Intensity.",
+          "latex": "$$I=\\frac{1}{4\\pi(10)^2}=7.958\\times10^{-4}\\ \\mathrm{W/m^2}$$"
+        },
+        {
+          "say": "Intensity level.",
+          "latex": "$$L_I=10\\log_{10}\\frac{7.958\\times10^{-4}}{10^{-12}}=89.0\\ \\mathrm{dB}$$"
+        },
+        {
+          "say": "Power level.",
+          "latex": "$$L_W=10\\log_{10}\\frac{1}{10^{-12}}=120\\ \\mathrm{dB}$$"
+        },
+        {
+          "say": "At 20 m: doubled distance.",
+          "latex": "$$L_I=89.0-6.02=83.0\\ \\mathrm{dB}$$"
+        },
+        {
+          "say": "CHECK: L_W - 20 log 10 - 11 = 120 - 20 - 11 = 89 dB."
+        }
+      ],
+      "answer": {
+        "text": "I = $7.96\\times10^{-4}$ W/$m^2$, $L_{I}$ = 89.0 dB, $L_{W}$ = 120 dB, 83.0 dB at 20 m"
+      },
+      "check": [
+        {
+          "name": "I",
+          "py": "1/(4*pi*100)",
+          "expect": 0.0007958,
+          "tol": 1e-06
+        },
+        {
+          "name": "LI",
+          "py": "10*log10(1/(4*pi*100)/1e-12)",
+          "expect": 89.0,
+          "tol": 0.01
+        },
+        {
+          "name": "LW",
+          "py": "10*log10(1/1e-12)",
+          "expect": 120.0,
+          "tol": 1e-09
+        },
+        {
+          "name": "20 m",
+          "py": "10*log10(1/(4*pi*400)/1e-12)",
+          "expect": 82.99,
+          "tol": 0.01
+        }
+      ],
+      "source": "practice example"
+    }
+  ],
+  "exam": {
+    "two": "Define SPL or SWL or SIL with the reference value, or state the audible frequency range and the threshold pressures.",
+    "three": "Define SIL and state the inverse square law; or state the 6 dB per doubling and give the reason.",
+    "seven": "Seven short definitions (2024, 2023, 2019): SPL, SWL, SIL, thresholds, audible range, inverse square law, anechoic chamber, sensor sensitivities; or define SIL and prove the 6 dB fall (2023).",
+    "mistakes": [
+      "using 10 log for pressure ratios",
+      "writing the references wrongly (20 micro-pascal, 1e-12 W/m^2, 1e-12 W)",
+      "saying 'doubling the distance halves the sound' (it is 6 dB, I falls to a quarter)",
+      "adding decibels directly",
+      "applying the 6 dB rule in a reverberant room"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u4-t2-s1",
+        "marks": 2,
+        "q": "Define sound pressure level.",
+        "a": "L_p = 20 log10 (p / p0), p0 = 20 micro-pascal, in dB."
+      },
+      {
+        "id": "u4-t2-s2",
+        "marks": 2,
+        "q": "Give the audible frequency and pressure range.",
+        "a": "20 Hz to 20 kHz; 20 micro-pascal (0 dB) to 20 Pa (120 dB)."
+      },
+      {
+        "id": "u4-t2-s3",
+        "marks": 3,
+        "q": "State the inverse square law and its result in dB.",
+        "a": "In a free field I is proportional to 1/r^2 (p to 1/r). The level falls 20 log (r2/r1) dB, which is 6 dB for each doubling of distance."
+      },
+      {
+        "id": "u4-t2-s4",
+        "marks": 2,
+        "q": "What do accelerometer sensitivity and impact hammer sensitivity measure?",
+        "a": "Output per unit input: mV/g (or pC/g) for the accelerometer, mV/N for the hammer."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u4-t2-m1",
+        "marks": 1,
+        "q": "Reference pressure for SPL is",
+        "options": [
+          "20 micro-pascal",
+          "20 pascal",
+          "1 micro-pascal",
+          "1 pascal"
+        ],
+        "answer": 0,
+        "why": [
+          "Correct: 2e-5 Pa.",
+          "That is the pain threshold.",
+          "Used in water acoustics, not air.",
+          "That is 94 dB."
+        ]
+      },
+      {
+        "id": "u4-t2-m2",
+        "marks": 1,
+        "q": "Doubling the distance from a point source in a free field changes the level by",
+        "options": [
+          "-3 dB",
+          "-6 dB",
+          "-12 dB",
+          "-20 dB"
+        ],
+        "answer": 1,
+        "why": [
+          "That is halving the power, not the distance.",
+          "Correct: 20 log 2 = 6.02 dB.",
+          "That is 4 times the distance.",
+          "That is 10 times the distance."
+        ]
+      },
+      {
+        "id": "u4-t2-m3",
+        "marks": 1,
+        "q": "Two equal 80 dB sources run together give about",
+        "options": [
+          "160 dB",
+          "83 dB",
+          "90 dB",
+          "80 dB"
+        ],
+        "answer": 1,
+        "why": [
+          "Levels are not added directly.",
+          "Correct: 80 + 10 log 2 = 83.0 dB.",
+          "That would be 10 times the power.",
+          "Only one source's level."
+        ]
+      },
+      {
+        "id": "u4-t2-m4",
+        "marks": 1,
+        "q": "The pressure at the threshold of pain is about",
+        "options": [
+          "20 micro-pascal",
+          "20 Pa",
+          "200 Pa",
+          "1 kPa"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the threshold of hearing.",
+          "Correct: 20 Pa = 120 dB.",
+          "That would be 140 dB.",
+          "Far above the pain level."
+        ]
+      }
+    ],
+    "numerical": [
+      {
+        "id": "u4-t2-n1",
+        "marks": 3,
+        "question": "SPL is 70 dB at 5 m from a point source in a free field. Find the SPL at 20 m. (Practice.)",
+        "steps": [
+          {
+            "say": "Distance ratio 20/5 = 4.",
+            "latex": "$$\\Delta L=-20\\log_{10}4=-12.04\\ \\mathrm{dB}$$"
+          },
+          {
+            "say": "New level.",
+            "latex": "$$L_2=70-12.04=57.96\\ \\mathrm{dB}$$"
+          }
+        ],
+        "answer": {
+          "text": "57.96 dB, about 58 dB"
+        },
+        "check": [
+          {
+            "name": "drop",
+            "py": "20*log10(4)",
+            "expect": 12.04,
+            "tol": 0.01
+          },
+          {
+            "name": "L2",
+            "py": "70-20*log10(20/5)",
+            "expect": 57.96,
+            "tol": 0.01
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "L_p = 20 log (p/2e-5 Pa); L_I = 10 log (I/1e-12); L_W = 10 log (W/1e-12).",
+      "Audible: 20 Hz to 20 kHz, 20 micro-pascal (0 dB) to 20 Pa (120 dB).",
+      "Free field: I = W / 4 pi r^2, so the level falls 6 dB per doubling of distance.",
+      "20 log for pressure, 10 log for power or intensity; doubling power is +3 dB.",
+      "Anechoic chamber = free-field room with absorbing wedges."
+    ],
+    "oneMinute": "Three levels with references 2e-5 Pa, 1e-12 W/m^2 and 1e-12 W. 0 to 120 dB. Spheres: area 4 pi r^2, double r gives 4 times the area and -6.02 dB. Do not add dB directly.",
+    "mustDraw": [
+      "u4-f3"
+    ]
+  },
+  "pyqRefs": [
+    "24-4b",
+    "23-4b",
+    "23-4c",
+    "19-4b",
+    "m25b-2",
+    "m19a-1"
+  ]
+}

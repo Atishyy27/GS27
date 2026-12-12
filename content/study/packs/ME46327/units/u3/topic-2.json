@@ -1,0 +1,145 @@
+{
+ "id": "u3-t2",
+ "unit": "u3",
+ "order": 2,
+ "title": "Steepest descent and gradient descent",
+ "priority": "high",
+ "intro": {
+  "what": "Walk downhill on f by moving along the negative gradient, with either the exact best step (steepest descent) or a fixed learning rate (gradient descent).",
+  "why": "This is how the cost function of a machine learning model is minimised. Questions 25-3a, 23-3a, 22-3a, 24-3a, m26b-2 and 24-3b all use it.",
+  "learn": [
+   "write S = -grad f and the update",
+   "find the exact step lambda* from df/dlambda = 0",
+   "choose and judge a learning rate alpha",
+   "name the variants: batch, SGD, mini-batch, momentum, Nesterov, AdaGrad, RMSProp, Adam"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Direction and exact step",
+   "body": [
+    "The gradient points uphill, so the search direction is S = -g. For a quadratic, the exact step is lambda* = g^T g / g^T Q g, from setting df/dlambda = 0 along the line."
+   ]
+  },
+  {
+   "h": "Fixed learning rate",
+   "body": [
+    "Gradient descent uses X_new = X - alpha grad f with a fixed alpha. Too big: overshoots or diverges. Too small: correct but slow. For f = w^2 + ..., the factor per step is 1 - 2 alpha, so you need 0 < alpha < 1."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Steepest descent moves along S = -grad f and picks the step lambda that minimises f along S. Gradient descent replaces the line search with a fixed learning rate alpha. Variants change how the gradient is computed or how the step is scaled.",
+  "book": "S = -g. Exact step: lambda* = g^T g / g^T Q g. Fixed rate: X_new = X - alpha g. Converges for 0 < alpha < 1 on f = w^2 + ...",
+  "simple": "Walk downhill. Either measure the best step on the slope, or take a fixed stride.",
+  "real": "Walking down a hill in fog: you feel the slope, then decide how far to step."
+ },
+ "exam": {
+  "two": "Write S = -g and the update X_new = X + lambda S (or X - alpha g).",
+  "three": "Write the gradient, lambda* or the factor per step, and the first iterate with f.",
+  "seven": [
+   "gradient vector",
+   "direction S = -g",
+   "exact step from df/dlambda = 0 (or fixed alpha)",
+   "table of 3 to 5 iterations with f values",
+   "grad = 0 solved for the limit point",
+   "minimum value and a check (Hessian positive definite)",
+   "comment on the learning rate or the zig-zag"
+  ],
+  "mistakes": [
+   "moving along +g instead of -g",
+   "using alpha where the exact step is asked (or the reverse)",
+   "stopping after one iteration without the table or the limit",
+   "forgetting f values in the table"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t2-s1",
+    "marks": 2,
+    "q": "Write the steepest descent search direction.",
+    "a": "S = -grad f, the direction of fastest decrease."
+   },
+   {
+    "id": "u3-t2-s2",
+    "marks": 3,
+    "q": "Give the exact step for a quadratic f and where it comes from.",
+    "a": "lambda* = g^T g / g^T Q g, from df/dlambda = 0 along X + lambda S."
+   },
+   {
+    "id": "u3-t2-s3",
+    "marks": 3,
+    "q": "What happens if the fixed learning rate is too big?",
+    "a": "It overshoots the minimum; the iterates oscillate or diverge."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t2-m1",
+    "marks": 1,
+    "q": "The steepest descent direction at a point is",
+    "options": [
+     "+grad f",
+     "-grad f",
+     "the Hessian",
+     "zero"
+    ],
+    "answer": 1,
+    "why": [
+     "+grad f points uphill.",
+     "Correct: -grad f points downhill, fastest.",
+     "The Hessian is a matrix, not a direction.",
+     "Zero means no movement."
+    ]
+   },
+   {
+    "id": "u3-t2-m2",
+    "marks": 1,
+    "q": "With exact line search, consecutive steepest descent directions are",
+    "options": [
+     "parallel",
+     "perpendicular",
+     "equal",
+     "opposite"
+    ],
+    "answer": 1,
+    "why": [
+     "Parallel would mean no zig-zag.",
+     "Correct: df/dlambda = 0 makes them perpendicular, hence the zig-zag.",
+     "Equal directions would not zig-zag.",
+     "Opposite directions would reverse the path."
+    ]
+   },
+   {
+    "id": "u3-t2-m3",
+    "marks": 1,
+    "q": "Adam keeps running averages of",
+    "options": [
+     "the gradient and its square",
+     "the Hessian only",
+     "the step size only",
+     "the data only"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: first moment (gradient) and second moment (squared gradient).",
+     "Adam does not use the Hessian.",
+     "The step size alpha is fixed, not averaged.",
+     "Adam works on gradients, not the raw data."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Steepest descent: S = -grad f, the fastest downhill direction.",
+   "Exact step: lambda* = g^T g / g^T Q g from df/dlambda = 0.",
+   "Fixed alpha: factor (1 - 2 alpha) on f = w^2 + ..., converges for 0 < alpha < 1.",
+   "Exact line search gives perpendicular steps, which zig-zag on narrow valleys.",
+   "Variants: batch, SGD, mini-batch (sample size); momentum, Nesterov, AdaGrad, RMSProp, Adam (step scaling)."
+  ],
+  "oneMinute": "Go against the gradient. Either take the best step on that line (lambda* = g^T g / g^T Q g) or a fixed step alpha. Check the learning rate: too big jumps out, too small is slow. The variants only change the gradient estimate or the step scaling."
+ }
+}

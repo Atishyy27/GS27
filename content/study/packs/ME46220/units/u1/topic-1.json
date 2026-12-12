@@ -1,0 +1,202 @@
+{
+ "id": "u1-t1",
+ "unit": "u1",
+ "order": 1,
+ "title": "What CFD is, how a CFD code works and the general transport equation",
+ "priority": "high",
+ "intro": {
+  "what": "CFD (computational fluid dynamics) is the numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer. A CFD code has three stages: pre-processor, solver and post-processor. All the governing equations (mass, momentum, energy) are special cases of one general transport equation.",
+  "why": "The flow chart is asked every time (7 marks in April 2025, 4 marks in MST-1). It is a pure memory answer: draw three boxes and write the bullets in sir's order.",
+  "learn": [
+   "define CFD in one line",
+   "draw the three-box flow chart with sir's bullets",
+   "write the general transport equation and name its four terms",
+   "get mass, momentum and energy from it by choosing phi, S and Gamma"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What CFD means",
+   "body": [
+    "Fluids obey a few laws: mass is conserved, momentum is conserved (Newton), energy is conserved. Written for a small piece of fluid, each law is a partial differential equation (PDE).",
+    "These PDEs cannot usually be solved by hand for a real geometry. CFD cuts the space into many small cells, turns each PDE into simple algebra for every cell, and lets the computer solve the algebra.",
+    "Sir's line to remember: CFD is the numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer."
+   ]
+  },
+  {
+   "h": "How a CFD code works: three stages",
+   "body": [
+    "Pre-processor (set up the problem): define the computational domain, generate the grid or mesh, select the physical model, define the thermo-physical properties of fluid and solid, specify the initial and boundary conditions.",
+    "Solver (do the maths): select the solution method for pressure-velocity coupling (SIMPLE, SIMPLEC, PISO), specify the discretisation method for first-order accuracy, set the convergence criterion, initialise the solution. Then it iterates until the answer stops changing.",
+    "Post-processor (look at the answer): generate vector and contour plots, plot line and 2-D surface plots, extract the post-script data file.",
+    "Think of it as: describe the problem, calculate, then draw the result."
+   ]
+  },
+  {
+   "h": "The general transport equation",
+   "body": [
+    "One equation describes how any quantity phi is carried along by the flow, spreads out by diffusion, and is created or destroyed by a source.",
+    "In words: rate of change in time + advection (carried by the flow) = source + diffusion.",
+    "Choose what phi, the source S and the diffusion coefficient Gamma are, and the same equation becomes the mass, momentum, energy or species equation. This is why a CFD code can use one numerical method for everything."
+   ]
+  },
+  {
+   "h": "Which choice gives which equation",
+   "body": [
+    "Mass: phi = 1, S = 0, Gamma = 0. This gives the continuity equation.",
+    "Momentum: phi = velocity V, S = rho g - grad p (gravity and pressure force), Gamma = mu (viscosity).",
+    "Energy: phi = C_p T, S = the heat generated per unit volume, Gamma = k / C_p.",
+    "Species: phi = Y_i, S = R_i + S_i, Gamma = rho D."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f1",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 520\" font-family=\"Arial\" font-size=\"13\"><rect width=\"640\" height=\"520\" fill=\"#fff\"/><text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Basic structure of a CFD code (flow chart)</text><rect x=\"60\" y=\"40\" width=\"520\" height=\"150\" rx=\"6\" fill=\"#f4f7fb\" stroke=\"#000\" stroke-width=\"1.5\"/><text x=\"320\" y=\"62\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">PRE-PROCESSOR</text><text x=\"76\" y=\"84\" font-size=\"12\">- define the computational domain</text><text x=\"76\" y=\"103\" font-size=\"12\">- generate the grid / mesh</text><text x=\"76\" y=\"122\" font-size=\"12\">- select the physical model</text><text x=\"76\" y=\"141\" font-size=\"12\">- define thermo-physical properties of fluid and solid</text><text x=\"76\" y=\"160\" font-size=\"12\">- specify the initial and boundary conditions</text><line x1=\"320\" y1=\"190\" x2=\"320\" y2=\"214\" stroke=\"#000\" stroke-width=\"1.8\"/><polygon points=\"314,213 326,213 320,222\" fill=\"#000\"/><rect x=\"60\" y=\"222\" width=\"520\" height=\"130\" rx=\"6\" fill=\"#f4f7fb\" stroke=\"#000\" stroke-width=\"1.5\"/><text x=\"320\" y=\"244\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">SOLVER</text><text x=\"76\" y=\"266\" font-size=\"12\">- select the method for pressure-velocity coupling (SIMPLE, SIMPLEC, PISO)</text><text x=\"76\" y=\"285\" font-size=\"12\">- specify the discretisation method (first-order accuracy)</text><text x=\"76\" y=\"304\" font-size=\"12\">- set the convergence criterion for the solution</text><text x=\"76\" y=\"323\" font-size=\"12\">- initialise the solution</text><line x1=\"320\" y1=\"352\" x2=\"320\" y2=\"376\" stroke=\"#000\" stroke-width=\"1.8\"/><polygon points=\"314,375 326,375 320,384\" fill=\"#000\"/><rect x=\"60\" y=\"384\" width=\"520\" height=\"110\" rx=\"6\" fill=\"#f4f7fb\" stroke=\"#000\" stroke-width=\"1.5\"/><text x=\"320\" y=\"406\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">POST-PROCESSOR</text><text x=\"76\" y=\"428\" font-size=\"12\">- generate vector and contour plots</text><text x=\"76\" y=\"447\" font-size=\"12\">- plot line and 2-D surface plots</text><text x=\"76\" y=\"466\" font-size=\"12\">- extract the post-script data file</text></svg>",
+   "alt": "Flow chart: pre-processor, solver, post-processor joined by arrows with sir's bullets under each",
+   "caption": "Basic structure of a CFD code, in sir's April 2025 order and wording. Draw this for Q1(a) (7 marks) and MST-1 Q1 (4 marks).",
+   "explain": [
+    "Three boxes, top to bottom, joined by arrows. The data flows downward only.",
+    "Pre-processor: everything you set up before running (geometry, mesh, model, properties, boundary and initial conditions).",
+    "Solver: the numerical work (coupling method, discretisation, convergence criterion, initial values), then the iteration runs until converged.",
+    "Post-processor: reading the answer (vector and contour plots, line and surface plots, data file)."
+   ],
+   "source": "own drawing from sir's April 2025 solution page 1"
+  }
+ ],
+ "definitions": {
+  "dense": "CFD is the numerical simulation of fluid flow and heat transfer by solving the governing equations (continuity, momentum, energy) on a computer. A code has a pre-processor (domain, mesh, models, properties, boundary and initial conditions), a solver (coupling method, discretisation, convergence criterion, initialisation, iteration) and a post-processor (plots and data file).",
+  "book": "The general transport equation is d(rho phi)/dt + div(rho phi V) = S_phi + div(Gamma grad phi). Its terms are transient, advection, source and diffusion.",
+  "simple": "CFD is a virtual wind tunnel: the computer cuts the flow into small cells and solves the physics cell by cell.",
+  "real": "Predicting the air flow over a car, or the cooling of a chip, without building the car or the chip first."
+ },
+ "exam": {
+  "two": "Define CFD in one line, or write the general transport equation and name its four terms.",
+  "three": "Name the three stages of a CFD code and list two points under each.",
+  "seven": "Draw the three-box flow chart (pre-processor, solver, post-processor) with sir's bullets under each box, joined by arrows. Add one line on what each stage does. For the transport equation: write it, name the four terms, and give phi, S, Gamma for mass, momentum and energy.",
+  "mistakes": [
+   "drawing only one box, or putting the solver before the pre-processor",
+   "forgetting the pressure-velocity coupling methods (SIMPLE, SIMPLEC, PISO) in the solver box",
+   "writing the mesh under the solver instead of the pre-processor",
+   "for the transport equation: forgetting that the mass equation has S = 0 and Gamma = 0"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t1-s1",
+    "marks": 2,
+    "q": "Define CFD.",
+    "a": "Numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer."
+   },
+   {
+    "id": "u1-t1-s2",
+    "marks": 2,
+    "q": "Name the three parts of a CFD code.",
+    "a": "Pre-processor, solver, post-processor."
+   },
+   {
+    "id": "u1-t1-s3",
+    "marks": 3,
+    "q": "Name the four terms of the general transport equation.",
+    "a": "Transient (time) term, advection term, source term and diffusion term."
+   },
+   {
+    "id": "u1-t1-s4",
+    "marks": 3,
+    "q": "Give phi, S and Gamma for the energy equation.",
+    "a": "phi = C_p T, S = heat generated per unit volume, Gamma = k / C_p."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t1-m1",
+    "marks": 1,
+    "q": "Mesh generation belongs to the",
+    "options": [
+     "pre-processor",
+     "solver",
+     "post-processor",
+     "iteration loop"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the domain and the mesh are set up before solving.",
+     "The solver works on an existing mesh.",
+     "The post-processor only shows results.",
+     "The iteration loop is inside the solver."
+    ]
+   },
+   {
+    "id": "u1-t1-m2",
+    "marks": 1,
+    "q": "SIMPLE, SIMPLEC and PISO are chosen in the",
+    "options": [
+     "pre-processor",
+     "post-processor",
+     "geometry step",
+     "solver"
+    ],
+    "answer": 3,
+    "why": [
+     "The pre-processor sets the problem, not the algorithm.",
+     "The post-processor does not solve.",
+     "Geometry has no algorithm.",
+     "Correct: they are pressure-velocity coupling methods of the solver."
+    ]
+   },
+   {
+    "id": "u1-t1-m3",
+    "marks": 1,
+    "q": "Which choice of phi, S and Gamma turns the transport equation into the mass equation?",
+    "options": [
+     "phi = V, Gamma = mu",
+     "phi = 1, S = 0, Gamma = 0",
+     "phi = C_p T, Gamma = k / C_p",
+     "phi = Y_i, Gamma = rho D"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the momentum equation.",
+     "Correct: phi = 1 with no source and no diffusion gives continuity.",
+     "That is the energy equation.",
+     "That is the species equation."
+    ]
+   },
+   {
+    "id": "u1-t1-m4",
+    "marks": 1,
+    "q": "Vector and contour plots are produced in the",
+    "options": [
+     "solver",
+     "pre-processor",
+     "post-processor",
+     "mesh generator"
+    ],
+    "answer": 2,
+    "why": [
+     "The solver produces numbers, not plots.",
+     "The pre-processor runs before any results exist.",
+     "Correct: plotting results is the post-processor's job.",
+     "The mesh generator is part of the pre-processor."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "CFD is the numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer.",
+   "A CFD code has three stages in this order: pre-processor, solver, post-processor.",
+   "Pre-processor: domain, mesh, physical model, properties, initial and boundary conditions.",
+   "Solver: pressure-velocity coupling (SIMPLE, SIMPLEC, PISO), discretisation, convergence criterion, initialisation.",
+   "The general transport equation has transient, advection, source and diffusion terms; mass, momentum and energy are special choices of phi, S and Gamma."
+  ],
+  "oneMinute": "Three boxes: pre-processor (domain, mesh, model, properties, BCs), solver (coupling, discretisation, convergence, initialise), post-processor (vector and contour plots, line and surface plots, data file). One transport equation: transient + advection = source + diffusion."
+ },
+ "pyqRefs": [
+  "25-1a",
+  "m26-1"
+ ]
+}

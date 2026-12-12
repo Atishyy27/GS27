@@ -1,0 +1,135 @@
+{
+ "id": "u1-t2",
+ "unit": "u1",
+ "order": 2,
+ "title": "Weighted residual methods: point collocation, subdomain, least squares, Galerkin",
+ "priority": "medium",
+ "intro": {
+  "what": "Weighted residual methods force a weighted average of the residual of the governing equation to zero.",
+  "why": "The Galerkin choice of weight gives the usual FEM equations.",
+  "learn": [
+   "define the residual",
+   "state the weight used by each of the four methods",
+   "name the Galerkin weight"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Residual",
+   "body": [
+    "Put an approximate solution into the differential equation. What is left over is the residual. The method forces a weighted integral of it to zero."
+   ]
+  },
+  {
+   "h": "Four choices of weight",
+   "body": [
+    "Point collocation: weight is a delta function, residual zero at chosen points. Subdomain: weight 1 on each subdomain. Least squares: weight is the derivative of the residual with respect to each parameter. Galerkin: weight equals the shape function."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "A family of methods that picks an approximate solution with unknown parameters and sets the integral of the weighted residual to zero for chosen weight functions.",
+  "book": "Weighted residual: integral over the domain of w times the residual R. Using n independent weights gives n equations for n unknown parameters.",
+  "simple": "Make the error average out to zero, using a chosen weight.",
+  "real": "Checking that the error balances out, like the moments on a seesaw."
+ },
+ "exam": {
+  "format": "Name the method, state its weight, write the integral, then the equations.",
+  "keywords": [
+   "residual",
+   "weight function",
+   "collocation",
+   "subdomain",
+   "least squares",
+   "Galerkin"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t2-s1",
+    "marks": 2,
+    "q": "What is the Galerkin weight function?",
+    "a": "The same function as the trial (shape) function."
+   },
+   {
+    "id": "u1-t2-s2",
+    "marks": 2,
+    "q": "Give the weight in point collocation.",
+    "a": "A delta function at chosen points, so the residual is zero at those points."
+   },
+   {
+    "id": "u1-t2-s3",
+    "marks": 3,
+    "q": "What is the residual?",
+    "a": "The amount by which the approximate solution fails to satisfy the governing differential equation."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t2-m1",
+    "marks": 1,
+    "q": "In the subdomain method the weight is",
+    "options": [
+     "1 on each subdomain and 0 elsewhere",
+     "a delta function",
+     "the shape function",
+     "the residual squared"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: weight 1 inside one subdomain.",
+     "A delta function is point collocation.",
+     "The shape function is the Galerkin weight.",
+     "The residual squared is not a weight in this method."
+    ]
+   },
+   {
+    "id": "u1-t2-m2",
+    "marks": 1,
+    "q": "Galerkin weight functions are",
+    "options": [
+     "constants",
+     "the shape functions",
+     "delta functions",
+     "derivatives of the residual"
+    ],
+    "answer": 1,
+    "why": [
+     "Constants are the subdomain weight.",
+     "Correct: Galerkin uses the shape functions as weights.",
+     "Delta functions are point collocation.",
+     "Residual derivatives are the least squares weights."
+    ]
+   },
+   {
+    "id": "u1-t2-m3",
+    "marks": 1,
+    "q": "The least squares method minimises",
+    "options": [
+     "the integral of the squared residual",
+     "the strain energy",
+     "the number of nodes",
+     "the Gauss points"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the least squares idea is to minimise the squared residual integral.",
+     "Strain energy belongs to the energy principles.",
+     "Node count is a mesh property.",
+     "Gauss points are a quadrature detail."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The residual is the error left when the approximate solution goes into the equation.",
+   "A weighted integral of the residual is set to zero.",
+   "Collocation uses points, subdomain uses regions, least squares minimises the squared residual, Galerkin uses shape functions.",
+   "Galerkin is the weight used for FEM.",
+   "The count of weights equals the count of unknowns."
+  ]
+ }
+}

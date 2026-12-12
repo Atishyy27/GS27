@@ -1,0 +1,134 @@
+{
+ "id": "u5-t2",
+ "unit": "u5",
+ "order": 2,
+ "title": "Eigenvalues and eigenvectors, modal analysis, Hamilton's principle, damping",
+ "priority": "medium",
+ "intro": {
+  "what": "Eigenvectors are the mode shapes. Modal analysis uses them to decouple the equations. Hamilton's principle gives the equations of motion, and damping adds a velocity term.",
+  "why": "Forced and transient response are solved with mode superposition.",
+  "learn": [
+   "explain what an eigenvector means in vibration",
+   "write Rayleigh damping",
+   "state Hamilton's principle"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Modes",
+   "body": [
+    "Each eigenpair (omega_i, phi_i) is a natural frequency and its mode shape."
+   ]
+  },
+  {
+   "h": "Damping",
+   "body": [
+    "Damping adds a term C times the velocity. Rayleigh damping sets C = alpha M + beta K."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Modal analysis expresses the response as a sum of mode shapes. With mass-normalised modes the equations decouple. Hamilton's principle makes the action integral of kinetic minus potential energy, plus the virtual work of nonconservative loads, stationary.",
+  "book": "Mode superposition: u = sum of phi_i times q_i(t).",
+  "simple": "Break a motion into its natural shapes and add them up.",
+  "real": "The standing waves on a guitar string."
+ },
+ "exam": {
+  "format": "State the eigenproblem, normalise modes, decouple, state the damping model.",
+  "keywords": [
+   "mode shape",
+   "modal superposition",
+   "Hamilton principle",
+   "Rayleigh damping",
+   "orthogonality"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t2-s1",
+    "marks": 2,
+    "q": "What does an eigenvector represent in vibration?",
+    "a": "A mode shape: the pattern of motion at one natural frequency."
+   },
+   {
+    "id": "u5-t2-s2",
+    "marks": 2,
+    "q": "Write Rayleigh damping.",
+    "a": "C = alpha M + beta K."
+   },
+   {
+    "id": "u5-t2-s3",
+    "marks": 3,
+    "q": "What does Hamilton's principle make stationary?",
+    "a": "The action integral: the time integral of kinetic energy minus potential energy, plus the virtual work of nonconservative forces."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t2-m1",
+    "marks": 1,
+    "q": "Mode superposition expresses the response as",
+    "options": [
+     "the first mode only",
+     "a sum of mode shapes times modal coordinates",
+     "the static solution only",
+     "a function with no eigenvalues"
+    ],
+    "answer": 1,
+    "why": [
+     "One mode is an approximation, not the method.",
+     "Correct: u = sum of phi_i q_i.",
+     "The static solution is a separate case.",
+     "The method uses eigenvalues."
+    ]
+   },
+   {
+    "id": "u5-t2-m2",
+    "marks": 1,
+    "q": "Rayleigh damping is a combination of",
+    "options": [
+     "K and M",
+     "K and F",
+     "M and C",
+     "F and T"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: C = alpha M + beta K.",
+     "F is force, not a matrix in this model.",
+     "C is the result, not an input.",
+     "T is kinetic energy, not a matrix."
+    ]
+   },
+   {
+    "id": "u5-t2-m3",
+    "marks": 1,
+    "q": "Mass-normalised mode shapes make the modal equations",
+    "options": [
+     "coupled",
+     "decoupled",
+     "zero",
+     "nonlinear"
+    ],
+    "answer": 1,
+    "why": [
+     "Coupling is what they remove.",
+     "Correct: each modal equation stands alone.",
+     "The equations are not zero.",
+     "The equations are linear."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Eigenvectors are mode shapes.",
+   "Mode superposition sums mode shapes times modal coordinates.",
+   "Mass-normalised modes decouple the equations.",
+   "Rayleigh damping: C = alpha M + beta K.",
+   "Hamilton's principle makes the action integral stationary."
+  ]
+ }
+}

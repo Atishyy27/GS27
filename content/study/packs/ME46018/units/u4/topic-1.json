@@ -1,0 +1,736 @@
+{
+ "id": "u4-t1",
+ "unit": "u4",
+ "order": 1,
+ "title": "Single plate dry clutch",
+ "priority": "high",
+ "intro": {
+  "what": "A clutch is the part that joins the engine to the gearbox and can also separate them. The single plate dry clutch does it with one friction disc squeezed between the flywheel and a spring-loaded plate.",
+  "why": "The 7-mark question 'Show schematic construction of single plate dry clutch' came in 2023, 2024 and 2025. It is the safest 7 marks in this unit because the lab journal already contains the drawing.",
+  "where": "Between the engine flywheel and the gearbox input shaft in almost every manual-gearbox car.",
+  "learn": [
+   "name every part of the lab-journal clutch drawing and say what it does",
+   "explain engaged and disengaged working in simple steps",
+   "tell axial cushioning from torsional damping",
+   "use T = z mu W Rm for torque capacity"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why a car needs a clutch at all",
+   "body": [
+    "An engine must keep spinning. If it were joined rigidly to the wheels it would stall every time the car stops at a signal.",
+    "So we need something that can join and separate engine and wheels on command, and can also join them gently, not with a jerk."
+   ],
+   "analogy": "Like holding a spinning bicycle wheel: pressing your palm slowly on it slows it smoothly, pressing hard makes it grab.",
+   "terms": [
+    {
+     "t": "clutch",
+     "d": "a device that connects and disconnects engine from transmission"
+    },
+    {
+     "t": "flywheel",
+     "d": "heavy disc bolted to the crankshaft; stores rotational energy and gives the clutch a flat face to grip"
+    },
+    {
+     "t": "crankshaft",
+     "d": "the engine shaft that spins because of the pistons"
+    }
+   ]
+  },
+  {
+   "h": "Friction: the whole trick",
+   "body": [
+    "Two surfaces pressed together drag each other along. Press harder and they drag harder. That drag is friction.",
+    "A friction clutch is just two spinning faces pressed together by springs. Release the springs and they separate."
+   ],
+   "terms": [
+    {
+     "t": "friction lining",
+     "d": "the rough, heat-resistant pad material riveted to the clutch disc"
+    },
+    {
+     "t": "clamp load W",
+     "d": "the squeezing force from the spring, in newtons"
+    }
+   ]
+  },
+  {
+   "h": "'Single plate' and 'dry' decoded",
+   "body": [
+    "Single plate means one driven disc. But that disc has lining on both sides, so it grips on two faces: one against the flywheel and one against the pressure plate.",
+    "Dry means the faces run without an oil bath, so the lining must stay clean and oil-free."
+   ],
+   "terms": [
+    {
+     "t": "pressure plate",
+     "d": "heavy ring pushed by the spring that squeezes the disc against the flywheel"
+    },
+    {
+     "t": "driven plate (disc)",
+     "d": "the disc between flywheel and pressure plate, splined to the gearbox input shaft"
+    },
+    {
+     "t": "spline",
+     "d": "grooves that let a hub slide along a shaft but turn with it"
+    }
+   ]
+  },
+  {
+   "h": "Two gentleness features inside the disc",
+   "body": [
+    "Axial cushioning: thin wavy steel segments sit between the two linings. When you let the pedal up they flatten gradually, so the grip builds slowly and the car does not jerk.",
+    "Torsional damping: coil springs in windows between the lining plate and the splined hub absorb the engine's pulsing torque so the gearbox is not hammered.",
+    "Do not mix them up: cushion works along the shaft, damper works around the shaft."
+   ],
+   "analogy": "Cushion is a soft mattress under your foot; damper is the rubber in a door handle that absorbs a twist.",
+   "terms": [
+    {
+     "t": "torsional",
+     "d": "to do with twisting about the shaft axis"
+    },
+    {
+     "t": "axial",
+     "d": "along the shaft axis"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f1",
+   "kind": "img",
+   "src": "img/notebook/nb23.jpg",
+   "alt": "Hand-drawn labelled section of a diaphragm single plate pull type clutch",
+   "caption": "Lab journal drawing: diaphragm single plate pull type clutch. This is the drawing to reproduce for the 7-mark question.",
+   "explain": [
+    "Crankshaft at the left, joined to the flywheel; the ring gear is labelled on the flywheel rim at the top.",
+    "Driven plate lies between the flywheel and the pressure plate; its hub is labelled 'driven plate splined hub'.",
+    "Torsional damper spring is labelled in the hub region of the driven plate.",
+    "Spigot bearing is labelled at the crankshaft end, supporting the shaft nose.",
+    "Cover pressing, pressure plate, pivot ring and diaphragm spring (written 'Diagram spring' in the drawing) form the clamp assembly on the right.",
+    "An arrow marked 'clutch released' points out near the inner end of the diaphragm.",
+    "Release bearing assembly sits on the shaft at the right; location dowel and drive strap and rivet are labelled at the bottom right."
+   ],
+   "source": "lab journal drawing, Experiment 2 page 5 (site/img/notebook/nb23.jpg)"
+  },
+  {
+   "id": "u4-f2",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 470 250' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><circle cx='150' cy='120' r='100' fill='var(--c3)' fill-opacity='0.35'/><circle cx='150' cy='120' r='72'/><circle cx='150' cy='120' r='42'/><circle cx='150' cy='120' r='20' fill='var(--c2)' fill-opacity='0.5'/><line x1='170.0' y1='120.0' x2='176.0' y2='120.0' /><line x1='167.32050807568876' y1='130.0' x2='172.5166604983954' y2='133.0' /><line x1='160.0' y1='137.32050807568876' x2='163.0' y2='142.5166604983954' /><line x1='150.0' y1='140.0' x2='150.0' y2='146.0' /><line x1='140.0' y1='137.32050807568876' x2='137.0' y2='142.5166604983954' /><line x1='132.67949192431124' y1='130.0' x2='127.48333950160459' y2='133.0' /><line x1='130.0' y1='120.0' x2='124.0' y2='120.0' /><line x1='132.67949192431124' y1='110.0' x2='127.4833395016046' y2='107.0' /><line x1='140.0' y1='102.67949192431124' x2='137.0' y2='97.4833395016046' /><line x1='150.0' y1='100.0' x2='150.0' y2='94.0' /><line x1='160.0' y1='102.67949192431124' x2='163.0' y2='97.4833395016046' /><line x1='167.32050807568876' y1='109.99999999999999' x2='172.5166604983954' y2='106.99999999999999' /><rect x='165.6' y='138.6' width='14' height='8' fill='var(--c4)' fill-opacity='0.6' transform='rotate(135 172.6 142.6)'/><rect x='120.4' y='138.6' width='14' height='8' fill='var(--c4)' fill-opacity='0.6' transform='rotate(225 127.4 142.6)'/><rect x='120.4' y='93.4' width='14' height='8' fill='var(--c4)' fill-opacity='0.6' transform='rotate(315 127.4 97.4)'/><rect x='165.6' y='93.4' width='14' height='8' fill='var(--c4)' fill-opacity='0.6' transform='rotate(405 172.6 97.4)'/><line x1='238' y1='80' x2='300' y2='40' /><text x='305' y='38' text-anchor='start' fill='currentColor' stroke='none'>friction lining ring</text><text x='305' y='51' text-anchor='start' fill='currentColor' stroke='none'>(rivetted to the plate)</text><line x1='210' y1='150' x2='300' y2='120' /><text x='305' y='118' text-anchor='start' fill='currentColor' stroke='none'>cushion segments</text><text x='305' y='131' text-anchor='start' fill='currentColor' stroke='none'>(crimped steel under</text><text x='305' y='144' text-anchor='start' fill='currentColor' stroke='none'>the linings, axial)</text><line x1='180' y1='152' x2='300' y2='190' /><text x='305' y='190' text-anchor='start' fill='currentColor' stroke='none'>torsional damper springs</text><text x='305' y='203' text-anchor='start' fill='currentColor' stroke='none'>in windows (circumferential)</text><line x1='168' y1='130' x2='300' y2='230' /><text x='305' y='232' text-anchor='start' fill='currentColor' stroke='none'>splined hub</text><text x='305' y='245' text-anchor='start' fill='currentColor' stroke='none'>(slides on input shaft)</text></svg>",
+   "alt": "Front view of a driven clutch plate showing lining ring, cushion segments, damper springs and splined hub",
+   "caption": "Front view of a driven plate: what the springs and linings do. Schematic, not to scale.",
+   "explain": [
+    "Outer ring: friction lining on both faces of the plate.",
+    "Wavy cushion segments under the linings give axial softness.",
+    "Four coil springs in windows give torsional damping between plate and hub.",
+    "Inner hub is splined so it turns the gearbox input shaft but can slide along it."
+   ],
+   "source": "own simplified schematic, concepts after Heisler figs 2.2-2.8"
+  },
+  {
+   "id": "u4-f3",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 210' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='8' y='20' width='76' height='50' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='46.0' y='42.5' text-anchor='middle' fill='currentColor' stroke='none'>Crank-</text><text x='46.0' y='55.5' text-anchor='middle' fill='currentColor' stroke='none'>shaft</text><line x1='84' y1='45' x2='96' y2='45' marker-end='url(#ah)'/><rect x='96' y='20' width='76' height='50' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='134.0' y='42.5' text-anchor='middle' fill='currentColor' stroke='none'>Fly-</text><text x='134.0' y='55.5' text-anchor='middle' fill='currentColor' stroke='none'>wheel</text><line x1='172' y1='45' x2='184' y2='45' marker-end='url(#ah)'/><rect x='184' y='20' width='76' height='50' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='222.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Cover +</text><text x='222.0' y='49.0' text-anchor='middle' fill='currentColor' stroke='none'>pressure</text><text x='222.0' y='62.0' text-anchor='middle' fill='currentColor' stroke='none'>plate</text><line x1='260' y1='45' x2='272' y2='45' marker-end='url(#ah)'/><rect x='272' y='20' width='76' height='50' rx='6' fill='var(--c1)' fill-opacity='0.45'/><text x='310.0' y='42.5' text-anchor='middle' fill='currentColor' stroke='none'>Linings on</text><text x='310.0' y='55.5' text-anchor='middle' fill='currentColor' stroke='none'>driven plate</text><line x1='348' y1='45' x2='360' y2='45' marker-end='url(#ah)'/><rect x='360' y='20' width='76' height='50' rx='6' fill='var(--c2)' fill-opacity='0.45'/><text x='398.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Hub with</text><text x='398.0' y='49.0' text-anchor='middle' fill='currentColor' stroke='none'>damper</text><text x='398.0' y='62.0' text-anchor='middle' fill='currentColor' stroke='none'>springs</text><line x1='436' y1='45' x2='448' y2='45' marker-end='url(#ah)'/><rect x='448' y='20' width='76' height='50' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='486.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Gearbox</text><text x='486.0' y='49.0' text-anchor='middle' fill='currentColor' stroke='none'>input</text><text x='486.0' y='62.0' text-anchor='middle' fill='currentColor' stroke='none'>shaft</text><text x='270' y='92' text-anchor='middle' fill='currentColor' stroke='none'>ENGAGED: torque flows left to right by friction and spring clamp</text><rect x='8' y='125' width='92' height='50' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='54.0' y='147.5' text-anchor='middle' fill='currentColor' stroke='none'>Pedal</text><text x='54.0' y='160.5' text-anchor='middle' fill='currentColor' stroke='none'>pressed</text><line x1='100' y1='150' x2='113' y2='150' marker-end='url(#ah)'/><rect x='113' y='125' width='92' height='50' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='159.0' y='141.0' text-anchor='middle' fill='currentColor' stroke='none'>Release</text><text x='159.0' y='154.0' text-anchor='middle' fill='currentColor' stroke='none'>bearing</text><text x='159.0' y='167.0' text-anchor='middle' fill='currentColor' stroke='none'>moves</text><line x1='205' y1='150' x2='218' y2='150' marker-end='url(#ah)'/><rect x='218' y='125' width='92' height='50' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='264.0' y='141.0' text-anchor='middle' fill='currentColor' stroke='none'>Diaphragm</text><text x='264.0' y='154.0' text-anchor='middle' fill='currentColor' stroke='none'>fingers</text><text x='264.0' y='167.0' text-anchor='middle' fill='currentColor' stroke='none'>pivot</text><line x1='310' y1='150' x2='323' y2='150' marker-end='url(#ah)'/><rect x='323' y='125' width='92' height='50' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='369.0' y='147.5' text-anchor='middle' fill='currentColor' stroke='none'>Pressure plate</text><text x='369.0' y='160.5' text-anchor='middle' fill='currentColor' stroke='none'>pulls away</text><line x1='415' y1='150' x2='428' y2='150' marker-end='url(#ah)'/><rect x='428' y='125' width='92' height='50' rx='6' fill='var(--c5)' fill-opacity='0.45'/><text x='474.0' y='147.5' text-anchor='middle' fill='currentColor' stroke='none'>Linings free:</text><text x='474.0' y='160.5' text-anchor='middle' fill='currentColor' stroke='none'>no drive</text><text x='270' y='197' text-anchor='middle' fill='currentColor' stroke='none'>DISENGAGED: clamp load removed, engine spins free of the gearbox</text></svg>",
+   "alt": "Flow chart of torque path when engaged and release path when the pedal is pressed",
+   "caption": "Torque path (top) and release path (bottom) as a flow chart; use it to write the working steps.",
+   "explain": [
+    "Top row: engine torque goes crankshaft, flywheel, cover with pressure plate, linings, hub with damper springs, gearbox input shaft.",
+    "Bottom row: pedal pressed, release bearing moves, diaphragm fingers pivot, pressure plate pulls away, linings are free.",
+    "In the drawn pull-type layout the release is by pulling the diaphragm fingers; do not call it a push-release."
+   ],
+   "source": "own flow chart from lab manual Exp 6 p17-18 and instinct-notebook Unit 4 s1"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Flywheel bolted to the crankshaft with ring gear on its rim.",
+   "Clutch cover bolted to the flywheel carries the pressure plate and the spring (coil or diaphragm).",
+   "Driven plate with friction lining on both sides, cushion segments between linings, torsional damper springs and a splined hub riding on the gearbox input shaft.",
+   "Release bearing and release fork or lever act on the spring fingers; spigot bearing supports the input shaft nose in the crankshaft."
+  ],
+  "working": [
+   "Engaged (pedal up): spring clamps the disc between flywheel and pressure plate.",
+   "Torque passes crankshaft, flywheel, cover, linings, disc, hub, input shaft.",
+   "Disengaged (pedal down): release bearing moves the lever or fingers, the pressure plate withdraws and the clamp load goes.",
+   "The engine keeps turning but the disc no longer drives the input shaft, so gears can be changed.",
+   "Take-up: with controlled slip the car moves off smoothly; slip turns work into heat, so do not slip for long."
+  ],
+  "types": [
+   {
+    "name": "Coil spring clutch",
+    "desc": "several coil springs push the pressure plate"
+   },
+   {
+    "name": "Diaphragm spring clutch",
+    "desc": "one dished spring also acts as the release levers (next topic)"
+   }
+  ],
+  "functions": [
+   "Allow engine to start and idle with the vehicle stationary.",
+   "Allow smooth take-up from rest.",
+   "Briefly break the drive for gear changes.",
+   "Protect the transmission from shock overload by slipping."
+  ],
+  "advantages": [
+   "Simple and compact.",
+   "Dry lining gives a high, predictable friction coefficient (about 0.35 quoted in Heisler p37).",
+   "Light disc slows quickly so gear engagement is easy."
+  ],
+  "disadvantages": [
+   "Heat from slipping wears the lining.",
+   "Limited torque capacity for its size (only two faces).",
+   "Oil contamination causes slip or grab."
+  ],
+  "applications": [
+   "Passenger cars and light vehicles with manual gearbox."
+  ],
+  "terms": [
+   "flywheel",
+   "pressure plate",
+   "diaphragm spring",
+   "friction lining",
+   "splined hub",
+   "release bearing",
+   "torsional damper",
+   "cushion segments",
+   "spigot bearing"
+  ]
+ },
+ "definitions": {
+  "dense": "A single plate dry clutch is a friction clutch in which one driven disc, lined on both faces and splined to the gearbox input shaft, is clamped between the flywheel and a spring-loaded pressure plate to transmit engine torque, and is released by withdrawing the clamp load.",
+  "book": "A clutch connects and disconnects the engine from the transmission, allowing gradual take-up and brief interruption of drive for gear changes; a friction clutch transmits torque through surfaces pressed together (after Heisler p37-40).",
+  "simple": "One lined disc is squeezed between the engine flywheel and a plate by a spring; press the pedal and the squeeze is removed.",
+  "real": "Like pinching a spinning coin between two fingers: squeeze and it turns with your fingers, loosen and it slips free."
+ },
+ "formulas": [
+  {
+   "id": "u4-t1-F1",
+   "name": "Torque capacity of a friction clutch",
+   "latex": "$$T = z\\,\\mu\\,W\\,R_m$$",
+   "symbols": [
+    {
+     "sym": "$T$",
+     "meaning": "maximum torque the clutch can transmit before slipping",
+     "unit": "N m"
+    },
+    {
+     "sym": "$z$",
+     "meaning": "number of active friction faces (2 for one disc lined on both sides)",
+     "unit": "-"
+    },
+    {
+     "sym": "$\\mu$",
+     "meaning": "coefficient of friction",
+     "unit": "-"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "clamp load from the spring",
+     "unit": "N"
+    },
+    {
+     "sym": "$R_m$",
+     "meaning": "mean (effective) friction radius",
+     "unit": "m"
+    }
+   ],
+   "when": "To find how much torque a clutch holds, or the clamp load needed for a given engine torque.",
+   "conditions": "Idealised: faces share load equally; Rm is an assumed effective radius (for a worn lining the simple choice is (Ro+Ri)/2); no safety factor unless you add one.",
+   "mistakes": [
+    "Using z = 1 for a single plate: it is 2 faces.",
+    "Using diameter instead of radius.",
+    "Leaving radius in mm and getting N mm.",
+    "Forgetting the safety factor when sizing."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t1-e1",
+   "level": "easy",
+   "question": "A single plate clutch has mu = 0.30, clamp load 4000 N and mean friction radius 0.10 m. Find the torque capacity.",
+   "given": [
+    {
+     "sym": "$z$",
+     "val": "2",
+     "unit": "faces"
+    },
+    {
+     "sym": "$\\mu$",
+     "val": "0.30",
+     "unit": "-"
+    },
+    {
+     "sym": "$W$",
+     "val": "4000",
+     "unit": "N"
+    },
+    {
+     "sym": "$R_m$",
+     "val": "0.10",
+     "unit": "m"
+    }
+   ],
+   "find": "T",
+   "formulaRef": "u4-t1-F1",
+   "why": "One disc lined on both sides gives two faces, so use T = z mu W Rm.",
+   "steps": [
+    {
+     "say": "Write the formula.",
+     "latex": "$$T=z\\mu WR_m=2\\times0.30\\times4000\\times0.10$$"
+    },
+    {
+     "say": "Multiply.",
+     "latex": "$$T = 240\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "T = 240 N m"
+   },
+   "interpret": "The clutch holds up to 240 N m; any engine torque above that makes it slip.",
+   "check": [
+    {
+     "name": "T",
+     "py": "2*0.30*4000*0.10",
+     "expect": 240,
+     "tol": 0.01
+    }
+   ],
+   "source": "instinct-notebook Unit 4 s1"
+  },
+  {
+   "id": "u4-t1-e2",
+   "level": "exam",
+   "question": "A clutch must transmit 150 N m with a safety factor of 1.25. Lining outer radius 125 mm, inner radius 75 mm, mu = 0.35, one disc. Find the clamp load required.",
+   "given": [
+    {
+     "sym": "$T_{engine}$",
+     "val": "150",
+     "unit": "N m"
+    },
+    {
+     "sym": "$S$",
+     "val": "1.25",
+     "unit": "-"
+    },
+    {
+     "sym": "$R_o$",
+     "val": "125",
+     "unit": "mm"
+    },
+    {
+     "sym": "$R_i$",
+     "val": "75",
+     "unit": "mm"
+    },
+    {
+     "sym": "$\\mu$",
+     "val": "0.35",
+     "unit": "-"
+    }
+   ],
+   "find": "W",
+   "formulaRef": "u4-t1-F1",
+   "why": "Size for the design torque, not the engine torque, then rearrange the formula for W.",
+   "steps": [
+    {
+     "say": "Convert units.",
+     "latex": "$$R_o=0.125\\ \\mathrm{m},\\ R_i=0.075\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Mean radius (assumed uniform wear).",
+     "latex": "$$R_m=\\frac{0.125+0.075}{2}=0.100\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Design torque.",
+     "latex": "$$T_d=K_sT=1.25\\times150=187.5\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Rearrange.",
+     "latex": "$$W=\\frac{T}{z\\mu R_m}=\\frac{187.5}{2\\times0.35\\times0.100}$$"
+    },
+    {
+     "say": "Evaluate.",
+     "latex": "$$W=\\frac{T}{z\\mu R_m}=\\frac{187.5}{0.070}\\approx2679\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "W is about 2679 N (2.68 kN)"
+   },
+   "interpret": "The spring must press with about 2.7 kN; a weaker spring would let the clutch slip at full engine torque.",
+   "check": [
+    {
+     "name": "Rm",
+     "py": "(0.125+0.075)/2",
+     "expect": 0.1,
+     "tol": 0.0001
+    },
+    {
+     "name": "W",
+     "py": "1.25*150/(2*0.35*0.1)",
+     "expect": 2678.57,
+     "tol": 0.5
+    }
+   ],
+   "source": "own; Rm=(Ro+Ri)/2 is the usual uniform-wear assumption, state it in the exam"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Two lines: purpose plus one-line working, or a labelled mini sketch of flywheel, disc, pressure plate, spring.",
+   "keywords": [
+    "connects and disconnects",
+    "flywheel",
+    "friction lining",
+    "pressure plate"
+   ],
+   "drawing": "small half-section with 5 labels"
+  },
+  "three": {
+   "format": "Purpose line, 5-6 labelled parts with one function each, and engaged versus disengaged in one line each.",
+   "keywords": [
+    "flywheel",
+    "driven plate",
+    "pressure plate",
+    "spring",
+    "release bearing"
+   ],
+   "drawing": "simplified labelled section"
+  },
+  "seven": {
+   "format": "Reproduce the lab journal section. Label every part, arrow the torque path, add a small release arrow, then write working and the torque formula.",
+   "keywords": [
+    "flywheel",
+    "ring gear",
+    "driven plate",
+    "splined hub",
+    "torsional damper spring",
+    "pressure plate",
+    "cover",
+    "diaphragm spring",
+    "pivot ring",
+    "release bearing",
+    "spigot bearing",
+    "crankshaft"
+   ],
+   "drawing": "u4-f1 with torque path arrow and 'clutch released' arrow",
+   "structure": [
+    "Purpose line (one sentence).",
+    "Labelled diagram (about 4 of the 7 marks).",
+    "Construction: one line per part.",
+    "Working: engaged then disengaged.",
+    "Torque formula and closing line on slip and heat."
+   ]
+  },
+  "mistakes": [
+   "Calling a single plate clutch 'one friction face'.",
+   "Describing the pull-type drawing as push-release.",
+   "Labelling the damper springs as the axial cushion.",
+   "Forgetting that the splined hub drives the gearbox input shaft."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t1-s1",
+    "marks": 2,
+    "q": "What is a clutch and what does 'single plate dry' mean?",
+    "a": "A clutch connects and disconnects engine and transmission. Single plate: one driven disc (lined both sides). Dry: friction faces do not run in oil."
+   },
+   {
+    "id": "u4-t1-s2",
+    "marks": 2,
+    "q": "Differentiate axial cushioning and torsional damping.",
+    "a": "Cushioning: wavy segments between linings give progressive clamp, along the shaft. Damping: coil springs plus friction between plate and hub absorb torque pulses, around the shaft."
+   },
+   {
+    "id": "u4-t1-s3",
+    "marks": 3,
+    "q": "List the parts of a single plate dry clutch.",
+    "a": "Flywheel, cover, pressure plate, spring, driven plate with linings, cushion, damper springs and splined hub, input shaft, release bearing and fork, spigot bearing."
+   },
+   {
+    "id": "u4-t1-s4",
+    "marks": 2,
+    "q": "Why must the driven disc be light?",
+    "a": "So it slows quickly when released and gear engagement is easy (instinct-notebook Unit 4 s1)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t1-m1",
+    "marks": 1,
+    "q": "Number of active friction faces in a single plate clutch lined on both sides:",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 1,
+    "why": [
+     "One face would need lining on one side only.",
+     "Correct: flywheel side and pressure plate side.",
+     "Three needs a second disc.",
+     "Four needs two discs."
+    ]
+   },
+   {
+    "id": "u4-t1-m2",
+    "marks": 1,
+    "q": "The torsional damper springs sit between:",
+    "options": [
+     "flywheel and crankshaft",
+     "pressure plate and cover",
+     "lining plate and splined hub",
+     "release bearing and fork"
+    ],
+    "answer": 2,
+    "why": [
+     "The flywheel is bolted rigidly.",
+     "That is where the clamp spring acts.",
+     "Correct: they absorb twist between plate and hub.",
+     "The release parts have no damper."
+    ]
+   },
+   {
+    "id": "u4-t1-m3",
+    "marks": 1,
+    "q": "When the pedal is pressed the clutch is:",
+    "options": [
+     "engaged",
+     "disengaged",
+     "locked",
+     "slipping permanently"
+    ],
+    "answer": 1,
+    "why": [
+     "Engaged is pedal up.",
+     "Correct: clamp load is removed.",
+     "Locked is the engaged state.",
+     "Slip is partial and temporary."
+    ]
+   },
+   {
+    "id": "u4-t1-m4",
+    "marks": 1,
+    "q": "Rm in T = z mu W Rm is:",
+    "options": [
+     "clutch outer diameter",
+     "mean friction radius",
+     "pedal travel",
+     "spring free length"
+    ],
+    "answer": 1,
+    "why": [
+     "It is a radius, not a diameter.",
+     "Correct: effective radius where friction acts.",
+     "Pedal travel is unrelated.",
+     "Spring length is unrelated."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t1-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "Single disc, mu = 0.40, W = 3500 N, Rm = 0.09 m. Find T.",
+    "given": [],
+    "find": "T",
+    "steps": [
+     {
+      "say": "Two faces.",
+      "latex": "$$T=z\\mu WR_m=2\\times0.40\\times3500\\times0.09$$"
+     },
+     {
+      "say": "Evaluate.",
+      "latex": "$$T=z\\mu WR_m=0.8\\times3500\\times0.09=252\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "T = 252 N m"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "2*0.4*3500*0.09",
+      "expect": 252,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Friction clutch torque",
+      "latex": "$$T=z\\mu WR_m$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t1-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A clutch must hold 210 N m with W = 3000 N, Rm = 0.11 m, one disc. What mu is needed?",
+    "given": [],
+    "find": "mu",
+    "steps": [
+     {
+      "say": "Rearrange.",
+      "latex": "$$\\mu=\\frac{T}{zWR_m}=\\frac{210}{2\\times3000\\times0.11}$$"
+     },
+     {
+      "say": "Evaluate.",
+      "latex": "$$\\mu=\\frac{T}{zWR_m}=\\frac{210}{660}\\approx0.318$$"
+     }
+    ],
+    "answer": {
+     "text": "mu is about 0.318"
+    },
+    "check": [
+     {
+      "name": "mu",
+      "py": "210/(2*3000*0.11)",
+      "expect": 0.31818,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Friction clutch torque",
+      "latex": "$$T=z\\mu WR_m$$"
+     },
+     {
+      "name": "Friction coefficient",
+      "latex": "$$\\mu=\\frac{T}{zWR_m}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A clutch joins and separates engine and gearbox; the friction faces do the job.",
+   "Single plate means one disc but two lined faces, so z = 2.",
+   "Axial cushion (wavy segments) is different from torsional damper (hub springs).",
+   "Engaged: spring clamps. Disengaged: release bearing removes the clamp.",
+   "T = z mu W Rm; use the lab journal drawing for the 7 marks."
+  ],
+  "formulas": [
+   "u4-t1-F1"
+  ],
+  "mustDraw": [
+   "u4-f1"
+  ],
+  "oneMinute": "Flywheel on crankshaft, driven disc lined both sides between flywheel and pressure plate, spring clamps it. Cushion segments soften grab, hub springs absorb torque pulses. Pedal down: release bearing removes the clamp. Capacity T = z mu W Rm with z = 2."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 6 (theory)",
+    "page": "p17"
+   },
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 6 (how it works)",
+    "page": "p18"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler ch 2 friction clutch, printed pp37-46",
+    "page": "PDF 46-55"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-4d",
+  "24-4e",
+  "25-4e"
+ ],
+ "sources": [
+  "lab journal Exp 2 p5 drawing",
+  "lab manual Exp 6 p17-18",
+  "Heisler p37-46",
+  "instinct-notebook Unit 4 s1-3"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g1",
+   "concept": "Parts of a single plate clutch: flywheel, friction disc, pressure plate, release lever",
+   "search": "single plate clutch parts flywheel friction disc pressure plate release bearing",
+   "items": [
+    {
+     "file": "img/web/u4/clutch-exploded-parts.jpg",
+     "alt": "Computer-rendered exploded view of an engine, flywheel, friction disc, pressure plate with spring, thrust bearing and clutch lever, each with a colour-coded legend",
+     "caption": "Read the legend: the clutch disc with its linings sits between the flywheel and the pressure plate, and the lever pushes the thrust bearing to release.",
+     "credit": {
+      "title": "File:Clutch explosion.jpg",
+      "author": "N.MacInnes",
+      "license": "CC BY-SA 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Clutch_explosion.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/multiplate-clutch-photo.jpg",
+     "alt": "Display engine with the flywheel and ring gear, a friction disc with linings and the clutch cover pulled out in line",
+     "caption": "Notice the order on the crankshaft: flywheel first, then the lined friction disc, then the cover assembly that clamps it.",
+     "credit": {
+      "title": "File:Clutch-c.jpg",
+      "author": "Kolossos",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Clutch-c.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g2",
+   "concept": "The friction disc (clutch plate) with its torsion springs",
+   "search": "clutch friction disc torsion damper springs hub splines",
+   "items": [
+    {
+     "file": "img/web/u4/clutch-friction-disc.jpg",
+     "alt": "Friction disc with three lining pads on an orange carrier, a splined centre hub and six coil springs around the hub",
+     "caption": "The splined hub slides on the gearbox input shaft; the coil springs around it are the torsion dampers. This is a racing disc with paddle linings, a road disc has a full ring.",
+     "credit": {
+      "title": "File:Clutch disc.JPG",
+      "author": "100yen",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Clutch_disc.JPG"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g3",
+   "concept": "Coil spring clutch versus diaphragm spring pressure plate",
+   "search": "coil spring clutch vs diaphragm spring clutch pressure plate",
+   "items": [
+    {
+     "file": "img/web/u4/single-spring-plate-clutch-diagram.jpg",
+     "alt": "Old drawing of a clutch with a flywheel, a lined disc, a coil spring on the shaft, release levers and a foot pedal, parts numbered 1 to 12",
+     "caption": "The coil spring pushes the pressure plate against the disc. The numbers have no legend here, so use it for the layout only.",
+     "credit": {
+      "title": "File:Single-spring plate clutch (Manual of Driving and Maintenance).jpg",
+      "author": "Andy Dingley (scanner)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Single-spring_plate_clutch_(Manual_of_Driving_and_Maintenance).jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/clutch-cover-pressure-plate.jpg",
+     "alt": "Clutch cover with a pressure plate and a ring of radial spring fingers around a central hub, lying in packing material",
+     "caption": "This cover uses a diaphragm spring: one dished plate with slotted fingers replaces the many coil springs.",
+     "credit": {
+      "title": "File:Cutch cover.JPG",
+      "author": "100yen",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cutch_cover.JPG"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "id": "u1-t3",
+ "unit": "u1",
+ "order": 3,
+ "title": "Singular value decomposition (SVD)",
+ "priority": "high",
+ "intro": {
+  "what": "SVD writes any m x n matrix as A = U Sigma V^T: a rotation, a stretch by the singular values, and another rotation.",
+  "why": "Eigen decomposition needs a square matrix; SVD works for any matrix and drives PCA, compression, recommenders and least squares.",
+  "learn": [
+   "build V and sigma from A^T A",
+   "get u_i = A v_i / sigma_i and assemble A = U Sigma V^T",
+   "name at least six applications with one reason each"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Where the numbers come from",
+   "body": [
+    "Eigenvalues of A^T A are sigma_i^2. Its eigenvectors are the columns of V. Then u_i = A v_i / sigma_i."
+   ]
+  },
+  {
+   "h": "What the singular values mean",
+   "body": [
+    "sigma_1 >= sigma_2 >= ... are the strengths of the directions. Keep the big ones and drop the small ones to compress or to remove noise."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "SVD: A = U Sigma V^T with U and V orthonormal and Sigma diagonal with non-negative singular values sigma_i = sqrt(eigenvalues of A^T A), sorted from largest to smallest.",
+  "book": "A = U Sigma V^T; u_i = A v_i / sigma_i; A_k = sum of the first k terms gives the best rank-k approximation.",
+  "simple": "Any matrix is a turn, a stretch and another turn.",
+  "real": "Keeping the strongest notes of a song and dropping the faint ones."
+ },
+ "exam": {
+  "two": "State A = U Sigma V^T and sigma_i = sqrt(eigenvalue of A^T A).",
+  "three": "A^T A, its eigenvalues, sigma, V, and one check.",
+  "seven": "A^T A, eigen-pairs, sigma, V, u_i = A v_i / sigma_i, A = U Sigma V^T, rebuild check, then applications.",
+  "mistakes": [
+   "forgetting the square root (sigma = sqrt of eigenvalue)",
+   "using B B^T instead of B^T B for V",
+   "wrong thin shape (for 3 x 2, Sigma is 2 x 2)",
+   "listing applications with no reason"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t3-s1",
+    "marks": 2,
+    "q": "What are singular values?",
+    "a": "sigma_i = sqrt of the eigenvalues of A^T A; they are non-negative and sorted largest first."
+   },
+   {
+    "id": "u1-t3-s2",
+    "marks": 2,
+    "q": "Give the shape of Sigma in the thin SVD of a 3 x 2 matrix.",
+    "a": "2 x 2 diagonal."
+   },
+   {
+    "id": "u1-t3-s3",
+    "marks": 3,
+    "q": "Name three applications of SVD in data science.",
+    "a": "PCA (directions of variance), low-rank compression and noise reduction, recommender systems (latent factors); also pseudo-inverse and LSA."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t3-m1",
+    "marks": 1,
+    "q": "The singular values of A are the square roots of the eigenvalues of",
+    "options": [
+     "A",
+     "A^T A",
+     "A + A^T",
+     "the identity"
+    ],
+    "answer": 1,
+    "why": [
+     "A is not symmetric in general, so its eigenvalues are not the sigmas.",
+     "Correct: sigma_i^2 are the eigenvalues of A^T A.",
+     "A + A^T is a different matrix.",
+     "The identity has eigenvalue 1 only."
+    ]
+   },
+   {
+    "id": "u1-t3-m2",
+    "marks": 1,
+    "q": "For a 3 x 2 matrix, the thin SVD has U of size",
+    "options": [
+     "3 x 3",
+     "3 x 2",
+     "2 x 2",
+     "2 x 3"
+    ],
+    "answer": 1,
+    "why": [
+     "3 x 3 is the full U, not the thin one.",
+     "Correct: thin U is m x n = 3 x 2.",
+     "2 x 2 is Sigma and V.",
+     "2 x 3 is not a valid U shape here."
+    ]
+   },
+   {
+    "id": "u1-t3-m3",
+    "marks": 1,
+    "q": "Which application uses the best rank-k approximation of a matrix?",
+    "options": [
+     "image compression",
+     "computing a determinant",
+     "finding a limit",
+     "sorting data"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: keep the k largest singular terms and store less.",
+     "A determinant is not a rank-k approximation.",
+     "Limits are not an SVD application.",
+     "Sorting is not done by SVD."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "SVD: A = U Sigma V^T for any matrix, not only square ones.",
+   "sigma_i = sqrt(eigenvalues of A^T A); V from the eigenvectors of A^T A.",
+   "u_i = A v_i / sigma_i; check A = U Sigma V^T by rebuilding.",
+   "Keeping the largest sigma_i gives the best low-rank approximation.",
+   "Applications: PCA, compression, noise reduction, recommenders, pseudo-inverse, LSA."
+  ],
+  "oneMinute": "SVD factors any matrix into rotation, stretch and rotation. Build it from A^T A: eigenvalues give sigma, eigenvectors give V, and u_i = A v_i / sigma_i. Keep the big sigmas for compression, PCA and noise reduction."
+ }
+}

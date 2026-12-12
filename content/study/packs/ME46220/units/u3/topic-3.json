@@ -1,0 +1,390 @@
+{
+ "id": "u3-t3",
+ "unit": "u3",
+ "order": 3,
+ "title": "Unsteady 1-D diffusion by FVM",
+ "priority": "high",
+ "intro": {
+  "what": "Unsteady diffusion adds a storage term: the cell's temperature changes with time. FVM integrates over the control volume and over a time step, and a weighting factor $\\theta$ chooses explicit, implicit or Crank-Nicolson.",
+  "why": "Every unit III numerical in the exam is a transient or a steady case; the explicit and implicit cases are the A2 Q3 and April Q3(c) problems.",
+  "learn": [
+   "write the general equation with theta and the three special cases",
+   "find the stability limit of the explicit scheme",
+   "write the node 1 and surface node equations",
+   "solve one implicit step with Gauss elimination"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Storage term and time step",
+   "body": [
+    "The governing equation is $\\dfrac{\\partial(\\rho cT)}{\\partial t}=\\dfrac{\\partial}{\\partial x}\\left(k\\dfrac{\\partial T}{\\partial x}\\right)$. Integrate over a control volume and over $t$ to $t+\\Delta t$.",
+    "The left side becomes $\\rho c(T_P-T_P^0)\\dfrac{\\Delta x}{\\Delta t}$ where $T^0$ is the old level and $T$ the new level. The factor $C=\\rho c\\Delta x/\\Delta t$ is the thermal 'inertia' of the cell."
+   ]
+  },
+  {
+   "h": "The weighting factor theta",
+   "body": [
+    "The right side (fluxes) is evaluated with a weight: $\\theta\\,[\\text{flux at new level}]+(1-\\theta)\\,[\\text{flux at old level}]$ with $0\\le\\theta\\le1$.",
+    "$\\theta=0$ is fully explicit, $\\theta=1$ is fully implicit, $\\theta=0.5$ is Crank-Nicolson."
+   ]
+  },
+  {
+   "h": "Explicit scheme (theta = 0)",
+   "body": [
+    "$C\\,T_P=\\dfrac{k}{\\Delta x}T_E^0+\\dfrac{k}{\\Delta x}T_W^0+\\left(C-\\dfrac{2k}{\\Delta x}\\right)T_P^0$. The new value comes straight from the old values, no matrix.",
+    "Stability: the coefficient of $T_P^0$ must stay non-negative: $C-2k/\\Delta x\\ge0$, i.e. $Fo=\\alpha\\Delta t/\\Delta x^2\\le\\tfrac12$ ($\\Delta t\\le\\Delta x^2/2\\alpha$). A convective surface node needs $2Fo(1+Bi)\\le1$, where $Bi=h\\Delta x/k$."
+   ]
+  },
+  {
+   "h": "Implicit scheme (theta = 1)",
+   "body": [
+    "$\\left(C+\\dfrac{2k}{\\Delta x}\\right)T_P-\\dfrac{k}{\\Delta x}(T_E+T_W)=C\\,T_P^0$. Every node depends on its new neighbours, so a matrix is solved each step. Unconditionally stable.",
+    "End nodes are half control volumes. In sir's 2026 slides, node 1 (insulated): $\\left(\\dfrac{C}{2}+\\dfrac{k}{\\Delta x}\\right)T_1-\\dfrac{k}{\\Delta x}T_2=\\dfrac{C}{2}T_1^0$. In the April 2025 solution he used the full $C$ at the end node (row $-T_5+3T_6=2T_6^0$)."
+   ]
+  },
+  {
+   "h": "Crank-Nicolson (theta = 0.5)",
+   "body": [
+    "Average of explicit and implicit: $C_{AE}=\\dfrac{k}{2\\Delta x}$, $C_{AW}=\\dfrac{k}{2\\Delta x}$, $C_{AP}=C+\\dfrac{k}{\\Delta x}$, $C_{AP}^0=C-\\dfrac{k}{\\Delta x}$; the right side has the old values $C_{AE}T_E^0+C_{AW}T_W^0+C^0_{AP}T_P^0$.",
+    "Second order in time. Sir's slide 36 prints both 'unconditionally stable' and the condition $C^0_{AP}\\ge0$, i.e. $\\Delta t\\le\\Delta x^2/\\alpha$; the second is the condition to avoid oscillations, so quote both as printed."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Unsteady FVM integrates the governing equation over a control volume and a time step, giving $\\rho c\\frac{\\Delta x}{\\Delta t}(T_P-T_P^0)=\\theta[\\ldots]^{new}+(1-\\theta)[\\ldots]^{old}$. $\\theta=0$ is explicit (conditionally stable, $\\Delta t\\le\\Delta x^2/2\\alpha$), $\\theta=1$ is implicit (unconditionally stable) and $\\theta=0.5$ is Crank-Nicolson.",
+  "book": "FTCS with a weighting factor $\\theta$ between old and new time levels.",
+  "simple": "Same cell balance, plus a term for how fast the cell's temperature changes.",
+  "real": "Cooling a hot plate: each time step the plate loses a bit more heat to the cold face."
+ },
+ "formulas": [
+  {
+   "id": "u3-t3-F1",
+   "name": "Fourier number and stability",
+   "latex": "$$Fo=\\frac{\\alpha\\Delta t}{\\Delta x^2}\\le\\frac12,\\qquad \\alpha=\\frac{k}{\\rho c}$$",
+   "where": "explicit scheme, interior nodes"
+  },
+  {
+   "id": "u3-t3-F2",
+   "name": "Implicit interior equation",
+   "latex": "$$\\left(C+\\tfrac{2k}{\\Delta x}\\right)T_P-\\tfrac{k}{\\Delta x}(T_E+T_W)=CT_P^0,\\quad C=\\tfrac{\\rho c\\Delta x}{\\Delta t}$$",
+   "where": "T new level, $T^0$ old level"
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t3-e1",
+   "level": "easy",
+   "question": "Slab with $k=2$, $\\rho=1000$, $c=20$, $\\Delta x=0.025$ m. Find the largest stable explicit $\\Delta t$ from the interior limit.",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "2",
+     "unit": "W/mK"
+    },
+    {
+     "sym": "$\\rho c$",
+     "val": "20000",
+     "unit": "J/m^3K"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.025",
+     "unit": "m"
+    }
+   ],
+   "find": "$\\Delta t_{max}$",
+   "why": "The explicit scheme is stable only while $Fo\\le0.5$.",
+   "steps": [
+    {
+     "say": "Diffusivity.",
+     "latex": "$$\\alpha=\\frac{2}{20000}=10^{-4}\\ \\text{m}^2/\\text{s}$$"
+    },
+    {
+     "say": "Limit.",
+     "latex": "$$\\Delta t\\le\\frac{\\Delta x^2}{2\\alpha}=\\frac{0.025^2}{2\\times10^{-4}}=3.125\\ \\text{s}$$"
+    }
+   ],
+   "answer": {
+    "text": "$\\Delta t\\le3.125$ s for the interior nodes (the convective surface node tightens it to 2.5 s)."
+   },
+   "interpret": "In the MST problem the convective surface node is the one that sets the final limit of 2.5 s.",
+   "check": [
+    {
+     "name": "dt interior",
+     "py": "0.025**2/(2*2/20000)",
+     "expect": 3.125,
+     "tol": 1e-09
+    },
+    {
+     "name": "dt surface",
+     "py": "0.4*0.025**2/(2/20000)",
+     "expect": 2.5,
+     "tol": 1e-09
+    }
+   ],
+   "source": "MST-2 Q1(c) data"
+  },
+  {
+   "id": "u3-t3-e2",
+   "level": "exam",
+   "question": "Transient slab of half-thickness 5 mm: $k=0.25$, $\\rho=1300$, $c=2000$, $\\Delta x=1$ mm, $\\Delta t=10.4$ s, implicit. Find the interior equation and the adiabatic node 1 equation.",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "0.25",
+     "unit": "W/mK"
+    },
+    {
+     "sym": "$\\rho c$",
+     "val": "2.6e6",
+     "unit": "J/m^3K"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.001",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\Delta t$",
+     "val": "10.4",
+     "unit": "s"
+    }
+   ],
+   "find": "interior and node 1 equations",
+   "why": "Storage and conduction are of the same size here (250 each), so the interior coefficient is 750.",
+   "steps": [
+    {
+     "say": "Building blocks.",
+     "latex": "$$C=\\frac{2.6\\times10^6\\times0.001}{10.4}=250,\\qquad \\frac{k}{\\Delta x}=250$$"
+    },
+    {
+     "say": "Interior: $C+2k/\\Delta x=750$; divide by 250 (initial T = 30).",
+     "latex": "$$-T_{i-1}+3T_i-T_{i+1}=T_i^0=30$$"
+    },
+    {
+     "say": "Node 1 (half cell, adiabatic): $C/2+k/\\Delta x=375$.",
+     "latex": "$$1.5\\,T_1-T_2=0.5\\,T_1^0=15$$"
+    }
+   ],
+   "answer": {
+    "text": "Interior $-T_{i-1}+3T_i-T_{i+1}=30$; node 1 $1.5T_1-T_2=15$."
+   },
+   "interpret": "These are the equations on sir's slides 53 and 55.",
+   "check": [
+    {
+     "name": "C",
+     "py": "1300*2000*0.001/10.4",
+     "expect": 250,
+     "tol": 1e-09
+    },
+    {
+     "name": "interior diag/250",
+     "py": "(250+2*250)/250",
+     "expect": 3,
+     "tol": 1e-09
+    },
+    {
+     "name": "node 1 diag/250",
+     "py": "(250/2+250)/250",
+     "expect": 1.5,
+     "tol": 1e-09
+    },
+    {
+     "name": "node 1 rhs",
+     "py": "250/2*30/250",
+     "expect": 15,
+     "tol": 1e-09
+    }
+   ],
+   "source": "sir's slides 50 to 55"
+  },
+  {
+   "id": "u3-t3-e3",
+   "level": "exam",
+   "question": "Crank-Nicolson coefficients for $k/\\Delta x=250$ and $C=250$ (the same slab).",
+   "given": [
+    {
+     "sym": "$k/\\Delta x$",
+     "val": "250",
+     "unit": ""
+    },
+    {
+     "sym": "$C$",
+     "val": "250",
+     "unit": ""
+    }
+   ],
+   "find": "$C_{AE}, C_{AW}, C_{AP}, C^0_{AP}$",
+   "why": "Half of the conduction goes to the new level and half to the old.",
+   "steps": [
+    {
+     "say": "Neighbours.",
+     "latex": "$$C_{AE}=C_{AW}=\\frac{k}{2\\Delta x}=125$$"
+    },
+    {
+     "say": "Centre.",
+     "latex": "$$C_{AP}=C+\\frac{k}{\\Delta x}=500,\\qquad C^0_{AP}=C-\\frac{k}{\\Delta x}=0$$"
+    }
+   ],
+   "answer": {
+    "text": "$-125T_W+500T_P-125T_E=125T_W^0+0\\cdot T_P^0+125T_E^0$"
+   },
+   "interpret": "$C^0_{AP}=0$ means $\\Delta t=\\Delta x^2/\\alpha$ is exactly at the sign change printed on slide 36.",
+   "check": [
+    {
+     "name": "C_AE",
+     "py": "250/2",
+     "expect": 125,
+     "tol": 1e-09
+    },
+    {
+     "name": "C_AP",
+     "py": "250+250",
+     "expect": 500,
+     "tol": 1e-09
+    },
+    {
+     "name": "C_AP0",
+     "py": "250-250",
+     "expect": 0,
+     "tol": 1e-09
+    }
+   ],
+   "source": "sir's slides 35 and 36"
+  }
+ ],
+ "exam": {
+  "two": "Name $\\theta=0,1,0.5$ and the stability limit $\\Delta t\\le\\Delta x^2/2\\alpha$ for explicit.",
+  "three": "Write the explicit and implicit interior equations with $C=\\rho c\\Delta x/\\Delta t$ and say which needs a matrix.",
+  "seven": "Numerical: Steps I to V; stability if dt is not printed; coefficient table; interior and end-node equations; step 1 in full, later steps as a table.",
+  "mistakes": [
+   "forgetting the stability check when no $\\Delta t$ is printed",
+   "using the half storage term at the end node in the April method (he uses the full term)",
+   "not dividing the storage term by $\\Delta t$",
+   "forgetting the $hT_\\infty$ term at the convective surface"
+  ],
+  "format": "Steps I to V, coefficient table, equations at interior and ends, step-1 matrix, later steps as a table.",
+  "keywords": [
+   "theta",
+   "explicit",
+   "implicit",
+   "Crank-Nicolson",
+   "Fourier number",
+   "stability",
+   "C_AP0"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t3-s1",
+    "marks": 2,
+    "q": "What do $\\theta=0$, $1$ and $0.5$ give?",
+    "a": "0 is fully explicit, 1 is fully implicit, 0.5 is Crank-Nicolson."
+   },
+   {
+    "id": "u3-t3-s2",
+    "marks": 2,
+    "q": "State the stability condition of the explicit scheme.",
+    "a": "$C^0_{AP}\\ge0$, i.e. $Fo=\\alpha\\Delta t/\\Delta x^2\\le1/2$ ($\\Delta t\\le\\Delta x^2/2\\alpha$)."
+   },
+   {
+    "id": "u3-t3-s3",
+    "marks": 3,
+    "q": "Why does the implicit scheme need a matrix solve but the explicit does not?",
+    "a": "Implicit writes the fluxes at the new level, so each node depends on the unknown new neighbours. Explicit uses old temperatures only, so each new value is found directly."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t3-m1",
+    "marks": 1,
+    "q": "In the explicit scheme the new temperature at a node depends on",
+    "options": [
+     "only old temperatures",
+     "new neighbours",
+     "a matrix inverse",
+     "the boundary only"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: every flux is at the old time level.",
+     "New neighbours belong to the implicit scheme.",
+     "No inverse is needed.",
+     "Interior nodes depend on neighbours, not just the boundary."
+    ]
+   },
+   {
+    "id": "u3-t3-m2",
+    "marks": 1,
+    "q": "Which scheme is unconditionally stable?",
+    "options": [
+     "fully explicit",
+     "fully implicit",
+     "none",
+     "explicit with $Fo=0.6$"
+    ],
+    "answer": 1,
+    "why": [
+     "It needs $Fo\\le0.5$.",
+     "Correct: the implicit scheme is stable for any $\\Delta t$.",
+     "The implicit scheme is.",
+     "$Fo=0.6$ is unstable for the explicit scheme."
+    ]
+   },
+   {
+    "id": "u3-t3-m3",
+    "marks": 1,
+    "q": "With $\\alpha=10^{-4}$ m$^2$/s and $\\Delta x=0.025$ m, $Fo=0.4$ at $\\Delta t=$",
+    "options": [
+     "1 s",
+     "2.5 s",
+     "4 s",
+     "10 s"
+    ],
+    "answer": 1,
+    "why": [
+     "That gives $Fo=0.16$.",
+     "Correct: $0.4\\times0.025^2/10^{-4}=2.5$ s.",
+     "That gives $Fo=0.64$.",
+     "That gives $Fo=1.6$."
+    ]
+   },
+   {
+    "id": "u3-t3-m4",
+    "marks": 1,
+    "q": "Crank-Nicolson corresponds to",
+    "options": [
+     "$\\theta=0$",
+     "$\\theta=0.5$",
+     "$\\theta=1$",
+     "$\\theta=2$"
+    ],
+    "answer": 1,
+    "why": [
+     "That is explicit.",
+     "Correct.",
+     "That is implicit.",
+     "$\\theta$ lies between 0 and 1."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The unsteady FVM equation has a storage term $C=\\rho c\\Delta x/\\Delta t$ and a weighting factor $\\theta$: 0 explicit, 1 implicit, 0.5 Crank-Nicolson.",
+   "Explicit: $T_P=Fo(T_E^0+T_W^0)+(1-2Fo)T_P^0$, no matrix, stable only for $Fo\\le1/2$ (convective surface: $2Fo(1+Bi)\\le1$).",
+   "Implicit: $(C+2k/\\Delta x)T_P-(k/\\Delta x)(T_E+T_W)=CT_P^0$, matrix every step, unconditionally stable.",
+   "End nodes are half control volumes: April method uses the full storage term (row $-T_5+3T_6=2T_6^0$), the 2026 slides use half.",
+   "If no $\\Delta t$ is printed, pick it from stability and say so (MST: $\\Delta t\\le2.5$ s, $Fo=0.4$)."
+  ],
+  "oneMinute": "Compute alpha, Fo, Bi and check stability; explicit is a direct update, implicit is a Gauss solve per step with $C=\\rho c\\Delta x/\\Delta t$ in the diagonal and on the right; end nodes are half cells."
+ },
+ "pyqRefs": [
+  "25-3c",
+  "m26b-1c",
+  "a2-03"
+ ]
+}

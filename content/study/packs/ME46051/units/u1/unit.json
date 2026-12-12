@@ -1,0 +1,274 @@
+{
+ "id": "u1",
+ "no": 1,
+ "title": "SDOF free vibration",
+ "syllabus": "Harmonic motion, beats, natural frequency (equilibrium, energy, Rayleigh), equivalent springs and shafts, viscous / Coulomb / structural damping, log decrement",
+ "blurb": "A single-DOF system, with or without damping, vibrates at its own natural frequency. Find the equivalent stiffness and mass, then $\\omega_n=\\sqrt{k/m}$; add damping and the decay is measured by the logarithmic decrement.",
+ "weight": "Q1 slot: 14 marks (2 + 2 + 3 + a 7-mark long part with OR in 2023-2025 papers)",
+ "topicOrder": [
+  "u1-t1",
+  "u1-t2",
+  "u1-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Natural frequency of lever, pulley or bar system",
+   "formula": "$\\omega_n=\\sqrt{k_{eq}/m_{eq}}$ with $T=\\tfrac12m_{eq}\\dot q^2$, $U=\\tfrac12k_{eq}q^2$",
+   "asked": [
+    "25-1d",
+    "25-1e",
+    "24-1e",
+    "23-1d",
+    "18-1a",
+    "m25a-1"
+   ],
+   "how": "Displacements = distance x theta; write T and U (or the moment equation); omega_n; CHECK a limit."
+  },
+  {
+   "id": "N2",
+   "name": "Equivalent spring (series, parallel, lever, cut spring)",
+   "formula": "$k_{par}=\\sum k_i,\\ 1/k_{ser}=\\sum1/k_i$",
+   "asked": [
+    "24-1a",
+    "24-1d",
+    "19-1a",
+    "19-1b",
+    "19-1c",
+    "m26a-1a"
+   ],
+   "how": "Name series or parallel for each step, draw the reduced chain, then omega_n."
+  },
+  {
+   "id": "N3",
+   "name": "Torsional rod and disc, composite shaft",
+   "formula": "$k_t=GI_p/L,\\ \\omega_n=\\sqrt{k_t/J}$",
+   "asked": [
+    "25-1b",
+    "24-1c",
+    "18-1c"
+   ],
+   "how": "I_p in m^4, k_t, J = m k_G^2, omega_n. Layers in parallel, segments in series."
+  },
+  {
+   "id": "N4",
+   "name": "Spring mass and mass change",
+   "formula": "$\\omega_n=\\sqrt{k/(m+m_s/3)}$, $\\omega^2=k/m$",
+   "asked": [
+    "23-1c",
+    "19-1h",
+    "m19a-3"
+   ],
+   "how": "Write the equation for each case and solve the two equations."
+  },
+  {
+   "id": "N5",
+   "name": "Damped free vibration, log decrement",
+   "formula": "$\\delta=\\ln(x_n/x_{n+1})=2\\pi\\zeta/\\sqrt{1-\\zeta^2}$",
+   "asked": [
+    "25-1c",
+    "23-1e",
+    "19-1e",
+    "18-1b",
+    "m26a-2b"
+   ],
+   "how": "zeta from delta or c; c_c = 2 sqrt(km); omega_d; amplitude after n cycles is e^(-n delta)."
+  },
+  {
+   "id": "N6",
+   "name": "SHM numbers",
+   "formula": "$v_{max}=\\omega X,\\ a_{max}=\\omega^2X$",
+   "asked": [
+    "24-2a",
+    "24-2b",
+    "m26a-1b",
+    "25-1a"
+   ],
+   "how": "Convert units first, then omega, then peak values."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "SHM",
+    "latex": "$x=X\\sin(\\omega t+\\phi),\\ v_{max}=\\omega X,\\ a_{max}=\\omega^2X$",
+    "symbols": "X amplitude m; omega rad/s"
+   },
+   {
+    "name": "Natural frequency",
+    "latex": "$\\omega_n=\\sqrt{k_{eq}/m_{eq}},\\ f_n=\\omega_n/2\\pi$",
+    "symbols": "k N/m, m kg"
+   },
+   {
+    "name": "Torsion",
+    "latex": "$k_t=GI_p/L,\\ I_p=\\pi d^4/32,\\ \\omega_n=\\sqrt{k_t/J}$",
+    "symbols": "G Pa, d m, L m, J kg m^2"
+   },
+   {
+    "name": "Springs",
+    "latex": "$k_{par}=\\sum k,\\ 1/k_{ser}=\\sum1/k$",
+    "symbols": "k N/m"
+   },
+   {
+    "name": "Spring mass",
+    "latex": "$m_{eq}=m+m_s/3$",
+    "symbols": "m_s spring mass"
+   },
+   {
+    "name": "Damping ratio",
+    "latex": "$\\zeta=c/c_c,\\ c_c=2\\sqrt{km}$",
+    "symbols": "c N s/m"
+   },
+   {
+    "name": "Damped frequency",
+    "latex": "$\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$",
+    "symbols": "rad/s"
+   },
+   {
+    "name": "Log decrement",
+    "latex": "$\\delta=2\\pi\\zeta/\\sqrt{1-\\zeta^2}=\\ln(x_n/x_{n+1})$",
+    "symbols": "no unit"
+   },
+   {
+    "name": "Beat frequency",
+    "latex": "$f_b=|f_2-f_1|$",
+    "symbols": "Hz"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Degree of freedom (DOF)",
+    "def": "Number of independent coordinates needed to describe the motion."
+   },
+   {
+    "term": "Natural frequency",
+    "def": "Frequency of free vibration of an undamped system, $\\sqrt{k/m}$."
+   },
+   {
+    "term": "Damping ratio",
+    "def": "$\\zeta=c/c_c$, actual damping over critical damping."
+   },
+   {
+    "term": "Logarithmic decrement",
+    "def": "Natural log of the ratio of successive peak amplitudes."
+   },
+   {
+    "term": "Beats",
+    "def": "Periodic swelling of the sum of two harmonic motions of nearby frequency."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Beating with envelope",
+    "hint": "two close waves, the sum, dotted envelope"
+   },
+   {
+    "title": "Free vibration for zeta < 1, = 1, > 1",
+    "hint": "x(t) curves, mark the exponential envelope"
+   },
+   {
+    "title": "Lever and equivalent system",
+    "hint": "bar, pivot, spring, mass, distances, small angle theta"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What is the beat frequency?",
+    "a": "|f2 - f1|."
+   },
+   {
+    "q": "Natural frequency on the moon?",
+    "a": "Unchanged: sqrt(k/m) has no g."
+   },
+   {
+    "q": "Define the damping ratio.",
+    "a": "zeta = c / c_c."
+   },
+   {
+    "q": "Name two uses of critical damping.",
+    "a": "Door closers and instrument pointers."
+   },
+   {
+    "q": "Effective mass of a spring?",
+    "a": "m_s / 3."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Natural frequency of a lever, pulley or bar system",
+    "steps": [
+     "Pick the coordinate theta",
+     "Displacements = distance x theta",
+     "T and U in theta (or moments about the pivot)",
+     "(I + sum m d^2) theta'' + (sum k d^2) theta = 0",
+     "omega_n = sqrt(ratio)",
+     "CHECK: limiting case and units"
+    ],
+    "keywords": [
+     "small oscillation",
+     "static equilibrium",
+     "equivalent system"
+    ]
+   },
+   {
+    "title": "Damped design (find k and c)",
+    "steps": [
+     "delta from the decay ratio",
+     "zeta = delta / sqrt(4 pi^2 + delta^2)",
+     "omega_d = 2 pi / T_d",
+     "omega_n = omega_d / sqrt(1 - zeta^2)",
+     "k = m omega_n^2, c = 2 zeta m omega_n",
+     "CHECK: back-substitute delta"
+    ],
+    "keywords": [
+     "log decrement",
+     "critical damping"
+    ]
+   },
+   {
+    "title": "Derive delta = 2 pi zeta / sqrt(1 - zeta^2)",
+    "steps": [
+     "x = X e^(-zeta wn t) sin(wd t + phi)",
+     "peaks one damped period apart",
+     "x1/x2 = e^(zeta wn tau_d)",
+     "delta = zeta wn 2 pi / wd",
+     "small zeta: 2 pi zeta"
+    ],
+    "keywords": [
+     "successive peaks"
+    ]
+   }
+  ],
+  "checklist": [
+   "Units: m not mm; rad/s vs Hz",
+   "Write the equation of motion before the formula",
+   "Draw the system with the distances",
+   "State assumptions: small oscillation, gravity cancels at equilibrium",
+   "End with a CHECK line"
+  ]
+ },
+ "map": [
+  {
+   "h": "Equivalent system and natural frequency",
+   "sub": [
+    "lever, pulley, bar: 25-1d, 25-1e, 24-1e, 23-1d, 18-1a, m25a-1",
+    "springs: 24-1a, 24-1d, 19-1a, 19-1b, 19-1c",
+    "torsion: 25-1b, 24-1c, 18-1c"
+   ]
+  },
+  {
+   "h": "Damped free vibration",
+   "sub": [
+    "log decrement: 25-1c, 23-1e, 18-1b, m18a-3",
+    "zeta, c_c, omega_d: 19-1e, m26a-2b, 23-1a, 19-1f"
+   ]
+  },
+  {
+   "h": "SHM and beats",
+   "sub": [
+    "beats: 24-1b, 19-1g, 25-1a",
+    "SHM numbers: 24-2a, 24-2b, m26a-1b"
+   ]
+  }
+ ]
+}

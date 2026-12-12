@@ -1,0 +1,1032 @@
+{
+ "id": "u2-t10",
+ "unit": "u2",
+ "order": 10,
+ "title": "Springs, dampers, roll steer and bore torque",
+ "priority": "medium",
+ "intro": {
+  "what": "This topic covers the spring and the damper in detail, the steering effect of a rolling suspension (roll steer), and the twisting resistance of a tyre contact patch (bore torque).",
+  "why": "The 2025 mid-sem question 3 asked roll steer, steering due to vertical load, steering due to lateral load and bore torque. Springs and dampers are syllabus items that complete the suspension story.",
+  "where": "Every suspension. Bore torque is largest when parking, and is why power steering helps.",
+  "learn": [
+   "define spring rate, calculate it, and explain a variable-rate spring",
+   "describe the twin-tube and monotube telescopic damper and use F = c v",
+   "define roll steer",
+   "define bore torque and compute it for the simple sliding model",
+   "write the four items of the MST-II Q3 answer"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The spring: how much it gives per newton",
+   "body": [
+    "A spring compresses more when you load it more. The spring rate k is the load change per unit deflection. For a linear spring measured from its unloaded position, k = W / x.",
+    "The spring stores the energy of the bump and gives most of it back. The damper, not the spring, is the main part that removes the energy."
+   ],
+   "analogy": "A bathroom scale: more weight, proportionally more compression.",
+   "terms": [
+    {
+     "t": "spring rate k",
+     "d": "load per unit deflection, N per m"
+    },
+    {
+     "t": "deflection x",
+     "d": "how far the spring compresses"
+    }
+   ]
+  },
+  {
+   "h": "Leaf, coil and torsion bar springs",
+   "body": [
+    "Semi-elliptic leaf: a cambered pack of leaves clamped at the axle. In a Hotchkiss layout the leaves also locate the axle.",
+    "Coil: a helical spring between two seats; it mainly supports the vertical load and needs separate links to locate the axle.",
+    "Torsion bar: a long bar twisted by the suspension arm. One end reacts against the body structure and the other is coupled to the arm. It packages low and leaves room."
+   ],
+   "analogy": "Leaf is a bent plank, coil is a spring toy, torsion bar is a twisted ruler.",
+   "terms": [
+    {
+     "t": "torsion bar",
+     "d": "bar that works as a spring by twisting"
+    }
+   ]
+  },
+  {
+   "h": "Variable-rate springs",
+   "body": [
+    "A light car on a soft spring rides comfortably. A heavily loaded car on the same spring would sink too low. A variable-rate spring has a softer first stage and becomes stiffer under heavy load, for example by a helper leaf or auxiliary spring that joins the load path after a certain deflection.",
+    "The helper acts only after it engages. So you cannot apply the combined rate to the whole load from zero: do the first stage first and the second stage separately."
+   ],
+   "analogy": "A soft mattress with a firm board underneath that you only reach when you sink deep.",
+   "terms": [
+    {
+     "t": "helper spring",
+     "d": "auxiliary spring that engages after a set deflection"
+    },
+    {
+     "t": "progressive rate",
+     "d": "rate that increases with load"
+    }
+   ]
+  },
+  {
+   "h": "The telescopic damper",
+   "body": [
+    "A damper resists relative movement of the suspension by forcing oil through small calibrated holes and valves in a piston. Pressure builds, giving a force that opposes the motion. The usual idealised law is F = c v: force proportional to relative speed.",
+    "Compression (bump) and extension (rebound) can have different valve settings. The spring carries the static load; the damper controls repeated oscillation and keeps the tyre on the road.",
+    "A stronger damper is not always better: too much resistance transmits sharper forces to the body."
+   ],
+   "analogy": "Pushing a spoon quickly through honey: faster means harder to push.",
+   "terms": [
+    {
+     "t": "damping coefficient c",
+     "d": "damper force per unit relative speed, N s per m"
+    },
+    {
+     "t": "bump and rebound",
+     "d": "compression and extension strokes of the damper"
+    }
+   ]
+  },
+  {
+   "h": "Twin-tube and monotube",
+   "body": [
+    "Twin-tube: an inner working cylinder sits inside an outer cylinder. Oil flows through the valves of the piston, and the space between the two tubes takes up oil displaced by the rod.",
+    "Monotube: a single cylinder with the working piston valve and a floating piston at the bottom that separates oil from a pressurised gas, which moves to accommodate the rod displacement.",
+    "In both, the gas charge does not turn the damper into the car's main spring."
+   ],
+   "analogy": "Twin tube: a jug inside a jug. Monotube: one tube with a movable plug between oil and gas.",
+   "terms": [
+    {
+     "t": "floating piston",
+     "d": "separator piston between the oil and the gas in a monotube damper"
+    },
+    {
+     "t": "piston valve",
+     "d": "the valve assembly in the working piston through which the oil flows"
+    }
+   ]
+  },
+  {
+   "h": "Roll steer",
+   "body": [
+    "As the body rolls, the suspension arms swing and the wheels may change their toe direction by the suspension geometry alone. That is roll steer: a steering change due to suspension movement when the body rolls. It is not the roll angle itself.",
+    "Example: draw a trailing arm like the hand of a clock. As it rises its outer end follows an arc. If the pivot axis is oblique (a semi-trailing arm) that arc also changes the wheel's plan view direction. The wheels may skew toward or away from the turn, which gives roll understeer or roll oversteer tendencies."
+   ],
+   "analogy": "A wheel on a swinging arm that points slightly differently as the arm goes up or down.",
+   "terms": [
+    {
+     "t": "roll steer",
+     "d": "wheel toe change caused by suspension geometry as the body rolls"
+    },
+    {
+     "t": "roll understeer or oversteer",
+     "d": "roll steer that adds understeer or oversteer"
+    }
+   ]
+  },
+  {
+   "h": "Bore torque",
+   "body": [
+    "Bore motion is the wheel turning about the road-normal (vertical) direction, as when you turn the steering wheel in a parked car. It twists the contact patch and scrubs it against the road, giving a resisting bore torque.",
+    "Different parts of the tread move by different amounts around the centre of the patch. First the rubber deforms; with enough twist sliding spreads.",
+    "It is different from the self-aligning torque (pneumatic trail) of a rolling tyre. It is largest at standstill, which is why parking is heavy without power steering."
+   ],
+   "analogy": "Twisting your shoe on the floor without lifting it.",
+   "terms": [
+    {
+     "t": "bore torque",
+     "d": "resisting torque from twisting the tyre contact patch about the road normal"
+    }
+   ]
+  },
+  {
+   "h": "Steering due to vertical and lateral load",
+   "body": [
+    "The mid-sem also asked for steering due to vertical load and due to lateral load. The exact paper wording is condensed, so write the concepts.",
+    "Due to vertical load: kingpin inclination makes the car lift when steered, so the vertical weight creates a moment returning the wheels toward straight ahead.",
+    "Due to lateral load: a lateral tyre force acts behind the steering axis (castor trail and pneumatic trail), creating an aligning moment, as in the realigning couple topic."
+   ],
+   "analogy": "Weight and sideways push both try to straighten the wheel.",
+   "terms": []
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f31",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 245' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='90' y='30' width='220' height='40' rx='4' fill='var(--c2)'/><text x='160' y='55' stroke='none' fill='currentColor'>sprung mass (body)</text><path d='M150 70 L159 77 L141 84 L159 91 L141 98 L159 105 L141 112 L159 119 L141 126 L159 133 L141 140 L150 140' stroke='var(--c3)'/><rect x='238' y='95' width='24' height='45' fill='var(--c5)' fill-opacity='0.4'/><line x1='250' y1='70' x2='250' y2='115' stroke-width='3'/><rect x='90' y='140' width='220' height='30' rx='4' fill='var(--c4)'/><text x='140' y='160' stroke='none' fill='currentColor'>wheel (unsprung mass)</text><path d='M200 170 L208 177.5 L192 185 L208 192.5 L192 200 L208 207.5 L192 215 L200 215' stroke='currentColor'/><line x1='90' y1='215' x2='310' y2='215' stroke-width='2'/><text x='20' y='110' stroke='none' fill='var(--c3)'>spring k</text><text x='272' y='115' stroke='none' fill='var(--c5)'>damper c</text><text x='215' y='200' stroke='none' fill='currentColor' font-size='10'>tyre (spring)</text><text x='95' y='235' stroke='none' fill='currentColor' font-size='10'>road</text><text x='20' y='15' stroke='none' fill='currentColor' font-weight='bold'>One corner of the car</text></svg>",
+   "alt": "Schematic of one corner of a car: body mass above a spring and damper side by side, then the wheel mass and a tyre spring on the road",
+   "caption": "Quarter-car picture: the spring carries the load, the damper removes the oscillation energy.",
+   "explain": [
+    "The top block is the body (sprung mass). Below it is the wheel and axle (unsprung mass).",
+    "Between them the spring (zigzag) and the damper (cylinder with a rod) work side by side.",
+    "Under the wheel the tyre acts as a second, stiffer spring between the wheel and the road.",
+    "Spring supports the static load and stores energy; damper turns oscillation energy into heat."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Twin-tube damper: rod, working piston with valves, inner working cylinder, outer cylinder forming a reservoir, base valve, oil and gas.",
+   "Monotube damper: rod, piston valve, single cylinder, floating piston, oil above and gas below.",
+   "Leaf, coil and torsion bar springs: see the suspension types topic; a helper spring adds a second stage."
+  ],
+  "working": [
+   "Spring: carries the static load; deflection x = W / k; stores strain energy.",
+   "Damper: as the piston moves, oil is forced through small valves, the pressure difference gives F = c v, and the energy is turned to heat.",
+   "Roll steer: body roll swings the arms and the wheels change toe according to the arm pivot geometry.",
+   "Bore torque: twisting a tyre about the vertical produces tangential friction forces on the contact patch that resist it."
+  ],
+  "types": [
+   {
+    "name": "Springs",
+    "desc": "Leaf (semi-elliptic), coil, torsion bar, variable rate (helper)."
+   },
+   {
+    "name": "Dampers",
+    "desc": "Twin-tube and monotube telescopic dampers; bump and rebound valving."
+   },
+   {
+    "name": "Roll steer",
+    "desc": "Roll understeer or roll oversteer depending on the geometry."
+   }
+  ],
+  "functions": [
+   "Spring: support the load and store energy.",
+   "Damper: control oscillation and keep tyre contact.",
+   "Roll steer geometry: tune handling.",
+   "Bore torque knowledge: size the steering effort."
+  ],
+  "advantages": [
+   "Variable-rate spring: comfort when light and support when loaded.",
+   "Monotube: the floating piston and gas pressure handle the rod volume; twin-tube: reservoir between the tubes."
+  ],
+  "disadvantages": [
+   "Over-stiff damping transmits sharp forces.",
+   "Roll steer can add unwanted oversteer if the geometry is wrong."
+  ],
+  "applications": [
+   "All vehicles; the paper asks the four-part answer on roll steer, vertical and lateral load steering and bore torque."
+  ],
+  "terms": [
+   "spring rate",
+   "helper spring",
+   "torsion bar",
+   "damper",
+   "twin-tube",
+   "monotube",
+   "floating piston",
+   "piston valve",
+   "bump and rebound",
+   "roll steer",
+   "bore torque",
+   "road normal"
+  ]
+ },
+ "definitions": {
+  "dense": "Roll steer is the toe or steering change of a wheel caused by suspension geometry as the body rolls; bore torque is the torque resisting rotation of the tyre contact patch about the road normal.",
+  "book": "Heisler (printed pp390-393, 418-420) for springs and dampers; roll steer in the semi-trailing arm examples. Bore torque follows the supplementary source Rill (printed pp39-41).",
+  "simple": "Springs hold the load, dampers calm the bounce, roll steer is the wheel pointing differently as the body leans, and bore torque is the effort of twisting a tyre on the spot.",
+  "real": "Turning the wheel in a parked car is heavy because of bore torque; power steering removes the burden."
+ },
+ "formulas": [
+  {
+   "id": "u2-t10-F1",
+   "name": "Spring rate",
+   "latex": "$$k=\\frac{W}{x}$$",
+   "symbols": [
+    {
+     "sym": "$W$",
+     "meaning": "load on the spring",
+     "unit": "N"
+    },
+    {
+     "sym": "$x$",
+     "meaning": "deflection from the unloaded position",
+     "unit": "m"
+    },
+    {
+     "sym": "$k$",
+     "meaning": "spring rate",
+     "unit": "N/m"
+    }
+   ],
+   "when": "A load and a deflection are given.",
+   "conditions": "Linear spring measured from its unloaded position. For a helper spring work in stages.",
+   "mistakes": [
+    "Leaving the deflection in mm with k in N/m.",
+    "Using the combined rate for the whole load of a helper-spring system."
+   ]
+  },
+  {
+   "id": "u2-t10-F2",
+   "name": "Two-stage spring deflection",
+   "latex": "$$x=\\frac{W_1}{k_1}+\\frac{W-W_1}{k_1+k_2}$$",
+   "symbols": [
+    {
+     "sym": "$W_1$",
+     "meaning": "load at which the helper engages",
+     "unit": "N"
+    },
+    {
+     "sym": "$k_1$",
+     "meaning": "main spring rate",
+     "unit": "N/mm or N/m"
+    },
+    {
+     "sym": "$k_2$",
+     "meaning": "helper spring rate",
+     "unit": "same as k1"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "total load",
+     "unit": "N"
+    }
+   ],
+   "when": "A helper spring engages at a given deflection or load.",
+   "conditions": "Helper initially clear of the load path and then acting in parallel with the main spring.",
+   "mistakes": [
+    "Applying k1 + k2 from zero load."
+   ]
+  },
+  {
+   "id": "u2-t10-F3",
+   "name": "Idealised damper force and power",
+   "latex": "$$F_d=c\\,v_{rel},\\qquad P=F_d\\,v_{rel}$$",
+   "symbols": [
+    {
+     "sym": "$c$",
+     "meaning": "damping coefficient",
+     "unit": "N s/m"
+    },
+    {
+     "sym": "$v_{rel}$",
+     "meaning": "relative speed of the damper ends",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$P$",
+     "meaning": "instantaneous dissipation rate",
+     "unit": "W"
+    }
+   ],
+   "when": "A damping coefficient and a relative speed are given.",
+   "conditions": "Linear idealisation; real valve curves are not perfectly linear.",
+   "mistakes": [
+    "Using the vehicle speed as the relative speed."
+   ]
+  },
+  {
+   "id": "u2-t10-F4",
+   "name": "Bore torque (uniform circular patch, fully sliding)",
+   "latex": "$$T=\\frac{2}{3}\\,\\mu\\,F_z\\,R$$",
+   "symbols": [
+    {
+     "sym": "$\\mu$",
+     "meaning": "sliding friction coefficient",
+     "unit": "none"
+    },
+    {
+     "sym": "$F_z$",
+     "meaning": "normal load on the tyre",
+     "unit": "N"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "radius of the circular patch",
+     "unit": "m"
+    },
+    {
+     "sym": "$T$",
+     "meaning": "limiting bore torque of one tyre",
+     "unit": "N m"
+    }
+   ],
+   "when": "To estimate the twisting resistance of one tyre at standstill.",
+   "conditions": "Uniform pressure p = Fz / (pi R^2), fully sliding. It is a simple model, not a universal tyre formula and not the initial elastic torque. It is for one contact patch, not the steering wheel torque.",
+   "mistakes": [
+    "Calling the result the steering wheel torque.",
+    "Confusing it with the pneumatic trail torque."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t10-e1",
+   "level": "easy",
+   "question": "A spring deflects 40 mm under a load of 4000 N. Find the spring rate.",
+   "given": [
+    {
+     "sym": "$W$",
+     "val": "4000",
+     "unit": "N"
+    },
+    {
+     "sym": "$x$",
+     "val": "40",
+     "unit": "mm"
+    }
+   ],
+   "find": "spring rate",
+   "formulaRef": "u2-t10-F1",
+   "why": "Load per unit deflection.",
+   "steps": [
+    {
+     "say": "Convert 40 mm to 0.040 m."
+    },
+    {
+     "say": "Rate:",
+     "latex": "$$k=\\frac{F}{x}=\\frac{4000}{0.040}=100000\\ \\mathrm{N/m}=100\\ \\mathrm{N/mm}$$"
+    }
+   ],
+   "answer": {
+    "text": "100 N/mm"
+   },
+   "interpret": "Each extra 100 N compresses the spring by 1 mm.",
+   "check": [
+    {
+     "name": "k",
+     "py": "4000/0.040",
+     "expect": 100000.0,
+     "tol": 0.1
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u2-t10-e2",
+   "level": "exam",
+   "question": "A 20 N/mm main spring deflects 30 mm under 600 N. A 30 N/mm helper spring, initially clear, engages at that point. Find the total deflection when a further 500 N is added.",
+   "given": [
+    {
+     "sym": "$k_1$",
+     "val": "20",
+     "unit": "N/mm"
+    },
+    {
+     "sym": "$k_2$",
+     "val": "30",
+     "unit": "N/mm"
+    },
+    {
+     "sym": "$W_1$",
+     "val": "600",
+     "unit": "N"
+    },
+    {
+     "sym": "$\\Delta W$",
+     "val": "500",
+     "unit": "N"
+    }
+   ],
+   "find": "total deflection",
+   "formulaRef": "u2-t10-F2",
+   "why": "The helper engages only after the first stage, so the two stages are added.",
+   "steps": [
+    {
+     "say": "Stage 1:",
+     "latex": "$$x_1=\\frac{F_1}{k_1}=\\frac{600}{20}=30\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Stage 2, both springs in parallel:",
+     "latex": "$$x_2=\\frac{F_2}{k_1+k_2}=\\frac{500}{20+30}=10\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Total:",
+     "latex": "$$x=x_1+x_2=30+10=40\\ \\mathrm{mm}$$"
+    }
+   ],
+   "answer": {
+    "text": "40 mm"
+   },
+   "interpret": "Do not use the 50 N/mm combined rate for the whole 1100 N: the helper was not active in the first stage.",
+   "check": [
+    {
+     "name": "x1",
+     "py": "600/20",
+     "expect": 30.0,
+     "tol": 0.001
+    },
+    {
+     "name": "x2",
+     "py": "500/(20+30)",
+     "expect": 10.0,
+     "tol": 0.001
+    },
+    {
+     "name": "x",
+     "py": "600/20+500/(20+30)",
+     "expect": 40.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook.txt Unit 2 topic 14 (constructed example)"
+  },
+  {
+   "id": "u2-t10-e3",
+   "level": "easy",
+   "question": "A damper has c = 1500 N s/m. The suspension moves at a relative speed of 0.20 m/s. Find the damping force and the power dissipated.",
+   "given": [
+    {
+     "sym": "$c$",
+     "val": "1500",
+     "unit": "N s/m"
+    },
+    {
+     "sym": "$v_{rel}$",
+     "val": "0.20",
+     "unit": "m/s"
+    }
+   ],
+   "find": "force and power",
+   "formulaRef": "u2-t10-F3",
+   "why": "The damper force is proportional to the relative speed.",
+   "steps": [
+    {
+     "say": "Force:",
+     "latex": "$$F_d=c\\,v=1500\\times0.20=300\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Power:",
+     "latex": "$$P=F_d\\,v=300\\times0.20=60\\ \\mathrm{W}$$"
+    }
+   ],
+   "answer": {
+    "text": "300 N and 60 W (turned into heat in the oil)."
+   },
+   "interpret": "The 60 W is the instantaneous rate of energy removal at that speed.",
+   "check": [
+    {
+     "name": "Fd",
+     "py": "1500*0.20",
+     "expect": 300.0,
+     "tol": 0.001
+    },
+    {
+     "name": "P",
+     "py": "1500*0.20*0.20",
+     "expect": 60.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook.txt Unit 2 topic 15 (constructed example)"
+  },
+  {
+   "id": "u2-t10-e4",
+   "level": "exam",
+   "question": "A tyre carries 4000 N. The contact patch is approximated as a circle of radius 0.08 m and the friction coefficient is 0.8. Find the limiting bore torque at one tyre.",
+   "given": [
+    {
+     "sym": "$F_z$",
+     "val": "4000",
+     "unit": "N"
+    },
+    {
+     "sym": "$\\mu$",
+     "val": "0.8",
+     "unit": ""
+    },
+    {
+     "sym": "$R$",
+     "val": "0.08",
+     "unit": "m"
+    }
+   ],
+   "find": "bore torque",
+   "formulaRef": "u2-t10-F4",
+   "why": "Circular, uniformly loaded, fully sliding patch: integrate the friction moment over rings.",
+   "steps": [
+    {
+     "say": "Pressure: p = Fz / (pi R^2) = 4000 / (pi x 0.0064)",
+     "latex": "$$p=\\frac{F_z}{\\pi R^2}=\\frac{4000}{\\pi\\times0.0064}=198.9\\ \\mathrm{kPa}$$"
+    },
+    {
+     "say": "A ring of radius r and width dr: dF = mu p 2 pi r dr and dT = r dF. Integrate from 0 to R:",
+     "latex": "$$T=\\frac{2}{3}\\mu F_z R$$"
+    },
+    {
+     "say": "Substitute:",
+     "latex": "$$T=\\frac{2}{3}\\mu F_z R=\\frac{2}{3}\\times0.8\\times4000\\times0.08=170.7\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "170.7 N m at one tyre contact patch."
+   },
+   "interpret": "This is not the steering wheel torque; steering geometry, the other tyre, the ratio and the assistance still matter.",
+   "check": [
+    {
+     "name": "p",
+     "py": "4000/(pi*0.08**2)",
+     "expect": 198944.0,
+     "tol": 5
+    },
+    {
+     "name": "T",
+     "py": "2/3*0.8*4000*0.08",
+     "expect": 170.67,
+     "tol": 0.01
+    }
+   ],
+   "source": "Rill (2007) pp39-41 via instinct-notebook.txt Unit 2 topic 12"
+  }
+ ],
+ "gap": "The exact class-note wording for bore torque was not recovered; the bore torque definition and formula follow the supplementary source Rill (2007), and the 2025 MST-II wording is a condensed capture. Roll steer has no drawing in the supplied images.",
+ "exam": {
+  "two": {
+   "format": "Roll steer: toe or steering change of the wheels caused by suspension geometry as the body rolls (semi-trailing arm or leaf spring axle), giving roll understeer or oversteer. Bore torque: torque needed to twist a tyre about the vertical at standstill, from scrubbing the contact patch.",
+   "keywords": [
+    "roll steer",
+    "toe change",
+    "bore torque",
+    "road normal",
+    "contact patch"
+   ],
+   "drawing": "u2-f30 for bore torque"
+  },
+  "three": {
+   "format": "For the 2025 MST-II Q3 write four short parts: roll steer; steering due to vertical load (KPI lift returns the wheels); steering due to lateral load (force behind the axis gives an aligning moment); bore torque (twisting the patch, largest when parking, reduced by power steering). One sketch each if marks allow.",
+   "keywords": [
+    "roll steer",
+    "KPI",
+    "castor trail",
+    "pneumatic trail",
+    "bore torque",
+    "power steering"
+   ],
+   "drawing": "u2-f30 and the sketches of the alignment angles topic"
+  },
+  "seven": {
+   "format": "A spring or damper question: draw the monotube or twin-tube section with labels, 4 lines of working, F = c v, and the advantage of each.",
+   "keywords": [
+    "piston valve",
+    "floating piston",
+    "outer cylinder",
+    "inner cylinder",
+    "oil",
+    "gas",
+    "bump",
+    "rebound"
+   ],
+   "drawing": "u2-f28 and u2-f29",
+   "structure": [
+    "definition and function",
+    "labelled section",
+    "working with oil flow through valves",
+    "comparison of twin-tube and monotube"
+   ]
+  },
+  "mistakes": [
+   "Calling the gas charge the main spring of the car.",
+   "Applying the helper spring combined rate from zero load.",
+   "Mixing bore torque with the pneumatic trail torque.",
+   "Saying roll steer is the same as the roll angle."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t10-s1",
+    "marks": 2,
+    "q": "Define roll steer.",
+    "a": "Toe or steering change of the wheels caused by the suspension geometry as the body rolls; it is not the roll angle itself."
+   },
+   {
+    "id": "u2-t10-s2",
+    "marks": 2,
+    "q": "Define bore torque.",
+    "a": "The resisting torque produced when a tyre is twisted about the road-normal (vertical) direction, from scrubbing the contact patch against the road."
+   },
+   {
+    "id": "u2-t10-s3",
+    "marks": 3,
+    "q": "What is the job of the damper compared with the spring?",
+    "a": "The spring carries the static load and stores energy; the damper removes the energy of repeated oscillation by forcing oil through valves and keeps the tyre on the road."
+   },
+   {
+    "id": "u2-t10-s4",
+    "marks": 3,
+    "q": "Explain steering due to vertical load and due to lateral load.",
+    "a": "Vertical load: kingpin inclination lifts the car when steered, so weight returns the wheels to straight ahead. Lateral load: a lateral force acting behind the steering axis (castor and pneumatic trail) gives an aligning moment."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t10-m1",
+    "marks": 1,
+    "q": "In a monotube damper the floating piston separates",
+    "options": [
+     "oil from gas",
+     "oil from the rod",
+     "spring from the body",
+     "two oil chambers"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: oil from gas.",
+     "The rod enters the oil; it is not separated.",
+     "The spring is outside the damper.",
+     "The working piston separates the two oil chambers, not the floating piston."
+    ]
+   },
+   {
+    "id": "u2-t10-m2",
+    "marks": 1,
+    "q": "A damper with c = 2000 N s/m moving at 0.15 m/s gives a force of",
+    "options": [
+     "300 N",
+     "3000 N",
+     "13333 N",
+     "30 N"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 2000 x 0.15 = 300.",
+     "That is a factor ten off.",
+     "That divides instead of multiplying.",
+     "That is a factor ten low."
+    ]
+   },
+   {
+    "id": "u2-t10-m3",
+    "marks": 1,
+    "q": "Bore torque is the torque resisting",
+    "options": [
+     "rolling of the wheel",
+     "twisting of the contact patch about the road normal",
+     "rotation of the wheel about the stub axle",
+     "body roll"
+    ],
+    "answer": 1,
+    "why": [
+     "Rolling resistance is a different effect.",
+     "Correct.",
+     "That is wheel rotation, not bore motion.",
+     "Body roll is suspension roll."
+    ]
+   },
+   {
+    "id": "u2-t10-m4",
+    "marks": 1,
+    "q": "For a helper spring that engages after the first stage, the combined rate applies to",
+    "options": [
+     "the whole load from zero",
+     "only the load after engagement",
+     "only the first stage",
+     "the damper"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not apply from zero load.",
+     "Correct.",
+     "The first stage has the main spring only.",
+     "The damper is a different component."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t10-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A spring deflects 48 mm under 6000 N. Find its rate in N/mm.",
+    "given": [],
+    "find": "k",
+    "steps": [
+     {
+      "say": "Divide the load by the deflection:",
+      "latex": "$$k=\\frac{F}{x}=\\frac{6000}{48}=125\\ \\mathrm{N/mm}$$"
+     }
+    ],
+    "answer": {
+     "text": "125 N/mm"
+    },
+    "check": [
+     {
+      "name": "k",
+      "py": "6000/48",
+      "expect": 125.0,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Spring rate",
+      "latex": "$$k=\\frac{F}{x}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t10-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 25 N/mm main spring is loaded with 750 N, when a 35 N/mm helper spring starts to act. A further 600 N is applied. Find the total deflection.",
+    "given": [],
+    "find": "x",
+    "steps": [
+     {
+      "say": "Stage 1:",
+      "latex": "$$x_1=\\frac{F_1}{k_1}=\\frac{750}{25}=30\\ \\mathrm{mm}$$"
+     },
+     {
+      "say": "Stage 2:",
+      "latex": "$$x_2=\\frac{F_2}{k_1+k_2}=\\frac{600}{25+35}=10\\ \\mathrm{mm}$$"
+     },
+     {
+      "say": "Total:",
+      "latex": "$$x=x_1+x_2=30+10=40\\ \\mathrm{mm}$$"
+     }
+    ],
+    "answer": {
+     "text": "40 mm"
+    },
+    "check": [
+     {
+      "name": "x",
+      "py": "750/25+600/(25+35)",
+      "expect": 40.0,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Two-stage deflection",
+      "latex": "$$x_1=\\frac{F_1}{k_1},\\quad x_2=\\frac{F_2}{k_1+k_2},\\quad x=x_1+x_2$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t10-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A damper has c = 1800 N s/m and moves at 0.15 m/s. Find the force and the power.",
+    "given": [],
+    "find": "Fd and P",
+    "steps": [
+     {
+      "say": "Force:",
+      "latex": "$$F_d=c\\,v=1800\\times0.15=270\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Power:",
+      "latex": "$$P=F_d\\,v=270\\times0.15=40.5\\ \\mathrm{W}$$"
+     }
+    ],
+    "answer": {
+     "text": "270 N and 40.5 W"
+    },
+    "check": [
+     {
+      "name": "Fd",
+      "py": "1800*0.15",
+      "expect": 270.0,
+      "tol": 0.001
+     },
+     {
+      "name": "P",
+      "py": "1800*0.15*0.15",
+      "expect": 40.5,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Damper force and power",
+      "latex": "$$F_d=c\\,v,\\quad P=F_d\\,v$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t10-n4",
+    "marks": 3,
+    "level": "medium",
+    "question": "A tyre carries 5000 N, the patch is a circle of radius 0.09 m and the friction coefficient is 0.7. Find the limiting bore torque.",
+    "given": [],
+    "find": "T",
+    "steps": [
+     {
+      "say": "Use T = (2/3) mu Fz R:",
+      "latex": "$$T=\\frac{2}{3}\\mu F_z R=\\frac{2}{3}\\times0.7\\times5000\\times0.09=210\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "210 N m at one tyre"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "2/3*0.7*5000*0.09",
+      "expect": 210.0,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Uniform-pressure clutch torque",
+      "latex": "$$T=\\frac{2}{3}\\mu F_z R$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Spring rate k = W / x; a helper or variable-rate spring must be handled in stages, never with the combined rate from zero load.",
+   "A telescopic damper forces oil through calibrated valves, F = c v, removing the oscillation energy; twin-tube has a reservoir between two tubes, monotube has a floating piston separating oil from gas.",
+   "Roll steer is a toe change from suspension geometry as the body rolls, not the roll angle.",
+   "Bore torque is the resistance to twisting the contact patch about the road normal, largest at standstill: T = (2/3) mu Fz R for the simple sliding model, which is not the pneumatic trail torque.",
+   "For the 2025 MST-II Q3 write four parts: roll steer, steering due to vertical load, steering due to lateral load, bore torque."
+  ],
+  "formulas": [
+   "u2-t10-F1",
+   "u2-t10-F4"
+  ],
+  "mustDraw": [],
+  "oneMinute": "k = W/x. Helper spring: first stage W1/k1, then the rest over k1 + k2. Damper F = c v, twin-tube versus monotube (floating piston). Roll steer: wheel toe change from geometry as the body rolls. Bore torque: twisting resistance of the patch, T = (2/3) mu Fz R, largest when parking. Steering due to vertical load: KPI lift. Due to lateral load: force behind the axis."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, springs and dampers",
+    "page": "printed pp390-393, 418-420 (PDF pages 399-402, 427-429)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes: roll steer, anti-squat, anti-pitch list",
+    "page": "p18"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "m25-3"
+ ],
+ "sources": [
+  "Heisler printed pp390-393, 418-420",
+  "KYB Distributor Training p7",
+  "Rill Vehicle Dynamics (2007) pp39-41",
+  "class notes p18",
+  "unit2.html topic 9",
+  "instinct-notebook.txt Unit 2 topics 10, 12, 14, 15"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g25",
+   "concept": "Coil spring and coil-over damper",
+   "search": "coil spring damper strut assembly",
+   "items": [
+    {
+     "file": "img/web/u2/coil-spring-front-suspension.jpg",
+     "alt": "Close view of a front wheel with a coil spring next to the lower arm, tie rod end and a rack rubber boot",
+     "caption": "A coil spring beside the lower arm; the tie rod and rack boot of the steering are also visible.",
+     "credit": {
+      "title": "File:Deuce front suspension detail.jpg",
+      "author": "Trekphiler",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Deuce_front_suspension_detail.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/macpherson-strut-photo.jpg",
+     "alt": "Strut assembly on a floor with a blue coil spring around a chromed damper rod and a lower mounting tube",
+     "caption": "Coil spring wound around the damper: one unit carries load and damps motion.",
+     "credit": {
+      "title": "File:McPherson-Federbein.jpg",
+      "author": "Stahlkocher at German Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:McPherson-Federbein.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/shock-absorber-diagram.png",
+     "alt": "3D render of a spring-damper unit with two coil springs of different colours on a damper rod",
+     "caption": "A coil-over unit with two springs on one damper.",
+     "credit": {
+      "title": "File:Shock absorber.png",
+      "author": "Dape13",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Shock_absorber.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g26",
+   "concept": "Leaf spring shapes",
+   "search": "leaf spring types semi-elliptic",
+   "items": [
+    {
+     "file": "img/web/u2/leaf-spring-shapes.jpg",
+     "alt": "Old drawings of leaf spring outlines labelled A to F",
+     "caption": "Compare the outlines; letters have no legend in the image.",
+     "credit": {
+      "title": "File:Leaf spring shapes.jpg",
+      "author": "Rankin Kennedy C.E.",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Leaf_spring_shapes.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g27",
+   "concept": "Torsion bar spring",
+   "search": "torsion bar spring suspension",
+   "items": [
+    {
+     "file": "img/web/u2/torsion-bar-loaded.jpg",
+     "alt": "Simple 3D drawing of a round bar fixed at one end to a plate with a lever arm at the free end",
+     "caption": "The bar is fixed at one end and a lever twists the other end: the twist stores the energy.",
+     "credit": {
+      "title": "File:Torsion-Bar with-load.jpg",
+      "author": "User:B5o5m5b",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Torsion-Bar_with-load.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/torsion-bar-alfetta.jpg",
+     "alt": "Line drawing of a front suspension with torsion bars highlighted in red along the frame",
+     "caption": "Real layout: two long bars along the car.",
+     "credit": {
+      "title": "File:Alfetta front torsion bar.jpg",
+      "author": "The RedBurn",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfetta_front_torsion_bar.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g28",
+   "concept": "Dampers: mono-tube and twin-tube",
+   "search": "mono tube twin tube damper cutaway",
+   "items": [
+    {
+     "file": "img/web/u2/damper-monotube.png",
+     "alt": "Sectional drawing of a mono-tube damper: piston rod and piston inside a single cylinder with two coloured chambers",
+     "caption": "Single tube with piston; compare with the twin-tube drawing.",
+     "credit": {
+      "title": "File:Mono Tube Damper.gif",
+      "author": "Jahobr",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mono_Tube_Damper.gif"
+     }
+    },
+    {
+     "file": "img/web/u2/damper-twintube.png",
+     "alt": "Sectional drawing of a twin-tube damper: piston inside an inner cylinder with an outer tube forming a ring chamber",
+     "caption": "Inner and outer tube with a ring-shaped chamber between them.",
+     "credit": {
+      "title": "File:Twin Tube Damper.gif",
+      "author": "Jahobr",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Twin_Tube_Damper.gif"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,868 @@
+{
+ "id": "u2-t2",
+ "unit": "u2",
+ "order": 2,
+ "title": "Ackermann principle",
+ "priority": "high",
+ "intro": {
+  "what": "The Ackermann principle says that when a car turns, the inner front wheel must turn more than the outer one, so that all four wheels roll around one common centre.",
+  "why": "The 2025 7-mark question asked you to draw the steering components and also represent the Ackermann principle. The condition is short and the drawing is simple, so it is a cheap source of marks.",
+  "where": "Every steered road vehicle. The steering trapezium (arms and tie rod) is built into the front axle to get it.",
+  "learn": [
+   "explain why the two front wheels cannot turn by the same angle",
+   "draw the common centre construction",
+   "state and use cot(do) - cot(di) = t / L",
+   "draw the trapezium that gives the condition approximately",
+   "state why it is not exact at high speed"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why equal angles do not work",
+   "body": [
+    "When a car goes round a bend, every wheel travels along a circle. The wheel nearer the middle of the bend travels on a smaller circle than the wheel on the outside.",
+    "A tyre rolls smoothly only when its direction of travel is the direction it points. So each wheel must point along its own circle.",
+    "If both front wheels turned by the same angle, at least one would point along the wrong circle and would be dragged sideways, scrubbing the tread and squealing."
+   ],
+   "analogy": "Runners on a curved track: the runner on the inside lane must lean in more sharply than the runner on the outside lane.",
+   "terms": [
+    {
+     "t": "scrub",
+     "d": "a tyre being dragged sideways over the road, wearing tread"
+    },
+    {
+     "t": "inner wheel",
+     "d": "the front wheel nearer the centre of the turn"
+    },
+    {
+     "t": "outer wheel",
+     "d": "the front wheel farther from the centre of the turn"
+    }
+   ]
+  },
+  {
+   "h": "The common centre",
+   "body": [
+    "Draw the rear axle line, and extend it sideways to the inside of the turn. Every wheel axis has to meet this line at one single point, called O.",
+    "For the front wheels, the axis is a line through the wheel centre at right angles to the wheel plane. Draw both of those lines to O.",
+    "Because O is closer to the inner wheel, that wheel's line makes a steeper angle. So the inner wheel angle is larger than the outer wheel angle."
+   ],
+   "analogy": "Spokes of a giant wheel: every wheel axis points at the same hub O.",
+   "terms": [
+    {
+     "t": "instantaneous centre",
+     "d": "the single point about which the whole car is turning at this moment"
+    },
+    {
+     "t": "wheelbase L",
+     "d": "distance between front and rear axles"
+    },
+    {
+     "t": "track t",
+     "d": "distance between the two kingpin centres on the front axle (as used in the formula)"
+    }
+   ]
+  },
+  {
+   "h": "The condition in one line",
+   "body": [
+    "Call the inner wheel angle di and the outer wheel angle do. Let L be the wheelbase and t the track. The condition is cot(do) - cot(di) = t / L.",
+    "In words: the difference of the cotangents of the two angles must equal track divided by wheelbase. It depends only on the car, not on how tight the turn is."
+   ],
+   "analogy": "A fixed rule of the car: the two angles may change, but the gap between their cotangents stays at t over L.",
+   "terms": [
+    {
+     "t": "cotangent",
+     "d": "cot of an angle is 1 divided by tan of that angle"
+    }
+   ]
+  },
+  {
+   "h": "How the machine gets this: the trapezium",
+   "body": [
+    "The steering arms are not parallel. They slope inward, and the tie rod between them is shorter than the track. Kingpins, arms and tie rod form a trapezium.",
+    "If you draw lines through each kingpin and its steering arm, they meet at the middle of the rear axle. When the wheels are steered, this shape makes the inner wheel turn more than the outer wheel.",
+    "It is only an approximation, but it is accurate enough for normal angles."
+   ],
+   "analogy": "A four-bar linkage that is built so that the unequal angles come automatically.",
+   "terms": [
+    {
+     "t": "trapezium",
+     "d": "a four-sided shape with two parallel sides; here the axle and the tie rod"
+    }
+   ]
+  },
+  {
+   "h": "Slow and fast: when Ackermann is not enough",
+   "body": [
+    "The construction assumes pure rolling at low speed. At high speed a cornering tyre has a slip angle, so its direction of travel differs slightly from its wheel plane.",
+    "So the simple geometry is a good model for parking and slow turns, not an exact model for fast cornering. The effect of slip angles is the next big topic."
+   ],
+   "analogy": "A map drawn for walking pace; fine for strolling, not for racing.",
+   "terms": [
+    {
+     "t": "slip angle",
+     "d": "angle between the direction a tyre points and the direction it actually travels"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f4",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='40' y1='210' x2='300' y2='210' stroke-dasharray='5 4'/><line x1='40' y1='210' x2='130' y2='70' stroke-dasharray='5 4' stroke='var(--c1)'/><line x1='40' y1='210' x2='270' y2='70' stroke-dasharray='5 4' stroke='var(--c1)'/><rect x='-7' y='-22' width='14' height='44' fill='var(--c4)' transform='translate(130 70) rotate(-57.3)'/><rect x='-7' y='-22' width='14' height='44' fill='var(--c4)' transform='translate(270 70) rotate(-31.3)'/><rect x='123' y='188' width='14' height='44' fill='var(--c2)'/><rect x='263' y='188' width='14' height='44' fill='var(--c2)'/><line x1='130' y1='70' x2='270' y2='70' stroke-width='1.5'/><line x1='130' y1='210' x2='270' y2='210' stroke-width='3'/><line x1='345' y1='70' x2='345' y2='210' stroke-width='1' /><text x='350' y='143' stroke='none' fill='currentColor'>L</text><circle cx='40' cy='210' r='5' fill='var(--c5)'/><text x='22' y='232' stroke='none' fill='currentColor'>O (common centre)</text><text x='100' y='48' stroke='none' fill='currentColor'>inner wheel</text><text x='96' y='60' stroke='none' fill='currentColor'>angle di (large)</text><text x='240' y='48' stroke='none' fill='currentColor'>outer wheel</text><text x='236' y='60' stroke='none' fill='currentColor'>angle do (smaller)</text><text x='160' y='86' stroke='none' fill='currentColor'>track t</text><text x='160' y='230' stroke='none' fill='currentColor'>rear axle line</text></svg>",
+   "alt": "Plan view of a car turning left: lines through both front wheel axes and the rear axle all meet at one point O, the inner wheel turned more than the outer wheel",
+   "caption": "Ackermann geometry: all wheel axes meet at one common centre O on the extended rear axle line.",
+   "explain": [
+    "The two rear wheels stay straight. Their axis is the dashed horizontal line, extended to the left to the point O.",
+    "From O, one dashed line goes through the inner front wheel and another through the outer front wheel. Each line is the axis of that wheel, perpendicular to the wheel plane.",
+    "Because all axes meet at O, every wheel rolls on a circle around O, with no sideways scrub.",
+    "The inner wheel is nearer to O so its circle is smaller and its angle di is larger than the outer wheel's angle do.",
+    "L is the wheelbase and t is the distance between the two kingpin centres. The drawing is exaggerated and not to scale."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f5",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='80' y1='60' x2='320' y2='60' stroke-width='3'/><rect x='66' y='30' width='28' height='60' fill='var(--c4)'/><rect x='306' y='30' width='28' height='60' fill='var(--c4)'/><line x1='80' y1='60' x2='110' y2='100' stroke-width='4'/><line x1='320' y1='60' x2='290' y2='100' stroke-width='4'/><line x1='110' y1='100' x2='290' y2='100' stroke-width='3' stroke='var(--c1)'/><line x1='80' y1='60' x2='200' y2='220' stroke-dasharray='5 4'/><line x1='320' y1='60' x2='200' y2='220' stroke-dasharray='5 4'/><line x1='60' y1='220' x2='340' y2='220' stroke-width='3'/><circle cx='200' cy='220' r='5' fill='var(--c5)'/><circle cx='80' cy='60' r='4' fill='currentColor'/><circle cx='320' cy='60' r='4' fill='currentColor'/><text x='140' y='40' stroke='none' fill='currentColor'>front axle beam</text><text x='170' y='94' stroke='none' fill='var(--c1)'>tie rod</text><text x='90' y='90' stroke='none' fill='currentColor' font-size='10'>steering arm</text><text x='215' y='214' stroke='none' fill='currentColor' font-size='10'>middle of rear axle</text><text x='45' y='244' stroke='none' fill='currentColor' font-size='10'>rear axle</text></svg>",
+   "alt": "Plan view of the steering trapezium: kingpins at the ends of the front axle, steering arms angled inwards, a shorter tie rod, and dashed lines from the kingpins through the arms meeting at the middle of the rear axle",
+   "caption": "The Ackermann trapezium: steering arms angled inward so lines through them meet near the rear axle centre.",
+   "explain": [
+    "The front axle beam carries a kingpin at each end, with a wheel on each side.",
+    "A steering arm is fixed to each knuckle and slopes inward, toward the middle of the car.",
+    "The tie rod joins the two arm ends. It is shorter than the track, so kingpins, arms and tie rod form a trapezium.",
+    "The dashed lines run from each kingpin through its steering arm and meet at the middle of the rear axle.",
+    "With this shape the tie rod turns the inner wheel through a larger angle than the outer wheel automatically. It is an approximation to the exact Ackermann condition."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Front axle beam with a kingpin at each end and knuckles carrying the wheels.",
+   "Steering arms fixed to the knuckles, sloping inward so that lines through them meet near the middle of the rear axle.",
+   "Tie rod, shorter than the track, joined to the arm ends by ball joints, forming the steering trapezium ."
+  ],
+  "working": [
+   "Draw the common centre O on the extended rear axle line.",
+   "Draw each wheel's axis through the wheel centre to O.",
+   "Inner wheel is nearer to O, so its angle di is larger; the outer angle do is smaller.",
+   "Derive the condition: with R measured to the midpoint of the rear axle, tan(di) = L / (R - t/2) and tan(do) = L / (R + t/2). Take cot of each and subtract: cot(do) - cot(di) = t / L.",
+   "The trapezium linkage reproduces this relation approximately over the steering range."
+  ],
+  "types": [
+   {
+    "name": "Trapezium (Ackermann) linkage",
+    "desc": "Angled steering arms and a shorter tie rod; gives the unequal wheel angles approximately over the steering range."
+   }
+  ],
+  "functions": [
+   "Make all wheels roll about one centre so tyres do not scrub.",
+   "Reduce tyre wear and the squeal at low-speed turns.",
+   "Reduce steering effort."
+  ],
+  "advantages": [
+   "Simple and robust: only the arms and tie rod are shaped.",
+   "Lower tyre wear and lighter steering at low speed."
+  ],
+  "disadvantages": [
+   "Exact only at certain angles.",
+   "At speed, slip angles change the effective geometry, so it is only a low-speed model."
+  ],
+  "applications": [
+   "Almost all road vehicles with front-wheel steering."
+  ],
+  "terms": [
+   "common centre",
+   "instantaneous centre",
+   "inner wheel",
+   "outer wheel",
+   "wheelbase",
+   "track",
+   "trapezium",
+   "tie rod",
+   "pure rolling",
+   "scrub",
+   "cot do - cot di = t / L"
+  ]
+ },
+ "definitions": {
+  "dense": "Steering geometry in which the axes of all wheels meet at one instantaneous centre on the extended rear axle line, giving pure rolling at low speed.",
+  "book": "Heisler (printed p298): cot(do) - cot(di) = t / L, where t is the distance between kingpin centres and L is the wheelbase.",
+  "simple": "On a turn the inner wheel draws a smaller circle, so it must turn more than the outer one.",
+  "real": "At full lock in a car park, look at the front wheels: the inner one is visibly more angled. Without that the tyres would squeal and scrub."
+ },
+ "formulas": [
+  {
+   "id": "u2-t2-F1",
+   "name": "Ackermann condition",
+   "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}$$",
+   "symbols": [
+    {
+     "sym": "$\\delta_o$",
+     "meaning": "outer wheel steering angle",
+     "unit": "degree"
+    },
+    {
+     "sym": "$\\delta_i$",
+     "meaning": "inner wheel steering angle",
+     "unit": "degree"
+    },
+    {
+     "sym": "$t$",
+     "meaning": "distance between kingpin centres (track as used here)",
+     "unit": "m"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "wheelbase",
+     "unit": "m"
+    }
+   ],
+   "when": "To find one steering angle when the other is known, or to check a steering geometry.",
+   "conditions": "Low speed, pure rolling, rigid body, all wheel axes through one centre O on the rear axle line.",
+   "mistakes": [
+    "Using tan instead of cot.",
+    "Swapping inner and outer so the larger angle ends up on the outer wheel.",
+    "Using the rear track instead of the kingpin distance."
+   ]
+  },
+  {
+   "id": "u2-t2-F2",
+   "name": "Wheel angles from the turning radius",
+   "latex": "$$\\tan\\delta_i=\\frac{L}{R-t/2},\\qquad \\tan\\delta_o=\\frac{L}{R+t/2}$$",
+   "symbols": [
+    {
+     "sym": "$R$",
+     "meaning": "radius of the turn measured to the midpoint of the rear axle",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\delta_i,\\delta_o$",
+     "meaning": "inner and outer steering angle",
+     "unit": "degree"
+    },
+    {
+     "sym": "$L,t$",
+     "meaning": "wheelbase and kingpin track",
+     "unit": "m"
+    }
+   ],
+   "when": "When the turning radius is given and the wheel angles are asked.",
+   "conditions": "Same as above: low speed and the radius measured to the rear axle midpoint, not the outer front wheel.",
+   "mistakes": [
+    "Using the radius of the outer front wheel path.",
+    "Forgetting to halve t."
+   ]
+  },
+  {
+   "id": "u2-t2-F3",
+   "name": "Low-speed off-tracking of one rigid vehicle",
+   "latex": "$$\\Delta=R_f-\\sqrt{R_f^2-L^2}$$",
+   "symbols": [
+    {
+     "sym": "$\\Delta$",
+     "meaning": "inward off-tracking of the rear axle centre path",
+     "unit": "m"
+    },
+    {
+     "sym": "$R_f$",
+     "meaning": "radius of the front axle centre path",
+     "unit": "m"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "wheelbase",
+     "unit": "m"
+    }
+   ],
+   "when": "To find how far the rear wheels cut inside the front wheel path at low speed.",
+   "conditions": "Steady low-speed circular turn, rear axle not steered, axle-centre paths. Not for trailers and not for entry or exit transients.",
+   "mistakes": [
+    "Confusing the inward rear-wheel off-tracking with the outward swing of the body overhang."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t2-e1",
+   "level": "easy",
+   "question": "A car has wheelbase 2.4 m and kingpin track 1.4 m. It turns on a circle of radius 6 m measured to the midpoint of the rear axle. Find the inner and outer wheel angles.",
+   "given": [
+    {
+     "sym": "$L$",
+     "val": "2.4",
+     "unit": "m"
+    },
+    {
+     "sym": "$t$",
+     "val": "1.4",
+     "unit": "m"
+    },
+    {
+     "sym": "$R$",
+     "val": "6",
+     "unit": "m"
+    }
+   ],
+   "find": "inner angle and outer angle",
+   "formulaRef": "u2-t2-F2",
+   "why": "The radius to the rear axle midpoint is given, so use the tan relations; the Ackermann condition will be the check.",
+   "steps": [
+    {
+     "say": "Half track:",
+     "latex": "$$\\frac{t}{2}=\\frac{1.4}{2}=0.7\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Inner wheel:",
+     "latex": "$$\\delta_i=\\tan^{-1}\\frac{L}{R-t/2}=\\tan^{-1}\\frac{2.4}{6-0.7}=\\tan^{-1}\\frac{2.4}{5.3}=24.36^\\circ$$"
+    },
+    {
+     "say": "Outer wheel:",
+     "latex": "$$\\delta_o=\\tan^{-1}\\frac{L}{R+t/2}=\\tan^{-1}\\frac{2.4}{6+0.7}=\\tan^{-1}\\frac{2.4}{6.7}=19.71^\\circ$$"
+    },
+    {
+     "say": "Check with the condition:",
+     "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}:\\ \\cot19.71^\\circ-\\cot24.36^\\circ=2.792-2.208=0.583\\approx\\frac{1.4}{2.4}$$"
+    }
+   ],
+   "answer": {
+    "text": "Inner 24.4 degrees, outer 19.7 degrees."
+   },
+   "interpret": "Equal 22 degree angles would make at least one tyre scrub instead of following its own circle.",
+   "check": [
+    {
+     "name": "inner",
+     "py": "degrees(atan(2.4/5.3))",
+     "expect": 24.36,
+     "tol": 0.01
+    },
+    {
+     "name": "outer",
+     "py": "degrees(atan(2.4/6.7))",
+     "expect": 19.71,
+     "tol": 0.01
+    },
+    {
+     "name": "condition",
+     "py": "1/tan(radians(19.708))-1/tan(radians(24.362))",
+     "expect": 0.5833,
+     "tol": 0.001
+    }
+   ],
+   "source": "own; same construction as the earlier unit2.html example"
+  },
+  {
+   "id": "u2-t2-e2",
+   "level": "exam",
+   "question": "For a car with wheelbase 2.5 m and kingpin track 1.4 m, the inner wheel is turned through 30 degrees. Find the outer wheel angle for true Ackermann steering.",
+   "given": [
+    {
+     "sym": "$L$",
+     "val": "2.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$t$",
+     "val": "1.4",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\delta_i$",
+     "val": "30",
+     "unit": "degree"
+    }
+   ],
+   "find": "outer wheel angle",
+   "formulaRef": "u2-t2-F1",
+   "why": "Both angles and the car dimensions appear in the condition, and the radius is not given.",
+   "steps": [
+    {
+     "say": "Write the condition and solve for the outer cotangent:",
+     "latex": "$$\\cot\\delta_o=\\cot\\delta_i+\\frac{t}{L}$$"
+    },
+    {
+     "say": "Values:",
+     "latex": "$$\\cot30^\\circ=1.732,\\quad \\frac{t}{L}=\\frac{1.4}{2.5}=0.56$$"
+    },
+    {
+     "say": "Add:",
+     "latex": "$$\\cot\\delta_o=\\cot\\delta_i+\\frac{t}{L}=1.732+0.56=2.292$$"
+    },
+    {
+     "say": "Invert and take the arctangent:",
+     "latex": "$$\\delta_o=\\tan^{-1}\\frac{1}{\\cot\\delta_o}=\\tan^{-1}\\frac{1}{2.292}=23.57^\\circ$$"
+    }
+   ],
+   "answer": {
+    "text": "Outer wheel angle = 23.6 degrees."
+   },
+   "interpret": "The outer wheel turns about 6.4 degrees less than the inner wheel, as the common centre construction requires.",
+   "check": [
+    {
+     "name": "cot do",
+     "py": "1/tan(radians(30))+1.4/2.5",
+     "expect": 2.2921,
+     "tol": 0.001
+    },
+    {
+     "name": "outer angle",
+     "py": "degrees(atan(1/(1/tan(radians(30))+1.4/2.5)))",
+     "expect": 23.57,
+     "tol": 0.01
+    }
+   ],
+   "source": "own; earlier unit2.html medium example"
+  },
+  {
+   "id": "u2-t2-e3",
+   "level": "exam",
+   "question": "A car has wheelbase 2.8 m and kingpin track 1.5 m. The outer front wheel is steered to 20 degrees. Find the turning radius to the rear axle midpoint and the inner wheel angle.",
+   "given": [
+    {
+     "sym": "$L$",
+     "val": "2.8",
+     "unit": "m"
+    },
+    {
+     "sym": "$t$",
+     "val": "1.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\delta_o$",
+     "val": "20",
+     "unit": "degree"
+    }
+   ],
+   "find": "R and inner angle",
+   "formulaRef": "u2-t2-F2",
+   "why": "The outer angle gives R from tan(do) = L/(R + t/2), then the inner angle follows from the other relation.",
+   "steps": [
+    {
+     "say": "Outer wheel relation gives R plus half track:",
+     "latex": "$$R+\\frac t2=\\frac{L}{\\tan\\delta_o}=\\frac{2.8}{0.364}=7.693\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Subtract half track 0.75 m:",
+     "latex": "$$R=\\left(R+\\frac t2\\right)-\\frac t2=7.693-0.75=6.943\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Inner wheel:",
+     "latex": "$$\\delta_i=\\tan^{-1}\\frac{L}{R-t/2}=\\tan^{-1}\\frac{2.8}{6.943-0.75}=\\tan^{-1}\\frac{2.8}{6.193}=24.33^\\circ$$"
+    },
+    {
+     "say": "Check with the condition:",
+     "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}:\\ \\cot20^\\circ-\\cot24.33^\\circ=2.747-2.211=0.536\\approx\\frac{1.5}{2.8}$$"
+    }
+   ],
+   "answer": {
+    "text": "R = 6.94 m, inner angle = 24.3 degrees."
+   },
+   "interpret": "A smaller outer angle for the same car means a larger radius; the inner wheel is always the more steered one.",
+   "check": [
+    {
+     "name": "R",
+     "py": "2.8/tan(radians(20))-0.75",
+     "expect": 6.943,
+     "tol": 0.001
+    },
+    {
+     "name": "inner",
+     "py": "degrees(atan(2.8/(2.8/tan(radians(20))-1.5)))",
+     "expect": 24.33,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Draw the common centre diagram with both wheel axes meeting the rear axle line at O, and write cot(do) - cot(di) = t / L with L and t defined.",
+   "keywords": [
+    "common centre",
+    "rear axle line",
+    "inner wheel",
+    "outer wheel",
+    "t / L"
+   ],
+   "drawing": "u2-f4"
+  },
+  "three": {
+   "format": "Explain in 4 lines why the inner wheel turns more, sketch the centre construction, state the formula and say it holds at low speed only.",
+   "keywords": [
+    "pure rolling",
+    "instantaneous centre",
+    "trapezium",
+    "slip angle"
+   ],
+   "drawing": "u2-f4 and u2-f5"
+  },
+  "seven": {
+   "format": "In the 2025 question the Ackermann sketch is added to the steering layout sketch. Draw the layout first (previous topic), then a second diagram of the geometry with O, L, t, di and do, then the derivation in 3 lines.",
+   "keywords": [
+    "common centre O",
+    "extended rear axle line",
+    "cot do - cot di = t / L",
+    "trapezium",
+    "tie rod",
+    "low speed"
+   ],
+   "drawing": "u2-f1 for the layout and u2-f4 for the Ackermann principle",
+   "structure": [
+    "steering layout sketch (previous topic)",
+    "Ackermann diagram with O, L, t, di, do",
+    "derivation of cot do - cot di = t / L",
+    "trapezium sketch and one line on slip angle at speed"
+   ]
+  },
+  "mistakes": [
+   "Drawing the outer wheel more turned than the inner.",
+   "Drawing wheel axes that do not meet at one point on the rear axle line.",
+   "Using tan instead of cot in the condition.",
+   "Using the outer wheel path radius as R in the tan relations."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t2-s1",
+    "marks": 2,
+    "q": "Which front wheel turns more on a turn, and why?",
+    "a": "The inner wheel, because it travels on a smaller circle; all wheel axes meet at one common centre."
+   },
+   {
+    "id": "u2-t2-s2",
+    "marks": 2,
+    "q": "State the Ackermann condition and define each symbol.",
+    "a": "cot(do) - cot(di) = t / L. do outer angle, di inner angle, t kingpin centre distance, L wheelbase."
+   },
+   {
+    "id": "u2-t2-s3",
+    "marks": 3,
+    "q": "Why is the Ackermann geometry not exact at high speed?",
+    "a": "Tyres run at slip angles when cornering fast, so the actual travel direction differs from the wheel plane. The geometry assumes pure rolling."
+   },
+   {
+    "id": "u2-t2-s4",
+    "marks": 3,
+    "q": "What is the steering trapezium and what does it do?",
+    "a": "Kingpins, angled steering arms and a shorter tie rod form a trapezium. It makes the inner wheel turn more than the outer wheel automatically, approximating the Ackermann condition."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t2-m1",
+    "marks": 1,
+    "q": "In the Ackermann condition the larger angle belongs to the",
+    "options": [
+     "outer wheel",
+     "inner wheel",
+     "rear wheel",
+     "both equally"
+    ],
+    "answer": 1,
+    "why": [
+     "The outer wheel runs on the larger circle and turns less.",
+     "Correct: the inner wheel is nearer to the centre O.",
+     "Rear wheels are not steered here.",
+     "Equal angles would cause scrub."
+    ]
+   },
+   {
+    "id": "u2-t2-m2",
+    "marks": 1,
+    "q": "The common centre O lies on",
+    "options": [
+     "the front axle line",
+     "the extended rear axle line",
+     "the centre line of the car",
+     "the kingpin axis"
+    ],
+    "answer": 1,
+    "why": [
+     "It lies on the rear axle line extended, not the front axle line.",
+     "Correct: all wheel axes meet on the extended rear axle line.",
+     "The centre line of the car does not hold the turn centre.",
+     "The kingpin axis is vertical, not a line through the turn centre."
+    ]
+   },
+   {
+    "id": "u2-t2-m3",
+    "marks": 1,
+    "q": "If L = 2.0 m and t = 1.0 m, then cot(do) - cot(di) equals",
+    "options": [
+     "2",
+     "0.5",
+     "1.0",
+     "3"
+    ],
+    "answer": 1,
+    "why": [
+     "That would be L/t, which is inverted.",
+     "Correct: t / L = 1.0/2.0.",
+     "That would need t equal to L.",
+     "It does not combine like that."
+    ]
+   },
+   {
+    "id": "u2-t2-m4",
+    "marks": 1,
+    "q": "Ackermann steering is mostly a good model for",
+    "options": [
+     "high speed cornering",
+     "low speed turns",
+     "straight running",
+     "braking"
+    ],
+    "answer": 1,
+    "why": [
+     "At high speed slip angles dominate.",
+     "Correct: low speed, pure rolling.",
+     "Straight running has no centre O.",
+     "Braking is not described by this geometry."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t2-n1",
+    "marks": 2,
+    "level": "medium",
+    "question": "Wheelbase 2.6 m, kingpin centres 1.5 m apart, inner wheel at 32 degrees. Find the outer wheel angle for true Ackermann steering.",
+    "given": [],
+    "find": "outer wheel angle",
+    "steps": [
+     {
+      "say": "Cotangent of the inner angle plus t/L:",
+      "latex": "$$\\cot\\delta_o=\\cot\\delta_i+\\frac{t}{L}=\\cot32^\\circ+\\frac{1.5}{2.6}=1.600+0.577=2.177$$"
+     },
+     {
+      "say": "Outer angle:",
+      "latex": "$$\\delta_o=\\tan^{-1}\\frac{1}{\\cot\\delta_o}=\\tan^{-1}\\frac{1}{2.177}=24.67^\\circ$$"
+     }
+    ],
+    "answer": {
+     "text": "24.7 degrees"
+    },
+    "check": [
+     {
+      "name": "cot do",
+      "py": "1/tan(radians(32))+1.5/2.6",
+      "expect": 2.1773,
+      "tol": 0.001
+     },
+     {
+      "name": "do",
+      "py": "degrees(atan(1/(1/tan(radians(32))+1.5/2.6)))",
+      "expect": 24.67,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Ackermann condition",
+      "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t2-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A bus has wheelbase 3.2 m and kingpin centres 1.8 m apart. The outer wheel is at 18 degrees. Find the inner wheel angle.",
+    "given": [],
+    "find": "inner wheel angle",
+    "steps": [
+     {
+      "say": "Subtract t/L from the outer cotangent:",
+      "latex": "$$\\cot\\delta_i=\\cot\\delta_o-\\frac{t}{L}=\\cot18^\\circ-\\frac{1.8}{3.2}=3.078-0.563=2.515$$"
+     },
+     {
+      "say": "Inner angle:",
+      "latex": "$$\\delta_i=\\tan^{-1}\\frac{1}{\\cot\\delta_i}=\\tan^{-1}\\frac{1}{2.515}=21.68^\\circ$$"
+     }
+    ],
+    "answer": {
+     "text": "21.7 degrees"
+    },
+    "check": [
+     {
+      "name": "cot di",
+      "py": "1/tan(radians(18))-1.8/3.2",
+      "expect": 2.5152,
+      "tol": 0.001
+     },
+     {
+      "name": "di",
+      "py": "degrees(atan(1/(1/tan(radians(18))-1.8/3.2)))",
+      "expect": 21.68,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Ackermann condition",
+      "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t2-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A rigid truck has wheelbase 5 m and the front axle centre follows a circle of radius 10 m at low speed. Find how far the rear axle centre cuts inside the front axle centre path.",
+    "given": [],
+    "find": "off-tracking",
+    "steps": [
+     {
+      "say": "Rear axle centre radius:",
+      "latex": "$$R_r=\\sqrt{R_f^2-L^2}=\\sqrt{100-25}=8.660\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Off-tracking:",
+      "latex": "$$\\Delta=R_f-R_r=10-8.660=1.340\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "1.34 m (a 3 m wheelbase at the same radius gives 0.461 m)"
+    },
+    "check": [
+     {
+      "name": "Rr",
+      "py": "sqrt(10**2-5**2)",
+      "expect": 8.66,
+      "tol": 0.001
+     },
+     {
+      "name": "delta",
+      "py": "10-sqrt(75)",
+      "expect": 1.34,
+      "tol": 0.001
+     },
+     {
+      "name": "L=3",
+      "py": "10-sqrt(91)",
+      "expect": 0.461,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Off-tracking",
+      "latex": "$$R_r=\\sqrt{R_f^2-L^2},\\quad \\Delta=R_f-R_r$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "All wheel axes must meet at one point O on the extended rear axle line, so every wheel rolls on a circle about O.",
+   "The inner wheel is nearer O and therefore turns through the larger angle.",
+   "The condition is cot(do) - cot(di) = t / L, depending only on track and wheelbase.",
+   "The steering trapezium (angled arms and a shorter tie rod) gives this relation approximately.",
+   "It is a low-speed pure-rolling model; at speed slip angles change the real geometry."
+  ],
+  "formulas": [
+   "u2-t2-F1",
+   "u2-t2-F2"
+  ],
+  "mustDraw": [
+   "u2-f4",
+   "u2-f5"
+  ],
+  "oneMinute": "Both wheel axes meet the extended rear axle line at O. The inner wheel turns more. cot(do) - cot(di) = t / L. The trapezium of angled arms and a short tie rod makes this happen automatically. It is a slow-speed model because tyres slip when cornering fast. Low-speed off-tracking: Delta = Rf - sqrt(Rf^2 - L^2)."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, Ackermann geometry",
+    "page": "printed pp298-299 (PDF pages 307-308)"
+   },
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 3 steering",
+    "page": "p11-p12"
+   }
+  ],
+  "yt": [
+   {
+    "id": "VrBeL9pp0lg",
+    "label": "Steering basics"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "25-2d"
+ ],
+ "sources": [
+  "Heisler printed pp298-299",
+  "unit2.html topic 2",
+  "instinct-notebook.txt Unit 2 topics 2 and 13 (Erkert, Sessions and Layton off-tracking source)"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g4",
+   "concept": "Ackermann geometry: both front wheels turn about one centre",
+   "search": "Ackermann steering geometry diagram",
+   "items": [
+    {
+     "file": "img/web/u2/ackermann-geometry-drawing.jpg",
+     "alt": "Plan view of a steering trapezium: straight ahead (top left) and turned (right) with dashed lines from each front wheel meeting on the rear axle line",
+     "caption": "Dashed lines drawn from the front wheel axes meet on the rear axle line, so the inner wheel is turned more than the outer one.",
+     "credit": {
+      "title": "File:Ackermann.jpg",
+      "author": "Unknown (see Commons file page)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ackermann.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/ackermann-turning-diagram.png",
+     "alt": "Plan view of a car turning with dashed red lines from both front wheels meeting at a yellow point labelled Centre of turning circle on the rear axle line",
+     "caption": "The point where the lines from both front wheels meet is the centre of the turning circle.",
+     "credit": {
+      "title": "File:Ackermann turning.svg",
+      "author": "Ackermann.svg: User:Bromskloss; derivative work: Andy Dingley (talk)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ackermann_turning.svg"
+     }
+    },
+    {
+     "file": "img/web/u2/ackermann-turning-radius.png",
+     "alt": "Two-part plan drawing: top, wheels straight with the trapezium linkage; bottom, wheels turned with dashed lines meeting at a point marked M on the rear axle line",
+     "caption": "Compare the two states of the same linkage. M is the common centre; the inner wheel has the larger steer angle.",
+     "credit": {
+      "title": "File:Ackermann radius M.svg",
+      "author": "File:Ackermann.svg: User:Bromskloss; derivative work: Hietzinger Friedhof",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ackermann_radius_M.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g5",
+   "concept": "The trapezium linkage in a real rack steering",
+   "search": "steering trapezium track rod rack",
+   "items": [
+    {
+     "file": "img/web/u2/steering-rack-track-rods.jpg",
+     "alt": "Car front end with steering rack across the frame and a track rod end on each side",
+     "caption": "The rack and the two track rods with the knuckle arms form the steering trapezium; here you see the rack and track rod ends on a real car.",
+     "credit": {
+      "title": "File:Car with clearly visible steering rack with inner track rod and track rod ends.jpg",
+      "author": "vipdesilva",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Car_with_clearly_visible_steering_rack_with_inner_track_rod_and_track_rod_ends.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,739 @@
+{
+ "id": "u4-t2",
+ "unit": "u4",
+ "order": 2,
+ "title": "Diaphragm, multiplate and automatic clutches",
+ "priority": "medium",
+ "intro": {
+  "what": "Three variations on the basic clutch: a clutch whose clamp spring is a single dished steel disc (diaphragm), a clutch with many friction plates in a stack (multiplate, usually running in oil) and clutches that engage by themselves (centrifugal, semi-centrifugal, overrun).",
+  "why": "The lab journal drawing you must reproduce for the clutch 7-marker is actually a diaphragm clutch, so you must be able to explain the diaphragm spring. Multiplate and automatic clutches are syllabus theory.",
+  "where": "Diaphragm: most modern cars. Multiplate: automatic gearboxes, motorcycles. Centrifugal: scooters, mopeds, go-karts.",
+  "learn": [
+   "explain how a diaphragm spring clamps and releases",
+   "say why a multiplate clutch carries more torque in the same diameter",
+   "describe centrifugal and semi-centrifugal engagement in your own words",
+   "use z = n1 + n2 - 1 and F = m w^2 r"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Diaphragm spring: one spring that does two jobs",
+   "body": [
+    "Instead of many small coil springs, imagine one thin, dished steel ring, like a shallow dish, with slots cut in from its inner edge to make fingers.",
+    "The dish shape pushes the pressure plate (the clamp job). The fingers act as release levers when the release bearing moves them (the release job)."
+   ],
+   "analogy": "Like the lid of a metal jar that pops: it is stable pressed one way, and a push at the centre flips the force.",
+   "terms": [
+    {
+     "t": "diaphragm spring",
+     "d": "a dished annular (ring-shaped) spring whose slotted inner fingers also act as release levers"
+    },
+    {
+     "t": "pivot ring",
+     "d": "ring on which the diaphragm rocks like a see-saw"
+    }
+   ]
+  },
+  {
+   "h": "Multiplate: more faces, same size",
+   "body": [
+    "Torque capacity needs friction faces. Rather than making one huge disc, stack many small plates, alternating one that turns with the input and one that turns with the output.",
+    "Each contacting pair adds a face, so torque rises roughly in proportion, in a compact drum."
+   ],
+   "terms": [
+    {
+     "t": "wet clutch",
+     "d": "plates run in oil, which cools them; used in automatic transmissions"
+    },
+    {
+     "t": "servo piston",
+     "d": "hydraulic piston that squeezes the plate pack when oil pressure is applied"
+    }
+   ]
+  },
+  {
+   "h": "Automatic clutches: no pedal",
+   "body": [
+    "Centrifugal clutch: spinning weights (shoes) fly outward when engine speed rises and rub on a drum. Below a set speed springs hold them in, so the engine idles free.",
+    "Semi-centrifugal: a spring gives the base clamp load and centrifugal weights add extra clamp as speed rises, so a driver still uses a pedal.",
+    "Overrun (freewheel) clutch: transmits drive one way only, and lets the output run faster than the input without dragging."
+   ],
+   "analogy": "A merry-go-round with weights on springs: the faster it spins, the harder the weights fling out and grab the rim.",
+   "terms": [
+    {
+     "t": "centrifugal force",
+     "d": "the outward push on a rotating mass, F = m w^2 r"
+    },
+    {
+     "t": "overrun / freewheel",
+     "d": "output may spin faster than input in one direction"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f4",
+   "kind": "img",
+   "src": "img/notebook/nb23.jpg",
+   "alt": "Hand-drawn section of a diaphragm single plate pull type clutch",
+   "caption": "The same lab journal drawing, now read for its diaphragm parts.",
+   "explain": [
+    "Diaphragm spring (written 'Diagram spring') is the dished ring running from the pressure plate area towards the shaft.",
+    "Pivot ring is labelled where the diaphragm rocks inside the cover pressing.",
+    "Cover pressing is the outer shell bolted to the flywheel that holds it all.",
+    "Release bearing assembly at the right acts on the inner end of the diaphragm.",
+    "'Clutch released' arrow marks the direction the inner end is moved to release (pull type)."
+   ],
+   "source": "lab journal drawing, Experiment 2 page 5"
+  },
+  {
+   "id": "u4-f5",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 420 250' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='40' y='30' width='260' height='12' fill='var(--c1)' fill-opacity='0.45'/><text x='170' y='24' text-anchor='middle' fill='currentColor' stroke='none'>outer drum (turns with input)</text><rect x='40' y='158' width='260' height='12' fill='var(--c1)' fill-opacity='0.45'/><rect x='40' y='88' width='260' height='20' fill='var(--c2)' fill-opacity='0.45'/><text x='170' y='102' text-anchor='middle' fill='currentColor' stroke='none'>inner splined hub (turns with output)</text><rect x='90' y='42' width='6' height='56' fill='var(--c3)' fill-opacity='0.6'/><rect x='130' y='42' width='6' height='56' fill='var(--c3)' fill-opacity='0.6'/><rect x='170' y='42' width='6' height='56' fill='var(--c3)' fill-opacity='0.6'/><rect x='210' y='42' width='6' height='56' fill='var(--c3)' fill-opacity='0.6'/><rect x='110' y='98' width='6' height='60' fill='var(--c4)' fill-opacity='0.6'/><rect x='150' y='98' width='6' height='60' fill='var(--c4)' fill-opacity='0.6'/><rect x='190' y='98' width='6' height='60' fill='var(--c4)' fill-opacity='0.6'/><rect x='250' y='60' width='14' height='80' fill='var(--c5)' fill-opacity='0.6'/><text x='257' y='186' text-anchor='middle' fill='currentColor' stroke='none'>servo piston</text><line x1='330' y1='100' x2='270' y2='100' marker-end='url(#ah)'/><text x='335' y='96' text-anchor='start' fill='currentColor' stroke='none'>oil pressure</text><text x='335' y='109' text-anchor='start' fill='currentColor' stroke='none'>applies</text><text x='8' y='228' text-anchor='start' fill='currentColor' stroke='none'>upper plates: driving (tabs in drum)</text><text x='8' y='242' text-anchor='start' fill='currentColor' stroke='none'>lower plates: driven (splined to hub)</text></svg>",
+   "alt": "Schematic of a wet multiplate clutch with alternating plates",
+   "caption": "Schematic of a multiplate wet clutch: plates alternate between drum and hub.",
+   "explain": [
+    "The upper plates hang from the outer drum (driving).",
+    "The lower plates are splined to the inner hub (driven).",
+    "Oil pressure moves the servo piston, squeezing the alternating pack; releasing pressure frees it.",
+    "Not to scale; plate count is illustrative."
+   ],
+   "source": "own schematic after Heisler automatic clutch description (p51-56)"
+  },
+  {
+   "id": "u4-f6",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 480 225' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><circle cx='130' cy='115' r='90'/><text x='130' y='22' text-anchor='middle' fill='currentColor' stroke='none'>drum (output)</text><circle cx='130' cy='115' r='14' fill='var(--c2)' fill-opacity='0.5'/><path d='M148.6 45.5 A72 72 0 0 1 201.7 121.3' stroke-width='9' stroke='var(--c3)'/><line x1='141.4681286200459' y1='106.96992989108536' x2='180.7874267459175' y2='79.43826094623515' stroke-dasharray='3 3'/><path d='M180.9 165.9 A72 72 0 0 1 88.7 174.0' stroke-width='9' stroke='var(--c3)'/><line x1='131.22018039846722' y1='128.94672577328444' x2='135.4036560503548' y2='176.76407128168822' stroke-dasharray='3 3'/><path d='M60.5 133.6 A72 72 0 0 1 99.6 49.7' stroke-width='9' stroke='var(--c3)'/><line x1='117.3116909814869' y1='109.08334433563022' x2='73.8089172037277' y2='88.79766777207664' stroke-dasharray='3 3'/><line x1='200' y1='75' x2='260' y2='60' /><text x='265' y='58' text-anchor='start' fill='currentColor' stroke='none'>friction shoe, flung outward</text><text x='265' y='71' text-anchor='start' fill='currentColor' stroke='none'>by centrifugal force</text><line x1='140' y1='85' x2='260' y2='120' /><text x='265' y='118' text-anchor='start' fill='currentColor' stroke='none'>spring holds shoe in at</text><text x='265' y='131' text-anchor='start' fill='currentColor' stroke='none'>low speed (dashed)</text><line x1='140' y1='121' x2='260' y2='175' /><text x='265' y='175' text-anchor='start' fill='currentColor' stroke='none'>hub on engine shaft (input)</text></svg>",
+   "alt": "Centrifugal clutch with three shoes inside a drum",
+   "caption": "Centrifugal clutch: shoes held in by springs, thrown out at speed.",
+   "explain": [
+    "Three shoes ride on arms from the central hub.",
+    "Dashed lines are the springs holding them inward at low speed.",
+    "As speed rises centrifugal force overcomes the springs; shoes press on the drum and drive it."
+   ],
+   "source": "own schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Diaphragm clutch: cover pressing carries a dished diaphragm spring on pivot rings; its rim presses the pressure plate and its slotted fingers meet the release bearing.",
+   "Multiplate clutch: alternating driving and driven plates between a drum and a splined hub, with a piston and return spring (hydraulic in automatics).",
+   "Centrifugal clutch: shoes on a hub, springs, and an outer drum."
+  ],
+  "working": [
+   "Diaphragm, engaged: dish pushes pressure plate onto the disc.",
+   "Diaphragm, released: pedal moves the bearing, the diaphragm flips about its pivot and the pressure plate backs off (pull type: fingers pulled).",
+   "Multiplate: oil pressure on the piston compresses the pack and locks drum to hub; releasing pressure and the return spring free it.",
+   "Centrifugal: engine speed rises, shoes overcome the springs, touch the drum and drive; speed falls and springs pull them back."
+  ],
+  "types": [
+   {
+    "name": "Diaphragm (pull or push type)",
+    "desc": "single dished spring is clamp and release lever"
+   },
+   {
+    "name": "Multiplate wet",
+    "desc": "stack of plates in oil, hydraulically applied in automatics"
+   },
+   {
+    "name": "Multiplate dry",
+    "desc": "stack without oil; heavier, used in some motorcycles and trucks"
+   },
+   {
+    "name": "Centrifugal",
+    "desc": "engages purely by engine speed, no pedal"
+   },
+   {
+    "name": "Semi-centrifugal",
+    "desc": "spring gives base clamp, weights add clamp with speed"
+   },
+   {
+    "name": "Overrun (freewheel)",
+    "desc": "drive one way only; lets output overrun input"
+   }
+  ],
+  "functions": [
+   "Diaphragm: even clamp load and compact release.",
+   "Multiplate: high torque in a small diameter, smooth engagement.",
+   "Centrifugal: automatic take-up without a pedal."
+  ],
+  "advantages": [
+   "Diaphragm: fewer parts, nearly constant clamp load as lining wears, compact (Heisler p46-47).",
+   "Multiplate: high capacity, small diameter.",
+   "Centrifugal: no pedal needed."
+  ],
+  "disadvantages": [
+   "Diaphragm: cost and release effort at high torque.",
+   "Multiplate: intermediate plates run hot; real capacity does not scale perfectly (Heisler).",
+   "Centrifugal: engine cannot be started by towing and clutch cannot be released at will."
+  ],
+  "applications": [
+   "Diaphragm: cars.",
+   "Multiplate wet: automatic transmission clutch packs, motorcycles.",
+   "Centrifugal: mopeds, scooters.",
+   "Overrun: starters, some gearboxes."
+  ],
+  "terms": [
+   "diaphragm spring",
+   "pivot ring",
+   "multiplate",
+   "wet clutch",
+   "servo piston",
+   "centrifugal shoe",
+   "semi-centrifugal",
+   "freewheel"
+  ]
+ },
+ "definitions": {
+  "dense": "Special clutches are friction or overrun devices: a diaphragm clutch uses a dished slotted spring for clamp and release, a multiplate clutch stacks alternating driving and driven plates to raise torque capacity, and an automatic clutch engages by centrifugal force or one-way locking without driver action.",
+  "book": "A diaphragm spring is a dished annular spring whose slotted inner fingers provide release leverage; a multiplate clutch alternates driving and driven plates so more friction interfaces transmit torque within a given diameter (Heisler p46-56 as summarised in instinct-notebook).",
+  "simple": "Diaphragm: one dish-shaped spring does the clamping. Multiplate: many thin plates stacked. Centrifugal: weights fly out and grab as engine speeds up.",
+  "real": "Diaphragm is a pop-lid, multiplate is a stack of tickets squeezed together, centrifugal is a fairground ride where the weights grab the wall."
+ },
+ "formulas": [
+  {
+   "id": "u4-t2-F1",
+   "name": "Number of friction faces, multiplate",
+   "latex": "$$z = n_1 + n_2 - 1$$",
+   "symbols": [
+    {
+     "sym": "$z$",
+     "meaning": "number of pairs of active friction faces",
+     "unit": "-"
+    },
+    {
+     "sym": "$n_1$",
+     "meaning": "plates on the driving member",
+     "unit": "-"
+    },
+    {
+     "sym": "$n_2$",
+     "meaning": "plates on the driven member",
+     "unit": "-"
+    }
+   ],
+   "when": "Torque capacity of a multiplate clutch; then T = z mu W Rm from topic 1.",
+   "conditions": "Plates alternate; both end plates are one driving and one driven or similar. The outermost sides of end plates do not make a contact pair.",
+   "mistakes": [
+    "Using n1 + n2 (that counts both sides of every plate).",
+    "Ignoring that real capacity does not scale perfectly with z."
+   ]
+  },
+  {
+   "id": "u4-t2-F2",
+   "name": "Centrifugal force on a shoe",
+   "latex": "$$F = m\\,\\omega^{2} r,\\quad \\omega = \\frac{2\\pi N}{60}$$",
+   "symbols": [
+    {
+     "sym": "$F$",
+     "meaning": "outward force on shoe",
+     "unit": "N"
+    },
+    {
+     "sym": "$m$",
+     "meaning": "mass of shoe",
+     "unit": "kg"
+    },
+    {
+     "sym": "$\\omega$",
+     "meaning": "angular speed",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$r$",
+     "meaning": "radius of shoe centre of mass",
+     "unit": "m"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "speed",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Engagement speed of a centrifugal clutch: set F equal to the spring force.",
+   "conditions": "Rigid shoe, radius taken to its centre of mass.",
+   "mistakes": [
+    "Using rpm directly instead of rad/s.",
+    "Squaring N instead of omega."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t2-e1",
+   "level": "easy",
+   "question": "A multiplate clutch has 3 plates on the driving shaft and 4 on the driven shaft. How many pairs of friction faces? If one face pair carries 16 N m, what total torque?",
+   "given": [
+    {
+     "sym": "$n_1$",
+     "val": "3",
+     "unit": "-"
+    },
+    {
+     "sym": "$n_2$",
+     "val": "4",
+     "unit": "-"
+    },
+    {
+     "sym": "$T_{pair}$",
+     "val": "16",
+     "unit": "N m"
+    }
+   ],
+   "find": "z and T",
+   "formulaRef": "u4-t2-F1",
+   "why": "Plates alternate, so each contact is one face pair.",
+   "steps": [
+    {
+     "say": "Count faces.",
+     "latex": "$$z=n_1+n_2-1=3+4-1=6$$"
+    },
+    {
+     "say": "Total torque.",
+     "latex": "$$T=z\\,T_{face}=6\\times16=96\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "z = 6, T = 96 N m"
+   },
+   "interpret": "Three times the capacity of a single plate (z = 2) for the same clamp and radius.",
+   "check": [
+    {
+     "name": "z",
+     "py": "3+4-1",
+     "expect": 6,
+     "tol": 0.001
+    },
+    {
+     "name": "T",
+     "py": "6*16",
+     "expect": 96,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u4-t2-e2",
+   "level": "exam",
+   "question": "A centrifugal clutch shoe has mass 0.25 kg and its centre of mass at 0.06 m. The spring holds it with 150 N. At what engine speed in rpm does it start to engage?",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "0.25",
+     "unit": "kg"
+    },
+    {
+     "sym": "$r$",
+     "val": "0.06",
+     "unit": "m"
+    },
+    {
+     "sym": "$F_{spring}$",
+     "val": "150",
+     "unit": "N"
+    }
+   ],
+   "find": "N",
+   "formulaRef": "u4-t2-F2",
+   "why": "Engagement starts when centrifugal force equals spring force.",
+   "steps": [
+    {
+     "say": "Set equal.",
+     "latex": "$$m\\omega^2 r=150$$"
+    },
+    {
+     "say": "Solve omega.",
+     "latex": "$$\\omega=\\sqrt{\\frac{150}{0.25\\times0.06}}=100\\ \\mathrm{rad/s}$$"
+    },
+    {
+     "say": "Convert to rpm.",
+     "latex": "$$N=\\frac{60\\omega}{2\\pi}=\\frac{60\\times100}{2\\pi}\\approx955\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "about 955 rpm"
+   },
+   "interpret": "Below about 955 rpm the engine idles free; above it the vehicle starts to be driven.",
+   "check": [
+    {
+     "name": "omega",
+     "py": "sqrt(150/(0.25*0.06))",
+     "expect": 100,
+     "tol": 0.001
+    },
+    {
+     "name": "N",
+     "py": "60*100/(2*pi)",
+     "expect": 954.93,
+     "tol": 0.1
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define in one line and add one distinguishing feature (e.g. diaphragm: one spring does clamp and release).",
+   "keywords": [
+    "diaphragm spring",
+    "fingers",
+    "multiplate",
+    "wet",
+    "centrifugal"
+   ],
+   "drawing": "small sketch of diaphragm dish with pivot ring"
+  },
+  "three": {
+   "format": "Construction (3 labelled parts), working (2 lines), one advantage.",
+   "keywords": [
+    "pivot ring",
+    "release bearing",
+    "alternating plates",
+    "servo piston"
+   ],
+   "drawing": "labelled sketch"
+  },
+  "seven": {
+   "format": "Use the lab journal diaphragm drawing, label diaphragm spring, pivot ring and release bearing, describe engaged and released working, then add a short comparison with coil spring and multiplate.",
+   "keywords": [
+    "diaphragm spring",
+    "pivot ring",
+    "cover pressing",
+    "release bearing",
+    "alternating plates",
+    "centrifugal"
+   ],
+   "drawing": "u4-f4 plus u4-f5 mini sketch",
+   "structure": [
+    "Intro line",
+    "Diagram",
+    "Working engaged and released",
+    "Advantages",
+    "Closing comparison"
+   ]
+  },
+  "mistakes": [
+   "Calling hydraulic actuation 'wet clutch': they are different ideas.",
+   "Writing z = n1 + n2.",
+   "Using rpm in F = m w^2 r."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t2-s1",
+    "marks": 2,
+    "q": "Why is a diaphragm spring called a two-job spring?",
+    "a": "Its rim clamps the pressure plate and its slotted fingers act as release levers."
+   },
+   {
+    "id": "u4-t2-s2",
+    "marks": 2,
+    "q": "Why does a multiplate clutch fit more torque into a small diameter?",
+    "a": "Each pair of plates adds a friction face, so torque capacity rises with the number of faces."
+   },
+   {
+    "id": "u4-t2-s3",
+    "marks": 3,
+    "q": "Distinguish centrifugal and semi-centrifugal clutch.",
+    "a": "Centrifugal engages only by shoe force at speed. Semi-centrifugal has a spring for base clamp load plus centrifugal weights adding clamp as speed rises."
+   },
+   {
+    "id": "u4-t2-s4",
+    "marks": 2,
+    "q": "What is an overrun clutch?",
+    "a": "A one-way clutch that drives in one direction and lets the output turn faster than the input without drag."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t2-m1",
+    "marks": 1,
+    "q": "Faces in a multiplate clutch with n1 = 4 and n2 = 5:",
+    "options": [
+     "9",
+     "8",
+     "10",
+     "4"
+    ],
+    "answer": 1,
+    "why": [
+     "That counts both sides of each plate, not contact pairs.",
+     "Correct: 4 + 5 - 1 = 8.",
+     "Too many.",
+     "Only the driving plates."
+    ]
+   },
+   {
+    "id": "u4-t2-m2",
+    "marks": 1,
+    "q": "In the lab journal clutch, release is by:",
+    "options": [
+     "pushing the diaphragm fingers in",
+     "pulling the diaphragm fingers out (pull type)",
+     "hydraulic piston",
+     "centrifugal shoes"
+    ],
+    "answer": 1,
+    "why": [
+     "That describes push type.",
+     "Correct: drawing is labelled pull type.",
+     "No hydraulic piston is shown.",
+     "Not used in this clutch."
+    ]
+   },
+   {
+    "id": "u4-t2-m3",
+    "marks": 1,
+    "q": "Centrifugal clutch engagement speed increases when:",
+    "options": [
+     "spring force increases",
+     "shoe mass increases",
+     "shoe radius increases",
+     "drum radius decreases"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: omega = sqrt(F/(m r)).",
+     "Greater mass lowers the speed.",
+     "Greater radius lowers the speed.",
+     "Drum radius is not in the formula."
+    ]
+   },
+   {
+    "id": "u4-t2-m4",
+    "marks": 1,
+    "q": "A wet clutch is one that:",
+    "options": [
+     "uses a hydraulic pedal",
+     "runs its plates in oil",
+     "is driven by water",
+     "has no friction"
+    ],
+    "answer": 1,
+    "why": [
+     "Hydraulic actuation is different.",
+     "Correct.",
+     "Unrelated.",
+     "It still transmits by friction."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u4-t2-n1",
+    "marks": 3,
+    "level": "easy",
+    "question": "A multiplate clutch has 5 driving and 6 driven plates, mu = 0.1, W = 2000 N, Rm = 0.08 m. Find torque capacity.",
+    "given": [],
+    "find": "T",
+    "steps": [
+     {
+      "say": "Faces.",
+      "latex": "$$z=n_1+n_2-1=5+6-1=10$$"
+     },
+     {
+      "say": "Torque.",
+      "latex": "$$T=z\\mu WR_m=10\\times0.1\\times2000\\times0.08=160\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "T = 160 N m"
+    },
+    "check": [
+     {
+      "name": "z",
+      "py": "5+6-1",
+      "expect": 10,
+      "tol": 0.001
+     },
+     {
+      "name": "T",
+      "py": "10*0.1*2000*0.08",
+      "expect": 160,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Number of friction faces",
+      "latex": "$$z=n_1+n_2-1$$"
+     },
+     {
+      "name": "Friction clutch torque",
+      "latex": "$$T=z\\mu WR_m$$"
+     }
+    ]
+   },
+   {
+    "id": "u4-t2-n2",
+    "marks": 4,
+    "level": "medium",
+    "question": "A shoe of mass 0.2 kg at radius 0.05 m runs at 2000 rpm. Find the centrifugal force.",
+    "given": [],
+    "find": "F",
+    "steps": [
+     {
+      "say": "Omega.",
+      "latex": "$$\\omega=\\frac{2\\pi N}{60}=2\\pi\\times2000/60=209.44\\ \\mathrm{rad/s}$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$F=m\\omega^2r=0.2\\times209.44^2\\times0.05\\approx439\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "F is about 439 N"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "0.2*(2*pi*2000/60)**2*0.05",
+      "expect": 438.65,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Angular speed",
+      "latex": "$$\\omega=\\frac{2\\pi N}{60}$$"
+     },
+     {
+      "name": "Centrifugal force",
+      "latex": "$$F=m\\omega^2 r$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The diaphragm spring is one dished ring that clamps and also works as release levers.",
+   "The lab journal clutch is a pull-type diaphragm clutch.",
+   "Multiplate faces z = n1 + n2 - 1; more faces, more torque in the same diameter.",
+   "Wet means plates in oil; hydraulic means fluid operates it; they are not the same.",
+   "Centrifugal clutch: F = m w^2 r overcomes the spring; semi-centrifugal adds a base spring."
+  ],
+  "formulas": [
+   "u4-t2-F1",
+   "u4-t2-F2"
+  ],
+  "mustDraw": [
+   "u4-f4"
+  ],
+  "oneMinute": "Diaphragm: dished slotted spring clamps and releases. Multiplate: stack of alternating plates, z = n1 + n2 - 1, wet in autos. Centrifugal: shoes fly out at speed; semi-centrifugal: spring plus weights. Overrun: one-way drive."
+ },
+ "gap": "Heisler pages 53-59 (pull-type and multiplate diaphragm, Lipe and Spicer clutches) were not read by the numericals agent; no numerical in the book source for this topic.",
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 6",
+    "page": "p17-18"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler ch 2, printed pp46-56",
+    "page": "PDF 55-65"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "lab journal Exp 2 p5",
+  "Heisler p46-56 via instinct-notebook s4",
+  "own physics for F = m w^2 r"
+ ],
+ "gallery": [
+  {
+   "id": "u4-g4",
+   "concept": "Diaphragm spring clutch: the cover and its spring fingers",
+   "search": "diaphragm spring clutch pressure plate fingers release bearing",
+   "items": [
+    {
+     "file": "img/web/u4/pull-type-diaphragm-clutch.jpg",
+     "alt": "Face view of a heavy clutch cover with a diaphragm spring whose radial fingers meet at a release bearing and two retaining clips",
+     "caption": "The fingers all meet at the release bearing in the centre; pressing the bearing moves the fingertips and lifts the pressure plate.",
+     "credit": {
+      "title": "File:Pull type clutch.jpg",
+      "author": "Panoha",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pull_type_clutch.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/clutch-cutaway-dual-mass-flywheel.jpg",
+     "alt": "Cutaway of a flywheel and clutch showing a splined hub, friction disc, spring fingers and the starter ring gear at the edge",
+     "caption": "The cut shows the layers in section: friction disc between the flywheel and the pressure plate, with the spring fingers behind. This unit uses a dual-mass flywheel.",
+     "credit": {
+      "title": "File:Zweimassenschwungrad und kupplung aufgeschnitten.jpg",
+      "author": "Cschirp",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Zweimassenschwungrad_und_kupplung_aufgeschnitten.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g5",
+   "concept": "Multiplate clutch: more than one friction disc",
+   "search": "multiplate clutch twin plate friction discs components",
+   "items": [
+    {
+     "file": "img/web/u4/twin-plate-clutch-components.jpg",
+     "alt": "Table display of a red clutch cover, a toothed centre hub, two lined friction discs, a thin steel plate and a flywheel",
+     "caption": "Two lined discs and a plate between them give more friction surfaces, so more torque fits in the same diameter.",
+     "credit": {
+      "title": "File:Components NISMO SUPER COPPER MIX TWIN 01.JPG",
+      "author": "160SX",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Components_NISMO_SUPER_COPPER_MIX_TWIN_01.JPG"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g6",
+   "concept": "Centrifugal clutch: shoes that fly outward with speed",
+   "search": "centrifugal clutch shoes springs principle",
+   "items": [
+    {
+     "file": "img/web/u4/centrifugal-clutch-shoes.jpg",
+     "alt": "Chainsaw clutch with three shoes held by a ring spring around a hub, shoes marked OFF and arrows",
+     "caption": "The spring holds the shoes in; as speed rises the shoes swing out against the drum. Chainsaw example of the same principle.",
+     "credit": {
+      "title": "File:CentrifugalClutch.jpg",
+      "author": "Fletcher6",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CentrifugalClutch.jpg"
+     }
+    },
+    {
+     "file": "img/web/u4/centrifugal-clutch-diagram.png",
+     "alt": "Simple diagram of a shaft with two shoes and a centre spring, labelled Shaft, Shoe, Reactive Centrifugal and Centripetal",
+     "caption": "Spring pull is the centripetal force; the outward tendency of the shoe is the reactive centrifugal effect.",
+     "credit": {
+      "title": "File:Centrifugal clutch.PNG",
+      "author": "Brews ohare",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Centrifugal_clutch.PNG"
+     }
+    },
+    {
+     "file": "img/web/u4/newton-centrifugal-plate-clutch.jpg",
+     "alt": "Old Autocar Handbook drawing of a plate clutch with weights, centrifugally controlled plate, back plate, clutch plates and withdrawal mechanism",
+     "caption": "Labelled section: weights fly out as speed rises and press the plates together; the withdrawal mechanism can still release it.",
+     "credit": {
+      "title": "File:Newton centrifugal plate clutch (Autocar Handbook, 13th ed, 1935).jpg",
+      "author": "Andy Dingley (scanner)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Newton_centrifugal_plate_clutch_(Autocar_Handbook,_13th_ed,_1935).jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

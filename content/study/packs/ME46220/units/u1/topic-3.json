@@ -1,0 +1,300 @@
+{
+ "id": "u1-t3",
+ "unit": "u1",
+ "order": 3,
+ "title": "Classification of second-order PDEs: elliptic, parabolic, hyperbolic",
+ "priority": "high",
+ "intro": {
+  "what": "A second-order PDE in two variables is elliptic, parabolic or hyperbolic. The type is decided by the sign of the discriminant B^2 - 4AC, where A, B, C are the coefficients of phi_xx, phi_xy and phi_yy.",
+  "why": "This is the one calculation of Unit 1 and it is asked every time: Euler-Tricomi, and the velocity-potential equation for three Mach numbers (April 2025, MST-1 and Assignment 1). The type tells you how to solve the equation numerically.",
+  "learn": [
+   "write the general form and read off A, B, C",
+   "compute B^2 - 4AC and apply the sign rule",
+   "know the model equation of each type (Laplace, heat, wave)",
+   "do the velocity-potential table: D = 4(2 M^2 - 1)"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The general equation and the discriminant",
+   "body": [
+    "Every linear second-order equation in x and y can be written A phi_xx + B phi_xy + C phi_yy + (terms with phi_x, phi_y, phi and a constant) = 0.",
+    "Only A, B and C decide the type. Compute the discriminant B^2 - 4AC (the same quantity as in the quadratic formula).",
+    "B^2 - 4AC < 0: elliptic. B^2 - 4AC = 0: parabolic. B^2 - 4AC > 0: hyperbolic.",
+    "Sir's characteristic equation is A (dy/dx)^2 - B (dy/dx) + C = 0, with roots dy/dx = [B +- sqrt(B^2 - 4AC)] / 2A. The discriminant is the quantity under the square root: no real characteristics (elliptic), one (parabolic), two (hyperbolic)."
+   ]
+  },
+  {
+   "h": "The three model equations",
+   "body": [
+    "Elliptic: Laplace equation phi_xx + phi_yy = 0 (A = 1, B = 0, C = 1, D = -4). Steady equilibrium problems. The value at a point depends on the boundary all round it.",
+    "Parabolic: heat diffusion d phi/dt = alpha d2 phi/dx2 (only one second derivative, D = 0). Marches forward in time.",
+    "Hyperbolic: wave equation d2 phi/dt2 = c^2 d2 phi/dx2 (here A and C have opposite signs, so B^2 - 4AC > 0; in general hyperbolic means B^2 - 4AC > 0). Disturbances travel with a finite speed along characteristics."
+   ]
+  },
+  {
+   "h": "The eigenvalue method (know it exists)",
+   "body": [
+    "Write the coefficient matrix of the second-order terms and solve det(A_ij - lambda I) = 0 for its eigenvalues lambda.",
+    "All lambda non-zero and of the same sign: elliptic. At least one lambda = 0: parabolic. All non-zero with one of opposite sign: hyperbolic.",
+    "For the exam use the discriminant. Sir's eigenvalue slide builds the matrix with B in the off-diagonal place instead of B/2, so at M = 1/sqrt2 it gives hyperbolic while the discriminant gives parabolic. Write the discriminant answer."
+   ]
+  },
+  {
+   "h": "Worked pattern: Euler-Tricomi",
+   "body": [
+    "phi_xx + x phi_yy = 0 has A = 1, B = 0, C = x. So B^2 - 4AC = -4x.",
+    "x = 1: -4 < 0 elliptic. x = 0: 0 parabolic. x = -1: +4 > 0 hyperbolic.",
+    "The type changes with position, which is why the question says predict the behaviour within -1 < x < 1."
+   ]
+  },
+  {
+   "h": "Worked pattern: velocity potential",
+   "body": [
+    "(1 - M^2) phi_xx - 2 M^2 phi_xy + (1 - M^2) phi_yy = 0 gives A = C = 1 - M^2 and B = -2 M^2.",
+    "B^2 - 4AC = 4 M^4 - 4 (1 - M^2)^2 = 4 [ (M^2)^2 - (1 - M^2)^2 ] = 4 (2 M^2 - 1).",
+    "So the type depends only on M. D < 0 when M^2 < 1/2 (elliptic), D = 0 at M = 1/sqrt2 (parabolic), D > 0 when M^2 > 1/2 (hyperbolic).",
+    "Sir's table values: M = 1/2 gives -2, M = 1/sqrt2 gives 0, M = 1 gives 4, M = sqrt2 gives 12, M = 2 gives 28.",
+    "Note the classification flips at M = 1/sqrt2, not at M = 1. The paper's words subsonic, sonic and supersonic are only labels: always classify with the number you are given."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f2",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 220\" font-family=\"Arial\" font-size=\"13\"><rect width=\"640\" height=\"220\" fill=\"#fff\"/><text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Euler-Tricomi: type changes with x (D = -4x)</text><rect x=\"60\" y=\"80\" width=\"260\" height=\"40\" fill=\"#dce9f7\" stroke=\"#000\"/><rect x=\"320\" y=\"80\" width=\"260\" height=\"40\" fill=\"#f7e3d3\" stroke=\"#000\"/><line x1=\"320\" y1=\"62\" x2=\"320\" y2=\"140\" stroke=\"#000\" stroke-width=\"3\" stroke-dasharray=\"6,3\"/><text x=\"190\" y=\"105\" text-anchor=\"middle\">hyperbolic (D &gt; 0)</text><text x=\"450\" y=\"105\" text-anchor=\"middle\">elliptic (D &lt; 0)</text><text x=\"320\" y=\"56\" text-anchor=\"middle\">x = 0: parabolic (D = 0)</text><text x=\"60\" y=\"160\" text-anchor=\"middle\">x = -1</text><text x=\"320\" y=\"160\" text-anchor=\"middle\">0</text><text x=\"580\" y=\"160\" text-anchor=\"middle\">x = 1</text><text x=\"190\" y=\"190\" text-anchor=\"middle\" font-size=\"12\">D = +4 at x = -1</text><text x=\"450\" y=\"190\" text-anchor=\"middle\" font-size=\"12\">D = -4 at x = 1</text></svg>",
+   "alt": "Line from x = -1 to x = 1: hyperbolic on the left, parabolic at x = 0, elliptic on the right",
+   "caption": "Euler-Tricomi equation: B^2 - 4AC = -4x, so the type changes across the line x = 0.",
+   "explain": [
+    "For -1 < x < 0 the discriminant is positive, so the equation is hyperbolic.",
+    "At x = 0 the discriminant is zero, so it is parabolic.",
+    "For 0 < x < 1 the discriminant is negative, so it is elliptic.",
+    "Sir's table uses the three sample values x = 1, 0, -1."
+   ],
+   "source": "own drawing, from D = -4x (sir's April 2025 page 2)"
+  }
+ ],
+ "definitions": {
+  "dense": "For A phi_xx + B phi_xy + C phi_yy + lower-order terms = 0, the discriminant B^2 - 4AC decides the type: less than zero elliptic (Laplace equation), equal to zero parabolic (heat equation), greater than zero hyperbolic (wave equation). The same classification follows from the eigenvalues of the symmetric coefficient matrix.",
+  "book": "Characteristic equation A (dy/dx)^2 - B (dy/dx) + C = 0; dy/dx = [B +- sqrt(B^2 - 4AC)] / 2A.",
+  "simple": "Look at the sign of B^2 - 4AC: negative is elliptic, zero is parabolic, positive is hyperbolic.",
+  "real": "Elliptic: steady temperature in a plate. Parabolic: a heated rod warming up in time. Hyperbolic: a wave or supersonic flow."
+ },
+ "exam": {
+  "two": "State the rule: B^2 - 4AC < 0 elliptic, = 0 parabolic, > 0 hyperbolic, with one model equation each.",
+  "three": "Write A, B, C for the given equation, compute B^2 - 4AC and name the type.",
+  "seven": "Write the general form, read A, B, C, find B^2 - 4AC, then draw the table of cases with the discriminant value and the type. For the velocity potential reduce to D = 4(2 M^2 - 1) first. End with one line of conclusion.",
+  "mistakes": [
+   "taking B = 0 for the velocity potential: the cross term gives B = -2 M^2",
+   "taking C = 1 for Euler-Tricomi: C = x, so D = -4x and the sign depends on x",
+   "classifying at M = 1/sqrt2 as hyperbolic (eigenvalue slide): the discriminant is 0, so parabolic",
+   "calling M = 1 parabolic because it is sonic: D = 4, hyperbolic",
+   "squaring wrongly: (-2 M^2)^2 = 4 M^4, not -4 M^4"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t3-s1",
+    "marks": 2,
+    "q": "State the discriminant rule for the type of a second-order PDE.",
+    "a": "B^2 - 4AC < 0 elliptic, = 0 parabolic, > 0 hyperbolic."
+   },
+   {
+    "id": "u1-t3-s2",
+    "marks": 2,
+    "q": "Give a model equation for each type.",
+    "a": "Elliptic: Laplace phi_xx + phi_yy = 0. Parabolic: heat d phi/dt = alpha phi_xx. Hyperbolic: wave phi_tt = c^2 phi_xx."
+   },
+   {
+    "id": "u1-t3-s3",
+    "marks": 3,
+    "q": "Write the characteristic equation of a second-order PDE.",
+    "a": "A (dy/dx)^2 - B (dy/dx) + C = 0, so dy/dx = [B +- sqrt(B^2 - 4AC)] / 2A."
+   },
+   {
+    "id": "u1-t3-s4",
+    "marks": 3,
+    "q": "State the eigenvalue test for the type.",
+    "a": "Solve det(A_ij - lambda I) = 0. Same-sign non-zero eigenvalues: elliptic. One zero eigenvalue: parabolic. Mixed signs: hyperbolic."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t3-m1",
+    "marks": 1,
+    "q": "Euler-Tricomi phi_xx + x phi_yy = 0 at x = -1 is",
+    "options": [
+     "elliptic",
+     "parabolic",
+     "hyperbolic",
+     "not a PDE"
+    ],
+    "answer": 2,
+    "why": [
+     "Elliptic needs D < 0, here D = -4x = +4.",
+     "Parabolic needs D = 0, that is x = 0.",
+     "Correct: D = -4(-1) = 4 > 0.",
+     "It is a second-order PDE."
+    ]
+   },
+   {
+    "id": "u1-t3-m2",
+    "marks": 1,
+    "q": "For the velocity-potential equation the discriminant is",
+    "options": [
+     "4 (1 - 2 M^2)",
+     "4 (2 M^2 - 1)",
+     "-4 M^4",
+     "4 (1 - M^2)^2"
+    ],
+    "answer": 1,
+    "why": [
+     "Sign reversed.",
+     "Correct: 4 M^4 - 4 (1 - M^2)^2 = 4 (2 M^2 - 1).",
+     "The second term is missing.",
+     "The first term is missing."
+    ]
+   },
+   {
+    "id": "u1-t3-m3",
+    "marks": 1,
+    "q": "At M = 2 the velocity-potential equation is",
+    "options": [
+     "elliptic, D = -2",
+     "parabolic, D = 0",
+     "hyperbolic, D = 28",
+     "hyperbolic, D = 12"
+    ],
+    "answer": 2,
+    "why": [
+     "D = -2 is the value at M = 1/2.",
+     "D = 0 is the value at M = 1/sqrt2.",
+     "Correct: 4 (2 x 4 - 1) = 28 > 0.",
+     "D = 12 is the value at M = sqrt2."
+    ]
+   },
+   {
+    "id": "u1-t3-m4",
+    "marks": 1,
+    "q": "The heat equation d phi/dt = alpha d2 phi/dx2 is",
+    "options": [
+     "elliptic",
+     "hyperbolic",
+     "parabolic",
+     "of first order"
+    ],
+    "answer": 2,
+    "why": [
+     "Elliptic needs both second derivatives.",
+     "Hyperbolic needs opposite-sign second derivatives (wave).",
+     "Correct: only one second derivative, so B^2 - 4AC = 0.",
+     "It has a second derivative in x, so it is second order."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t3-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Practice (my numbers): classify 3 phi_xx + 2 phi_xy + phi_yy = 0.",
+    "given": [
+     {
+      "sym": "$A,B,C$",
+      "val": "3, 2, 1",
+      "unit": ""
+     }
+    ],
+    "find": "type",
+    "steps": [
+     {
+      "say": "Discriminant.",
+      "latex": "$$B^2-4AC=2^2-4(3)(1)=4-12=-8<0$$"
+     }
+    ],
+    "answer": {
+     "text": "B^2 - 4AC = -8 < 0, elliptic"
+    },
+    "check": [
+     {
+      "name": "D",
+      "py": "2**2-4*3*1",
+      "expect": -8.0,
+      "tol": 0.0001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Discriminant",
+      "latex": "$$D=B^2-4AC$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t3-n2",
+    "marks": 2,
+    "level": "exam",
+    "question": "Velocity potential equation at M = 1/2: find the discriminant and the type.",
+    "given": [
+     {
+      "sym": "$M_\\infty$",
+      "val": "1/2",
+      "unit": ""
+     }
+    ],
+    "find": "$B^2-4AC$ and type",
+    "steps": [
+     {
+      "say": "A = C and B for M = 1/2 (M squared = 1/4).",
+      "latex": "$$A=C=1-\\tfrac14=\\tfrac34,\\quad B=-2\\left(\\tfrac14\\right)=-\\tfrac12$$"
+     },
+     {
+      "say": "Discriminant.",
+      "latex": "$$B^2-4AC=\\tfrac14-4\\left(\\tfrac{9}{16}\\right)=\\tfrac14-\\tfrac94=-2<0$$"
+     }
+    ],
+    "answer": {
+     "text": "D = -2 < 0, elliptic"
+    },
+    "check": [
+     {
+      "name": "D",
+      "py": "(-0.5)**2-4*0.75*0.75",
+      "expect": -2.0,
+      "tol": 0.0001
+     },
+     {
+      "name": "D formula",
+      "py": "4*(2*0.25-1)",
+      "expect": -2.0,
+      "tol": 0.0001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Velocity potential discriminant",
+      "latex": "$$D=4(2M_\\infty^2-1)$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Read A, B, C from A phi_xx + B phi_xy + C phi_yy; the type is the sign of B^2 - 4AC.",
+   "Negative is elliptic (Laplace), zero is parabolic (heat), positive is hyperbolic (wave).",
+   "Euler-Tricomi: A = 1, B = 0, C = x, D = -4x: elliptic for x > 0, parabolic at x = 0, hyperbolic for x < 0.",
+   "Velocity potential: A = C = 1 - M^2, B = -2 M^2, D = 4 (2 M^2 - 1): D = -2, 0, 4, 12, 28 for M = 1/2, 1/sqrt2, 1, sqrt2, 2.",
+   "Use the discriminant, not the eigenvalue slide: at M = 1/sqrt2 the answer is parabolic."
+  ],
+  "oneMinute": "Write A, B, C. D = B^2 - 4AC. D < 0 elliptic, D = 0 parabolic, D > 0 hyperbolic. Euler-Tricomi D = -4x. Velocity potential D = 4(2 M^2 - 1): zero at M = 1/sqrt2."
+ },
+ "pyqRefs": [
+  "25-1b",
+  "25-1c",
+  "m26-2",
+  "a1-01"
+ ]
+}

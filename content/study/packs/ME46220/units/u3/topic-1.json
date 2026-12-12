@@ -1,0 +1,375 @@
+{
+ "id": "u3-t1",
+ "unit": "u3",
+ "order": 1,
+ "title": "FVM procedure and steady 1-D diffusion",
+ "priority": "high",
+ "intro": {
+  "what": "The finite volume method (FVM) cuts the domain into small cells and writes a heat (or flux) balance for each cell. The balance becomes one algebraic equation per node, and the set of equations is solved as a matrix.",
+  "why": "This is the core of Unit III. Every unit III question (theory, rod, slab, fin, transient) is this one idea with a different source, boundary or time term, and 14 of 70 marks sit on it.",
+  "learn": [
+   "write the five steps of the general FVM procedure with the integral and the profile assumption",
+   "derive $C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$ and the four coefficient formulas",
+   "build the coefficient table for a rod, treat fixed, flux, insulated and convective boundary nodes as half control volumes",
+   "solve the matrix by Gauss elimination in sir's layout"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The one idea: a balance on a small cell",
+   "body": [
+    "Take a rod. Cut it into small cells. For one cell, the heat coming in on the left face, minus the heat going out on the right face, plus the heat made inside the cell, must be zero in steady state.",
+    "Heat conduction law: heat flux = $-k\\,dT/dx$. So a cell balance reads $\\left(k\\dfrac{dT}{dx}\\right)_e-\\left(k\\dfrac{dT}{dx}\\right)_w+S\\Delta x=0$, where e and w are the right (east) and left (west) faces and $S$ is the heat made per unit volume.",
+    "That balance is the governing equation integrated from face w to face e. FVM gets its name from this: the unknown lives in a finite volume (the cell)."
+   ]
+  },
+  {
+   "h": "Nodes, faces and the picture to draw",
+   "body": [
+    "Each cell has a node P in the middle, neighbours W (west) and E (east), and two faces w and e. The distance W to P is $\\Delta x_w$, P to E is $\\Delta x_e$, and the cell width (w to e) is $\\Delta x$. On a uniform grid all three are equal.",
+    "Sir's rule for the grid: nodes sit on the boundaries. N control volumes give N+1 nodes, and $\\Delta x=L/N$ (equivalently, with N nodes, $\\Delta x=L/(N-1)$). The two end nodes are half control volumes.",
+    "Always draw the picture first (see figure). Examiners give marks for it."
+   ]
+  },
+  {
+   "h": "From balance to equation: the profile assumption",
+   "body": [
+    "The faces are not nodes, so the gradients at w and e are not known. We assume the temperature is a straight line between neighbouring nodes. Then $\\left(k\\dfrac{dT}{dx}\\right)_e\\approx k_e\\dfrac{T_E-T_P}{\\Delta x_e}$ and $\\left(k\\dfrac{dT}{dx}\\right)_w\\approx k_w\\dfrac{T_P-T_W}{\\Delta x_w}$.",
+    "Substitute and collect terms: $\\left(\\dfrac{k_e}{\\Delta x_e}+\\dfrac{k_w}{\\Delta x_w}\\right)T_P=\\dfrac{k_e}{\\Delta x_e}T_E+\\dfrac{k_w}{\\Delta x_w}T_W+S\\Delta x$. Names: $C_{AE}=k_e/\\Delta x_e$, $C_{AW}=k_w/\\Delta x_w$, $C_{AP}=C_{AE}+C_{AW}$, $S_u=S\\Delta x$.",
+    "Check by feel: a node's temperature is the weighted average of its neighbours plus a bit extra if there is a source."
+   ]
+  },
+  {
+   "h": "Source terms and boundaries",
+   "body": [
+    "A source that depends on temperature is written $S=S_c+S_p T_P$ with $S_p<0$ for stability. Then $S_u=S_c\\Delta x$ and $C_{AP}=C_{AE}+C_{AW}-S_p\\Delta x$. A uniform source is just $S_c$ with $S_p=0$.",
+    "Fixed temperature end: the equation is simply $T_1=T_0$. Insulated end (no flux): use the one-sided difference, $T_N=T_{N-1}$ in sir's layout, or the half-CV equation with no east flux. Heat flux end $q''$: half CV, $(k/\\Delta x)T_N-(k/\\Delta x)T_{N-1}=q''+\\dot q\\Delta x/2$.",
+    "Convective end with ambient $T_\\infty$: half CV, $\\left(\\dfrac{k}{\\Delta x}+h\\right)T_1-\\dfrac{k}{\\Delta x}T_2=hT_\\infty+\\dot q\\dfrac{\\Delta x}{2}$. The convection adds $h$ to the diagonal and $hT_\\infty$ to the source."
+   ]
+  },
+  {
+   "h": "Solving: Gauss elimination in sir's layout",
+   "body": [
+    "Write the augmented matrix $[A:S_u]$. Forward elimination: to remove the entry below a pivot, multiply the lower row by the pivot above and add the upper row (sir's rule; for an entry of -c add c times the upper row): for example $R_3\\to2R_3+R_2$. This turns the matrix upper triangular.",
+    "Backward substitution: take the last equation first, find $T_N$, then work upwards.",
+    "After solving, put the numbers back in one equation as a check."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f1",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Arial\" font-size=\"13\"><rect width=\"640\" height=\"260\" fill=\"#fff\"/><text x=\"320\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Control volume around node P (1-D)</text><rect x=\"200\" y=\"70\" width=\"200\" height=\"110\" fill=\"#dbe8ff\" stroke=\"none\"/><line x1=\"40\" y1=\"125\" x2=\"600\" y2=\"125\" stroke=\"#000\" stroke-width=\"1.5\"/><line x1=\"200\" y1=\"60\" x2=\"200\" y2=\"190\" stroke=\"#000\" stroke-width=\"1.5\" stroke-dasharray=\"6,3\"/><line x1=\"400\" y1=\"60\" x2=\"400\" y2=\"190\" stroke=\"#000\" stroke-width=\"1.5\" stroke-dasharray=\"6,3\"/><circle cx=\"100\" cy=\"125\" r=\"6\" fill=\"#000\"/><circle cx=\"300\" cy=\"125\" r=\"6\" fill=\"#000\"/><circle cx=\"500\" cy=\"125\" r=\"6\" fill=\"#000\"/><text x=\"100\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\">W</text><text x=\"300\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"500\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\">E</text><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\">w</text><text x=\"400\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\">e</text><text x=\"100\" y=\"148\" text-anchor=\"middle\">T_W</text><text x=\"300\" y=\"148\" text-anchor=\"middle\">T_P</text><text x=\"500\" y=\"148\" text-anchor=\"middle\">T_E</text><line x1=\"100\" y1=\"205\" x2=\"300\" y2=\"205\" stroke=\"#000\"/><text x=\"200\" y=\"222\" text-anchor=\"middle\">dx_w (W to P)</text><line x1=\"300\" y1=\"205\" x2=\"500\" y2=\"205\" stroke=\"#000\"/><text x=\"400\" y=\"222\" text-anchor=\"middle\">dx_e (P to E)</text><line x1=\"200\" y1=\"80\" x2=\"400\" y2=\"80\" stroke=\"#000\"/><text x=\"300\" y=\"76\" text-anchor=\"middle\">dx (w to e)</text><text x=\"300\" y=\"248\" text-anchor=\"middle\">shaded = control volume; flux in at w, flux out at e</text></svg>",
+   "alt": "Control volume with nodes W, P, E, faces w and e and the widths",
+   "caption": "The control volume of the FVM: node P in the shaded cell between faces w and e, neighbours W and E, widths dx_w, dx and dx_e. Draw this first in every unit III answer.",
+   "explain": [
+    "The shaded cell is the control volume. The equation is a balance of what enters at w and leaves at e.",
+    "Nodes W, P, E hold the temperatures we solve for; faces w and e hold the gradients we approximate.",
+    "On a uniform grid all three distances are the same $\\Delta x$."
+   ]
+  },
+  {
+   "id": "u3-f2",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Arial\" font-size=\"13\"><rect width=\"640\" height=\"260\" fill=\"#fff\"/><text x=\"320\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Grid with 4 control volumes: 5 nodes, half CVs at the ends</text><line x1=\"60\" y1=\"130\" x2=\"580\" y2=\"130\" stroke=\"#000\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"130\" r=\"6\" fill=\"#000\"/><text x=\"60\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"190\" cy=\"130\" r=\"6\" fill=\"#000\"/><text x=\"190\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"320\" cy=\"130\" r=\"6\" fill=\"#000\"/><text x=\"320\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"450\" cy=\"130\" r=\"6\" fill=\"#000\"/><text x=\"450\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\">4</text><circle cx=\"580\" cy=\"130\" r=\"6\" fill=\"#000\"/><text x=\"580\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\">5</text><line x1=\"125\" y1=\"95\" x2=\"125\" y2=\"165\" stroke=\"#000\" stroke-dasharray=\"6,3\"/><line x1=\"255\" y1=\"95\" x2=\"255\" y2=\"165\" stroke=\"#000\" stroke-dasharray=\"6,3\"/><line x1=\"385\" y1=\"95\" x2=\"385\" y2=\"165\" stroke=\"#000\" stroke-dasharray=\"6,3\"/><line x1=\"515\" y1=\"95\" x2=\"515\" y2=\"165\" stroke=\"#000\" stroke-dasharray=\"6,3\"/><rect x=\"60\" y=\"100\" width=\"65\" height=\"60\" fill=\"#ffe0b0\" opacity=\"0.7\"/><rect x=\"515\" y=\"100\" width=\"65\" height=\"60\" fill=\"#ffe0b0\" opacity=\"0.7\"/><line x1=\"60\" y1=\"200\" x2=\"190\" y2=\"200\" stroke=\"#000\"/><text x=\"125\" y=\"218\" text-anchor=\"middle\">dx = L/4</text><text x=\"92\" y=\"182\" text-anchor=\"middle\">half CV</text><text x=\"548\" y=\"182\" text-anchor=\"middle\">half CV</text><text x=\"320\" y=\"248\" text-anchor=\"middle\">N control volumes give N+1 nodes; end nodes sit on the boundary</text></svg>",
+   "alt": "Five nodes, four control volumes and half control volumes at both ends",
+   "caption": "A grid of 4 control volumes: 5 nodes, the first and last node on the boundary, so their control volumes are half cells (dx/2).",
+   "explain": [
+    "Count: N control volumes give N+1 nodes.",
+    "Boundary nodes have only one neighbour, so their equation has one flux and a half-size cell.",
+    "This is why the end equations have different numbers from the interior ones."
+   ]
+  }
+ ],
+ "definitions": {
+  "dense": "The finite volume method integrates the governing equation over each control volume (face w to face e), assumes a piecewise linear profile of the unknown between nodes to express the face gradients, and thereby obtains one algebraic equation per node, $C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$, with $C_{AW}=k_w/\\Delta x_w$, $C_{AE}=k_e/\\Delta x_e$, $C_{AP}=C_{AW}+C_{AE}-S_p\\Delta x$, $S_u=S_c\\Delta x$. Boundary nodes are half control volumes. The system is solved by Gauss elimination.",
+  "book": "FVM: integrate over the control volume, use piecewise linear profiles, solve the resulting algebraic system.",
+  "simple": "Cut the object into cells, balance heat in each cell, solve all balances together.",
+  "real": "Like checking the water level in a row of connected tanks: each tank's level depends on its two neighbours and on what is poured in."
+ },
+ "formulas": [
+  {
+   "id": "u3-t1-F1",
+   "name": "Integrated equation",
+   "latex": "$$\\left(k\\frac{d\\phi}{dx}\\right)_e-\\left(k\\frac{d\\phi}{dx}\\right)_w+\\bar S\\Delta x=0$$",
+   "where": "e, w faces; $\\bar S=S_c+S_p\\phi_P$"
+  },
+  {
+   "id": "u3-t1-F2",
+   "name": "Coefficients",
+   "latex": "$$C_{AW}=\\tfrac{k_w}{\\Delta x_w},\\ C_{AE}=\\tfrac{k_e}{\\Delta x_e},\\ C_{AP}=C_{AW}+C_{AE}-S_p\\Delta x,\\ S_u=S_c\\Delta x$$",
+   "where": "$k_e,k_w$ face conductivities; $S_p,S_c$ source split"
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t1-e1",
+   "level": "easy",
+   "question": "Rod with $k=5$ W/mK, $\\Delta x=0.25$ m and a uniform source $\\dot q=20000$ W/m$^3$. Find the interior coefficients $C_{AE}$, $C_{AW}$, $C_{AP}$ and $S_u$.",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "5",
+     "unit": "W/mK"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.25",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\dot q$",
+     "val": "20000",
+     "unit": "W/m^3"
+    }
+   ],
+   "find": "$C_{AE}, C_{AW}, C_{AP}, S_u$",
+   "why": "A uniform source has $S_p=0$, so $S_u=\\dot q\\Delta x$ and $C_{AP}=C_{AE}+C_{AW}$.",
+   "steps": [
+    {
+     "say": "Neighbour coefficients.",
+     "latex": "$$C_{AE}=C_{AW}=\\frac{k}{\\Delta x}=\\frac{5}{0.25}=20$$"
+    },
+    {
+     "say": "Centre and source.",
+     "latex": "$$C_{AP}=20+20=40,\\qquad S_u=20000\\times0.25=5000$$"
+    }
+   ],
+   "answer": {
+    "text": "$C_{AE}=C_{AW}=20$, $C_{AP}=40$, $S_u=5000$"
+   },
+   "interpret": "The interior equation is $40T_P=20T_E+20T_W+5000$, i.e. $-T_W+2T_P-T_E=250$.",
+   "check": [
+    {
+     "name": "C_AE",
+     "py": "5/0.25",
+     "expect": 20,
+     "tol": 1e-09
+    },
+    {
+     "name": "C_AP",
+     "py": "5/0.25+5/0.25",
+     "expect": 40,
+     "tol": 1e-09
+    },
+    {
+     "name": "S_u",
+     "py": "20000*0.25",
+     "expect": 5000,
+     "tol": 1e-09
+    }
+   ],
+   "source": "April 2025 Q3(b) data"
+  },
+  {
+   "id": "u3-t1-e2",
+   "level": "exam",
+   "question": "Slab, $k=1$ W/mK, source $S=1273-T$ W/m$^3$, $\\Delta x=0.1$ m. Find the interior coefficients and the coefficients of an end node with a given heat flux $q''=1000$ W/m$^2$ (half control volume).",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "1",
+     "unit": "W/mK"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.1",
+     "unit": "m"
+    },
+    {
+     "sym": "$S_c,\\,S_p$",
+     "val": "1273, -1",
+     "unit": ""
+    },
+    {
+     "sym": "$q''$",
+     "val": "1000",
+     "unit": "W/m^2"
+    }
+   ],
+   "find": "$C_{AP}$ and $S_u$ at interior and at the flux end node",
+   "why": "$S_p=-1$ increases $C_{AP}$ by $\\Delta x$ (or $\\Delta x/2$ in the half cell) and the constant part of the source goes to $S_u$.",
+   "steps": [
+    {
+     "say": "Interior node: $C_{AP}=2k/\\Delta x-S_p\\Delta x$.",
+     "latex": "$$C_{AP}=\\frac{2(1)}{0.1}+1(0.1)=20.1,\\qquad S_u=1273\\times0.1=127.3$$"
+    },
+    {
+     "say": "Flux end node (half CV, no east flux; the flux enters at the end): $C_{AW}=k/\\Delta x$, $C_{AP}=k/\\Delta x-S_p\\Delta x/2$.",
+     "latex": "$$C_{AP}=\\frac{1}{0.1}+\\frac{0.1}{2}=10.05,\\qquad S_u=q''+1273\\frac{0.1}{2}=1000+63.65=1063.65$$"
+    }
+   ],
+   "answer": {
+    "text": "Interior: $20.1\\,T_i=10(T_{i-1}+T_{i+1})+127.3$. End node: $10.05\\,T_N=10\\,T_{N-1}+1063.65$."
+   },
+   "interpret": "Same values as sir's slides 18 and 19 (the rows are $-10T_{i-1}+20.10T_i-10T_{i+1}=127.3$ and $-10T_5+10.05T_6=1063.65$).",
+   "check": [
+    {
+     "name": "interior C_AP",
+     "py": "2*1/0.1+1*0.1",
+     "expect": 20.1,
+     "tol": 1e-09
+    },
+    {
+     "name": "interior S_u",
+     "py": "1273*0.1",
+     "expect": 127.3,
+     "tol": 1e-09
+    },
+    {
+     "name": "end C_AP",
+     "py": "1/0.1+0.1/2",
+     "expect": 10.05,
+     "tol": 1e-09
+    },
+    {
+     "name": "end S_u",
+     "py": "1000+1273*0.1/2",
+     "expect": 1063.65,
+     "tol": 1e-09
+    }
+   ],
+   "source": "sir's slides 16 to 19"
+  }
+ ],
+ "exam": {
+  "two": "State the algebraic FVM equation $C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$ and give $C_{AE}=k_e/\\Delta x_e$.",
+  "three": "Draw the control volume with W, P, E, w, e, write the integrated equation and the two piecewise linear gradients.",
+  "seven": "Theory: Steps I to VI (discretise, integrate, profile, algebraic equation, boundaries, solve) with the figure (about 8 points). Numerical: Steps I to V, coefficient table, interior equation, boundary equations, matrix, elimination rows, back-substitution, final table.",
+  "mistakes": [
+   "forgetting that boundary nodes are half control volumes (the end equations differ from the interior ones)",
+   "counting nodes wrongly: N control volumes give N+1 nodes",
+   "dropping the fixed-end rows from the matrix",
+   "adding the source with $\\Delta x$ at an end node instead of $\\Delta x/2$",
+   "using the wrong multiplier in elimination (multiply the lower row by the pivot above)"
+  ],
+  "format": "Steps I to V in order, coefficient table, matrix, elimination rows, back-substitution, final answer box.",
+  "keywords": [
+   "control volume",
+   "piecewise linear profile",
+   "C_AP",
+   "half control volume",
+   "Gauss elimination",
+   "backward substitution"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t1-s1",
+    "marks": 2,
+    "q": "Write the FVM algebraic equation and the formulas of $C_{AW}$ and $C_{AE}$.",
+    "a": "$C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$, with $C_{AW}=k_w/\\Delta x_w$ and $C_{AE}=k_e/\\Delta x_e$."
+   },
+   {
+    "id": "u3-t1-s2",
+    "marks": 2,
+    "q": "How many nodes do 4 control volumes give, and why is the boundary node a half control volume?",
+    "a": "Five nodes. The end node sits on the boundary, so only half of its cell lies inside the domain: width $\\Delta x/2$."
+   },
+   {
+    "id": "u3-t1-s3",
+    "marks": 3,
+    "q": "What is the profile assumption in FVM and what is it used for?",
+    "a": "The unknown is taken piecewise linear between neighbouring nodes. It gives the face gradients $k_e(\\phi_E-\\phi_P)/\\Delta x_e$ and $k_w(\\phi_P-\\phi_W)/\\Delta x_w$, which close the integrated equation."
+   },
+   {
+    "id": "u3-t1-s4",
+    "marks": 3,
+    "q": "Write the end-node equation for a convective face with ambient $T_\\infty$ and generation $\\dot q$.",
+    "a": "$(k/\\Delta x+h)T_1-(k/\\Delta x)T_2=hT_\\infty+\\dot q\\Delta x/2$."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t1-m1",
+    "marks": 1,
+    "q": "With $k=5$ W/mK and $\\Delta x=0.25$ m, the interior coefficient $C_{AE}$ is",
+    "options": [
+     "10",
+     "20",
+     "1.25",
+     "40"
+    ],
+    "answer": 1,
+    "why": [
+     "Not 10: that would be $k/(2\\Delta x)$.",
+     "Correct: $k/\\Delta x=5/0.25=20$.",
+     "1.25 is $k\\Delta x$, not the coefficient.",
+     "40 is $C_{AP}$, the sum of both neighbours."
+    ]
+   },
+   {
+    "id": "u3-t1-m2",
+    "marks": 1,
+    "q": "In sir's layout, to eliminate the entry -1 below a pivot 2 you do",
+    "options": [
+     "$R_{lower}\\to R_{lower}+R_{upper}$",
+     "$R_{lower}\\to2R_{lower}+R_{upper}$",
+     "$R_{lower}\\to R_{lower}-2R_{upper}$",
+     "swap the two rows"
+    ],
+    "answer": 1,
+    "why": [
+     "That only works when the pivot is 1.",
+     "Correct: multiply the lower row by the pivot (2) and add the upper row.",
+     "That multiplies the wrong row and has the wrong sign.",
+     "Swapping does not remove the entry."
+    ]
+   },
+   {
+    "id": "u3-t1-m3",
+    "marks": 1,
+    "q": "A boundary node with a given fixed temperature gives the equation",
+    "options": [
+     "$T_1=T_0$",
+     "$C_{AP}T_1=C_{AE}T_2$",
+     "$T_1=T_2$",
+     "$T_1-T_2=h$"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the node simply takes the given value.",
+     "That is an insulated-type equation with a coefficient, not a fixed value.",
+     "$T_1=T_2$ is the insulated condition.",
+     "No such equation."
+    ]
+   },
+   {
+    "id": "u3-t1-m4",
+    "marks": 1,
+    "q": "For a uniform source $\\dot q$ and no $S_p$, the source coefficient is",
+    "options": [
+     "$S_u=\\dot q/\\Delta x$",
+     "$S_u=\\dot q\\Delta x$",
+     "$S_u=\\dot q k$",
+     "$S_u=0$"
+    ],
+    "answer": 1,
+    "why": [
+     "That divides by the width, the wrong way round.",
+     "Correct: source per volume times the cell width.",
+     "k is not in the source term.",
+     "A uniform source is not zero."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "FVM integrates the equation over a control volume (face w to face e) and assumes a piecewise linear profile between nodes.",
+   "The result at every node is $C_{AP}\\phi_P=C_{AE}\\phi_E+C_{AW}\\phi_W+S_u$ with $C_{AW}=k_w/\\Delta x_w$, $C_{AE}=k_e/\\Delta x_e$, $C_{AP}=C_{AW}+C_{AE}-S_p\\Delta x$, $S_u=S_c\\Delta x$.",
+   "N control volumes give N+1 nodes, and the two boundary nodes are half control volumes (a convective end adds $h$ to $C_{AP}$ and $hT_\\infty$ to $S_u$).",
+   "Fixed ends give $T_1=T_0$; an insulated end uses the one-sided difference $T_N=T_{N-1}$.",
+   "Solve $[A]\\{T\\}=\\{S_u\\}$ by Gauss elimination (lower row times pivot above, plus the upper row) and then backward substitution."
+  ],
+  "oneMinute": "Draw W, P, E, w, e. Integrate from w to e, assume straight lines between nodes, write $C_{AP}T_P=C_{AE}T_E+C_{AW}T_W+S_u$, fill the table (k/dx, k/dx, sum, source times dx), treat ends as half cells, matrix, eliminate, back-substitute."
+ },
+ "pyqRefs": [
+  "25-3a",
+  "m26b-1a",
+  "25-3b",
+  "a2-01"
+ ]
+}

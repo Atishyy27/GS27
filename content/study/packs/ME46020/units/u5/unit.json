@@ -1,0 +1,124 @@
+{
+ "id": "u5",
+ "no": 5,
+ "title": "Dynamic analysis",
+ "syllabus": "DYNAMIC ANALYSIS: vibration problems, equations of motion, longitudinal vibration of bars, consistent mass matrices, eigenvalue problems, normal modes, forced vibration, transient vibrations, modeling of damping, mode superposition technique.",
+ "blurb": "Consistent mass matrices, natural frequencies from the eigenvalue problem, mode superposition and damping.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (attempt any two of parts (a), (b), (c), 7 marks each).",
+ "topicOrder": [
+  "u5-t1",
+  "u5-t2"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Natural frequency of a bar",
+   "formula": "$\\det([K]-\\omega^2[M])=0$",
+   "asked": [],
+   "how": "Assemble K and M, apply the support, solve for omega, then f = omega / 2 pi."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Consistent mass of a 2-node bar",
+    "latex": "$[m]=\\frac{\\rho A L}{6}\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}$",
+    "symbols": "rho density; A area; L length"
+   },
+   {
+    "name": "Free vibration eigenproblem",
+    "latex": "$\\det([K]-\\omega^2[M])=0$",
+    "symbols": "K stiffness; M mass; omega natural circular frequency"
+   },
+   {
+    "name": "Natural frequency",
+    "latex": "$f=\\frac{\\omega}{2\\pi}$",
+    "symbols": "f in Hz; omega in rad/s"
+   },
+   {
+    "name": "Rayleigh damping",
+    "latex": "$[C]=\\alpha[M]+\\beta[K]$",
+    "symbols": "alpha and beta are constants"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Consistent mass matrix",
+    "def": "Mass matrix built from the same shape functions as the stiffness matrix."
+   },
+   {
+    "term": "Mode shape",
+    "def": "Eigenvector: the pattern of motion at one natural frequency."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Bar fixed at one end with its first mode shape",
+    "hint": "draw the displacement pattern and mark the fixed end"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Write the consistent mass matrix of a 2-node bar.",
+    "a": "(rho A L / 6) times [[2, 1], [1, 2]]."
+   },
+   {
+    "q": "Give the eigenvalue equation for free vibration.",
+    "a": "K phi = omega^2 M phi."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Natural frequencies of a bar",
+    "steps": [
+     "write K and M for each element",
+     "assemble and apply the support",
+     "set det(K - omega^2 M) = 0",
+     "solve for omega",
+     "convert to f = omega / 2 pi"
+    ],
+    "keywords": [
+     "consistent mass",
+     "eigenvalue",
+     "natural frequency",
+     "determinant"
+    ]
+   }
+  ],
+  "checklist": [
+   "State whether the mass is consistent or lumped",
+   "Write det(K - omega^2 M) = 0 explicitly",
+   "Give f with its unit (Hz)",
+   "Apply boundary conditions before the eigen solve"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★★ Mass matrix, 2-node bar: all 3 years word for word",
+   "sub": [
+    "2023 Q5(b), 2024 Q5(a), 2025 Q5(a)",
+    "m = rho A l/6 [2 1; 1 2] from kinetic energy"
+   ]
+  },
+  {
+   "h": "★★★ Natural frequency, 2 m bar fixed both ends: all 3 years",
+   "sub": [
+    "2023 Q5(a), 2024 Q5(c), 2025 Q5(b)",
+    "2 elements: omega = sqrt(3) sqrt(E/rho); exact (pi/2) sqrt(E/rho)"
+   ]
+  },
+  {
+   "h": "★ Hamilton's principle: 2x",
+   "sub": [
+    "2023 Q5(c), 2024 Q5(b)",
+    "Statement, integral of (T - V + Wnc) dt stationary, element equations M u'' + K u = F"
+   ]
+  },
+  {
+   "h": "Eigenvalues and modal analysis: 1x",
+   "sub": [
+    "2025 Q5(c)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "id": "u5",
+ "no": 5,
+ "title": "Flow field by FVM: SIMPLE",
+ "syllabus": "Finite volume method for flow field: pressure-velocity coupling, staggered grid, SIMPLE algorithm (with SIMPLER, SIMPLEC and PISO) and turbulence modelling as listed in the course syllabus; sir's Unit V notes cover the staggered grid, the pressure-correction derivation, SIMPLE and the 1-D duct example.",
+ "blurb": "Staggered grid and pressure-correction derivation, the SIMPLE flow chart, and the 1-D duct numericals (3 nodes, 4 nodes, tapering duct).",
+ "weight": "One of five end-semester questions: 14 of 70 marks (part (a) theory 7 marks, then part (b) OR part (c), 7 marks).",
+ "topicOrder": [
+  "u5-t1",
+  "u5-t2"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "SIMPLE on a constant-area duct (3 or 4 nodes)",
+   "formula": "$u_i=u_i^*+d_i[P'_{I}-P'_{I+1}],\\quad -C_{AW}P'_{I-1}+C_{AP}P'_I-C_{AE}P'_{I+1}=S_u$",
+   "asked": [
+    "25-5b",
+    "25-5c",
+    "a3-04",
+    "a3-05"
+   ],
+   "how": "Guess P* = 0, find u* = u-hat + d (P* difference), fill CAW, CAE, CAP, Su, solve for P' by Gauss elimination, update P = P* + P' and u = u* + d (P' difference), check b = 0."
+  },
+  {
+   "id": "N2",
+   "name": "SIMPLE on a tapering duct",
+   "formula": "$C_{AW}=A_wd_w,\\ C_{AE}=A_ed_e,\\ S_u=A_wu_w^*-A_eu_e^*$",
+   "asked": [
+    "a3-06"
+   ],
+   "how": "Same as N1, but put the face areas into the coefficients and Su."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Velocity-correction equation",
+    "latex": "$u_e=u_e^*+d_e[P_P'-P_E'],\\quad d_e=A_e/a_e$",
+    "symbols": "u* from guessed P*; d_e = A_e/a_e; P' pressure correction"
+   },
+   {
+    "name": "Pressure-correction equation",
+    "latex": "$[C_{AP}]P_P'=[C_{AE}]P_E'+[C_{AW}]P_W'+S_u$",
+    "symbols": "CAE = rho_e d_e, CAW = rho_w d_w, CAP = CAE + CAW, Su = rho_w u_w* - rho_e u_e*"
+   },
+   {
+    "name": "Update",
+    "latex": "$P=P^*+P',\\qquad u=u^*+d\\,[P'_{up}-P'_{down}]$",
+    "symbols": "P* guessed pressure"
+   },
+   {
+    "name": "Under-relaxation",
+    "latex": "$\\phi^{new}=\\alpha\\,\\phi^{calc}+(1-\\alpha)\\,\\phi^{old}$",
+    "symbols": "alpha < 1 under-relaxation, alpha > 1 over-relaxation"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "SIMPLE",
+    "def": "Semi-Implicit Method for Pressure-Linked Equations (Patankar and Spalding, 1972): guess-and-correct procedure for pressure on a staggered grid."
+   },
+   {
+    "term": "Staggered grid",
+    "def": "Pressure at the cell nodes, velocity at the cell faces."
+   },
+   {
+    "term": "Pressure correction P'",
+    "def": "The correction added to P* so that the corrected velocity satisfies continuity."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "SIMPLE flow chart",
+    "hint": "five boxes Step I guess P*, u*; II momentum; III pressure correction; IV update; V convergence b = 0, loop back P* = P, u* = u"
+   },
+   {
+    "title": "Staggered grid of a 1-D duct",
+    "hint": "nodes A B C (pressure), faces 1 2 3 (velocity), main CV and staggered CV"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Expand SIMPLE.",
+    "a": "Semi-Implicit Method for Pressure-Linked Equations."
+   },
+   {
+    "q": "Why is a staggered grid used?",
+    "a": "Pressure at nodes and velocity at faces puts the pressure difference directly across the velocity point (sir's notes state SIMPLE is the procedure for pressure on a staggered grid)."
+   },
+   {
+    "q": "What is d_e?",
+    "a": "d_e = A_e / a_e, the multiplier from a pressure difference to a velocity change."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "SIMPLE flow chart",
+    "steps": [
+     "Step I guess P*, u*",
+     "Step II solve momentum for u*",
+     "Step III solve pressure correction P'",
+     "Step IV update P = P* + P' and u",
+     "Step V check b = u_w - u_e = 0, else P* = P, u* = u and repeat"
+    ],
+    "keywords": [
+     "guess",
+     "pressure correction",
+     "update",
+     "convergence",
+     "loop"
+    ]
+   },
+   {
+    "title": "Pressure-correction derivation",
+    "steps": [
+     "velocity correction u = u* + d (P' difference)",
+     "discretised continuity rho_e u_e = rho_w u_w",
+     "substitute and collect P_P'",
+     "coefficient table CAE, CAW, CAP, Su",
+     "BCs: d = 0 where u given, P' = 0 where P given"
+    ],
+    "keywords": [
+     "staggered grid",
+     "d_e = A_e/a_e",
+     "CAP",
+     "Su"
+    ]
+   },
+   {
+    "title": "1-D duct SIMPLE numerical",
+    "steps": [
+     "Step I GDE, Step II BCs",
+     "Step III staggered grid, equations and coefficient table",
+     "Step IV discretise BCs",
+     "Step V: guess P*, u*, coefficient values, Gauss elimination",
+     "update P and u, check b = 0, final table"
+    ],
+    "keywords": [
+     "u*",
+     "CAW",
+     "Gauss elimination",
+     "b = 0"
+    ]
+   }
+  ],
+  "checklist": [
+   "write the GDE and BCs first",
+   "draw the staggered grid with faces i and nodes I",
+   "state d_1 = 0 and P'_outlet = 0",
+   "show Gauss elimination (forward, then backward)",
+   "check b = u_w - u_e = 0 and draw the final table"
+  ]
+ },
+ "map": [
+  {
+   "h": "SIMPLE numerical: 3 and 4 nodes (5b, 5c), repeated in Assignment 3 (Q4, Q5)",
+   "sub": [
+    "25-5b = a3-04: P = 15.333, 11.333 Pa; u = 15 m/s",
+    "25-5c = a3-05: P = 4, 2, 3 Pa; u = 10 m/s (d = 1.0)"
+   ]
+  },
+  {
+   "h": "Tapering duct, areas in the coefficients (Assignment 3 Q6)",
+   "sub": [
+    "P = 50.833, 50.667 Pa; u_2 = 6.25, u_3 = 8.333 m/s"
+   ]
+  },
+  {
+   "h": "SIMPLE flow chart (5a)",
+   "sub": [
+    "five steps with a loop back; salient features"
+   ]
+  },
+  {
+   "h": "In the syllabus, not in sir's notes",
+   "sub": [
+    "SIMPLER, SIMPLEC, PISO, turbulence models"
+   ]
+  }
+ ]
+}

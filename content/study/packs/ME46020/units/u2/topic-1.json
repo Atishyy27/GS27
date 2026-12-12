@@ -1,0 +1,134 @@
+{
+ "id": "u2-t1",
+ "unit": "u2",
+ "order": 1,
+ "title": "Shape functions: linear (2-node) and quadratic (3-node) bar elements",
+ "priority": "medium",
+ "intro": {
+  "what": "A shape function gives the interpolated value of a field inside an element from its nodal values.",
+  "why": "Shape functions are the basis of every element stiffness matrix.",
+  "learn": [
+   "write the linear bar shape functions",
+   "state the node count of a quadratic bar",
+   "state the sum property of shape functions"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Linear bar",
+   "body": [
+    "Two nodes, displacement varies linearly. N1 = 1 - x/L and N2 = x/L. They sum to 1 everywhere in the element."
+   ]
+  },
+  {
+   "h": "Quadratic bar",
+   "body": [
+    "Three nodes, one at the midpoint. The shape functions are quadratic. Each equals 1 at its own node and 0 at the others."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Shape functions are interpolation functions defined on an element. Each equals 1 at its own node, 0 at the other nodes, and they sum to 1 everywhere (partition of unity).",
+  "book": "Lagrange interpolation functions used to approximate the field variable within the element.",
+  "simple": "Each node gets a weight that is 1 at its own point and fades to 0 at the others.",
+  "real": "Two survey points on a road: the height between them is a blend of the two."
+ },
+ "exam": {
+  "format": "Write N_i as functions of x; check N_i = 1 at its node, 0 at others, and the sum is 1.",
+  "keywords": [
+   "shape function",
+   "linear",
+   "quadratic",
+   "natural coordinate",
+   "partition of unity"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t1-s1",
+    "marks": 2,
+    "q": "Write the two shape functions of a linear bar element.",
+    "a": "N1 = 1 - x/L and N2 = x/L."
+   },
+   {
+    "id": "u2-t1-s2",
+    "marks": 2,
+    "q": "State the sum property of shape functions.",
+    "a": "They sum to one everywhere in the element (partition of unity)."
+   },
+   {
+    "id": "u2-t1-s3",
+    "marks": 3,
+    "q": "Compare linear and quadratic bar elements.",
+    "a": "Linear: two nodes, linear displacement, constant strain. Quadratic: three nodes, quadratic displacement, linear strain."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t1-m1",
+    "marks": 1,
+    "q": "The linear bar shape function N1 at x = L equals",
+    "options": [
+     "1",
+     "0",
+     "L",
+     "-1"
+    ],
+    "answer": 1,
+    "why": [
+     "Wrong: N1 is 0 at node 2.",
+     "Correct: N1(L) = 1 - L/L = 0.",
+     "N1 is dimensionless, not L.",
+     "N1 is never negative inside the element."
+    ]
+   },
+   {
+    "id": "u2-t1-m2",
+    "marks": 1,
+    "q": "A quadratic bar element has",
+    "options": [
+     "two nodes",
+     "three nodes",
+     "four nodes",
+     "one node"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the linear element.",
+     "Correct: two end nodes and a midside node.",
+     "No standard bar element has four nodes.",
+     "An element needs at least two nodes."
+    ]
+   },
+   {
+    "id": "u2-t1-m3",
+    "marks": 1,
+    "q": "Shape functions must sum to",
+    "options": [
+     "zero",
+     "one",
+     "L",
+     "the number of nodes"
+    ],
+    "answer": 1,
+    "why": [
+     "Zero would give no interpolation.",
+     "Correct: partition of unity.",
+     "L is a length, not a sum.",
+     "The sum is one, not the node count."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Shape functions interpolate the field from nodal values.",
+   "Linear bar: two nodes, N1 = 1 - x/L, N2 = x/L.",
+   "Quadratic bar: three nodes, one at the midpoint.",
+   "Each shape function is 1 at its own node and 0 at the others.",
+   "The shape functions sum to one."
+  ]
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "id": "u4-t5",
+ "unit": "u4",
+ "order": 5,
+ "title": "Dashboard indicators and instruments",
+ "priority": "high",
+ "intro": {
+  "what": "The dashboard is the driver's information panel: gauges that show values (speed, fuel, temperature) and lamps that light up when something needs attention.",
+  "why": "Asked every year: 2023 Q4(a) (2 marks), 2024 Q4(c) (3 marks) and 2025 Q4(c) (3 marks). It is the most repeated list question in this unit.",
+  "where": "The instrument cluster behind the steering wheel.",
+  "learn": [
+   "list indicators for safety and for operation",
+   "tell a warning lamp from an indicator",
+   "give the one-line function of each lamp",
+   "sketch a simple labelled cluster"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why a dashboard exists",
+   "body": [
+    "You cannot see the engine, battery or brakes while driving. The dashboard turns hidden conditions into lamps and needles you can read.",
+    "Some lamps blink on for a second at switch-on as a self-check: that is normal."
+   ],
+   "analogy": "Like the monitor beside a hospital bed: it speaks for the things you cannot see.",
+   "terms": [
+    {
+     "t": "gauge",
+     "d": "needle or bar that shows a continuous value, e.g. fuel level"
+    },
+    {
+     "t": "warning lamp",
+     "d": "lamp that reports a fault or abnormal condition"
+    },
+    {
+     "t": "indicator",
+     "d": "lamp that reports an operating state, e.g. turn signal on"
+    }
+   ]
+  },
+  {
+   "h": "Safety indicators and operation indicators",
+   "body": [
+    "Safety group: seat belt, door ajar, brake, ABS, airbag-type restraint lamps (equipment-specific), low oil pressure, high coolant temperature. These warn of danger to people or machine.",
+    "Operation group: turn signals, hazard flashers, high beam, parking lights, low fuel, battery charging, cruise status: these tell you what the vehicle is doing."
+   ],
+   "terms": [
+    {
+     "t": "ABS lamp",
+     "d": "fault in the anti-lock system; it does not necessarily mean the normal brakes have failed"
+    }
+   ]
+  },
+  {
+   "h": "What each important lamp means",
+   "body": [
+    "Oil pressure: lubrication pressure problem while the engine runs; it is not an oil-level gauge.",
+    "Coolant temperature: engine overheating.",
+    "Battery / charging: a charging-system fault, not a reading of battery level.",
+    "Engine malfunction lamp: engine or emission-control problem; steady and flashing mean different urgency.",
+    "High beam lamp on is not a fault; it just reports high beam."
+   ],
+   "terms": [
+    {
+     "t": "malfunction lamp",
+     "d": "lamp for engine or emission-control problems (check-engine lamp)"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f11",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 530 225' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='5' y='5' width='520' height='215' rx='18' fill='var(--c1)' fill-opacity='0.15'/><circle cx='110' cy='95' r='62'/><line x1='110' y1='95' x2='150' y2='65' stroke-width='2.5'/><text x='110' y='175' text-anchor='middle' fill='currentColor' stroke='none'>Speedometer</text><circle cx='420' cy='95' r='62'/><line x1='420' y1='95' x2='385' y2='65' stroke-width='2.5'/><text x='420' y='175' text-anchor='middle' fill='currentColor' stroke='none'>Tachometer (rpm)</text><circle cx='265' cy='60' r='34'/><line x1='265' y1='60' x2='285' y2='45' stroke-width='2.5'/><text x='265' y='112' text-anchor='middle' fill='currentColor' stroke='none'>Fuel gauge</text><circle cx='265' cy='140' r='26'/><line x1='265' y1='140' x2='250' y2='128' stroke-width='2.5'/><text x='265' y='182' text-anchor='middle' fill='currentColor' stroke='none'>Coolant temp</text><text x='265' y='205' text-anchor='middle' font-size='10' fill='currentColor' stroke='none'>Warning lamps and indicators sit in a row below the gauges</text></svg>",
+   "alt": "Simple instrument cluster with speedometer, tachometer, fuel and coolant temperature gauges",
+   "caption": "A generic instrument cluster. Layout differs between cars; this is only for the 2-3 mark sketch.",
+   "explain": [
+    "Speedometer and tachometer (engine rpm) are the large dials.",
+    "Fuel gauge and coolant temperature gauge sit between them.",
+    "Warning lamps and indicators are placed in a row below (next figure)."
+   ],
+   "source": "own simplified schematic; gauge types are general knowledge"
+  },
+  {
+   "id": "u4-f12",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 530 115' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='1.5'><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='8' y='12' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='56.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Oil pressure</text><rect x='112' y='12' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='160.0' y='29.5' text-anchor='middle' fill='currentColor' stroke='none'>Battery</text><text x='160.0' y='42.5' text-anchor='middle' fill='currentColor' stroke='none'>charging</text><rect x='216' y='12' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='264.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Brake</text><rect x='320' y='12' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='368.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>ABS</text><rect x='424' y='12' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='472.0' y='36.0' text-anchor='middle' fill='currentColor' stroke='none'>Seat belt</text><rect x='8' y='64' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='56.0' y='88.0' text-anchor='middle' fill='currentColor' stroke='none'>Door ajar</text><rect x='112' y='64' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='160.0' y='88.0' text-anchor='middle' fill='currentColor' stroke='none'>Low fuel</text><rect x='216' y='64' width='96' height='40' rx='6' fill='var(--c3)' fill-opacity='0.45'/><text x='264.0' y='81.5' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><text x='264.0' y='94.5' text-anchor='middle' fill='currentColor' stroke='none'>malfunction</text><rect x='320' y='64' width='96' height='40' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='368.0' y='81.5' text-anchor='middle' fill='currentColor' stroke='none'>Turn</text><text x='368.0' y='94.5' text-anchor='middle' fill='currentColor' stroke='none'>indicators</text><rect x='424' y='64' width='96' height='40' rx='6' fill='var(--c4)' fill-opacity='0.45'/><text x='472.0' y='88.0' text-anchor='middle' fill='currentColor' stroke='none'>High beam</text></svg>",
+   "alt": "Grid of ten dashboard warning lamp and indicator names",
+   "caption": "Ten commonly asked lamps and indicators (names only, no invented symbols).",
+   "explain": [
+    "Top row: oil pressure, battery and charging, brake, ABS, seat belt.",
+    "Bottom row: door ajar, low fuel and engine malfunction are warnings; turn indicators and high beam are operating indicators (the last two boxes use a different shade).",
+    "Actual lamps vary by vehicle; the list follows the Ford owner manual example in the notebook."
+   ],
+   "source": "own list from instinct-notebook Unit 4 s7 (Ford owner manual)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Instrument cluster with gauges (speed, rpm, fuel, temperature) driven by sensors and a control unit.",
+   "Lamps or LEDs behind symbols, wired to sensors and switches."
+  ],
+  "working": [
+   "A sensor or switch detects a condition (low oil pressure, door open, fault).",
+   "It completes or controls a circuit that lights the lamp.",
+   "Some lamps self-test for a moment at ignition on."
+  ],
+  "types": [
+   {
+    "name": "Safety / warning",
+    "desc": "oil pressure, coolant temperature, brake, ABS, seat belt, door ajar, engine malfunction, charging"
+   },
+   {
+    "name": "Operation / indicators",
+    "desc": "turn signals, hazard flashers, high beam, parking lamp, low fuel, cruise"
+   },
+   {
+    "name": "Gauges",
+    "desc": "speedometer, tachometer, fuel, temperature, odometer"
+   }
+  ],
+  "functions": [
+   "Inform the driver.",
+   "Warn of faults before damage.",
+   "Help meet safety requirements."
+  ],
+  "advantages": [
+   "Early fault warning.",
+   "Quick reading."
+  ],
+  "disadvantages": [
+   "Meaning varies by vehicle.",
+   "A lamp does not say which part has failed."
+  ],
+  "applications": [
+   "All road vehicles."
+  ],
+  "terms": [
+   "warning lamp",
+   "indicator",
+   "gauge",
+   "oil pressure",
+   "coolant temperature",
+   "charging",
+   "ABS",
+   "malfunction lamp"
+  ]
+ },
+ "definitions": {
+  "dense": "Dashboard indicators are sensor-driven lamps and gauges in the instrument cluster that report vehicle operating states and warn of faults relating to safety and engine operation.",
+  "book": "A warning lamp reports a condition or fault; an indicator can simply report an operating state; some lamps illuminate during the initial self-check (Ford owner manual, via instinct-notebook s7).",
+  "simple": "Lamps and needles that tell the driver what the car is doing and when something is wrong.",
+  "real": "Like the status lights on a Wi-Fi router: green means working, red means check it."
+ },
+ "exam": {
+  "two": {
+   "format": "A list of 5-6 clear names, e.g. oil pressure, coolant temperature, battery charging, brake, seat belt, low fuel, turn signal, high beam.",
+   "keywords": [
+    "oil pressure",
+    "coolant temperature",
+    "charging",
+    "brake",
+    "seat belt",
+    "fuel"
+   ],
+   "drawing": "optional cluster sketch"
+  },
+  "three": {
+   "format": "Same list in two groups (safety and operation), with a few words on each function.",
+   "keywords": [
+    "safety",
+    "operation",
+    "warning lamp",
+    "indicator"
+   ],
+   "drawing": "u4-f11 and f12 mini"
+  },
+  "seven": {
+   "format": "Not asked as 7 marks. If it were: group, draw the cluster, explain each lamp with its sensor.",
+   "keywords": [
+    "sensor",
+    "warning lamp",
+    "indicator"
+   ],
+   "drawing": "u4-f11",
+   "structure": [
+    "Definition",
+    "Cluster sketch",
+    "Safety indicators",
+    "Operation indicators",
+    "Closing line"
+   ]
+  },
+  "mistakes": [
+   "Calling the battery lamp a charge level reading.",
+   "Treating the oil lamp as an oil quantity gauge.",
+   "Treating high beam lamp as a fault."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t5-s1",
+    "marks": 2,
+    "q": "List four dashboard indicators.",
+    "a": "Oil pressure, coolant temperature, battery charging, brake warning (also seat belt, door ajar, low fuel, turn signal, high beam, engine malfunction)."
+   },
+   {
+    "id": "u4-t5-s2",
+    "marks": 3,
+    "q": "List indicators used for vehicle safety and operation, with function.",
+    "a": "Safety: oil pressure (lubrication fault), coolant temperature (overheat), brake, ABS fault, seat belt, door ajar. Operation: turn signals and hazards, high beam, low fuel, battery charging."
+   },
+   {
+    "id": "u4-t5-s3",
+    "marks": 2,
+    "q": "Difference between a warning lamp and an indicator?",
+    "a": "Warning lamp reports a fault or abnormal condition; an indicator reports a normal operating state."
+   },
+   {
+    "id": "u4-t5-s4",
+    "marks": 2,
+    "q": "What does a lit battery lamp tell you?",
+    "a": "A charging-system fault, not the battery state of charge."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t5-m1",
+    "marks": 1,
+    "q": "The oil pressure lamp warns of:",
+    "options": [
+     "low oil level exactly",
+     "lubrication pressure problem",
+     "dirty oil filter only",
+     "high temperature"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not measure level.",
+     "Correct.",
+     "Not specific to the filter.",
+     "That is the coolant lamp."
+    ]
+   },
+   {
+    "id": "u4-t5-m2",
+    "marks": 1,
+    "q": "The high beam lamp being on is:",
+    "options": [
+     "an engine fault",
+     "a normal operating indication",
+     "a brake fault",
+     "a charging fault"
+    ],
+    "answer": 1,
+    "why": [
+     "It reports lighting state.",
+     "Correct.",
+     "Unrelated.",
+     "Unrelated."
+    ]
+   },
+   {
+    "id": "u4-t5-m3",
+    "marks": 1,
+    "q": "ABS lamp on indicates:",
+    "options": [
+     "fault in anti-lock operation",
+     "handbrake applied",
+     "low fuel",
+     "door open"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct.",
+     "That is the parking brake lamp.",
+     "Fuel lamp.",
+     "Door ajar lamp."
+    ]
+   },
+   {
+    "id": "u4-t5-m4",
+    "marks": 1,
+    "q": "A tachometer shows:",
+    "options": [
+     "speed",
+     "engine rpm",
+     "fuel",
+     "oil temperature"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the speedometer.",
+     "Correct.",
+     "That is the fuel gauge.",
+     "Not shown by it."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Warning lamps show faults; indicators show normal states.",
+   "Safety group: oil pressure, coolant temperature, brake, ABS, seat belt, door ajar.",
+   "Operation group: turn signals, hazards, high beam, low fuel, charging.",
+   "Battery lamp means charging fault, oil lamp means pressure problem.",
+   "Lamp meaning varies by vehicle; the list is examples."
+  ],
+  "formulas": [],
+  "mustDraw": [
+   "u4-f11"
+  ],
+  "oneMinute": "Gauges show values: speed, rpm, fuel, temperature. Lamps show conditions. Safety: oil, coolant, brake, ABS, belt, door. Operation: turn, hazard, high beam, fuel, charging. Learn six names and one function each."
+ },
+ "resources": {
+  "pdf": [],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-4a",
+  "24-4c",
+  "25-4c"
+ ],
+ "sources": [
+  "instinct-notebook Unit 4 s7 (Ford owner manual example)"
+ ],
+ "gap": "Gauge details (speedometer, tachometer, fuel, temperature) are general knowledge; the notebook lists lamps only. Check your class notes for the exact list your teacher gave.",
+ "gallery": [
+  {
+   "id": "u4-g12",
+   "concept": "Gauges and their warning symbols",
+   "search": "car temperature gauge dashboard warning symbol",
+   "items": [
+    {
+     "file": "img/web/u4/oil-temperature-gauge.jpg",
+     "alt": "Close-up of a dashboard temperature gauge with a blue needle, a red scale with 90 and 140 and a red thermometer warning symbol",
+     "caption": "The needle rests near 90 and the red scale marks the hot end, with the warning symbol beside it.",
+     "credit": {
+      "title": "File:Close-up of engine oil temperature gauge on car dashboard (49006320293).jpg",
+      "author": "Ivan Radic",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_engine_oil_temperature_gauge_on_car_dashboard_(49006320293).jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4-g13",
+   "concept": "Information display and cluster in the dashboard",
+   "search": "car instrument cluster display door open warning",
+   "items": [
+    {
+     "file": "img/web/u4/dashboard-warning-lights.jpg",
+     "alt": "Dark instrument cluster with a central red display showing a car outline with an open door, speed and 19.0 C, and gauges either side",
+     "caption": "The centre display shows a door-ajar warning drawn on the car outline; round gauges sit on both sides.",
+     "credit": {
+      "title": "File:Dashboard display showing warning lights in a vehicle during nighttime driving.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Dashboard_display_showing_warning_lights_in_a_vehicle_during_nighttime_driving.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

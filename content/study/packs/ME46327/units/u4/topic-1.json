@@ -1,0 +1,146 @@
+{
+ "id": "u4-t1",
+ "unit": "u4",
+ "order": 1,
+ "title": "Linear regression by least squares",
+ "priority": "high",
+ "intro": {
+  "what": "Fit the straight line that makes the squared vertical errors smallest, then measure the fit with R squared and adjusted R squared.",
+  "why": "Almost every u4 numerical in this paper is this line plus R squared.",
+  "learn": [
+   "write the working table and column sums",
+   "compute slope and intercept by formula",
+   "compute SSE, SST, R squared and adjusted R squared",
+   "interpret R squared in one sentence"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The line",
+   "body": [
+    "Predict y from x with y-hat = b0 + b1 x.",
+    "b1 is the slope: change in y per unit of x. b0 is the intercept: y-hat when x = 0."
+   ]
+  },
+  {
+   "h": "Slope and intercept by formula",
+   "body": [
+    "b1 = (n sum xy - sum x sum y) / (n sum x^2 - (sum x)^2), which equals Sxy / Sxx.",
+    "b0 = ybar - b1 xbar. The line always passes through (xbar, ybar)."
+   ]
+  },
+  {
+   "h": "R squared and adjusted R squared",
+   "body": [
+    "R squared = 1 - SSE/SST: the share of the variation in y that the line explains.",
+    "Adjusted R squared = 1 - (1 - R^2)(n-1)/(n-k-1) penalises extra predictors; k = 1 for a simple line."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Least squares chooses b0 and b1 to minimise the sum of squared residuals. R squared is 1 minus the ratio of the residual sum of squares to the total sum of squares; adjusted R squared corrects it for the number of predictors k.",
+  "book": "b1 = Sxy/Sxx; b0 = ybar - b1 xbar; R^2 = 1 - SSE/SST; adj R^2 = 1 - (1-R^2)(n-1)/(n-k-1).",
+  "simple": "Draw the best straight line through the points, then score how much of the up-and-down of y it catches.",
+  "real": "Predicting sales from the advertising budget with one straight rule of thumb."
+ },
+ "exam": {
+  "two": "State the least-squares slope formula and say what R squared means in one line.",
+  "three": "Write the working table, b1, b0 and the line; state R squared with the formula.",
+  "seven": "Full numerical as in 25-4c: table, Sxx, Sxy, b1, b0, line, second table, SSE, SST, R squared, adjusted R squared, comment.",
+  "mistakes": [
+   "forgetting the x^2 column sum in the slope",
+   "mixing n and n-1 in different steps",
+   "writing R squared without saying what it means",
+   "using k = 2 in the adjusted formula for a simple line (k = 1)"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t1-s1",
+    "marks": 2,
+    "q": "Write the slope formula in sums form.",
+    "a": "b1 = (n sum xy - sum x sum y) / (n sum x^2 - (sum x)^2)."
+   },
+   {
+    "id": "u4-t1-s2",
+    "marks": 2,
+    "q": "How is the intercept found once the slope is known?",
+    "a": "b0 = ybar - b1 xbar."
+   },
+   {
+    "id": "u4-t1-s3",
+    "marks": 3,
+    "q": "Define R squared and say what R squared = 0.9529 means.",
+    "a": "R^2 = 1 - SSE/SST; 95.3% of the variation in y is explained by x."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t1-m1",
+    "marks": 1,
+    "q": "If R squared = 0.2, the model explains",
+    "options": [
+     "20% of the variation in y",
+     "20% of the variation in x",
+     "80% of the variation in y",
+     "the slope is 0.2"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: R squared = 0.2 means 20% of the variation in y is explained.",
+     "R squared is about the variation in y, not x.",
+     "80% is the unexplained part, 1 - R squared.",
+     "R squared is not the slope."
+    ]
+   },
+   {
+    "id": "u4-t1-m2",
+    "marks": 1,
+    "q": "The least-squares line always passes through",
+    "options": [
+     "(0, 0)",
+     "(xbar, ybar)",
+     "(x1, y1)",
+     "(sum x, sum y)"
+    ],
+    "answer": 1,
+    "why": [
+     "Only when xbar = ybar = 0.",
+     "Correct: b0 = ybar - b1 xbar makes the line pass through the means.",
+     "Only the first point, not in general.",
+     "The sums are not the coordinates of the mean."
+    ]
+   },
+   {
+    "id": "u4-t1-m3",
+    "marks": 1,
+    "q": "Adjusted R squared is lower than R squared because",
+    "options": [
+     "it penalises extra predictors",
+     "it uses n-1 in SST",
+     "it is always negative",
+     "it divides by SSE"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the factor (n-1)/(n-k-1) grows with k.",
+     "SST is the same in both formulas.",
+     "It is not always negative; it is only low for poor fits.",
+     "It is not defined that way."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The least-squares line minimises the sum of squared vertical errors.",
+   "Slope = Sxy/Sxx; intercept = ybar - b1 xbar.",
+   "The line always passes through (xbar, ybar).",
+   "R squared = 1 - SSE/SST is the share of the variation in y explained by x.",
+   "Adjusted R squared corrects R squared for the number of predictors, so use it to compare models."
+  ],
+  "oneMinute": "Working table of x, y, x^2, xy with sums; b1 by formula; b0; the line; second table with y-hat, squared error and squared deviation; SSE, SST; R squared; adjusted R squared; one-line comment on the fit."
+ }
+}

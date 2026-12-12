@@ -1,0 +1,208 @@
+{
+ "id": "u4",
+ "no": 4,
+ "title": "Regression",
+ "syllabus": "Unit IV (sir's board line): linear regression, KNN regression, regularisation, kernel regression. Printed syllabus words used here: least-squares line, R squared and adjusted R squared, multiple and polynomial regression, regularised regression (ridge, lasso, elastic net), kernel regression, KNN regression.",
+ "blurb": "Least-squares line, R squared and adjusted R squared, multiple and polynomial fits, regularisation, kernel regression.",
+ "weight": "Q4: 14 of 70 marks. 2022 to 2024: (a) OR (b), 14 marks. 2025: any two of (a), (b), (c), 7 marks each.",
+ "topicOrder": [
+  "u4-t1",
+  "u4-t2"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Least-squares line from a table",
+   "formula": "$$b_1=\\frac{S_{xy}}{S_{xx}},\\quad b_0=\\bar y-b_1\\bar x$$",
+   "asked": [
+    "22-4b",
+    "24-4b",
+    "25-4c",
+    "m26b-3"
+   ],
+   "how": "Working table x, y, x^2, xy with sums; Sxx and Sxy; slope; intercept; line; second table with y-hat, squared error, squared deviation."
+  },
+  {
+   "id": "N2",
+   "name": "R squared and adjusted R squared",
+   "formula": "$$R^2=1-\\frac{SSE}{SST},\\qquad R^2_{adj}=1-(1-R^2)\\frac{n-1}{n-k-1}$$",
+   "asked": [
+    "22-4b",
+    "24-4b",
+    "25-4c",
+    "m26b-3"
+   ],
+   "how": "SSE and SST from the second table; R squared; adjusted with k = 1; one-line comment (weak, moderate or very good)."
+  },
+  {
+   "id": "N3",
+   "name": "Second-degree polynomial fit",
+   "formula": "$$\\hat y=a_0+a_1x+a_2x^2$$",
+   "asked": [
+    "23-4b"
+   ],
+   "how": "Three normal equations with Sx, Sx2, Sx3, Sx4, Sy, Sxy, Sx2y; eliminate; solve; y-hat check."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Slope",
+    "latex": "$$b_1=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}=\\frac{S_{xy}}{S_{xx}}$$",
+    "symbols": "S_xy = sum xy - sum x sum y / n; S_xx = sum x^2 - (sum x)^2 / n"
+   },
+   {
+    "name": "Intercept",
+    "latex": "$$b_0=\\bar y-b_1\\bar x$$",
+    "symbols": "xbar, ybar = means; the line passes through (xbar, ybar)"
+   },
+   {
+    "name": "R squared",
+    "latex": "$$R^2=1-\\frac{SSE}{SST}$$",
+    "symbols": "SSE = sum (y - y-hat)^2; SST = sum (y - ybar)^2"
+   },
+   {
+    "name": "Adjusted R squared",
+    "latex": "$$R^2_{adj}=1-(1-R^2)\\frac{n-1}{n-k-1}$$",
+    "symbols": "k = predictors (k = 1 for a line)"
+   },
+   {
+    "name": "Matrix least squares",
+    "latex": "$$b=(X^TX)^{-1}X^Ty$$",
+    "symbols": "X has a column of ones for b0"
+   },
+   {
+    "name": "Ridge cost",
+    "latex": "$$J=\\sum(y-\\hat y)^2+\\lambda\\sum b_j^2$$",
+    "symbols": "lambda >= 0; intercept usually not penalised"
+   },
+   {
+    "name": "Lasso cost",
+    "latex": "$$J=\\sum(y-\\hat y)^2+\\lambda\\sum|b_j|$$",
+    "symbols": "L1 penalty; some b_j become exactly zero"
+   },
+   {
+    "name": "Nadaraya-Watson kernel regression",
+    "latex": "$$\\hat y(x_0)=\\frac{\\sum_i K\\left(\\frac{x_0-x_i}{h}\\right)y_i}{\\sum_i K\\left(\\frac{x_0-x_i}{h}\\right)}$$",
+    "symbols": "K kernel; h bandwidth"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Residual",
+    "def": "Observed y minus fitted y-hat."
+   },
+   {
+    "term": "R squared",
+    "def": "Share of the variation in y that the model explains; 1 minus SSE/SST."
+   },
+   {
+    "term": "Regularisation",
+    "def": "A penalty on coefficient size added to the least-squares cost to reduce overfitting."
+   },
+   {
+    "term": "Bandwidth h",
+    "def": "Width of the kernel in kernel regression; small h is wiggly, large h is smooth."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Scatter with the fitted line and vertical residuals",
+    "hint": "mark the points, the line, and one residual e_i = y - y-hat"
+   },
+   {
+    "title": "Ridge circle vs lasso diamond in the (b1, b2) plane",
+    "hint": "cost contours touch the diamond on an axis, so lasso gives a zero coefficient"
+   },
+   {
+    "title": "Kernel weights around x0",
+    "hint": "bell or box centred at x0, points inside weighted, mark yhat(x0)"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "What does R squared = 0.95 mean?",
+    "a": "95% of the variation in y is explained by x."
+   },
+   {
+    "q": "Which penalty makes some coefficients exactly zero?",
+    "a": "Lasso (L1)."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Least-squares line and R squared (like 25-4c)",
+    "steps": [
+     "working table x, y, x^2, xy with column sums",
+     "Sxx, Sxy, slope b1, intercept b0, line",
+     "second table: y-hat, (y - y-hat)^2, (y - ybar)^2; SSE, SST",
+     "R squared = 1 - SSE/SST; adjusted R squared with k = 1",
+     "one-line interpretation with the percentage"
+    ],
+    "keywords": [
+     "Sxy",
+     "Sxx",
+     "SSE",
+     "SST",
+     "R squared",
+     "adjusted"
+    ]
+   },
+   {
+    "title": "Regularised regression (like 25-4a)",
+    "steps": [
+     "why: overfitting, multicollinearity, many features",
+     "ridge: L2 penalty, shrinks, keeps all",
+     "lasso: L1 penalty, zeros some, selection",
+     "elastic net: both; lambda by cross-validation"
+    ],
+    "keywords": [
+     "ridge",
+     "lasso",
+     "elastic net",
+     "lambda",
+     "L1",
+     "L2"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write the working table with the sums row before any formula",
+   "Show Sxx and Sxy, then the slope and intercept with numbers",
+   "Write the line as y-hat = b0 + b1 x",
+   "Adjusted R squared uses n - 1 over n - k - 1 with k = 1",
+   "Comment on the fit in words with the percentage",
+   "Regularisation: name the penalty (squared for ridge, absolute for lasso)"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★ Least-squares line + R squared table: 4x (22-4b, 24-4b, 25-4c, m26b-3)",
+   "sub": [
+    "25-4c is the head (7 marks); 22-4b, 24-4b, m26b-3 repeat the method on new data",
+    "Each child: Sxx, Sxy, b1, b0, y-hat table, SSE, SST, R squared, adjusted R squared, comment"
+   ]
+  },
+  {
+   "h": "★★ Regularised regression theory: 2x (25-4a head, 23-4a)",
+   "sub": [
+    "Three reasons to regularise; ridge, lasso, elastic net; the role of lambda; comparison table",
+    "23-4a adds the linear-regression principle and its five assumptions first"
+   ]
+  },
+  {
+   "h": "★ Kernel regression: 2x (25-4b head, 23-4b)",
+   "sub": [
+    "Nadaraya-Watson formula; four kernels (Gaussian, Epanechnikov, uniform, triangular); bandwidth h",
+    "23-4b adds the second-degree fit with the three normal equations"
+   ]
+  },
+  {
+   "h": "★ Multiple regression methods: 1x (22-4a)",
+   "sub": [
+    "Model y = b0 + b1 x1 + ... + bk xk; matrix form; all-in, forward, backward, stepwise, regularised, polynomial",
+    "Compare models with adjusted R squared"
+   ]
+  }
+ ]
+}

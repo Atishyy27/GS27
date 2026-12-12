@@ -1,0 +1,797 @@
+{
+ "id": "u3-t4",
+ "unit": "u3",
+ "order": 4,
+ "title": "Slip angle, cornering stiffness, dynamic radius and slip",
+ "priority": "high",
+ "intro": {
+  "what": "Slip is the small difference between how fast the tyre turns and how fast the car moves (longitudinal slip), and the small angle between where the tyre points and where it travels (slip angle).",
+  "why": "2024 Q3(a) and Q3(c) and the Oct 2024 mid-sem Q1 all came from here: define dynamic radius, write slip expressions, draw slip angle, state stiffnesses.",
+  "where": "Cornering, braking, traction control, ABS and handling analysis.",
+  "learn": [
+   "Define dynamic radius.",
+   "Write the longitudinal slip expression for driving and braking and the lateral slip expression.",
+   "Draw and explain slip angle.",
+   "State cornering stiffness and the stiffnesses in the mid-sem question."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "A tyre never rolls exactly like a rigid wheel",
+   "body": [
+    "A rigid wheel rolls and travels exactly one circumference per turn. A tyre is rubber, so it stretches and bends where it touches the road. It travels a little more or a little less than the circumference.",
+    "That small mismatch is called slip. It is not the same as skidding. A tyre under normal braking always has a little slip and is still gripping."
+   ],
+   "analogy": "Walking on a thick foam mat: your foot sinks and shifts a little each step but you do not slide.",
+   "terms": [
+    {
+     "t": "slip",
+     "d": "relative speed difference between tyre surface and road, as a fraction"
+    },
+    {
+     "t": "skid",
+     "d": "large slip where the tyre mostly slides"
+    }
+   ]
+  },
+  {
+   "h": "Dynamic radius",
+   "body": [
+    "Dynamic (rolling) radius is a radius measured by rolling. For a freely rolling wheel, r_dyn = V / w, where V is vehicle speed and w is the wheel's angular speed in rad/s.",
+    "Equivalently, r_dyn = distance travelled per turn divided by 2 pi. It lies between the unloaded radius and the loaded static radius, so you cannot read it from the sidewall code alone."
+   ],
+   "terms": [
+    {
+     "t": "dynamic radius",
+     "d": "V / w for a freely rolling wheel"
+    },
+    {
+     "t": "static loaded radius",
+     "d": "axle height above ground with load on a stationary tyre"
+    }
+   ]
+  },
+  {
+   "h": "Longitudinal slip",
+   "body": [
+    "When driving, the wheel spins slightly faster than the car moves, so slip = (w r - V) / (w r). When braking, the wheel turns slower than the car moves, so slip = (V - w r) / V.",
+    "Free rolling gives 0. A locked wheel gives 100 % braking slip. A wheel spinning on ice with the car stationary gives 100 % drive slip.",
+    "State your convention. Different books use different denominators, which gives different percentages."
+   ]
+  },
+  {
+   "h": "Slip angle and cornering stiffness",
+   "body": [
+    "When a car corners, a side force pushes the tyre. The tread bends sideways, so the tyre travels in a slightly different direction from where it points. The angle between the wheel plane and the direction of travel is the slip angle alpha. It is not the steering wheel angle.",
+    "For small angles the lateral (cornering) force grows in proportion: Fy = C_alpha x alpha. C_alpha is the cornering stiffness, the initial slope of Fy against alpha.",
+    "Lateral slip is tan alpha = |Vy| / Vx in wheel axes, where Vx is speed along the wheel plane and Vy sideways."
+   ],
+   "analogy": "Push a shopping trolley sideways while it rolls: it moves on a slant but does not skid. The slant is the slip angle.",
+   "terms": [
+    {
+     "t": "slip angle",
+     "d": "angle between wheel plane and direction of travel"
+    },
+    {
+     "t": "cornering stiffness",
+     "d": "slope of lateral force against slip angle, N per degree or N per radian"
+    }
+   ]
+  },
+  {
+   "h": "The three stiffnesses in the mid-sem",
+   "body": [
+    "Radial stiffness k_z: vertical load per unit deflection, k_z = dFz / d delta.",
+    "Longitudinal stiffness C_s: slope of longitudinal force against longitudinal slip at zero slip.",
+    "Lateral (cornering) stiffness C_alpha: slope of lateral force against slip angle at zero angle.",
+    "Contact-patch length for small deflection delta of a tyre of free radius r is about L = 2 sqrt(2 r delta)."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f10",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 460 240\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3d\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><circle cx=\"110\" cy=\"115\" r=\"70\" fill=\"var(--c1)\" fill-opacity=\"0.25\"/><circle cx=\"110\" cy=\"115\" r=\"30\" fill=\"var(--c2)\" fill-opacity=\"0.4\"/><circle cx=\"110\" cy=\"115\" r=\"3\" fill=\"currentColor\"/><path d=\"M20,185 L200,185\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"115\" x2=\"200\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3d)\" /><text x=\"205\" y=\"112\" font-size=\"13\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >V</text><line x1=\"110\" y1=\"115\" x2=\"110\" y2=\"185\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3d)\" /><text x=\"116\" y=\"155\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >r_dyn</text><path d=\"M80,70 A45 45 0 0 1 140,72\" stroke-width=\"2\" marker-end=\"url(#u3d)\"/><text x=\"110\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >w (wheel speed)</text><text x=\"235\" y=\"40\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Free rolling: V = w r_dyn, slip = 0</text><text x=\"235\" y=\"75\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Driving: wheel faster than car</text><text x=\"235\" y=\"92\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >s = (w r - V) / (w r)</text><text x=\"235\" y=\"125\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Braking: wheel slower than car</text><text x=\"235\" y=\"142\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >s = (V - w r) / V</text><text x=\"235\" y=\"175\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Locked wheel (V > 0): braking slip = 100 %</text><text x=\"235\" y=\"205\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Spinning wheel (V = 0): drive slip = 100 %</text><text x=\"110\" y=\"215\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >V = vehicle speed, w = rad/s</text></svg>",
+   "alt": "Side view of a wheel with vehicle speed V, wheel angular speed and dynamic radius, plus the slip formulas for free rolling, driving, braking, locked and spinning wheels",
+   "caption": "Dynamic radius and longitudinal slip: how wheel speed and vehicle speed compare.",
+   "explain": [
+    "The arrow V from the axle is the forward speed of the vehicle; w is the wheel's spin in rad/s; r_dyn is the dynamic (rolling) radius.",
+    "Free rolling: V = w times r_dyn, so slip is zero.",
+    "Driving: w r_dyn is larger than V, divide by w r_dyn. Braking: V is larger than w r_dyn, divide by V.",
+    "These two conventions give 100 % for a locked wheel (braking) and a spinning wheel with V = 0 (driving); never divide by zero."
+   ],
+   "source": "own diagram; formulas from instinct-notebook s4 (Heisler p275-276, 289-292)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Slip is a property of the tread contact with the road; the sidewall and tread bend elastically."
+  ],
+  "working": [
+   "Longitudinal: torque makes the tread stretch or compress, so tyre surface speed differs slightly from vehicle speed.",
+   "Lateral: a side force bends the tread and sidewall, so the wheel travels at a slip angle to its plane.",
+   "In the linear range force is proportional to slip: Fy = C_alpha alpha, Fx = C_s s.",
+   "At larger slip the force levels off and then falls as the tyre starts to slide."
+  ],
+  "types": [
+   {
+    "name": "Longitudinal slip (driving)",
+    "desc": "(w r - V)/(w r)."
+   },
+   {
+    "name": "Longitudinal slip (braking)",
+    "desc": "(V - w r)/V."
+   },
+   {
+    "name": "Lateral slip",
+    "desc": "tan alpha = |Vy|/Vx."
+   }
+  ],
+  "functions": [
+   "Explains how tyres create force at all: no slip, no force.",
+   "Basis for handling, understeer/oversteer, ABS and traction control."
+  ],
+  "advantages": [
+   "The linear model Fy = C_alpha alpha predicts handling for small angles."
+  ],
+  "disadvantages": [
+   "Linear model fails at large slip angles near the grip limit."
+  ],
+  "applications": [
+   "Front and rear slip angle comparison (Unit 2), ABS slip control, traction control."
+  ],
+  "terms": [
+   "slip",
+   "slip angle",
+   "dynamic radius",
+   "cornering stiffness",
+   "longitudinal slip",
+   "lateral slip",
+   "radial stiffness",
+   "contact patch length"
+  ]
+ },
+ "definitions": {
+  "dense": "Slip angle alpha is the angle between the plane of a wheel and the direction of its velocity at the contact patch, tan alpha = |Vy|/Vx; longitudinal slip is the fractional speed difference between the tyre surface (w r_dyn) and the vehicle (V).",
+  "book": "Slip angle is the angle between the direction the wheel points and its direction of motion, caused by elastic distortion of the contact patch under side force (Heisler p289-292, fig 8.31).",
+  "simple": "Slip angle is how much the tyre travels off the direction it is pointing. Longitudinal slip is how much faster or slower the wheel turns than the car moves.",
+  "real": "Turning into a corner at speed, the front tyres keep pushing the car sideways only because they travel at a few degrees of slip angle; with zero slip angle they would give no side force."
+ },
+ "formulas": [
+  {
+   "id": "u3-t4-F1",
+   "name": "Dynamic radius",
+   "latex": "$$r_{dyn}=\\frac{V}{\\omega}=\\frac{s_0}{2\\pi}$$",
+   "symbols": [
+    {
+     "sym": "$V$",
+     "meaning": "vehicle speed",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\omega$",
+     "meaning": "wheel angular speed",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$s_0$",
+     "meaning": "distance travelled per wheel revolution",
+     "unit": "m"
+    }
+   ],
+   "when": "Converting wheel speed to vehicle speed.",
+   "conditions": "Free rolling, no longitudinal slip.",
+   "mistakes": [
+    "Using rev/min instead of rad/s (multiply rpm by 2 pi / 60)."
+   ]
+  },
+  {
+   "id": "u3-t4-F2",
+   "name": "Longitudinal slip",
+   "latex": "$$s_{drive}=\\frac{\\omega r_{dyn}-V}{\\omega r_{dyn}},\\qquad s_{brake}=\\frac{V-\\omega r_{dyn}}{V}$$",
+   "symbols": [
+    {
+     "sym": "$s$",
+     "meaning": "slip ratio (times 100 for percent)",
+     "unit": "dimensionless"
+    }
+   ],
+   "when": "Slip during driving or braking.",
+   "conditions": "State the convention; never divide by zero.",
+   "mistakes": [
+    "Swapping the two denominators."
+   ]
+  },
+  {
+   "id": "u3-t4-F3",
+   "name": "Lateral slip and cornering force",
+   "latex": "$$\\tan\\alpha=\\frac{|V_y|}{V_x},\\qquad F_y\\approx C_\\alpha\\,\\alpha$$",
+   "symbols": [
+    {
+     "sym": "$\\alpha$",
+     "meaning": "slip angle",
+     "unit": "rad or degree"
+    },
+    {
+     "sym": "$V_x,V_y$",
+     "meaning": "velocity components along and across the wheel plane",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$C_\\alpha$",
+     "meaning": "cornering stiffness",
+     "unit": "N per rad or N per degree"
+    }
+   ],
+   "when": "Cornering force from slip angle.",
+   "conditions": "Small angles; match units of alpha and C_alpha.",
+   "mistakes": [
+    "Mixing degrees with a stiffness in N/rad."
+   ]
+  },
+  {
+   "id": "u3-t4-F4",
+   "name": "Contact-patch length and radial stiffness",
+   "latex": "$$L\\approx2\\sqrt{2r\\delta},\\qquad k_z=\\frac{F_z}{\\delta}$$",
+   "symbols": [
+    {
+     "sym": "$r$",
+     "meaning": "free tyre radius",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\delta$",
+     "meaning": "radial deflection",
+     "unit": "m"
+    },
+    {
+     "sym": "$k_z$",
+     "meaning": "radial stiffness",
+     "unit": "N/m"
+    }
+   ],
+   "when": "Mid-sem questions on patch length.",
+   "conditions": "Small delta; chord approximation. This formula is standard geometry, not from a recovered class note.",
+   "mistakes": [
+    "Using the exact chord when the question expects the approximation, or the reverse."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t4-e1",
+   "level": "easy",
+   "question": "A freely rolling wheel travels 2.40 m per revolution. Find the dynamic radius, and the wheel speed in rad/s at 20 m/s.",
+   "given": [
+    {
+     "sym": "$s_0$",
+     "val": "2.40",
+     "unit": "m"
+    },
+    {
+     "sym": "$V$",
+     "val": "20",
+     "unit": "m/s"
+    }
+   ],
+   "find": "r_dyn, omega",
+   "formulaRef": "u3-t4-F1",
+   "why": "Distance per revolution divided by 2 pi gives the rolling radius.",
+   "steps": [
+    {
+     "say": "Dynamic radius.",
+     "latex": "$$r_{dyn}=\\frac{d}{2\\pi}=\\frac{2.40}{2\\pi}=0.382\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Wheel speed.",
+     "latex": "$$\\omega=\\frac{V}{r_{dyn}}=\\frac{20}{0.382}=52.4\\ \\mathrm{rad/s}$$"
+    }
+   ],
+   "answer": {
+    "text": "r_dyn = 0.382 m, omega = 52.4 rad/s"
+   },
+   "interpret": "The rolling radius need not equal the loaded axle height.",
+   "check": [
+    {
+     "name": "r",
+     "py": "2.4/(2*pi)",
+     "expect": 0.382,
+     "tol": 0.001
+    },
+    {
+     "name": "w",
+     "py": "20/(2.4/(2*pi))",
+     "expect": 52.36,
+     "tol": 0.05
+    }
+   ],
+   "source": "after instinct-notebook s2 (NPTEL Lecture 3 example)"
+  },
+  {
+   "id": "u3-t4-e2",
+   "level": "exam",
+   "question": "A wheel-fixed measurement gives Vx = 20 m/s and Vy = 1 m/s. Cornering stiffness is 800 N per degree. Also, while driving, V = 20 m/s and w r_dyn = 22 m/s. Find the slip angle, the lateral force and the drive slip.",
+   "given": [
+    {
+     "sym": "$V_x$",
+     "val": "20",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$V_y$",
+     "val": "1",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$C_\\alpha$",
+     "val": "800",
+     "unit": "N/deg"
+    }
+   ],
+   "find": "alpha, F_y, s_drive",
+   "formulaRef": "u3-t4-F3",
+   "why": "Lateral slip and cornering stiffness give the side force; the drive slip uses the other formula.",
+   "steps": [
+    {
+     "say": "Slip angle.",
+     "latex": "$$\\alpha=\\arctan\\frac{v_y}{v_x}=\\arctan\\frac{1}{20}=2.862^\\circ$$"
+    },
+    {
+     "say": "Lateral force in the linear range.",
+     "latex": "$$F_y=C_\\alpha\\,\\alpha=800\\times2.862=2290\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Drive slip.",
+     "latex": "$$s=\\frac{\\omega r-V}{\\omega r}=\\frac{22-20}{22}=0.0909=9.09\\%$$"
+    }
+   ],
+   "answer": {
+    "text": "alpha = 2.86 degrees, F_y = about 2290 N, drive slip = 9.09 %"
+   },
+   "interpret": "A small slip angle already gives more than 2 kN of side force; a tenth of the wheel speed goes into slip.",
+   "check": [
+    {
+     "name": "alpha",
+     "py": "degrees(atan(1/20))",
+     "expect": 2.862,
+     "tol": 0.001
+    },
+    {
+     "name": "Fy",
+     "py": "800*degrees(atan(1/20))",
+     "expect": 2289.9,
+     "tol": 0.5
+    },
+    {
+     "name": "slip",
+     "py": "(22-20)/22*100",
+     "expect": 9.09,
+     "tol": 0.01
+    }
+   ],
+   "source": "after instinct-notebook s4 (own rounding)"
+  },
+  {
+   "id": "u3-t4-e3",
+   "level": "exam",
+   "question": "During braking the vehicle speed is 25 m/s, the wheel turns at 60 rad/s and r_dyn = 0.30 m. Find the braking slip.",
+   "given": [
+    {
+     "sym": "$V$",
+     "val": "25",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\omega$",
+     "val": "60",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$r_{dyn}$",
+     "val": "0.30",
+     "unit": "m"
+    }
+   ],
+   "find": "s_brake",
+   "formulaRef": "u3-t4-F2",
+   "why": "Wheel surface speed is below vehicle speed, so use the braking formula.",
+   "steps": [
+    {
+     "say": "Wheel surface speed.",
+     "latex": "$$v_w=\\omega\\,r=60\\times0.30=18\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Braking slip.",
+     "latex": "$$s=\\frac{V-\\omega r}{V}=\\frac{25-18}{25}=0.28=28\\%$$"
+    }
+   ],
+   "answer": {
+    "text": "28 %"
+   },
+   "interpret": "The wheel runs 28 % slower than the car: heavy braking, near the typical peak-grip region but not locked.",
+   "check": [
+    {
+     "name": "wr",
+     "py": "60*0.3",
+     "expect": 18,
+     "tol": 0.001
+    },
+    {
+     "name": "s",
+     "py": "(25-60*0.3)/25*100",
+     "expect": 28,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t4-e4",
+   "level": "exam",
+   "question": "Mid-sem style: a tyre of free radius 0.35 m carries 4000 N and deflects 0.02 m. Find the radial stiffness and the approximate contact-patch length.",
+   "given": [
+    {
+     "sym": "$r$",
+     "val": "0.35",
+     "unit": "m"
+    },
+    {
+     "sym": "$F_z$",
+     "val": "4000",
+     "unit": "N"
+    },
+    {
+     "sym": "$\\delta$",
+     "val": "0.02",
+     "unit": "m"
+    }
+   ],
+   "find": "k_z, L",
+   "formulaRef": "u3-t4-F4",
+   "why": "Radial stiffness is load per deflection; patch length is the chord geometry.",
+   "steps": [
+    {
+     "say": "Radial stiffness.",
+     "latex": "$$k_z=\\frac{F_z}{\\delta}=\\frac{4000}{0.02}=200000\\ \\mathrm{N/m}=200\\ \\mathrm{kN/m}$$"
+    },
+    {
+     "say": "Patch length.",
+     "latex": "$$L\\approx2\\sqrt{2R\\delta}=2\\sqrt{2(0.35)(0.02)}=0.2366\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "k_z = 200 kN/m, L = about 0.237 m"
+   },
+   "interpret": "The patch is about 24 cm long: a footprint the size of a palm and a bit.",
+   "check": [
+    {
+     "name": "kz",
+     "py": "4000/0.02",
+     "expect": 200000,
+     "tol": 0.5
+    },
+    {
+     "name": "L",
+     "py": "2*sqrt(2*0.35*0.02)",
+     "expect": 0.2366,
+     "tol": 0.0005
+    }
+   ],
+   "source": "own, after pyq-solutions m24b-1"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Slip angle: one-line definition (angle between wheel plane and direction of travel, tan alpha = Vy/Vx) plus the plan-view sketch with two arrows and alpha.",
+   "keywords": [
+    "wheel plane",
+    "direction of travel",
+    "tan alpha = Vy/Vx",
+    "side force",
+    "cornering force"
+   ],
+   "drawing": "Plan view of wheel with two arrows and alpha (figure u3-f8)."
+  },
+  "three": {
+   "format": "2024 Q3(c): define dynamic radius (V/omega for a freely rolling wheel), then write drive slip, braking slip and lateral slip (tan alpha = Vy/Vx).",
+   "keywords": [
+    "V/omega",
+    "w r - V over w r",
+    "V - w r over V",
+    "tan alpha"
+   ],
+   "drawing": "Optional: wheel with V, omega, r_dyn (figure u3-f10)."
+  },
+  "seven": {
+   "format": "Combine: define dynamic radius, slip expressions, slip angle with sketch, cornering stiffness Fy = C_alpha alpha and the three stiffnesses.",
+   "keywords": [
+    "slip angle",
+    "cornering stiffness",
+    "longitudinal stiffness",
+    "radial stiffness",
+    "contact patch length"
+   ],
+   "drawing": "Slip angle plan view plus wheel with r_dyn.",
+   "structure": [
+    "Define dynamic radius.",
+    "Longitudinal slip expressions.",
+    "Slip angle definition and sketch.",
+    "Cornering stiffness and linear law.",
+    "Closing: slip is why tyres produce force."
+   ]
+  },
+  "mistakes": [
+   "Calling slip angle the steering angle.",
+   "Using the wrong denominator for braking slip.",
+   "Mixing degrees and radians in Fy = C_alpha alpha.",
+   "Dividing by zero for a locked or spinning wheel."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t4-s1",
+    "marks": 2,
+    "q": "What is dynamic radius?",
+    "a": "V / omega for a freely rolling wheel, or distance per revolution over 2 pi. It lies between the loaded static radius and the unloaded radius."
+   },
+   {
+    "id": "u3-t4-s2",
+    "marks": 3,
+    "q": "Write the longitudinal slip expressions for driving and braking.",
+    "a": "Driving: (omega r - V)/(omega r). Braking: (V - omega r)/V."
+   },
+   {
+    "id": "u3-t4-s3",
+    "marks": 2,
+    "q": "Define cornering stiffness.",
+    "a": "The initial slope of lateral force against slip angle: C_alpha = dFy/dalpha, so Fy = C_alpha alpha for small angles."
+   },
+   {
+    "id": "u3-t4-s4",
+    "marks": 2,
+    "q": "What is the slip angle?",
+    "a": "Angle between the wheel plane and the direction the wheel travels, tan alpha = |Vy|/Vx."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t4-m1",
+    "marks": 1,
+    "q": "A locked wheel on a moving car has braking slip of",
+    "options": [
+     "0 %",
+     "50 %",
+     "100 %",
+     "undefined"
+    ],
+    "answer": 2,
+    "why": [
+     "0 % is free rolling.",
+     "50 % is partial slip, not locked.",
+     "Correct: omega = 0 gives (V - 0)/V = 100 %.",
+     "Only undefined if V = 0."
+    ]
+   },
+   {
+    "id": "u3-t4-m2",
+    "marks": 1,
+    "q": "The slip angle is measured between",
+    "options": [
+     "steering wheel and wheel",
+     "wheel plane and direction of travel",
+     "road and wheel",
+     "axle and chassis"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the steering angle.",
+     "Correct: wheel plane versus velocity direction.",
+     "Slip angle is in the road plane.",
+     "Not a chassis angle."
+    ]
+   },
+   {
+    "id": "u3-t4-m3",
+    "marks": 1,
+    "q": "Drive slip with V = 20 m/s and omega r = 25 m/s is",
+    "options": [
+     "25 %",
+     "20 %",
+     "5 %",
+     "80 %"
+    ],
+    "answer": 1,
+    "why": [
+     "25 % uses the wrong denominator.",
+     "Correct: (25 - 20)/25 = 20 %.",
+     "5 is the speed difference in m/s, not a ratio.",
+     "80 % is 20/25, the ratio, not the slip."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t4-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A driven wheel has V = 10 m/s, omega = 40 rad/s and r_dyn = 0.30 m. Find the drive slip.",
+    "given": [],
+    "find": "s_drive",
+    "steps": [
+     {
+      "say": "Wheel surface speed.",
+      "latex": "$$v_w=\\omega\\,r=12\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Slip.",
+      "latex": "$$s=\\frac{V-\\omega r}{V}=\\frac{12-10}{12}=16.7\\%$$"
+     }
+    ],
+    "answer": {
+     "text": "16.7 %"
+    },
+    "check": [
+     {
+      "name": "s",
+      "py": "(40*0.3-10)/(40*0.3)*100",
+      "expect": 16.667,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Wheel surface speed",
+      "latex": "$$v_w=\\omega\\,r$$"
+     },
+     {
+      "name": "Slip ratio, braking",
+      "latex": "$$s=\\frac{V-\\omega r}{V}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t4-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Vx = 25 m/s, Vy = 1.5 m/s and the cornering stiffness is 650 N per degree. Find the slip angle and lateral force.",
+    "given": [],
+    "find": "alpha, Fy",
+    "steps": [
+     {
+      "say": "Slip angle.",
+      "latex": "$$\\alpha=\\arctan\\frac{v_y}{v_x}=\\arctan(1.5/25)=3.434^\\circ$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$F_y=C_\\alpha\\,\\alpha=650\\times3.434=2232\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "3.43 degrees, 2232 N"
+    },
+    "check": [
+     {
+      "name": "alpha",
+      "py": "degrees(atan(1.5/25))",
+      "expect": 3.4336,
+      "tol": 0.001
+     },
+     {
+      "name": "Fy",
+      "py": "650*degrees(atan(1.5/25))",
+      "expect": 2231.9,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Slip angle geometry",
+      "latex": "$$\\alpha=\\arctan\\frac{v_y}{v_x}$$"
+     },
+     {
+      "name": "Cornering force",
+      "latex": "$$F=C_\\alpha\\,\\alpha$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t4-n3",
+    "marks": 2,
+    "level": "easy",
+    "question": "A wheel rolls 1.95 m per revolution. Find the dynamic radius.",
+    "given": [],
+    "find": "r_dyn",
+    "steps": [
+     {
+      "say": "Distance over 2 pi.",
+      "latex": "$$r_{dyn}=\\frac{d}{2\\pi}=\\frac{1.95}{2\\pi}=0.310\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "0.310 m"
+    },
+    "check": [
+     {
+      "name": "r",
+      "py": "1.95/(2*pi)",
+      "expect": 0.3103,
+      "tol": 0.0005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Dynamic rolling radius",
+      "latex": "$$r_{dyn}=\\frac{d}{2\\pi}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Dynamic radius = V/omega for a freely rolling wheel; it is not read from the sidewall.",
+   "Drive slip = (omega r - V)/(omega r); braking slip = (V - omega r)/V; locked wheel = 100 %.",
+   "Slip angle is the angle between wheel plane and direction of travel: tan alpha = |Vy|/Vx.",
+   "Cornering stiffness is the slope of Fy against alpha; Fy = C_alpha alpha for small angles.",
+   "Mid-sem also needs radial stiffness, longitudinal stiffness and patch length L = 2 sqrt(2 r delta)."
+  ],
+  "formulas": [
+   "u3-t4-F1",
+   "u3-t4-F2",
+   "u3-t4-F3",
+   "u3-t4-F4"
+  ],
+  "mustDraw": [
+   "u3-f10"
+  ],
+  "oneMinute": "Slip is the small speed mismatch that lets a tyre make force. Dynamic radius = V/omega. Drive slip over wheel speed, braking slip over vehicle speed. Slip angle alpha = angle between wheel plane and travel direction, tan alpha = Vy/Vx; Fy = C_alpha alpha."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler slip angle and cornering (PDF = printed + 9)",
+    "page": "printed p275-276, 289-292"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes p16 (contact patch with cornering slip angle sketch)",
+    "page": "p16"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-3a",
+  "24-3c",
+  "m24b-1"
+ ],
+ "sources": [
+  "Heisler p275-276, 289-292",
+  "instinct-notebook Unit 3 s2, s4, s5A",
+  "class notes (notes16)"
+ ],
+ "gap": "Mid-sem Oct 2024 Q1 is condensed in the source: subpart wording and marks were not preserved, so the stiffness and patch-length items follow the capture summary.",
+ "gallery": [
+  {
+   "id": "u3-t4-g1",
+   "concept": "Slip angle and lateral force curve",
+   "search": "tire slip angle lateral force curve cornering stiffness",
+   "items": [
+    {
+     "file": "img/web/u3/tire-sip-angle.png",
+     "alt": "Lateral force vs slip angle graph",
+     "caption": "Linear region slope is cornering stiffness; force peaks then flattens.",
+     "credit": {
+      "title": "File:Tire Sip Angle.png",
+      "author": "Paradigm Shift Driver Development",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tire_Sip_Angle.png"
+     }
+    }
+   ]
+  }
+ ]
+}

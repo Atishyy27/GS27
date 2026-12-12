@@ -1,0 +1,1090 @@
+{
+ "id": "u2-t8",
+ "unit": "u2",
+ "order": 8,
+ "title": "Roll stiffness, roll angle and anti-roll bars",
+ "priority": "high",
+ "intro": {
+  "what": "Roll stiffness is the resistance of the suspension to body roll. The roll angle is the amount the body leans in a corner, found by dividing the roll moment by the total roll stiffness. An anti-roll bar adds roll stiffness without making the ride harder.",
+  "why": "The 2025 7-mark OR question is a pure roll angle numerical, so this is the best numerical practice in the unit. A bar and bump stops are also syllabus items.",
+  "where": "Every car and truck with springs: roll angle decides body lean and comfort, and anti-roll bars are fitted on most cars.",
+  "learn": [
+   "calculate the roll angle from mass, lateral acceleration, lever arm and the roll stiffnesses",
+   "explain why the front and rear stiffnesses add, and share the roll moment between them",
+   "convert spring rate and spring spacing into roll stiffness",
+   "explain how an anti-roll bar and a bump stop work"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The idea: a lean opposed by springs",
+   "body": [
+    "In a corner the sideways inertia force acts at the centre of gravity, above the roll axis. It tips the body. The springs, pushed more on the outside and relaxed on the inside, push back.",
+    "The body leans until the springs' push back exactly balances the tipping effect. That leaning angle is the roll angle."
+   ],
+   "analogy": "Lean on a door held shut by a spring: it leans open until the spring force balances your push.",
+   "terms": [
+    {
+     "t": "roll angle (phi)",
+     "d": "steady lean of the body in a corner"
+    },
+    {
+     "t": "roll moment",
+     "d": "tipping effect of the lateral inertia force about the roll axis"
+    }
+   ]
+  },
+  {
+   "h": "Roll stiffness",
+   "body": [
+    "Roll stiffness K is the roll moment needed per degree of roll. Its unit is N m per degree (or N m per radian). A bigger K means less lean for the same corner.",
+    "The front suspension and the rear suspension both resist the same rolling body, side by side. So their stiffnesses simply add: K = Kf + Kr."
+   ],
+   "analogy": "Two people holding the same door shut: their strengths add.",
+   "terms": [
+    {
+     "t": "roll stiffness",
+     "d": "resisting moment per unit roll angle, N m per degree"
+    }
+   ]
+  },
+  {
+   "h": "The formula and the one big trap",
+   "body": [
+    "Roll angle = (mass x lateral acceleration x lever arm h) / (Kf + Kr).",
+    "The lever arm h is the distance from the CG to the ROLL AXIS. It is not the height of the CG above the ground, unless the roll axis happens to be at ground level. In the 2025 question the road-to-CG height of 0.5 m is a distractor; the lever is the 200 mm roll axis to CG distance.",
+    "Lateral acceleration in g must be multiplied by 9.81. With K in N m per degree the answer comes out in degrees."
+   ],
+   "analogy": "The lever of a spanner is measured from the nut, not from the floor.",
+   "terms": [
+    {
+     "t": "lever arm h",
+     "d": "perpendicular distance from the roll axis to the CG"
+    }
+   ]
+  },
+  {
+   "h": "Where does roll stiffness come from?",
+   "body": [
+    "From the springs. Two springs of rate k placed s apart (their lateral separation) resist roll with K = k x s^2 / 2. Rolling by a small angle compresses one spring and extends the other, and each pushes with a lever arm s/2.",
+    "The class notes work this out as a worked note: spring rate 115 lb/in for each spring and a lateral separation of 40 in give 115 x 40^2 / 2 = 92 000 lb in per radian."
+   ],
+   "analogy": "The wider apart the two springs, the better they resist tipping: a wide stool is harder to tip than a narrow one.",
+   "terms": [
+    {
+     "t": "spring rate k",
+     "d": "force per unit deflection of one spring, N per m"
+    },
+    {
+     "t": "lateral separation s",
+     "d": "sideways distance between the left and right springs"
+    }
+   ]
+  },
+  {
+   "h": "The anti-roll bar",
+   "body": [
+    "A softer ride needs soft springs, but soft springs allow a big roll. An anti-roll bar fixes this. It is a transverse torsion bar linking the left and right suspensions.",
+    "When both wheels move up or down together, the bar just rotates and does nothing. When one wheel goes up and the other goes down, as in a roll, the bar is twisted and resists strongly.",
+    "So the roll stiffness goes up while the ordinary up-and-down ride stays soft. It does not completely decouple the two wheels though."
+   ],
+   "analogy": "Two kids on a seesaw can both go up together freely but not in opposite directions without moving the bar between them.",
+   "terms": [
+    {
+     "t": "anti-roll bar (stabiliser bar)",
+     "d": "transverse torsion spring joining left and right suspension; it resists only differential wheel movement"
+    }
+   ]
+  },
+  {
+   "h": "Bump stops",
+   "body": [
+    "A bump stop is an extra elastic block (often rubber) that comes into action only near the end of suspension travel. Its resistance rises quickly, preventing hard bottoming.",
+    "It is not the normal damper. If a car is heavily loaded and sits close to the stops, bumps feel much harder because the main spring and the bump stop act together."
+   ],
+   "analogy": "The padded end of a diving board's travel.",
+   "terms": [
+    {
+     "t": "bump stop",
+     "d": "elastic limit stop engaged near the end of suspension travel"
+    },
+    {
+     "t": "bottoming",
+     "d": "suspension running out of travel"
+    }
+   ]
+  },
+  {
+   "h": "The small correction in Heisler",
+   "body": [
+    "When the body leans, the CG moves slightly outward, which adds an extra tipping moment m g h phi. Heisler includes it: K phi = F h + m g h phi, which gives phi = F h / (K - m g h), with K in N m per radian.",
+    "It is a small correction. State which model you use. The simple answer ignores it. Mixing degrees and radians inside it gives a huge error."
+   ],
+   "analogy": "A leaning stack of books has a bit more tip because its weight has moved sideways.",
+   "terms": []
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f21",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" font-family=\"Arial\" font-size=\"13\"> <defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#000\"/></marker> <marker id=\"b\" markerWidth=\"10\" markerHeight=\"10\" refX=\"2\" refY=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#000\"/></marker></defs> <rect width=\"640\" height=\"400\" fill=\"#fff\"/> <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Body roll in a turn (rear view)</text> <line x1=\"120\" y1=\"352\" x2=\"520\" y2=\"352\" stroke=\"#000\" stroke-width=\"2\"/> <text x=\"525\" y=\"356\" font-size=\"12\">Ground</text> <rect x=\"193\" y=\"292\" width=\"24\" height=\"60\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"1.5\"/> <rect x=\"423\" y=\"292\" width=\"24\" height=\"60\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"1.5\"/> <line x1=\"205\" y1=\"322\" x2=\"435\" y2=\"322\" stroke=\"#000\" stroke-width=\"3\"/> <polyline points=\"218.9,221.1 223.9,235.5 207.9,249.9 219.9,264.3 204.0,278.8 216.0,293.2 200.0,307.6 205.0,322.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/> <polyline points=\"445.4,261.0 450.9,269.7 435.4,278.5 447.9,287.2 432.5,295.9 445.0,304.6 429.5,313.3 435.0,322.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/> <polygon points=\"216.9,88.7 492.6,137.3 470.0,265.4 194.3,216.8\" fill=\"#eef\" stroke=\"#000\" stroke-width=\"2\"/> <line x1=\"320\" y1=\"320\" x2=\"320\" y2=\"98\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"6,3\"/> <line x1=\"320\" y1=\"310\" x2=\"354.7\" y2=\"113.0\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"2,3\"/> <line x1=\"150\" y1=\"310\" x2=\"490\" y2=\"310\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"2,3\"/> <path d=\"M320.0,215.0 A95,95 0 0 1 336.5,216.4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/> <text x=\"344\" y=\"230\" font-style=\"italic\" font-size=\"15\">&#966;</text> <circle cx=\"320\" cy=\"310\" r=\"5\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"2\"/> <circle cx=\"344.3\" cy=\"172.1\" r=\"5\"/> <line x1=\"349.3\" y1=\"172.1\" x2=\"500\" y2=\"172.1\" stroke=\"#000\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/> <text x=\"508\" y=\"168\">Centrifugal</text> <text x=\"508\" y=\"184\">force F</text> <line x1=\"344.3\" y1=\"172.1\" x2=\"262\" y2=\"172.1\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"3,2\"/> <line x1=\"255\" y1=\"172.1\" x2=\"255\" y2=\"310\" stroke=\"#000\" stroke-width=\"1.2\" marker-start=\"url(#b)\" marker-end=\"url(#a)\"/> <line x1=\"255\" y1=\"310\" x2=\"255\" y2=\"310\" stroke=\"#000\"/> <text x=\"243\" y=\"245\" text-anchor=\"end\" font-style=\"italic\" font-size=\"15\">h</text> <line x1=\"352\" y1=\"150\" x2=\"347.3\" y2=\"168.1\" stroke=\"#000\"/> <text x=\"354\" y=\"146\" font-weight=\"bold\">CG</text> <line x1=\"320\" y1=\"334\" x2=\"320\" y2=\"315\" stroke=\"#000\" stroke-width=\"0\"/> <line x1=\"330\" y1=\"374\" x2=\"323\" y2=\"316\" stroke=\"#000\" stroke-width=\"1\"/> <text x=\"332\" y=\"384\" font-weight=\"bold\">Roll centre RC</text> <text x=\"332\" y=\"398\" font-size=\"12\">(roll axis seen end-on)</text> <line x1=\"135\" y1=\"96\" x2=\"200\" y2=\"143\" stroke=\"#000\"/> <text x=\"130\" y=\"100\" text-anchor=\"end\">Sprung body</text> <line x1=\"150\" y1=\"250\" x2=\"215\" y2=\"241\" stroke=\"#000\"/> <text x=\"150\" y=\"265\" text-anchor=\"end\">Springs</text> <line x1=\"170\" y1=\"335\" x2=\"193\" y2=\"335\" stroke=\"#000\"/> <text x=\"168\" y=\"339\" text-anchor=\"end\">Wheel</text> <text x=\"104\" y=\"162\" font-size=\"12\">&#8592; to turn</text> <text x=\"104\" y=\"177\" font-size=\"12\">centre</text> <text x=\"498\" y=\"206\" font-size=\"12\">Roll: outer side</text> <text x=\"498\" y=\"221\" font-size=\"12\">compresses</text> </svg>",
+   "alt": "Rear view of a tilted sprung body on two springs over axle and wheels, with the CG, centrifugal force arrow, roll centre, dimension h from CG to the roll axis, and roll angle phi from the vertical.",
+   "caption": "Body roll in a turn (rear view): centrifugal force at the CG acts at height h above the roll centre and rolls the body through angle phi.",
+   "explain": [
+    "The shaded block is the sprung body, carried on two springs sitting on the axle and wheels. The turn centre is to the left, so the body rolls outward (to the right) and the outer spring compresses.",
+    "The black dot is the CG. The centrifugal force F = m a_y acts there, horizontally outward.",
+    "The open circle is the roll centre RC. The roll axis runs through it perpendicular to the page (seen end-on here).",
+    "h is the vertical distance from the CG to the roll axis, drawn with the double-headed dimension line. It is not the CG height above the ground.",
+    "Roll moment = F x h. The springs resist it, so the body settles at the roll angle phi, measured between the vertical dashed line and the tilted body centreline."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f22",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 225' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='25' y='100' width='30' height='80' fill='var(--c4)'/><rect x='345' y='100' width='30' height='80' fill='var(--c4)'/><line x1='120' y1='120' x2='280' y2='120' stroke='var(--c1)' stroke-width='5'/><line x1='120' y1='120' x2='120' y2='170' stroke='var(--c1)' stroke-width='5'/><line x1='280' y1='120' x2='280' y2='170' stroke='var(--c1)' stroke-width='5'/><rect x='150' y='112' width='14' height='16' fill='var(--c3)'/><rect x='236' y='112' width='14' height='16' fill='var(--c3)'/><line x1='120' y1='170' x2='55' y2='170' stroke-width='2'/><line x1='280' y1='170' x2='345' y2='170' stroke-width='2'/><circle cx='120' cy='170' r='4' fill='currentColor'/><circle cx='280' cy='170' r='4' fill='currentColor'/><text x='150' y='100' stroke='none' fill='currentColor'>torsion bar</text><text x='134' y='145' stroke='none' fill='currentColor' font-size='10'>end arm</text><text x='148' y='205' stroke='none' fill='currentColor' font-size='10'>bearings fixed to the body</text><text x='62' y='190' stroke='none' fill='currentColor' font-size='10'>link to suspension</text><text x='20' y='40' stroke='none' fill='currentColor' font-weight='bold'>Anti-roll bar, plan view (schematic)</text><text x='20' y='58' stroke='none' fill='currentColor' font-size='10'>both wheels up together: bar rotates, no twist</text><text x='20' y='72' stroke='none' fill='currentColor' font-size='10'>one up, one down (roll): bar twists and resists</text></svg>",
+   "alt": "Plan view of an anti-roll bar: a transverse torsion bar held in two bearings on the body, with end arms linked to the left and right suspensions",
+   "caption": "Anti-roll bar: a transverse torsion spring linking the left and right suspensions.",
+   "explain": [
+    "The long horizontal bar is the transverse torsion bar. It is held in two bearings fixed to the body.",
+    "At each end the bar bends into an arm running along the car. A link joins each arm end to the suspension of that wheel.",
+    "If both wheels move the same way together, the arms swing together and the bar just rotates in its bearings, with no twisting.",
+    "If one wheel goes up while the other goes down, as in a roll, the arms swing in opposite directions and the bar is twisted. Its torsion resists the roll.",
+    "This is a schematic, not a drawing of a particular car."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f23",
+   "kind": "img",
+   "src": "img/notes/p17.jpg",
+   "alt": "Class notes page with headings anti-roll bar and torsion bar, king pin offset sketches and a worked roll stiffness question",
+   "caption": "Teacher's class notes: anti-roll bar heading and the roll stiffness question.",
+   "explain": [
+    "At the top the page is headed with anti-roll bar, torsion bar and a note to prevent rolling of the vehicle.",
+    "The King pin section shows a pivot point and an offset, with the note that the offset should be reduced, which is why the kingpin is inclined, not straight.",
+    "Lower down is a worked question: spring rate of each spring 115 pound per inch, lateral separation of 40 inch, find the roll stiffness.",
+    "The answer on the page is K_phi = k x s^2 / 2 = 115 x 40^2 / 2 = 92000 pound-inch per radian. The scan is blurry where the separation is written; the result 92000 fits 40 in only.",
+    "At the bottom is the start of the roll angle expression, which is cut off at the page edge."
+   ],
+   "source": "class notes p17"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Anti-roll bar: a steel torsion bar across the car, held in bearings on the body, with end arms linked to the left and right suspension arms.",
+   "Bump stops: elastic blocks mounted near the end of travel on the body or the axle."
+  ],
+  "working": [
+   "A lateral acceleration makes the CG inertia force F = m a_y act at h above the roll axis, giving a roll moment M = F h.",
+   "The body rolls until the suspension roll moment K x phi equals M.",
+   "The front suspension supplies Kf x phi and the rear Kr x phi; their sum resists the roll.",
+   "An anti-roll bar adds to Kf or Kr. It resists only the differential wheel movement.",
+   "At the end of travel the bump stop engages and adds a rapidly rising resistance."
+  ],
+  "types": [
+   {
+    "name": "First-order roll angle",
+    "desc": "phi = m a_y h / (Kf + Kr), ignoring the extra moment from the CG moving sideways."
+   },
+   {
+    "name": "Heisler refinement",
+    "desc": "phi = F h / (K - m g h) with K in N m per radian."
+   },
+   {
+    "name": "Spring-based roll stiffness",
+    "desc": "K = k s^2 / 2 for two springs of rate k and spacing s."
+   }
+  ],
+  "functions": [
+   "Resist body roll in corners.",
+   "Allow soft springs for ride comfort while keeping roll low.",
+   "Limit travel with bump stops and protect the components."
+  ],
+  "advantages": [
+   "Anti-roll bar: more roll stiffness without a harder ride.",
+   "Bump stop: progressive limit and protection from hard bottoming."
+  ],
+  "disadvantages": [
+   "Anti-roll bar couples the two wheels: one wheel's bump affects the other and a stiff bar can reduce grip on a bumpy road.",
+   "Bump stops make the ride harsh when engaged."
+  ],
+  "applications": [
+   "Passenger cars, SUVs, trucks and buses."
+  ],
+  "terms": [
+   "roll angle",
+   "roll moment",
+   "roll stiffness",
+   "roll axis",
+   "lever arm h",
+   "anti-roll bar",
+   "torsion bar",
+   "bump stop",
+   "Kf + Kr",
+   "lateral acceleration"
+  ]
+ },
+ "definitions": {
+  "dense": "Steady body roll angle at which the roll moment of the lateral inertia force about the roll axis equals the suspension's roll restoring moment.",
+  "book": "Heisler (printed pp381-385): roll stiffness adds as K = Kf + Kr, and in the first-order model phi = m a_y h / (Kf + Kr) with h the CG to roll axis distance.",
+  "simple": "Corner force times its lever arm to the roll axis, divided by how stiff the springs are against rolling.",
+  "real": "An SUV leans more than a sedan: its CG is higher above its roll axis, so the lever is longer."
+ },
+ "formulas": [
+  {
+   "id": "u2-t8-F1",
+   "name": "Roll angle (first order)",
+   "latex": "$$\\phi=\\frac{m\\,a_y\\,h}{K_f+K_r}$$",
+   "symbols": [
+    {
+     "sym": "$m$",
+     "meaning": "vehicle (rolling) mass",
+     "unit": "kg"
+    },
+    {
+     "sym": "$a_y$",
+     "meaning": "lateral acceleration, a_y = n g for 'n g'",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$h$",
+     "meaning": "distance from the roll axis to the CG",
+     "unit": "m"
+    },
+    {
+     "sym": "$K_f,K_r$",
+     "meaning": "front and rear roll stiffness",
+     "unit": "N m/degree"
+    },
+    {
+     "sym": "$\\phi$",
+     "meaning": "roll angle",
+     "unit": "degree (when K is in N m/degree)"
+    }
+   ],
+   "when": "A roll angle is asked with roll stiffness, mass, lateral acceleration and lever arm.",
+   "conditions": "Small roll angle, steady corner; the given mass is treated as the rolling mass when no sprung mass is given.",
+   "mistakes": [
+    "Using the CG height above ground as h.",
+    "Forgetting 9.81 when a_y is in g.",
+    "Not adding Kf and Kr.",
+    "Using N m per radian stiffness and expecting degrees."
+   ]
+  },
+  {
+   "id": "u2-t8-F2",
+   "name": "Roll stiffness from springs",
+   "latex": "$$K_\\phi=\\frac{k\\,s^2}{2}$$",
+   "symbols": [
+    {
+     "sym": "$k$",
+     "meaning": "rate of each spring",
+     "unit": "N/m"
+    },
+    {
+     "sym": "$s$",
+     "meaning": "lateral separation of the two springs",
+     "unit": "m"
+    },
+    {
+     "sym": "$K_\\phi$",
+     "meaning": "roll stiffness",
+     "unit": "N m/rad"
+    }
+   ],
+   "when": "To convert a spring rate and spacing into roll stiffness.",
+   "conditions": "Two identical springs, small angle; the result is per radian. Divide by 57.3 to get per degree.",
+   "mistakes": [
+    "Leaving k in N/mm.",
+    "Forgetting to square s.",
+    "Reading the answer as per degree."
+   ]
+  },
+  {
+   "id": "u2-t8-F3",
+   "name": "Roll angle with the CG shift (Heisler refinement)",
+   "latex": "$$\\phi=\\frac{F\\,h}{K-m\\,g\\,h},\\qquad F=m\\,a_y$$",
+   "symbols": [
+    {
+     "sym": "$K$",
+     "meaning": "total roll stiffness in N m per radian",
+     "unit": "N m/rad"
+    },
+    {
+     "sym": "$g$",
+     "meaning": "9.81",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$\\phi$",
+     "meaning": "roll angle",
+     "unit": "rad"
+    }
+   ],
+   "when": "When the question asks for the refined model.",
+   "conditions": "phi in radians in the gravitational term; K converted from N m per degree by multiplying by 180/pi.",
+   "mistakes": [
+    "Mixing degrees and radians."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t8-e1",
+   "level": "easy",
+   "question": "A 1500 kg car corners at 0.3 g. The CG is 0.25 m above the roll axis. The total roll stiffness is 2000 N m per degree. Find the roll angle.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1500",
+     "unit": "kg"
+    },
+    {
+     "sym": "$a_y$",
+     "val": "0.3 g",
+     "unit": ""
+    },
+    {
+     "sym": "$h$",
+     "val": "0.25",
+     "unit": "m"
+    },
+    {
+     "sym": "$K$",
+     "val": "2000",
+     "unit": "N m/degree"
+    }
+   ],
+   "find": "roll angle",
+   "formulaRef": "u2-t8-F1",
+   "why": "Total stiffness is given, so use the first-order formula directly.",
+   "steps": [
+    {
+     "say": "Lateral force:",
+     "latex": "$$F=m\\,a_y=1500\\times0.3\\times9.81=4414.5\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Roll moment:",
+     "latex": "$$M=F\\,h=4414.5\\times0.25=1103.6\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Roll angle:",
+     "latex": "$$\\phi=\\frac{M}{K}=\\frac{1103.6}{2000}=0.55^\\circ$$"
+    }
+   ],
+   "answer": {
+    "text": "0.55 degrees"
+   },
+   "interpret": "Half a degree of lean is barely noticeable; a high SUV would roll several times as much.",
+   "check": [
+    {
+     "name": "F",
+     "py": "1500*0.3*9.81",
+     "expect": 4414.5,
+     "tol": 0.1
+    },
+    {
+     "name": "M",
+     "py": "1500*0.3*9.81*0.25",
+     "expect": 1103.6,
+     "tol": 0.1
+    },
+    {
+     "name": "phi",
+     "py": "1103.625/2000",
+     "expect": 0.5518,
+     "tol": 0.001
+    }
+   ],
+   "source": "unit2.html"
+  },
+  {
+   "id": "u2-t8-e2",
+   "level": "exam",
+   "question": "Determine the roll angle if the roll stiffness of the front and rear springs are 1750 N m/deg and 380 N m/deg, vehicle mass 2000 kg, height of CG from the ground 0.5 m, distance between roll axis and CG 200 mm, vehicle cornering at 0.25 g. (2025 end-sem Q2(e) OR)",
+   "given": [
+    {
+     "sym": "$K_f$",
+     "val": "1750",
+     "unit": "N m/degree"
+    },
+    {
+     "sym": "$K_r$",
+     "val": "380",
+     "unit": "N m/degree"
+    },
+    {
+     "sym": "$m$",
+     "val": "2000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$h$",
+     "val": "0.2",
+     "unit": "m"
+    },
+    {
+     "sym": "$a_y$",
+     "val": "0.25 g",
+     "unit": ""
+    }
+   ],
+   "find": "roll angle and the front/rear shares of the roll moment",
+   "formulaRef": "u2-t8-F1",
+   "why": "Lateral force acts at the CG; its lever to the roll axis is 0.2 m. The road-to-CG height of 0.5 m is not needed.",
+   "steps": [
+    {
+     "say": "Lateral acceleration and force:",
+     "latex": "$$a_y=k\\,g=0.25\\times9.81=2.4525\\ \\mathrm{m/s^2},\\quad F=m\\,a_y=2000\\times2.4525=4905\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Roll moment with the lever arm 0.2 m (200 mm):",
+     "latex": "$$M=F\\,h=4905\\times0.2=981\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Total roll stiffness:",
+     "latex": "$$K=K_f+K_r=1750+380=2130\\ \\mathrm{N\\,m/degree}$$"
+    },
+    {
+     "say": "Roll angle:",
+     "latex": "$$\\phi=\\frac{M}{K}=\\frac{981}{2130}=0.461^\\circ$$"
+    },
+    {
+     "say": "Shares of the moment:",
+     "latex": "$$M_f=M\\frac{K_f}{K}=981\\times\\frac{1750}{2130}=806\\ \\mathrm{N\\,m},\\quad M_r=M\\frac{K_r}{K}=981\\times\\frac{380}{2130}=175\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "Roll angle = 0.46 degrees (first order). Front carries 806 N m and rear 175 N m."
+   },
+   "interpret": "The front suspension resists 82 percent of the roll because it is much stiffer.",
+   "check": [
+    {
+     "name": "F",
+     "py": "2000*0.25*9.81",
+     "expect": 4905.0,
+     "tol": 0.1
+    },
+    {
+     "name": "M",
+     "py": "4905*0.2",
+     "expect": 981.0,
+     "tol": 0.1
+    },
+    {
+     "name": "phi",
+     "py": "981/(1750+380)",
+     "expect": 0.4606,
+     "tol": 0.001
+    },
+    {
+     "name": "Mf",
+     "py": "981*1750/2130",
+     "expect": 806.0,
+     "tol": 0.1
+    },
+    {
+     "name": "Mr",
+     "py": "981*380/2130",
+     "expect": 175.0,
+     "tol": 0.1
+    }
+   ],
+   "source": "2025 end-sem Q2(e) OR"
+  },
+  {
+   "id": "u2-t8-e3",
+   "level": "exam",
+   "question": "Repeat the 2025 numerical with Heisler's refinement for the outward shift of the CG during roll.",
+   "given": [
+    {
+     "sym": "$K$",
+     "val": "2130",
+     "unit": "N m/degree"
+    },
+    {
+     "sym": "$m$",
+     "val": "2000",
+     "unit": "kg"
+    },
+    {
+     "sym": "$h$",
+     "val": "0.2",
+     "unit": "m"
+    },
+    {
+     "sym": "$F$",
+     "val": "4905",
+     "unit": "N"
+    }
+   ],
+   "find": "refined roll angle",
+   "formulaRef": "u2-t8-F3",
+   "why": "The refined formula needs K in N m per radian.",
+   "steps": [
+    {
+     "say": "Convert the stiffness:",
+     "latex": "$$K_{rad}=K_{deg}\\,\\frac{180}{\\pi}=2130\\times\\frac{180}{\\pi}=122040\\ \\mathrm{N\\,m/rad}$$"
+    },
+    {
+     "say": "Extra tipping term:",
+     "latex": "$$m g h=2000\\times9.81\\times0.2=3924\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Roll angle:",
+     "latex": "$$\\phi=\\frac{M}{K-m g h}=\\frac{981}{122040-3924}=0.008305\\ \\mathrm{rad}=0.476^\\circ$$"
+    }
+   ],
+   "answer": {
+    "text": "0.476 degrees, against 0.461 degrees for the first-order result."
+   },
+   "interpret": "The correction raises the answer by about 3 percent. Write which model you used.",
+   "check": [
+    {
+     "name": "K rad",
+     "py": "2130*180/pi",
+     "expect": 122040.0,
+     "tol": 1
+    },
+    {
+     "name": "mgh",
+     "py": "2000*9.81*0.2",
+     "expect": 3924.0,
+     "tol": 0.1
+    },
+    {
+     "name": "phi rad",
+     "py": "981/(2130*180/pi-3924)",
+     "expect": 0.008305,
+     "tol": 1e-06
+    },
+    {
+     "name": "phi deg",
+     "py": "degrees(981/(2130*180/pi-3924))",
+     "expect": 0.476,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook.txt Unit 2 topic 8 (Heisler refinement)"
+  },
+  {
+   "id": "u2-t8-e4",
+   "level": "easy",
+   "question": "Two springs of rate 30 N/mm are 1.2 m apart. Find the roll stiffness in N m per radian and per degree.",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "30",
+     "unit": "N/mm"
+    },
+    {
+     "sym": "$s$",
+     "val": "1.2",
+     "unit": "m"
+    }
+   ],
+   "find": "roll stiffness",
+   "formulaRef": "u2-t8-F2",
+   "why": "Spring rate and spacing give roll stiffness directly.",
+   "steps": [
+    {
+     "say": "Convert the rate: 30 N/mm = 30 000 N/m."
+    },
+    {
+     "say": "Roll stiffness:",
+     "latex": "$$K_\\phi=\\frac{k\\,t^2}{2}=\\frac{30000\\times1.2^2}{2}=21600\\ \\mathrm{N\\,m/rad}$$"
+    },
+    {
+     "say": "Per degree:",
+     "latex": "$$K_{deg}=K_{rad}\\,\\frac{\\pi}{180}=21600\\times\\frac{\\pi}{180}=377\\ \\mathrm{N\\,m/degree}$$"
+    }
+   ],
+   "answer": {
+    "text": "21 600 N m/rad, which is 377 N m/degree."
+   },
+   "interpret": "Doubling the spring spacing would quadruple the roll stiffness.",
+   "check": [
+    {
+     "name": "K rad",
+     "py": "30000*1.2**2/2",
+     "expect": 21600.0,
+     "tol": 0.1
+    },
+    {
+     "name": "K deg",
+     "py": "21600*pi/180",
+     "expect": 377.0,
+     "tol": 0.1
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u2-t8-e5",
+   "level": "exam",
+   "question": "The class notes example: each spring has a rate of 115 lb per inch and the lateral separation is 40 inch. Find the roll stiffness. (Solve in imperial as the notes do.)",
+   "given": [
+    {
+     "sym": "$k$",
+     "val": "115",
+     "unit": "lb/in"
+    },
+    {
+     "sym": "$s$",
+     "val": "40",
+     "unit": "in"
+    }
+   ],
+   "find": "roll stiffness",
+   "formulaRef": "u2-t8-F2",
+   "why": "Same formula in imperial units; the result is in lb in per radian.",
+   "steps": [
+    {
+     "say": "Substitute:",
+     "latex": "$$K_\\phi=\\frac{k\\,t^2}{2}=\\frac{115\\times40^2}{2}=92000\\ \\mathrm{lb\\,in/rad}$$"
+    },
+    {
+     "say": "Per degree:",
+     "latex": "$$K_{deg}=\\frac{K_{rad}}{57.3}=\\frac{92000}{57.3}=1606\\ \\mathrm{lb\\,in/degree}$$"
+    }
+   ],
+   "answer": {
+    "text": "92 000 lb in per radian (about 1606 lb in per degree)."
+   },
+   "interpret": "The page value 92 000 is the answer written by the teacher; the scan of the separation is blurry, but 40 in is the only value that gives 92 000.",
+   "check": [
+    {
+     "name": "K",
+     "py": "115*40**2/2",
+     "expect": 92000.0,
+     "tol": 0.1
+    },
+    {
+     "name": "per deg",
+     "py": "92000*pi/180",
+     "expect": 1605.7,
+     "tol": 0.5
+    }
+   ],
+   "source": "class notes p17"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Write the formula phi = m a_y h / (Kf + Kr) with each symbol and unit, substitute and give the answer in degrees.",
+   "keywords": [
+    "roll angle",
+    "roll stiffness",
+    "lateral acceleration",
+    "CG to roll axis"
+   ],
+   "drawing": "optional: u2-f21 simplified"
+  },
+  "three": {
+   "format": "Define roll stiffness, add Kf and Kr, and explain how an anti-roll bar raises K without hardening the ride.",
+   "keywords": [
+    "torsion bar",
+    "differential wheel movement",
+    "ride stays soft"
+   ],
+   "drawing": "u2-f22"
+  },
+  "seven": {
+   "format": "The 2025 numerical: list the data in SI, write that the lever arm is the 0.2 m roll-axis to CG distance, then F, M, K, phi and the front and rear shares. End with one line saying 0.5 m is not used and that this is the first-order result (0.476 degrees with the refinement).",
+   "keywords": [
+    "lateral inertia force",
+    "roll axis",
+    "lever arm",
+    "Kf + Kr",
+    "roll angle in degrees",
+    "first-order"
+   ],
+   "drawing": "u2-f21 free-body view",
+   "structure": [
+    "data and units",
+    "lateral force F = m a_y",
+    "roll moment M = F h",
+    "total stiffness and roll angle",
+    "moment shares and the note on the 0.5 m"
+   ]
+  },
+  "mistakes": [
+   "Using the 0.5 m height of the CG instead of the 0.2 m roll axis to CG lever.",
+   "Not multiplying g by 0.25.",
+   "Not adding Kf and Kr.",
+   "Giving the answer in radians when the stiffness is per degree.",
+   "Applying the refined formula with K in N m per degree."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t8-s1",
+    "marks": 2,
+    "q": "What are the units of roll stiffness and how do the front and rear stiffnesses combine?",
+    "a": "N m per degree (or per radian). They add: K = Kf + Kr."
+   },
+   {
+    "id": "u2-t8-s2",
+    "marks": 2,
+    "q": "Why does an anti-roll bar not stiffen the ride over a bump that lifts both wheels equally?",
+    "a": "Both ends rotate equally, so the bar does not twist; it only resists differential movement, as in a roll."
+   },
+   {
+    "id": "u2-t8-s3",
+    "marks": 3,
+    "q": "What is a bump stop and when does it act?",
+    "a": "An elastic limit stop that engages near the end of suspension travel. Its rising resistance limits bottoming and protects the components."
+   },
+   {
+    "id": "u2-t8-s4",
+    "marks": 3,
+    "q": "How can body roll be reduced without stiffer ride springs?",
+    "a": "Fit or stiffen an anti-roll bar, or raise the roll centre or lower the CG to cut h."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t8-m1",
+    "marks": 1,
+    "q": "The lever arm in the roll angle formula is the distance from the CG to the",
+    "options": [
+     "ground",
+     "roll axis",
+     "front axle",
+     "rear axle"
+    ],
+    "answer": 1,
+    "why": [
+     "Only if the roll axis is at ground level.",
+     "Correct: CG to roll axis.",
+     "That is not the roll lever.",
+     "That is not the roll lever."
+    ]
+   },
+   {
+    "id": "u2-t8-m2",
+    "marks": 1,
+    "q": "With Kf = 1000 and Kr = 500 N m/deg, a roll moment of 600 N m gives a roll angle of",
+    "options": [
+     "0.4 degrees",
+     "0.6 degrees",
+     "1.2 degrees",
+     "0.9 degrees"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 600/1500 = 0.4.",
+     "That uses only the front stiffness.",
+     "That uses only the rear stiffness.",
+     "Not obtained by any correct combination."
+    ]
+   },
+   {
+    "id": "u2-t8-m3",
+    "marks": 1,
+    "q": "Two springs of 20 000 N/m placed 1.0 m apart give a roll stiffness of",
+    "options": [
+     "10 000 N m/rad",
+     "20 000 N m/rad",
+     "40 000 N m/rad",
+     "5000 N m/rad"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 20000 x 1^2 / 2.",
+     "That forgets the divide by 2.",
+     "That doubles instead of halving.",
+     "That divides again by 2."
+    ]
+   },
+   {
+    "id": "u2-t8-m4",
+    "marks": 1,
+    "q": "An anti-roll bar mainly resists",
+    "options": [
+     "equal bounce of both wheels",
+     "differential movement of the two wheels",
+     "braking pitch",
+     "tyre slip"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not twist for equal bounce.",
+     "Correct: roll, one up and one down.",
+     "Pitch is front to rear.",
+     "Tyre slip is unrelated."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t8-n1",
+    "marks": 5,
+    "level": "medium",
+    "question": "A 1600 kg car corners at 0.35 g. The CG is 0.28 m above the roll axis, with Kf = 1400 and Kr = 500 N m/deg. Find the roll angle and the front and rear moment shares.",
+    "given": [],
+    "find": "phi, Mf, Mr",
+    "steps": [
+     {
+      "say": "Force:",
+      "latex": "$$F=m\\,a_y=1600\\times0.35\\times9.81=5493.6\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Moment:",
+      "latex": "$$M=F\\,h=5493.6\\times0.28=1538.2\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "Roll angle:",
+      "latex": "$$\\phi=\\frac{M}{K_f+K_r}=\\frac{1538.2}{1400+500}=0.81^\\circ$$"
+     },
+     {
+      "say": "Shares:",
+      "latex": "$$M_f=M\\frac{K_f}{K}=1538.2\\times\\frac{1400}{1900}=1133\\ \\mathrm{N\\,m},\\quad M_r=M-M_f=405\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "0.81 degrees; front 1133 N m, rear 405 N m."
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "1600*0.35*9.81",
+      "expect": 5493.6,
+      "tol": 0.1
+     },
+     {
+      "name": "M",
+      "py": "5493.6*0.28",
+      "expect": 1538.2,
+      "tol": 0.1
+     },
+     {
+      "name": "phi",
+      "py": "1538.208/1900",
+      "expect": 0.8096,
+      "tol": 0.001
+     },
+     {
+      "name": "Mf",
+      "py": "1538.208*1400/1900",
+      "expect": 1133.4,
+      "tol": 0.2
+     },
+     {
+      "name": "Mr",
+      "py": "1538.208*500/1900",
+      "expect": 404.8,
+      "tol": 0.2
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Lateral force",
+      "latex": "$$F=m\\,a_y$$"
+     },
+     {
+      "name": "Roll moment",
+      "latex": "$$M=F\\,h$$"
+     },
+     {
+      "name": "Total roll stiffness and roll angle",
+      "latex": "$$K=K_f+K_r,\\quad \\phi=\\frac{M}{K}$$"
+     },
+     {
+      "name": "Share of roll moment",
+      "latex": "$$M_f=M\\frac{K_f}{K},\\quad M_r=M\\frac{K_r}{K}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t8-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Springs of 24 N/mm are 1.3 m apart. Find the roll stiffness in N m per degree.",
+    "given": [],
+    "find": "roll stiffness",
+    "steps": [
+     {
+      "say": "Convert: 24 N/mm = 24 000 N/m."
+     },
+     {
+      "say": "Per radian:",
+      "latex": "$$K=\\frac{k\\,t^2}{2}=\\frac{24000\\times1.3^2}{2}=20280\\ \\mathrm{N\\,m/rad}$$"
+     },
+     {
+      "say": "Per degree:",
+      "latex": "$$K_{deg}=K_{rad}\\,\\frac{\\pi}{180}=20280\\times\\frac{\\pi}{180}=354\\ \\mathrm{N\\,m/degree}$$"
+     }
+    ],
+    "answer": {
+     "text": "20 280 N m/rad, or about 354 N m/degree."
+    },
+    "check": [
+     {
+      "name": "K",
+      "py": "24000*1.3**2/2",
+      "expect": 20280.0,
+      "tol": 0.1
+     },
+     {
+      "name": "K deg",
+      "py": "20280*pi/180",
+      "expect": 353.97,
+      "tol": 0.05
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Roll stiffness from spring rate",
+      "latex": "$$K_\\phi=\\frac{k\\,t^2}{2}$$"
+     },
+     {
+      "name": "Per radian to per degree",
+      "latex": "$$K_{deg}=K_{rad}\\,\\frac{\\pi}{180}$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t8-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "For the 1600 kg car above (h = 0.28 m, total roll stiffness 1900 N m/deg) the roll must not exceed 1.5 degrees. Find the greatest lateral acceleration.",
+    "given": [],
+    "find": "a_y in m/s^2 and g",
+    "steps": [
+     {
+      "say": "Rearrange phi = m a_y h / K:",
+      "latex": "$$a_y=\\frac{\\phi K}{m\\,h}=\\frac{1.5\\times1900}{1600\\times0.28}=6.36\\ \\mathrm{m/s^2}$$"
+     },
+     {
+      "say": "In g:",
+      "latex": "$$\\frac{a_y}{g}=\\frac{6.36}{9.81}=0.648\\,g$$"
+     }
+    ],
+    "answer": {
+     "text": "6.36 m/s^2, which is 0.65 g."
+    },
+    "check": [
+     {
+      "name": "ay",
+      "py": "1.5*1900/(1600*0.28)",
+      "expect": 6.3616,
+      "tol": 0.001
+     },
+     {
+      "name": "g",
+      "py": "1.5*1900/(1600*0.28)/9.81",
+      "expect": 0.6485,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Roll angle solved for acceleration",
+      "latex": "$$\\phi=\\frac{m\\,a_y\\,h}{K}\\ \\Rightarrow\\ a_y=\\frac{\\phi K}{m\\,h}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Roll angle = m a_y h / (Kf + Kr): force at the CG times the lever to the roll axis, over total roll stiffness.",
+   "The lever h is the CG to roll axis distance, not the CG height above ground.",
+   "Front and rear roll stiffnesses add; the roll moment is shared in proportion to Kf and Kr.",
+   "Spring roll stiffness is K = k s^2 / 2; an anti-roll bar adds stiffness only against differential wheel movement.",
+   "A bump stop limits travel near the end; Heisler's refinement phi = F h / (K - m g h) gives 0.476 degrees against 0.461 for the 2025 data."
+  ],
+  "formulas": [
+   "u2-t8-F1",
+   "u2-t8-F2"
+  ],
+  "mustDraw": [
+   "u2-f21",
+   "u2-f22"
+  ],
+  "oneMinute": "F = m a_y with a_y = n x 9.81. M = F h with h from the roll axis to the CG. K = Kf + Kr. phi = M/K. 2025: F = 4905 N, M = 981 N m, K = 2130, phi = 0.461 degrees; front moment 806, rear 175. Spring stiffness K = k s^2/2. Anti-roll bar: torsion bar, twists only in roll."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, roll stiffness and anti-roll bars",
+    "page": "printed pp381-390 (PDF pages 390-399)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes: roll angle and roll stiffness worked note",
+    "page": "p8-p9, p17"
+   }
+  ],
+  "yt": [
+   {
+    "id": "1GEQwWGUEBI",
+    "label": "Roll, pitch and yaw motion"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "25-2e"
+ ],
+ "sources": [
+  "Heisler printed pp381-390",
+  "class notes p8, p9, p17",
+  "unit2.html topic 8",
+  "instinct-notebook.txt Unit 2 topics 8 and 9",
+  "pyq-solutions.json 25-2e (cross-check only)"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g20",
+   "concept": "Anti-roll bar (stabiliser bar)",
+   "search": "anti-roll bar sway bar front suspension",
+   "items": [
+    {
+     "file": "img/web/u2/anti-roll-bar-diagram.png",
+     "alt": "Drawing of a U-shaped anti-roll bar with the clamp spacing marked 2L, arm length R and end length S, and a formula for stiffness",
+     "caption": "Shape of the bar: a straight middle part held in two clamps and two bent arms. Dimensions R and L appear in the stiffness formula.",
+     "credit": {
+      "title": "File:Antiroll Bar.svg",
+      "author": "Evan Mason",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Antiroll_Bar.svg"
+     }
+    },
+    {
+     "file": "img/web/u2/anti-roll-bar-alfetta.jpg",
+     "alt": "Line drawing of a front suspension with the anti-roll bar highlighted in red running across the car between the two lower arms",
+     "caption": "The red bar links the left and right suspensions across the car.",
+     "credit": {
+      "title": "File:Alfetta front suspension antiroll.jpg",
+      "author": "Evan Mason",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfetta_front_suspension_antiroll.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g21",
+   "concept": "Torsion bars as a source of stiffness",
+   "search": "torsion bar suspension front",
+   "items": [
+    {
+     "file": "img/web/u2/torsion-bar-alfetta.jpg",
+     "alt": "Line drawing of a front suspension with two torsion bars highlighted in red running lengthwise along the frame",
+     "caption": "The red bars are the torsion bars and run along the car; the anti-roll bar is the separate bar across the front.",
+     "credit": {
+      "title": "File:Alfetta front torsion bar.jpg",
+      "author": "The RedBurn",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfetta_front_torsion_bar.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

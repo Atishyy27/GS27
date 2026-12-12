@@ -1,0 +1,120 @@
+{
+ "id": "u4",
+ "no": 4,
+ "title": "2-D elements",
+ "syllabus": "2-D Analysis: triangular, rectangular and quadrilateral elements, higher order elements, natural coordinates and coordinate transformations, iso-parametric formulation, plane stress and plane strain problems, axi-symmetric problems, Gauss quadrature formula, natural coordinates.",
+ "blurb": "Triangles, quadrilaterals and isoparametric mapping, with Gauss quadrature for the element integrals.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (attempt any two of parts (a), (b), (c), 7 marks each).",
+ "topicOrder": [
+  "u4-t1",
+  "u4-t2",
+  "u4-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "CST element stiffness",
+   "formula": "$[k]=t\\,A\\,[B]^{T}[D][B]$",
+   "asked": [],
+   "how": "Compute area and b, c from the node coordinates, write B and D, multiply by t A."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "CST element stiffness",
+    "latex": "$[k]=t\\,A\\,[B]^{T}[D][B]$",
+    "symbols": "t thickness; A area; B constant strain-displacement matrix; D elasticity matrix"
+   },
+   {
+    "name": "Two-point Gauss rule",
+    "latex": "$\\int_{-1}^{1} f\\,d\\xi \\approx f\\left(-\\frac{1}{\\sqrt{3}}\\right)+f\\left(\\frac{1}{\\sqrt{3}}\\right)$",
+    "symbols": "xi natural coordinate; each weight equals 1"
+   },
+   {
+    "name": "CST area coordinates",
+    "latex": "$L_1+L_2+L_3=1$",
+    "symbols": "L_i sub-area ratio for node i"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "CST element",
+    "def": "Three-node triangle with linear displacement and therefore constant strain."
+   },
+   {
+    "term": "Isoparametric element",
+    "def": "Element whose geometry and displacement use the same shape functions."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "CST triangle with nodes and area coordinates",
+    "hint": "label nodes 1 to 3 and the sub-areas for L1, L2, L3"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Why is strain constant in a CST element?",
+    "a": "Displacement is linear in x and y, so its derivatives are constant."
+   },
+   {
+    "q": "What is the natural coordinate range of a quadrilateral?",
+    "a": "-1 to +1."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "CST element stiffness",
+    "steps": [
+     "compute area A and b_i, c_i from node coordinates",
+     "write B and D",
+     "form B-transpose D B",
+     "multiply by t A",
+     "assemble into the global matrix"
+    ],
+    "keywords": [
+     "CST",
+     "B matrix",
+     "area",
+     "thickness"
+    ]
+   }
+  ],
+  "checklist": [
+   "Compute the area from the node coordinates",
+   "Write b_i and c_i",
+   "State plane stress or plane strain",
+   "Keep units consistent in the stiffness"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★ CST: P(2,2) word for word twice + procedure",
+   "sub": [
+    "2023 Q4(b) = 2025 Q4(b); 2024 Q4(c) procedure",
+    "N = (0.25, 0.25, 0.5), u = 3.75, v = 2.25"
+   ]
+  },
+  {
+   "h": "★★ Gauss quadrature: 2x same integral + MST-II",
+   "sub": [
+    "2023 Q4(c) = 2024 Q4(b); MST-II Q3 cos(pi x/2), 2- and 3-point",
+    "1-point 7.000, 2-point 8.786, exact 8.816"
+   ]
+  },
+  {
+   "h": "★★ Quadrilateral / natural coordinates: 3x + MST-II (2025 Q4(c) reused word for word)",
+   "sub": [
+    "2023 Q4(a), 2025 Q4(a), 2025 Q4(c) = MST-II Q2",
+    "Ni = (1 +- xi)(1 +- eta)/4; Jacobian, node table"
+   ]
+  },
+  {
+   "h": "Plane stress vs plane strain: 1x",
+   "sub": [
+    "2024 Q4(a)"
+   ]
+  }
+ ]
+}

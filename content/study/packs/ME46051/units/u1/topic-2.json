@@ -1,0 +1,329 @@
+{
+ "id": "u1-t2",
+ "unit": "u1",
+ "order": 2,
+ "title": "Undamped free vibration: natural frequency by equilibrium, energy and Rayleigh methods",
+ "priority": "high",
+ "intro": {
+  "what": "A system with one degree of freedom (DOF, one coordinate describes the motion) vibrates freely at its natural frequency $\\omega_n=\\sqrt{k_{eq}/m_{eq}}$. The task is always: find $k_{eq}$ and $m_{eq}$ for the coordinate you pick.",
+  "why": "Every year the 7-mark long part and most 3-mark parts are of this kind: levers, pulleys, bars with springs, torsional shafts, spring with mass.",
+  "learn": [
+   "write the equation of motion by Newton (equilibrium) or by energy",
+   "combine springs in series and parallel, and refer them across a lever",
+   "torsional systems: $k_t=GI_p/L$, $\\omega_n=\\sqrt{k_t/J}$",
+   "spring-mass correction $m+m_s/3$, and pendulums"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What natural frequency is",
+   "body": [
+    "If you pull a mass on a spring and let go, it moves back and forth at one fixed rate that depends only on the system. That rate is the natural frequency.",
+    "For a mass $m$ on a spring $k$: $m\\ddot x+kx=0$, so $\\omega_n=\\sqrt{k/m}$ rad/s, $f_n=\\omega_n/2\\pi$ Hz, $T=2\\pi/\\omega_n$. Gravity only shifts the equilibrium, so $g$ is not in $\\omega_n$ (a spring-mass is the same on the moon)."
+   ]
+  },
+  {
+   "h": "Three ways to get the equation",
+   "body": [
+    "1. Newton: $\\sum F=m\\ddot x$ (or $\\sum M=J\\ddot\\theta$ for rotation), measured from the static equilibrium position.",
+    "2. Energy: total energy is constant, so $T_{max}=U_{max}$ (this is also the Rayleigh method). Write $T=\\tfrac12m_{eq}\\dot q^2$, $U=\\tfrac12k_{eq}q^2$, then $\\omega_n^2=k_{eq}/m_{eq}$.",
+    "3. Equivalent system: refer all springs and masses to one point, then use $\\sqrt{k_{eq}/m_{eq}}$."
+   ]
+  },
+  {
+   "h": "Equivalent springs",
+   "body": [
+    "Parallel springs (same displacement): add, $k=k_1+k_2$. Series springs (same force): add reciprocals, $1/k=1/k_1+1/k_2$.",
+    "Rigid bar or lever: a spring at distance $s$ from the hinge acts at a point at distance $s_0$ with stiffness $k(s/s_0)^2$. A cut spring: stiffness is inversely proportional to its length. A linear spring acting at radius $R$ gives a torsional stiffness $kR^2$."
+   ]
+  },
+  {
+   "h": "Torsional systems and stepped shafts",
+   "body": [
+    "A shaft is a torsion spring: $k_t=GI_p/L$, with $I_p=\\pi d^4/32$ for a solid shaft or $\\pi(d_o^4-d_i^4)/32$ for a hollow one. A disc of inertia $J$ on it gives $\\omega_n=\\sqrt{k_t/J}$, with $J=mk_G^2$.",
+    "Shafts in series (same torque): $1/k_t=\\sum1/k_{t,i}$. Layers of one shaft (same twist): $k_t=\\sum k_{t,i}$. A stepped shaft can be replaced by one shaft of equivalent length $L_e=\\sum L_i(I_{p,0}/I_{p,i})$ (reference diameter shaft with the same $G$)."
+   ]
+  },
+  {
+   "h": "Effect of spring mass and pendulums",
+   "body": [
+    "A spring of mass $m_s$ adds $m_s/3$ to the moving mass (Rayleigh): $\\omega_n=\\sqrt{k/(m+m_s/3)}$.",
+    "Simple pendulum: $\\omega_n=\\sqrt{g/l}$. Physical (compound) pendulum: $\\omega_n=\\sqrt{MgD/I_O}$, $I_O=I_G+MD^2$. Uniform rod hung at one end: $\\sqrt{3g/2l}$."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f2",
+   "kind": "svg",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 260\" font-family=\"Arial\" font-size=\"13\"><rect width=\"520\" height=\"260\" fill=\"#fff\"/><text x=\"260\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\">Spring-mass system and its equivalent</text><line x1=\"40\" y1=\"40\" x2=\"200\" y2=\"40\" stroke=\"#000\" stroke-width=\"3\"/><polyline fill=\"none\" stroke=\"#000\" stroke-width=\"2\" points=\"120,40 120,60 108,70 132,86 108,102 132,118 108,134 132,150 120,158 120,170\"/><rect x=\"90\" y=\"170\" width=\"60\" height=\"40\" fill=\"#cde\"/><text x=\"120\" y=\"195\" text-anchor=\"middle\">m</text><text x=\"150\" y=\"105\">k</text><text x=\"120\" y=\"235\" text-anchor=\"middle\">x(t): m x'' + k x = 0</text><text x=\"360\" y=\"60\" text-anchor=\"middle\">parallel: k = k1 + k2</text><polyline fill=\"none\" stroke=\"#000\" stroke-width=\"2\" points=\"280,80 300,80 306,70 316,90 326,70 336,90 342,80 380,80\"/><polyline fill=\"none\" stroke=\"#000\" stroke-width=\"2\" points=\"280,115 300,115 306,105 316,125 326,105 336,125 342,115 380,115\"/><text x=\"360\" y=\"155\" text-anchor=\"middle\">series: 1/k = 1/k1 + 1/k2</text><polyline fill=\"none\" stroke=\"#000\" stroke-width=\"2\" points=\"260,185 275,185 280,175 288,195 296,175 304,195 310,185 330,185 335,175 343,195 351,175 359,195 365,185 380,185\"/><text x=\"360\" y=\"230\" text-anchor=\"middle\">w_n = sqrt(k_eq / m_eq)</text></svg>",
+   "alt": "Spring-mass and equivalent springs",
+   "caption": "Spring-mass system, springs in parallel and series.",
+   "explain": [
+    "Left: one mass on one spring, $m\\ddot x+kx=0$.",
+    "Parallel springs share the displacement and add.",
+    "Series springs share the force and their flexibilities add."
+   ],
+   "source": "own drawing"
+  }
+ ],
+ "definitions": {
+  "dense": "Natural frequency is the frequency at which a system vibrates freely after a disturbance, $\\omega_n=\\sqrt{k_{eq}/m_{eq}}$. Rayleigh's method equates maximum kinetic and potential energy of a conservative system.",
+  "book": "$m\\ddot x+kx=0$; $\\omega_n=\\sqrt{k/m}$; $T_{max}=U_{max}$.",
+  "simple": "How fast it swings by itself when you let go.",
+  "real": "A child's swing, a car body on its springs, a guitar string."
+ },
+ "formulas": [
+  {
+   "id": "u1-t2-F1",
+   "name": "Natural frequency",
+   "latex": "$$\\omega_n=\\sqrt{\\frac{k_{eq}}{m_{eq}}},\\ \\ f_n=\\frac{\\omega_n}{2\\pi},\\ \\ T=\\frac{2\\pi}{\\omega_n}$$",
+   "symbols": [
+    {
+     "sym": "$k_{eq}$",
+     "meaning": "equivalent stiffness",
+     "unit": "N/m or N m/rad"
+    },
+    {
+     "sym": "$m_{eq}$",
+     "meaning": "equivalent mass or inertia",
+     "unit": "kg or kg m^2"
+    }
+   ],
+   "when": "Any undamped one-DOF system.",
+   "conditions": "Small oscillation about equilibrium.",
+   "mistakes": [
+    "mixing rad/s and Hz"
+   ]
+  },
+  {
+   "id": "u1-t2-F2",
+   "name": "Parallel and series springs",
+   "latex": "$$k_{par}=\\sum k_i,\\ \\ \\frac1{k_{ser}}=\\sum\\frac1{k_i}$$",
+   "symbols": [
+    {
+     "sym": "$k_i$",
+     "meaning": "stiffness",
+     "unit": "N/m"
+    }
+   ],
+   "when": "Network of springs.",
+   "conditions": "",
+   "mistakes": [
+    "adding series springs directly"
+   ]
+  },
+  {
+   "id": "u1-t2-F3",
+   "name": "Torsional shaft",
+   "latex": "$$k_t=\\frac{GI_p}{L},\\ I_p=\\frac{\\pi d^4}{32},\\ \\omega_n=\\sqrt{\\frac{k_t}J}$$",
+   "symbols": [
+    {
+     "sym": "$G$",
+     "meaning": "modulus of rigidity",
+     "unit": "Pa"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "length",
+     "unit": "m"
+    },
+    {
+     "sym": "$J$",
+     "meaning": "disc inertia",
+     "unit": "kg m^2"
+    }
+   ],
+   "when": "Rod and disc.",
+   "conditions": "",
+   "mistakes": [
+    "d in mm not m",
+    "using d^4/64"
+   ]
+  },
+  {
+   "id": "u1-t2-F4",
+   "name": "Rayleigh spring mass",
+   "latex": "$$\\omega_n=\\sqrt{\\frac{k}{m+m_s/3}}$$",
+   "symbols": [
+    {
+     "sym": "$m_s$",
+     "meaning": "spring mass",
+     "unit": "kg"
+    }
+   ],
+   "when": "Heavy spring.",
+   "conditions": "Uniform spring.",
+   "mistakes": [
+    "using full m_s"
+   ]
+  },
+  {
+   "id": "u1-t2-F5",
+   "name": "Lever referral",
+   "latex": "$$k_{ref}=k\\left(\\frac{s}{s_0}\\right)^2$$",
+   "symbols": [
+    {
+     "sym": "$s$",
+     "meaning": "distance of the spring from the hinge",
+     "unit": "m"
+    },
+    {
+     "sym": "$s_0$",
+     "meaning": "distance of the point of reference",
+     "unit": "m"
+    }
+   ],
+   "when": "Spring on a rigid bar.",
+   "conditions": "Small rotation.",
+   "mistakes": [
+    "missing the square"
+   ]
+  },
+  {
+   "id": "u1-t2-F6",
+   "name": "Compound pendulum",
+   "latex": "$$\\omega_n=\\sqrt{\\frac{MgD}{I_G+MD^2}}$$",
+   "symbols": [
+    {
+     "sym": "$D$",
+     "meaning": "pivot to centre of mass",
+     "unit": "m"
+    }
+   ],
+   "when": "Pendulum with a body.",
+   "conditions": "Small angle.",
+   "mistakes": [
+    "forgetting I_G"
+   ]
+  }
+ ],
+ "exam": {
+  "two": "Equivalent spring of a small network and its natural frequency; torsional stiffness and frequency of a rod with a disc.",
+  "three": "Series-parallel networks with a lever; frequency with spring mass; cut spring period.",
+  "seven": "A lever or stepped pulley or bar with springs: write displacements, T and U, equation of motion, $\\omega_n$ and a CHECK.",
+  "mistakes": [
+   "missing the square on lever arm ratios",
+   "mm not changed to m",
+   "series springs added directly",
+   "using the full spring mass instead of m_s/3"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t2-s1",
+    "marks": 2,
+    "q": "State the natural frequency of a spring mass system and say whether it changes on the moon.",
+    "a": "sqrt(k/m); no change, g is not in the formula."
+   },
+   {
+    "id": "u1-t2-s2",
+    "marks": 3,
+    "q": "Give the equivalent mass of a spring in a spring-mass system.",
+    "a": "m_s / 3 (Rayleigh), so omega_n = sqrt(k / (m + m_s/3))."
+   },
+   {
+    "id": "u1-t2-s3",
+    "marks": 2,
+    "q": "Equivalent stiffness of two springs in series.",
+    "a": "1/k = 1/k1 + 1/k2, same force through both."
+   },
+   {
+    "id": "u1-t2-s4",
+    "marks": 3,
+    "q": "Write the natural frequency of a disc on a round rod in torsion.",
+    "a": "omega_n = sqrt(k_t / J), k_t = G pi d^4 / (32 L)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t2-m1",
+    "marks": 1,
+    "q": "A spring is cut to half its length. Its stiffness becomes",
+    "options": [
+     "k/2",
+     "k",
+     "2k",
+     "4k"
+    ],
+    "answer": 2,
+    "why": [
+     "Shorter springs are stiffer.",
+     "It changes.",
+     "Correct: stiffness is inversely proportional to length.",
+     "That is for a quarter."
+    ]
+   },
+   {
+    "id": "u1-t2-m2",
+    "marks": 1,
+    "q": "A spring with k = 100 on a lever arm r, mass at 2r. Equivalent stiffness at the mass is",
+    "options": [
+     "400",
+     "200",
+     "100",
+     "25"
+    ],
+    "answer": 3,
+    "why": [
+     "The spring is on the shorter arm so it is weaker.",
+     "Not a factor 2.",
+     "That is the spring value.",
+     "Correct: 100 x (1/2)^2 = 25."
+    ]
+   },
+   {
+    "id": "u1-t2-m3",
+    "marks": 1,
+    "q": "Rayleigh's effective mass of a uniform spring is",
+    "options": [
+     "m_s",
+     "m_s/2",
+     "m_s/3",
+     "m_s/4"
+    ],
+    "answer": 2,
+    "why": [
+     "Not the full mass.",
+     "Not one half.",
+     "Correct.",
+     "Not one quarter."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "omega_n = sqrt(k_eq / m_eq) for any one-DOF undamped system.",
+   "Parallel springs add; series springs add as reciprocals.",
+   "A lever refers stiffness with the square of the distance ratio.",
+   "Torsion: k_t = G Ip / L; omega_n = sqrt(k_t / J).",
+   "Spring mass adds m_s/3; physical pendulum uses I_O = I_G + M D^2."
+  ],
+  "oneMinute": "Pick a coordinate. Write T and U in it. omega_n^2 = coefficient of U / coefficient of T. Check: units and a limiting case."
+ },
+ "pyqRefs": [
+  "25-1b",
+  "25-1d",
+  "25-1e",
+  "24-1a",
+  "24-1c",
+  "24-1d",
+  "24-1e",
+  "23-1c",
+  "23-1d",
+  "19-1a",
+  "19-1b",
+  "19-1c",
+  "19-1d",
+  "19-1h",
+  "18-1a",
+  "18-1c",
+  "m26a-1a",
+  "m25a-1",
+  "m19a-2",
+  "m19a-3",
+  "m18a-2"
+ ]
+}

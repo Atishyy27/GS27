@@ -1,0 +1,145 @@
+{
+ "id": "u4-t2",
+ "unit": "u4",
+ "order": 2,
+ "title": "Regularised, kernel and KNN regression",
+ "priority": "high",
+ "intro": {
+  "what": "Penalise large coefficients (ridge, lasso, elastic net), and predict with local averages (kernel and KNN regression).",
+  "why": "The theory questions 25-4a, 23-4a, 25-4b and 23-4b ask for these directly.",
+  "learn": [
+   "write the ridge and lasso cost functions",
+   "say which penalty sets coefficients to zero",
+   "write the Nadaraya-Watson formula and name four kernels",
+   "say what lambda and h do"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why regularise",
+   "body": [
+    "Least squares overfits when there are many or correlated features: coefficients become large and unstable.",
+    "A penalty on coefficient size trades a little bias for much less variance."
+   ]
+  },
+  {
+   "h": "What lambda does",
+   "body": [
+    "lambda = 0 gives ordinary least squares. Larger lambda shrinks the coefficients more.",
+    "Choose lambda by cross-validation."
+   ]
+  },
+  {
+   "h": "The kernel idea",
+   "body": [
+    "Kernel regression predicts at x0 as a weighted average of nearby y values.",
+    "The bandwidth h sets how far the weights reach."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Regularised regression adds a penalty on the coefficients to the residual sum of squares: squared sum for ridge, absolute sum for lasso, both for elastic net. Kernel regression is a local weighted average with weights from a kernel of width h.",
+  "book": "Ridge: RSS + lambda sum b^2. Lasso: RSS + lambda sum |b|. Nadaraya-Watson: y-hat(x0) = sum K y_i / sum K.",
+  "simple": "Charge the model for big coefficients; or predict by averaging the neighbours.",
+  "real": "A tax on big coefficients, so no single feature dominates."
+ },
+ "exam": {
+  "two": "Name the three penalties and the one that makes coefficients exactly zero.",
+  "three": "Write one cost function, say what lambda does, and give one kernel formula.",
+  "seven": "Full answer as in 25-4a or 25-4b: principle, types with formulas, comparison table or kernel list with formulas.",
+  "mistakes": [
+   "saying ridge sets coefficients to zero (only lasso does)",
+   "penalising the intercept without saying so",
+   "writing a box, Epanechnikov or triangular kernel without the |u| <= 1 limit"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t2-s1",
+    "marks": 2,
+    "q": "Which penalty sets some coefficients exactly to zero?",
+    "a": "Lasso (L1), penalty lambda sum |b_j|; it does feature selection."
+   },
+   {
+    "id": "u4-t2-s2",
+    "marks": 2,
+    "q": "Write the ridge cost.",
+    "a": "J = sum (y - y-hat)^2 + lambda sum b_j^2."
+   },
+   {
+    "id": "u4-t2-s3",
+    "marks": 3,
+    "q": "What is the bandwidth h in kernel regression?",
+    "a": "The width of the kernel. Small h gives a wiggly fit (low bias, high variance); large h gives a smooth fit (high bias)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t2-m1",
+    "marks": 1,
+    "q": "The ridge penalty is",
+    "options": [
+     "lambda sum |b_j|",
+     "lambda sum b_j^2",
+     "lambda max b_j",
+     "lambda sum b_j^3"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the lasso penalty.",
+     "Correct: the squared sum (L2).",
+     "Not a standard penalty.",
+     "Not standard; ridge squares the coefficients."
+    ]
+   },
+   {
+    "id": "u4-t2-m2",
+    "marks": 1,
+    "q": "Which kernel gives zero weight outside |u| <= 1 and has a parabolic shape?",
+    "options": [
+     "Gaussian",
+     "Epanechnikov",
+     "Sigmoid",
+     "Linear"
+    ],
+    "answer": 1,
+    "why": [
+     "The Gaussian is never exactly zero.",
+     "Correct: K = (3/4)(1 - u^2) for |u| <= 1, zero outside.",
+     "A sigmoid is not a kernel of this type.",
+     "A linear function is not a kernel here."
+    ]
+   },
+   {
+    "id": "u4-t2-m3",
+    "marks": 1,
+    "q": "A larger lambda in ridge regression does what?",
+    "options": [
+     "shrinks coefficients towards zero",
+     "removes the intercept",
+     "makes the fit exact",
+     "doubles every coefficient"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: each coefficient is pulled towards zero.",
+     "The intercept is usually not penalised.",
+     "A larger penalty makes the fit less exact, not more.",
+     "Penalties shrink coefficients; they do not double them."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Overfitting, multicollinearity and many features are why we regularise.",
+   "Ridge (L2) shrinks all coefficients and keeps all of them.",
+   "Lasso (L1) shrinks coefficients and sets some exactly to zero.",
+   "Elastic net mixes L1 and L2; lambda is chosen by cross-validation.",
+   "Kernel regression is a weighted local average; weights come from a kernel with bandwidth h."
+  ],
+  "oneMinute": "Why regularise; ridge cost; lasso cost; elastic net; the role of lambda; kernel regression formula; four kernels with their limits; bandwidth h."
+ }
+}

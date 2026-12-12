@@ -1,0 +1,811 @@
+{
+ "id": "u1-t2",
+ "unit": "u1",
+ "order": 2,
+ "title": "Engine mountings",
+ "priority": "high",
+ "intro": {
+  "what": "Engine mountings are the elastic supports (mostly rubber) between the engine and the frame or body.",
+  "why": "Asked every year: 2-mark rubber mount sketch (2024, 2025) and a 7-mark three-point mount with static deflection (2023).",
+  "where": "Every car, bus and truck: the engine never sits directly on the frame.",
+  "learn": [
+   "explain why mounts are flexible, with at least five reasons",
+   "draw a rubber pad mount, a V mount and a three-point layout",
+   "use $n = 30/\\sqrt{x}$ to find mount deflection",
+   "read the transmissibility curve"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "An engine shakes",
+   "body": [
+    "Pistons go up and down and gas pressure changes in jumps. The result is three shakes: a vertical or sideways shake and rock, a twisting torque reaction, and a torsional wobble of the crankshaft (Heisler 1.2.1).",
+    "If bolted straight to the frame, all of this goes into the body and into your seat."
+   ],
+   "analogy": "A washing machine on spin: put it on a hard floor and it rattles the room, put it on rubber feet and it quietens.",
+   "terms": [
+    {
+     "t": "torque reaction",
+     "d": "the engine tries to turn the opposite way to its crankshaft"
+    },
+    {
+     "t": "vibration",
+     "d": "fast back-and-forth shaking"
+    }
+   ]
+  },
+  {
+   "h": "Why rubber",
+   "body": [
+    "Rubber is springy and also absorbs energy. It is a soft elastic cushion that stops most of the engine shake from reaching the frame.",
+    "But it must not be too soft, or the engine would swing around when you brake or accelerate."
+   ],
+   "analogy": "Shoe sole: soft enough to cushion the foot, firm enough to stand on.",
+   "terms": [
+    {
+     "t": "flexible mounting",
+     "d": "elastic support between engine and body"
+    }
+   ]
+  },
+  {
+   "h": "Compression and shear",
+   "body": [
+    "A rubber block loaded by squashing is in compression: it is stiff and bulges at the sides. Loaded sideways it is in shear and goes into a parallelogram shape: it is much softer.",
+    "Designers mix the two: a V mount has two inclined blocks so the load is shared between compression and shear."
+   ],
+   "analogy": "Press a rubber eraser down (stiff), then slide the top sideways (soft).",
+   "terms": [
+    {
+     "t": "compression",
+     "d": "load squashes the rubber"
+    },
+    {
+     "t": "shear",
+     "d": "load slides one face over the other"
+    },
+    {
+     "t": "interleaf plate",
+     "d": "metal plate bonded inside rubber to raise compressive stiffness"
+    }
+   ]
+  },
+  {
+   "h": "Three points like a tripod",
+   "body": [
+    "A three-point mount holds the engine on two mounts at the front and one at the rear, under the gearbox. Three points always sit flat on a plane, so the frame twisting does not strain the engine block.",
+    "Notes p9 also draw a mount sitting at the gearbox in the horizontal direction."
+   ],
+   "analogy": "A three-legged stool never rocks on an uneven floor; a four-legged one can.",
+   "terms": [
+    {
+     "t": "3-point mounting",
+     "d": "one rear and two front supports"
+    }
+   ]
+  },
+  {
+   "h": "Soft enough: the static deflection rule",
+   "body": [
+    "A mount that sags a lot under the engine weight is a soft spring and has a low natural frequency. To isolate shake, the mount frequency must be well below the shake frequency.",
+    "The paper gives the rule $n = 30/\\sqrt{x}$ with n in cycles per minute and x the static deflection in metres."
+   ],
+   "analogy": "A child on a long swing moves slowly; a short swing is quick.",
+   "terms": [
+    {
+     "t": "static deflection",
+     "d": "how much the mount sags under the weight it carries"
+    },
+    {
+     "t": "natural frequency",
+     "d": "the rate at which a mass on a spring bounces by itself"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f4",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 230' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='30' y='30' width='100' height='14' fill='var(--c1)'/><rect x='55' y='44' width='50' height='14' fill='var(--c4)'/><rect x='45' y='58' width='70' height='60' fill='var(--c3)'/><rect x='55' y='118' width='50' height='14' fill='var(--c4)'/><rect x='20' y='132' width='120' height='14' fill='var(--c1)'/><line x1='80' y1='20' x2='80' y2='146' stroke-dasharray='4 3'/><polygon points='300,150 330,150 360,110 330,110' fill='var(--c3)'/><polygon points='420,150 390,150 360,110 390,110' fill='var(--c3)'/><rect x='290' y='150' width='160' height='14' fill='var(--c1)'/><rect x='310' y='90' width='100' height='14' fill='var(--c1)'/><line x1='345' y1='132' x2='345' y2='132'/><path d='M330 120 L342 134 M390 120 L378 134' stroke-width='3'/></g><g font-size='11' fill='currentColor' text-anchor='middle'><text x='80' y='20'>engine bracket</text><text x='80' y='88'>rubber pad</text><text x='80' y='165'>frame plate</text><text x='80' y='185'>bolt with rebound washer</text><text x='360' y='80'>engine bracket</text><text x='360' y='180'>frame bracket</text><text x='300' y='125'>block</text><text x='425' y='125'>block</text><text x='360' y='205'>V mount: wedge angle between blocks</text><text x='80' y='215'>pad mount</text></g></svg>",
+   "alt": "Rubber pad mount and V mount",
+   "caption": "Two engine mounts you can be asked to sketch: a simple rubber pad mount (left) and a V mount with two inclined rubber blocks (right). Own simplified schematic.",
+   "explain": [
+    "Left: engine bracket on top, rubber pad bonded between two plates, frame plate below, a bolt through the middle with a rebound washer.",
+    "The pad is loaded mainly in compression by engine weight.",
+    "Right: two rubber blocks meet like a V between the engine bracket and the frame bracket.",
+    "Larger wedge angle gives more compression and less shear on the blocks (Heisler 1.2.3)."
+   ],
+   "source": "own schematic after Heisler p13 Fig 1.10-1.11"
+  },
+  {
+   "id": "u1-f5",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 260' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='40' y='40' width='10' height='180' fill='var(--c1)'/><rect x='450' y='40' width='10' height='180' fill='var(--c1)'/><rect x='50' y='90' width='160' height='80' fill='var(--c3)'/><rect x='210' y='105' width='100' height='50' fill='var(--c4)'/><line x1='110' y1='60' x2='110' y2='190' stroke-dasharray='5 4'/><line x1='50' y1='130' x2='310' y2='130' stroke-dasharray='5 4'/><polygon points='120,95 120,165 260,160' fill='none' stroke-dasharray='2 4'/></g><g font-size='11' fill='currentColor' text-anchor='middle'><circle cx='120' cy='95' r='9' fill='var(--c5)' stroke='currentColor'/><text x='120' y='99'>A</text><circle cx='120' cy='165' r='9' fill='var(--c5)' stroke='currentColor'/><text x='120' y='169'>B</text><circle cx='260' cy='160' r='9' fill='var(--c5)' stroke='currentColor'/><text x='260' y='164'>C</text><text x='130' y='135'>engine</text><text x='260' y='132'>gearbox</text><text x='260' y='200'>rear mount under gearbox</text><text x='60' y='235'>front of vehicle on the left, plan view</text></g></svg>",
+   "alt": "Plan view of a three-point engine mount",
+   "caption": "Three-point engine mount in plan view: A and B at the front of the engine, C under the gearbox rear. Own simplified schematic.",
+   "explain": [
+    "Engine block drawn left, gearbox to its right, with dashed centre lines.",
+    "A and B are the two front mounts either side of the engine.",
+    "C is the single rear mount under the gearbox.",
+    "The dotted triangle through A, B and C is the plane that supports the engine."
+   ],
+   "source": "own schematic after class notes p9 and lab manual p2"
+  },
+  {
+   "id": "u1-f6",
+   "kind": "img",
+   "src": "img/notes/p09.jpg",
+   "alt": "Class notes page with engine mounting sketch",
+   "caption": "Class notes p9: the heading 'Engine mounting' lists flexible, decoupled, V mount and horizontal mount, with a hand sketch of an engine on inclined mounts. Handwriting is partly faint.",
+   "explain": [
+    "Top lines are roll-moment equations for the front and rear axle (topic 5).",
+    "Heading 'Engine mounting' with four words listed under it.",
+    "Sketch: engine outline with two inclined mounts at the bottom and a horizontal bar on each side.",
+    "Below the sketch: a note about a 2-point mount at the gearbox, and the start of 'transmissibility of vibration, TR = transmitted / induced'."
+   ],
+   "source": "class notes p9"
+  },
+  {
+   "id": "u1-f7",
+   "kind": "img",
+   "src": "img/notes/p10.jpg",
+   "alt": "Class notes transmissibility graph",
+   "caption": "Class notes p10: transmissibility TR against frequency ratio N/N0. The curve starts near 1, rises to a peak marked 2.5 and then falls.",
+   "explain": [
+    "Vertical axis is TR, starting at 1; horizontal axis is the frequency ratio N/N0.",
+    "The curve peaks around ratio 1 and then drops back.",
+    "Written equation: m x'' + c x' + k x = 0, with N marked as induced frequency.",
+    "Written: natural frequency n = 30 over square root of x.",
+    "Below, a faint copy of the engine-mount sketch."
+   ],
+   "source": "class notes p10"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Rubber block bonded between two metal plates; one plate bolts to the engine bracket, the other to the frame.",
+   "An interleaf plate in the rubber raises compressive stiffness without changing shear stiffness much.",
+   "V mount: two inclined blocks; a larger wedge angle shifts the load towards compression."
+  ],
+  "working": [
+   "Engine vibration enters the upper plate.",
+   "The rubber deflects and absorbs part of the energy as heat inside the rubber.",
+   "Only a small, low-amplitude force reaches the frame through the lower plate.",
+   "Torque reaction is taken by the mounts swinging, with limited travel set by the mount design."
+  ],
+  "types": [
+   {
+    "name": "Rubber pad mount",
+    "desc": "Pad bonded between two plates; loaded in compression."
+   },
+   {
+    "name": "V mount",
+    "desc": "Two inclined rubber blocks loaded in compression and shear."
+   },
+   {
+    "name": "Three-point mounting",
+    "desc": "Two front and one rear mount; follows the frame without straining the block."
+   },
+   {
+    "name": "Decoupled and horizontal mounts (class notes p9)",
+    "desc": "Listed in the notes; detail is not given there."
+   }
+  ],
+  "functions": [
+   "Prevent fatigue failure of engine and gearbox support points.",
+   "Reduce vibration amplitude transmitted to the body.",
+   "Reduce noise amplification.",
+   "Reduce human discomfort and fatigue.",
+   "Accommodate engine misalignment and chassis distortion.",
+   "Stop road shocks causing excessive engine rebound.",
+   "Limit engine movement from torque reaction, protecting exhaust and silencer.",
+   "Restrict fore-and-aft engine movement in acceleration and braking."
+  ],
+  "advantages": [
+   "Cuts vibration and noise at low cost.",
+   "Long life, no maintenance.",
+   "Allows the frame to twist without stressing the block."
+  ],
+  "disadvantages": [
+   "Rubber ages, hardens and cracks with heat and oil.",
+   "Too soft a mount lets the engine move too much.",
+   "Failure shows up as thump in gear change or buzz at idle."
+  ],
+  "applications": [
+   "All passenger cars",
+   "Trucks and buses",
+   "Gearbox mounts"
+  ],
+  "terms": [
+   "flexible mount",
+   "rubber",
+   "compression",
+   "shear",
+   "interleaf plate",
+   "V mount",
+   "wedge angle",
+   "3-point mount",
+   "static deflection",
+   "transmissibility",
+   "torque reaction"
+  ]
+ },
+ "definitions": {
+  "dense": "An engine mounting is an elastic support, usually bonded rubber, placed between engine and chassis that isolates engine vibration and torque reaction from the structure while locating the engine.",
+  "book": "Heisler 1.2.2-1.2.3, pp12-13: flexible mountings are provided to isolate engine vibration; rubber loaded in compression bulges and loaded in shear forms a parallelogram; V mounts combine the two.",
+  "simple": "A rubber cushion under the engine so its shaking does not reach the car body.",
+  "real": "The rubber blocks you see bolted at each side of the engine, which crack and make the engine thump when you shift gears."
+ },
+ "formulas": [
+  {
+   "id": "u1-t2-F1",
+   "name": "Static deflection rule",
+   "latex": "$$n = \\frac{30}{\\sqrt{x}} \\qquad f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}$$",
+   "symbols": [
+    {
+     "sym": "$n$",
+     "meaning": "natural frequency",
+     "unit": "cycles per minute"
+    },
+    {
+     "sym": "$f_n$",
+     "meaning": "natural frequency",
+     "unit": "Hz"
+    },
+    {
+     "sym": "$x$",
+     "meaning": "static deflection under weight",
+     "unit": "m"
+    },
+    {
+     "sym": "$g$",
+     "meaning": "gravity",
+     "unit": "m/s^2"
+    }
+   ],
+   "when": "To find the natural frequency of a mount from how far it sags, or the deflection needed for a target frequency.",
+   "conditions": "Linear spring, x in metres, vertical motion. 60 times $\\frac{1}{2\\pi}\\sqrt{9.81}$ = 29.9 which is rounded to 30.",
+   "mistakes": [
+    "Using x in mm.",
+    "Mixing cpm and Hz.",
+    "Forgetting the square root."
+   ]
+  },
+  {
+   "id": "u1-t2-F2",
+   "name": "Transmissibility (undamped)",
+   "latex": "$$TR = \\frac{1}{r^2-1},\\qquad r = \\frac{\\text{disturbing frequency}}{\\text{natural frequency}}$$",
+   "symbols": [
+    {
+     "sym": "$TR$",
+     "meaning": "transmitted force / induced force",
+     "unit": "-"
+    },
+    {
+     "sym": "$r$",
+     "meaning": "frequency ratio N/N0",
+     "unit": "-"
+    }
+   ],
+   "when": "To judge how much force reaches the body.",
+   "conditions": "Valid for r > sqrt(2) (about 1.41) in the isolating range; with damping the resonance peak is limited (class notes show about 2.5).",
+   "mistakes": [
+    "Using it for r < 1.41, where TR is above 1 and the mount makes things worse.",
+    "Using a mount that is too stiff."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u1-t2-e1",
+   "level": "easy",
+   "question": "A rubber engine mount compresses 4 mm under the engine weight. Find its natural frequency in cycles per minute and in Hz.",
+   "given": [
+    {
+     "sym": "$x$",
+     "val": "4",
+     "unit": "mm"
+    }
+   ],
+   "find": "natural frequency $n$ (cpm) and $f_n$ (Hz)",
+   "formulaRef": "u1-t2-F1",
+   "why": "The mount behaves like a spring that deflects statically by x, so the static-deflection rule gives its natural frequency.",
+   "steps": [
+    {
+     "say": "Convert to metres.",
+     "latex": "$$x = 4\\ \\mathrm{mm} = 0.004\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Apply the rule.",
+     "latex": "$$n=\\frac{30}{\\sqrt{x}}=\\frac{30}{\\sqrt{0.004}}=474\\ \\mathrm{cpm}$$"
+    },
+    {
+     "say": "Divide by 60 for Hz.",
+     "latex": "$$f_n=\\frac{n}{60}=\\frac{474.3}{60}=7.9\\ \\mathrm{Hz}$$"
+    },
+    {
+     "say": "SI check with $f_n = \\frac{1}{2\\pi}\\sqrt{g/x}$.",
+     "latex": "$$f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}=\\frac{1}{2\\pi}\\sqrt{\\frac{9.81}{0.004}}=7.88\\ \\mathrm{Hz}$$"
+    }
+   ],
+   "answer": {
+    "text": "n = 474 cpm = 7.9 Hz"
+   },
+   "interpret": "The engine bounces on its mounts about 8 times a second if disturbed. Idle shake is much faster than this, which is what we want.",
+   "check": [
+    {
+     "name": "n cpm",
+     "py": "30/sqrt(0.004)",
+     "expect": 474.341649,
+     "tol": 0.5
+    },
+    {
+     "name": "f Hz",
+     "py": "sqrt(9.81/0.004)/(2*pi)",
+     "expect": 7.881786,
+     "tol": 0.01
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t2-e2",
+   "level": "exam",
+   "question": "A 4-cylinder 4-stroke engine idles at 750 rpm. Choose the static deflection of its mounts so that the mount natural frequency is one third of the disturbing frequency.",
+   "given": [
+    {
+     "sym": "$N$",
+     "val": "750",
+     "unit": "rpm"
+    },
+    {
+     "sym": "ratio",
+     "val": "3",
+     "unit": "-"
+    }
+   ],
+   "find": "static deflection $x$",
+   "formulaRef": "u1-t2-F1",
+   "why": "Isolation works only when the mount is much softer than the shake. The rule n = 30/sqrt(x) links softness to deflection.",
+   "steps": [
+    {
+     "say": "A 4-cylinder 4-stroke fires twice per crank revolution, so the main shake frequency is twice the rpm.",
+     "latex": "$$f_d=2N=2\\times750=1500\\ \\mathrm{cpm}$$"
+    },
+    {
+     "say": "Take the mount natural frequency as one third of this (assumption, state it in the exam).",
+     "latex": "$$n=\\frac{f_d}{r}=\\frac{1500}{3}=500\\ \\mathrm{cpm}$$"
+    },
+    {
+     "say": "Invert the rule.",
+     "latex": "$$x = \\left(\\frac{30}{n}\\right)^2 = \\left(\\frac{30}{500}\\right)^2 = 0.0036\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "x = 3.6 mm (x in metres, n in cpm)"
+   },
+   "interpret": "A few millimetres of sag under the engine weight is enough to isolate idle shake. Stiffer mounts would pass the shake into the body.",
+   "check": [
+    {
+     "name": "x m",
+     "py": "(30/500)**2",
+     "expect": 0.0036,
+     "tol": 1e-06
+    },
+    {
+     "name": "n",
+     "py": "1500/3",
+     "expect": 500.0,
+     "tol": 0.01
+    }
+   ],
+   "source": "earlier unit1.html; PYQ 23-1e uses n = 30/sqrt(x)"
+  },
+  {
+   "id": "u1-t2-e3",
+   "level": "exam",
+   "question": "Find the transmissibility of an undamped mount when the disturbing frequency is 3 times the natural frequency of the mount.",
+   "given": [
+    {
+     "sym": "$r$",
+     "val": "3",
+     "unit": "-"
+    }
+   ],
+   "find": "$TR$",
+   "formulaRef": "u1-t2-F2",
+   "why": "Transmissibility says what fraction of the engine force reaches the body.",
+   "steps": [
+    {
+     "say": "Use the undamped formula (valid for r above square root of 2).",
+     "latex": "$$TR = \\frac{1}{r^2-1}$$"
+    },
+    {
+     "say": "Substitute.",
+     "latex": "$$TR = \\frac{1}{3^2-1} = \\frac{1}{8} = 0.125$$"
+    }
+   ],
+   "answer": {
+    "text": "TR = 0.125, so 12.5% of the force is transmitted"
+   },
+   "interpret": "Only one eighth of the engine force reaches the body. At r equal to 1.41 the value would be 1 and the mount would give no benefit.",
+   "check": [
+    {
+     "name": "TR",
+     "py": "1/(3**2-1)",
+     "expect": 0.125,
+     "tol": 0.0001
+    }
+   ],
+   "source": "own, from class notes p9-p10 (TR = transmitted / induced)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Draw a neat sketch of the pad or V mount and label four parts. One line of what it does.",
+   "keywords": [
+    "rubber pad",
+    "engine bracket",
+    "frame plate",
+    "steel plate",
+    "rebound washer"
+   ],
+   "drawing": "Rubber pad mount (u1-f4 left) or V mount (u1-f4 right)"
+  },
+  "three": {
+   "format": "Give 4 reasons for flexible mounts in one line each plus a small sketch, or state $f_n = \\frac{1}{2\\pi}\\sqrt{g/x}$ with symbols and units.",
+   "keywords": [
+    "fatigue",
+    "noise",
+    "torque reaction",
+    "exhaust",
+    "vibration isolation"
+   ],
+   "drawing": "Small pad mount sketch"
+  },
+  "seven": {
+   "format": "Three-point mount sketch (about 4 marks) plus static deflection with an assumption (about 3 marks). The paper gives no engine speed so state one, for example 4-cylinder 4-stroke at 750 rpm.",
+   "keywords": [
+    "three-point mount",
+    "front mounts",
+    "rear mount under gearbox",
+    "static deflection",
+    "natural frequency",
+    "disturbing frequency",
+    "frequency ratio"
+   ],
+   "drawing": "Plan view three-point mount (u1-f5)",
+   "structure": [
+    "one line on why mounts are flexible",
+    "plan view with A, B, C labelled",
+    "relation $n = 30/\\sqrt{x}$ with units",
+    "assumption and numbers",
+    "closing line: soft mount, low frequency, good isolation"
+   ]
+  },
+  "mistakes": [
+   "Using x in mm in $n = 30/\\sqrt{x}$.",
+   "Not stating the assumed engine speed.",
+   "Drawing four mounts for a three-point system.",
+   "Saying rubber absorbs vibration only, forgetting that it also takes torque reaction."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t2-s1",
+    "marks": 2,
+    "q": "Why are engine mountings flexible?",
+    "a": "To cut vibration and noise transmitted to the body, prevent fatigue of support points, limit exhaust strain from torque reaction and reduce driver fatigue."
+   },
+   {
+    "id": "u1-t2-s2",
+    "marks": 2,
+    "q": "Sketch a rubber pad mount and label four parts.",
+    "a": "Rubber pad bonded between steel plates, engine bracket above, frame plate below, bolt with rebound washer."
+   },
+   {
+    "id": "u1-t2-s3",
+    "marks": 2,
+    "q": "Give the natural frequency of a spring suspension in terms of static deflection.",
+    "a": "$f_n = \\frac{1}{2\\pi}\\sqrt{g/\\delta}$ Hz, or $n = 30/\\sqrt{\\delta}$ cpm with $\\delta$ in metres."
+   },
+   {
+    "id": "u1-t2-s4",
+    "marks": 3,
+    "q": "Explain why rubber is used in both compression and shear in a V mount.",
+    "a": "Rubber is stiff in compression and soft in shear. Two inclined blocks share the load, so the mount is stiff enough to carry the engine but soft enough to isolate vibration. A larger wedge angle gives more compression."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t2-m1",
+    "marks": 1,
+    "q": "Rubber loaded in compression is, compared with shear,",
+    "options": [
+     "softer",
+     "stiffer",
+     "same",
+     "weaker in strength only"
+    ],
+    "answer": 1,
+    "why": [
+     "Shear is the soft direction.",
+     "Correct.",
+     "They differ clearly.",
+     "Not a strength question, it is about stiffness."
+    ]
+   },
+   {
+    "id": "u1-t2-m2",
+    "marks": 1,
+    "q": "The rule n = 30/sqrt(x) needs x in",
+    "options": [
+     "mm",
+     "cm",
+     "metres",
+     "inches"
+    ],
+    "answer": 2,
+    "why": [
+     "That would give a number 31.6 times too small, since sqrt(1000) = 31.6.",
+     "Wrong unit.",
+     "Correct: with x in metres, n is in cpm.",
+     "Not used in this relation."
+    ]
+   },
+   {
+    "id": "u1-t2-m3",
+    "marks": 1,
+    "q": "Isolation of vibration begins when frequency ratio exceeds",
+    "options": [
+     "0.5",
+     "1",
+     "sqrt(2)",
+     "5"
+    ],
+    "answer": 2,
+    "why": [
+     "Below 1 the mount amplifies.",
+     "At 1 it is resonance.",
+     "Correct: for r above 1.41 TR is below 1.",
+     "Isolation starts much earlier."
+    ]
+   },
+   {
+    "id": "u1-t2-m4",
+    "marks": 1,
+    "q": "A three-point mount has",
+    "options": [
+     "2 rear and 1 front",
+     "1 rear and 2 front",
+     "3 on one side",
+     "4 mounts"
+    ],
+    "answer": 1,
+    "why": [
+     "Opposite of the usual arrangement.",
+     "Correct.",
+     "Not a planar support.",
+     "That is a four-point mount."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t2-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A mount deflects 2.5 mm under static load. Find its natural frequency in cpm and Hz.",
+    "given": [
+     {
+      "sym": "$x$",
+      "val": "2.5",
+      "unit": "mm"
+     }
+    ],
+    "find": "$n$ and $f_n$",
+    "steps": [
+     {
+      "say": "Convert to metres and use the rule.",
+      "latex": "$$n=\\frac{30}{\\sqrt{x}}=\\frac{30}{\\sqrt{0.0025}}=600\\ \\mathrm{cpm}$$"
+     },
+     {
+      "say": "To Hz.",
+      "latex": "$$f_n=\\frac{n}{60}=\\frac{600}{60}=10\\ \\mathrm{Hz}$$"
+     }
+    ],
+    "answer": {
+     "text": "600 cpm = 10 Hz"
+    },
+    "check": [
+     {
+      "name": "n",
+      "py": "30/sqrt(0.0025)",
+      "expect": 600.0,
+      "tol": 0.5
+     },
+     {
+      "name": "f",
+      "py": "30/sqrt(0.0025)/60",
+      "expect": 10.0,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Natural frequency from static deflection",
+      "latex": "$$n=\\frac{30}{\\sqrt{x}},\\quad f_n=\\frac{n}{60}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t2-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 4-cylinder 4-stroke engine idles at 1200 rpm. Using a frequency ratio of 3, find the static deflection of the mounts.",
+    "given": [
+     {
+      "sym": "$N$",
+      "val": "1200",
+      "unit": "rpm"
+     }
+    ],
+    "find": "$x$",
+    "steps": [
+     {
+      "say": "Disturbing frequency is twice the rpm.",
+      "latex": "$$f_d=2N=2\\times1200=2400\\ \\mathrm{cpm}$$"
+     },
+     {
+      "say": "Mount natural frequency.",
+      "latex": "$$n=\\frac{f_d}{r}=\\frac{2400}{3}=800\\ \\mathrm{cpm}$$"
+     },
+     {
+      "say": "Deflection.",
+      "latex": "$$x=\\left(\\frac{30}{n}\\right)^2=\\left(\\frac{30}{800}\\right)^2=0.00141\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "x = 1.41 mm"
+    },
+    "check": [
+     {
+      "name": "x",
+      "py": "(30/(2*1200/3))**2",
+      "expect": 0.001406,
+      "tol": 1e-06
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Disturbing frequency (4-cyl, 4-stroke)",
+      "latex": "$$f_d=2N$$"
+     },
+     {
+      "name": "Mount frequency from ratio r",
+      "latex": "$$n=\\frac{f_d}{r}$$"
+     },
+     {
+      "name": "Deflection from frequency",
+      "latex": "$$x=\\left(\\frac{30}{n}\\right)^2$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t2-n3",
+    "marks": 2,
+    "level": "medium",
+    "question": "Find the transmissibility of an undamped mount when the frequency ratio is 2.5.",
+    "given": [
+     {
+      "sym": "$r$",
+      "val": "2.5",
+      "unit": "-"
+     }
+    ],
+    "find": "$TR$",
+    "steps": [
+     {
+      "say": "Apply the formula.",
+      "latex": "$$TR=\\frac{1}{r^2-1}=\\frac{1}{2.5^2-1}=\\frac{1}{5.25}=0.19$$"
+     }
+    ],
+    "answer": {
+     "text": "TR = 0.19"
+    },
+    "check": [
+     {
+      "name": "TR",
+      "py": "1/(2.5**2-1)",
+      "expect": 0.190476,
+      "tol": 0.0001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Transmissibility (undamped)",
+      "latex": "$$TR=\\frac{1}{r^2-1}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Engines shake and twist; rubber mounts keep that out of the body.",
+   "Rubber is stiff in compression and soft in shear; V mounts combine both.",
+   "Three-point mount: two front, one rear under the gearbox, like a tripod.",
+   "Static deflection rule: n = 30/sqrt(x), x in metres, n in cpm.",
+   "Isolation works when the mount frequency is well below the disturbing frequency (ratio above 1.41, designers use about 3)."
+  ],
+  "formulas": [
+   "u1-t2-F1",
+   "u1-t2-F2"
+  ],
+  "mustDraw": [
+   "u1-f4",
+   "u1-f5"
+  ],
+  "oneMinute": "Engine mounts are rubber cushions. They stop shake, noise and fatigue and control torque reaction. Pad mount: pad between engine bracket and frame plate. V mount: two inclined blocks. Three-point: two front, one rear. Natural frequency n = 30 over root x (x in m, n in cpm). For idle 750 rpm four-cylinder: disturbing 1500 cpm, mount about 500 cpm, deflection 3.6 mm."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler engine mountings",
+    "page": "p12-13 (pdf 21-22)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes engine mounting",
+    "page": "p9-p10"
+   }
+  ],
+  "yt": [
+   {
+    "id": "EUgK0VEIMho",
+    "label": "Engine mounts"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "23-1e",
+  "24-1a",
+  "25-1a"
+ ],
+ "sources": [
+  "Heisler p12-13",
+  "class notes p9-p10",
+  "instinct notebook unit 1",
+  "earlier unit1.html"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t2-g1",
+   "concept": "Rubber engine mounts",
+   "search": "rubber engine mount isolator cross section",
+   "items": [
+    {
+     "file": "img/web/u1/mount-rubber-isolation.jpg",
+     "alt": "Moulded rubber isolation mount, labelled",
+     "caption": "Rubber is the flexible element between top plate and base plate; it isolates vibration and carries the load.",
+     "credit": {
+      "title": "File:Isolation Mount - Moulded Rubber.jpg",
+      "author": "Brian S. Elliott",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Isolation_Mount_-_Moulded_Rubber.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t2-g2",
+   "concept": "Hydraulic (fluid-filled) engine mount",
+   "search": "hydraulic engine mount cutaway",
+   "items": [],
+   "gap": "No free-licensed cutaway found yet."
+  }
+ ]
+}

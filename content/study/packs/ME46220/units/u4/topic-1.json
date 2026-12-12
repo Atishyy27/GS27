@@ -1,0 +1,565 @@
+{
+ "id": "u4-t1",
+ "unit": "u4",
+ "order": 1,
+ "title": "1-D steady convection-diffusion: F, D, Peclet number, CDS and UDS",
+ "priority": "high",
+ "intro": {
+  "what": "Convection-diffusion is the transport of a quantity (temperature, concentration) that is both carried by a flow (convection) and spreads by itself (diffusion). The finite volume method turns it into one algebraic equation per node.",
+  "why": "The 14-mark question of Unit IV includes a numerical (April 2025 is the only past end-sem I have): April 2025 Q4(b) CDS and Q4(c) UDS, MST-2 Q2(a) CDS with a source, Q2(b) UDS with a heated inlet, and assignment A3 Q1 and Q2.",
+  "where": "Cooling air over electronics, pollutants in a river, any heat or species carried by a stream.",
+  "learn": [
+   "define F, D and the Peclet number",
+   "write the CDS and UDS coefficients",
+   "build and solve the 5-CV problem by Gauss elimination",
+   "treat a source, an insulated end and a flux inlet"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Two ways a quantity moves",
+   "body": [
+    "Drop ink in a slow river. The ink is carried downstream by the water (convection) and also slowly spreads sideways by itself (diffusion).",
+    "The governing equation puts both together: the carried part rho u phi on the left, the spreading part Gamma dphi/dx on the right, and a source S if heat is generated."
+   ],
+   "analogy": "Convection is a conveyor belt; diffusion is the crowd on the belt drifting apart.",
+   "terms": [
+    {
+     "t": "convection",
+     "d": "transport by the flow"
+    },
+    {
+     "t": "diffusion",
+     "d": "spreading from high to low value"
+    },
+    {
+     "t": "source",
+     "d": "something that creates the quantity inside the cell, for example heat generation"
+    }
+   ]
+  },
+  {
+   "h": "F, D and the Peclet number",
+   "body": [
+    "F = rho u says how strongly the flow carries phi across a face. D = Gamma/dx says how strongly diffusion spreads it across one cell.",
+    "Their ratio Pe = F/D is the cell Peclet number. Small Pe: diffusion wins and the quantity spreads both ways. Large Pe: convection wins and the quantity travels only downstream (see figure u4-f1)."
+   ],
+   "analogy": "Pe is the strength of the wind divided by how fast the smell spreads in still air.",
+   "terms": [
+    {
+     "t": "F",
+     "d": "rho times u"
+    },
+    {
+     "t": "D",
+     "d": "Gamma divided by dx"
+    },
+    {
+     "t": "Pe",
+     "d": "F divided by D"
+    }
+   ]
+  },
+  {
+   "h": "The finite volume recipe (sir's five steps)",
+   "body": [
+    "Step I write the governing equation. Step II write the boundary conditions. Step III cut the domain into control volumes, N nodes, dx = L/(N-1), and write the discretised equation with a coefficient table (C_AW, C_AE, C_AP, S_u). Step IV write the boundary rows. Step V build the matrix and solve it by Gauss elimination.",
+    "Integrating over one cell gives F_e phi_e - F_w phi_w = D_e (phi_E - phi_P) - D_w (phi_P - phi_W) + S dx. Only the face values phi_e and phi_w are unknown; the scheme decides how to find them from the nodes."
+   ],
+   "analogy": "Like balancing a bank account for each cell: what flows in minus what flows out plus what is made inside must be zero.",
+   "terms": [
+    {
+     "t": "control volume",
+     "d": "the small cell around a node"
+    },
+    {
+     "t": "face",
+     "d": "the cell boundary, w on the west and e on the east"
+    }
+   ]
+  },
+  {
+   "h": "Choosing the face value: CDS or UDS",
+   "body": [
+    "Central differencing (CDS) says the face value is the average of the two nodes: phi_e = (phi_P + phi_E)/2. It is accurate but needs Pe < 2 or a coefficient goes negative.",
+    "Upwind differencing (UDS) says the face value is the node the flow comes from: phi_e = phi_P and phi_w = phi_W when F > 0. It works for any Pe but smears the answer (false diffusion, first order).",
+    "Figure u4-f2 shows the cell with its nodes W, P, E and faces w and e."
+   ],
+   "analogy": "CDS asks both neighbours. UDS asks only the neighbour upwind, because that is where the water came from.",
+   "terms": [
+    {
+     "t": "CDS",
+     "d": "central differencing scheme"
+    },
+    {
+     "t": "UDS",
+     "d": "upwind differencing scheme"
+    },
+    {
+     "t": "false diffusion",
+     "d": "artificial smearing from first-order upwind"
+    }
+   ]
+  },
+  {
+   "h": "Boundary nodes, sources and fluxes",
+   "body": [
+    "Nodes sit on the boundaries; a boundary node owns only half a cell (dx/2). A fixed-value end is just T = value. An insulated end with CDS gives -(D+F/2) T(N-1) + (D+F/2) T(N) = S dx/2 (source in the half cell only). This form assumes the face value at the end equals the end node, as in sir's solution.",
+    "A heat flux q entering at the inlet of a UDS problem gives D (T1 - T2) = q: the convective terms cancel (with upwind both faces of the half cell carry T1, so F T1 - F T1 = 0).",
+    "Gauss elimination: multiply the lower row by the pivot above and add the upper row times the size of the entry under the pivot (3 for an entry of -3); then substitute backwards."
+   ],
+   "analogy": "The half cell at the edge is the half of a bread slice that is left after cutting at the edge.",
+   "terms": [
+    {
+     "t": "half cell",
+     "d": "the control volume of a boundary node, width dx/2"
+    },
+    {
+     "t": "insulated",
+     "d": "no heat crosses, dT/dx = 0"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 230' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='20' y1='110' x2='160' y2='110' stroke-dasharray='3 3'/><line x1='200' y1='110' x2='340' y2='110' stroke-dasharray='3 3'/><line x1='380' y1='110' x2='520' y2='110' stroke-dasharray='3 3'/><circle cx='90' cy='110' r='45' fill='var(--c3)' fill-opacity='0.35'/><ellipse cx='290' cy='110' rx='65' ry='38' fill='var(--c3)' fill-opacity='0.35'/><ellipse cx='480' cy='110' rx='60' ry='11' fill='var(--c3)' fill-opacity='0.35'/></g><g fill='currentColor' font-size='13' font-family='sans-serif'><circle cx='90' cy='110' r='4'/><circle cx='270' cy='110' r='4'/><circle cx='430' cy='110' r='4'/><text x='84' y='132'>P</text><text x='264' y='132'>P</text><text x='424' y='132'>P</text><text x='30' y='45'>Pe tends to 0</text><text x='30' y='62'>pure diffusion</text><text x='215' y='45'>Pe about 1 to 2</text><text x='215' y='62'>mixed</text><text x='390' y='45'>Pe tends to infinity</text><text x='390' y='62'>pure convection</text><text x='30' y='195'>spreads equally</text><text x='30' y='212'>in all directions</text><text x='215' y='195'>shifted downstream</text><text x='390' y='195'>felt only downstream</text><polygon points='360,40 380,40 370,34' fill='none'/><text x='200' y='160'>flow u</text><line x1='240' y1='155' x2='300' y2='155' stroke='currentColor' stroke-width='2'/><polygon points='300,150 310,155 300,160'/></g></svg>",
+   "alt": "Three contour sketches of the influence of a source at P for small, medium and large Peclet number",
+   "caption": "Influence of a constant source at P: pure diffusion (circle), mixed (egg shape shifted downstream), pure convection (only downstream). Own schematic after sir's April 2025 page 22.",
+   "explain": [
+    "Left: Pe tends to 0, the effect of P spreads equally in all directions.",
+    "Middle: moderate Pe, the egg is shifted downstream.",
+    "Right: Pe tends to infinity, the effect is felt only downstream.",
+    "A transportive scheme must reproduce this; CDS does not for Pe > 2."
+   ],
+   "source": "own schematic"
+  },
+  {
+   "id": "u4-f2",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 230' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='30' y1='100' x2='510' y2='100'/><line x1='190' y1='70' x2='190' y2='130' stroke-dasharray='5 3'/><line x1='350' y1='70' x2='350' y2='130' stroke-dasharray='5 3'/><circle cx='110' cy='100' r='6' fill='var(--c1)'/><circle cx='270' cy='100' r='6' fill='var(--c3)'/><circle cx='430' cy='100' r='6' fill='var(--c1)'/><line x1='190' y1='150' x2='350' y2='150'/><line x1='190' y1='144' x2='190' y2='156'/><line x1='350' y1='144' x2='350' y2='156'/></g><g fill='currentColor' font-size='13' font-family='sans-serif'><text x='104' y='86'>W</text><text x='264' y='86'>P</text><text x='424' y='86'>E</text><text x='183' y='62'>w</text><text x='343' y='62'>e</text><text x='255' y='170'>dx</text><text x='20' y='200'>CDS: phi_e = (phi_P + phi_E)/2,  phi_w = (phi_W + phi_P)/2</text><text x='20' y='220'>UDS (F &gt; 0): phi_e = phi_P,  phi_w = phi_W</text><text x='30' y='30'>flow u</text><line x1='80' y1='26' x2='160' y2='26' stroke='currentColor' stroke-width='2'/><polygon points='160,21 170,26 160,31'/></g></svg>",
+   "alt": "Control volume with nodes W, P, E, faces w and e, and the CDS and UDS face values",
+   "caption": "One control volume: nodes W, P, E, faces w and e, width dx. Face values for CDS and UDS. Own schematic.",
+   "explain": [
+    "The cell around P runs from face w to face e.",
+    "CDS takes the mean of the two nodes beside each face.",
+    "UDS (flow to the right) takes the node on the upstream side."
+   ],
+   "source": "own schematic"
+  }
+ ],
+ "definitions": {
+  "dense": "Steady 1-D convection-diffusion is d(rho u phi)/dx = d(Gamma dphi/dx)/dx + S. Integrated over a control volume it gives F_e phi_e - F_w phi_w = D_e(phi_E - phi_P) - D_w(phi_P - phi_W) + S dx with F = rho u and D = Gamma/dx; the cell Peclet number is Pe = F/D.",
+  "book": "Sir's slides 65 to 70: F is the advection strength and D the diffusion strength. CDS: C_AW = D_w + F_w/2, C_AE = D_e - F_e/2, C_AP = D_e + F_e/2 + D_w - F_w/2, valid for Pe <= 2. UDS (F > 0): C_AW = D_w + F_w, C_AE = D_e, C_AP = D_e + F_e + D_w.",
+  "simple": "The flow carries the quantity along while diffusion spreads it out. Pe tells which one is stronger, and the scheme decides how to read the value on each cell face.",
+  "real": "Hot air blown over a circuit board: the air carries heat along the board while heat also conducts through the air."
+ },
+ "formulas": [
+  {
+   "id": "u4-t1-F1",
+   "name": "F, D and Peclet number",
+   "latex": "$$F=\\rho u,\\qquad D=\\frac{\\Gamma}{\\Delta x},\\qquad Pe=\\frac{F}{D}$$",
+   "symbols": [
+    {
+     "sym": "$\\rho$",
+     "meaning": "density",
+     "unit": "kg/m^3"
+    },
+    {
+     "sym": "$u$",
+     "meaning": "velocity",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\Gamma$",
+     "meaning": "diffusion coefficient",
+     "unit": "kg/ms"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "meaning": "cell width",
+     "unit": "m"
+    }
+   ],
+   "when": "First line of every convection-diffusion numerical.",
+   "conditions": "Uniform grid, constant properties.",
+   "mistakes": [
+    "Using the whole length instead of dx in D.",
+    "Forgetting rho in F."
+   ]
+  },
+  {
+   "id": "u4-t1-F2",
+   "name": "CDS coefficients",
+   "latex": "$$C_{AW}=D_w+\\frac{F_w}{2},\\ \\ C_{AE}=D_e-\\frac{F_e}{2},\\ \\ C_{AP}=D_e+\\frac{F_e}{2}+D_w-\\frac{F_w}{2},\\ \\ S_u=S\\Delta x$$",
+   "symbols": [
+    {
+     "sym": "$C_{AW},C_{AE}$",
+     "meaning": "neighbour coefficients",
+     "unit": "-"
+    },
+    {
+     "sym": "$S_u$",
+     "meaning": "source term of the cell",
+     "unit": "same units as D times phi"
+    }
+   ],
+   "when": "Pe < 2.",
+   "conditions": "Pe <= 2 so that C_AE is not negative.",
+   "mistakes": [
+    "Using it when Pe > 2.",
+    "Swapping the signs of F/2 in C_AW and C_AE."
+   ]
+  },
+  {
+   "id": "u4-t1-F3",
+   "name": "UDS coefficients (F > 0)",
+   "latex": "$$C_{AW}=D_w+F_w,\\ \\ C_{AE}=D_e,\\ \\ C_{AP}=D_e+F_e+D_w,\\ \\ S_u=S\\Delta x$$",
+   "symbols": [
+    {
+     "sym": "$F$",
+     "meaning": "convection strength, positive for flow in +x",
+     "unit": "kg/m^2 s"
+    }
+   ],
+   "when": "Any Pe, flow in the +x direction.",
+   "conditions": "For F < 0 use C_AW = D_w, C_AE = D_e - F_e, C_AP = D_e + D_w - F_w.",
+   "mistakes": [
+    "Using the CDS table by habit."
+   ]
+  },
+  {
+   "id": "u4-t1-F4",
+   "name": "Boundary rows",
+   "latex": "$$\\text{CDS insulated end: }-\\left(D+\\tfrac F2\\right)T_{N-1}+\\left(D+\\tfrac F2\\right)T_N=\\tfrac{S\\Delta x}{2};\\qquad \\text{UDS flux inlet: }D(T_1-T_2)=q$$",
+   "symbols": [
+    {
+     "sym": "$q$",
+     "meaning": "heat flux entering at the inlet",
+     "unit": "W/m^2"
+    }
+   ],
+   "when": "End nodes with an insulated or flux condition.",
+   "conditions": "Half control volume at the boundary node; the insulated CDS row assumes the end face value equals the end node.",
+   "mistakes": [
+    "Using S dx instead of S dx/2 at the boundary."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t1-e1",
+   "level": "easy",
+   "question": "For rho = 1, u = 0.4 m/s, Gamma = 0.08 and dx = 0.1 m find F, D, Pe and the CDS coefficients.",
+   "given": [
+    {
+     "sym": "$\\rho$",
+     "val": "1",
+     "unit": "kg/m^3"
+    },
+    {
+     "sym": "$u$",
+     "val": "0.4",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\Gamma$",
+     "val": "0.08",
+     "unit": "kg/ms"
+    },
+    {
+     "sym": "$\\Delta x$",
+     "val": "0.1",
+     "unit": "m"
+    }
+   ],
+   "find": "F, D, Pe, C_AW, C_AE, C_AP",
+   "formulaRef": "u4-t1-F2",
+   "why": "The coefficients decide whether the equation is safe to use.",
+   "steps": [
+    {
+     "say": "Strengths.",
+     "latex": "$$F=\\rho u=0.4,\\qquad D=\\frac{0.08}{0.1}=0.8,\\qquad Pe=\\frac{0.4}{0.8}=0.5<2$$"
+    },
+    {
+     "say": "CDS coefficients.",
+     "latex": "$$C_{AW}=0.8+0.2=1.0,\\quad C_{AE}=0.8-0.2=0.6,\\quad C_{AP}=1.6$$"
+    }
+   ],
+   "answer": {
+    "text": "F = 0.4, D = 0.8, Pe = 0.5, C_AW = 1.0, C_AE = 0.6, C_AP = 1.6"
+   },
+   "interpret": "Pe is below 2, so the coefficient C_AE stays positive and CDS is acceptable (this is sir's MST-2 problem).",
+   "check": [
+    {
+     "name": "F",
+     "py": "1*0.4",
+     "expect": 0.4,
+     "tol": 0.0005
+    },
+    {
+     "name": "D",
+     "py": "0.08/0.1",
+     "expect": 0.8,
+     "tol": 0.0005
+    },
+    {
+     "name": "C_AE",
+     "py": "0.8-0.4/2",
+     "expect": 0.6,
+     "tol": 0.0005
+    },
+    {
+     "name": "C_AP",
+     "py": "(0.8+0.4/2)+(0.8-0.4/2)",
+     "expect": 1.6,
+     "tol": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "u4-t1-e2",
+   "level": "exam",
+   "question": "Own data: F = 2 and D = 0.5. Compare the CDS and UDS coefficients.",
+   "given": [
+    {
+     "sym": "$F$",
+     "val": "2",
+     "unit": "-"
+    },
+    {
+     "sym": "$D$",
+     "val": "0.5",
+     "unit": "-"
+    }
+   ],
+   "find": "Pe, and C_AW, C_AE, C_AP for both schemes",
+   "formulaRef": "u4-t1-F3",
+   "why": "Shows why CDS fails at Pe above 2 and UDS does not.",
+   "steps": [
+    {
+     "say": "Peclet number.",
+     "latex": "$$Pe=\\frac{2}{0.5}=4>2$$"
+    },
+    {
+     "say": "CDS.",
+     "latex": "$$C_{AW}=0.5+1=1.5,\\quad C_{AE}=0.5-1=-0.5,\\quad C_{AP}=1.0$$"
+    },
+    {
+     "say": "UDS (F > 0).",
+     "latex": "$$C_{AW}=0.5+2=2.5,\\quad C_{AE}=0.5,\\quad C_{AP}=0.5+2+0.5=3.0$$"
+    }
+   ],
+   "answer": {
+    "text": "Pe = 4. CDS: 1.5, -0.5, 1.0 (negative C_AE, not allowed). UDS: 2.5, 0.5, 3.0 (all positive)."
+   },
+   "interpret": "A negative neighbour coefficient breaks boundedness, so CDS is not used here; upwind is.",
+   "check": [
+    {
+     "name": "Pe",
+     "py": "2/0.5",
+     "expect": 4.0,
+     "tol": 0.0005
+    },
+    {
+     "name": "CDS C_AE",
+     "py": "0.5-2/2",
+     "expect": -0.5,
+     "tol": 0.0005
+    },
+    {
+     "name": "UDS C_AW",
+     "py": "0.5+2",
+     "expect": 2.5,
+     "tol": 0.0005
+    },
+    {
+     "name": "UDS C_AP",
+     "py": "0.5+2+0.5",
+     "expect": 3.0,
+     "tol": 0.0005
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define F and D and give Pe = F/D in two lines, with the CDS limit Pe < 2.",
+   "keywords": [
+    "F = rho u",
+    "D = Gamma/dx",
+    "Pe = F/D",
+    "Pe < 2"
+   ],
+   "drawing": "none"
+  },
+  "three": {
+   "format": "Write the CDS or UDS coefficient table with the formula for each and say which scheme suits which Pe.",
+   "keywords": [
+    "C_AW",
+    "C_AE",
+    "C_AP",
+    "upwind",
+    "central"
+   ],
+   "drawing": "Control volume figure u4-f2"
+  },
+  "seven": {
+   "format": "Full numerical: Step I GDE, Step II BCs, Step III discretise (N, dx, F, D, Pe, coefficient table, interior equation), Step IV boundary rows, Step V matrix, forward elimination, backward substitution, final table.",
+   "keywords": [
+    "Pe",
+    "coefficient table",
+    "half control volume",
+    "forward elimination",
+    "backward substitution"
+   ],
+   "drawing": "Domain with nodes and half control volumes (u4-f2)",
+   "structure": [
+    "Step I governing equation",
+    "Step II boundary conditions",
+    "Step III N, dx, F, D, Pe, table, interior equation",
+    "Step IV boundary equations",
+    "Step V matrix, elimination, back-substitution, final values"
+   ]
+  },
+  "mistakes": [
+   "Using CDS when Pe is above 2 without comment.",
+   "Taking N = 5 nodes for 5 divisions (it is 6 nodes).",
+   "Using S dx instead of S dx/2 at a boundary node.",
+   "Wrong elimination multiplier: multiply the lower row by the pivot above, add the upper row times the size of the entry under the pivot (3 for -3).",
+   "Forgetting rho in F when rho is not 1 (A3 Q1 has 1.1)."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t1-s1",
+    "marks": 2,
+    "q": "Define F, D and the Peclet number for 1-D convection-diffusion.",
+    "a": "F = rho u (convection strength), D = Gamma/dx (diffusion strength), Pe = F/D."
+   },
+   {
+    "id": "u4-t1-s2",
+    "marks": 2,
+    "q": "Write the CDS coefficients C_AW, C_AE, C_AP.",
+    "a": "C_AW = D_w + F_w/2, C_AE = D_e - F_e/2, C_AP = D_e + F_e/2 + D_w - F_w/2."
+   },
+   {
+    "id": "u4-t1-s3",
+    "marks": 2,
+    "q": "Write the UDS coefficients for F > 0.",
+    "a": "C_AW = D_w + F_w, C_AE = D_e, C_AP = D_e + F_e + D_w."
+   },
+   {
+    "id": "u4-t1-s4",
+    "marks": 3,
+    "q": "What is the boundary equation at an insulated end with CDS?",
+    "a": "-(D + F/2) T(N-1) + (D + F/2) T(N) = S dx/2, from the half control volume."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t1-m1",
+    "marks": 1,
+    "q": "The cell Peclet number is",
+    "options": [
+     "rho u / Gamma times dx",
+     "Gamma / (rho u dx)",
+     "rho u dx / Gamma squared",
+     "D / F"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: F/D = rho u / (Gamma/dx).",
+     "This is D/F, the inverse.",
+     "Gamma is not squared.",
+     "D/F is the inverse of Pe."
+    ]
+   },
+   {
+    "id": "u4-t1-m2",
+    "marks": 1,
+    "q": "For CDS the coefficient C_AE stays positive when",
+    "options": [
+     "Pe < 2",
+     "Pe > 2",
+     "Pe = 10",
+     "F > D"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: C_AE = D - F/2 > 0 means F/D < 2.",
+     "At Pe > 2, C_AE is negative.",
+     "At Pe = 10, C_AE is negative.",
+     "F > D alone does not decide: you need F > 2D to fail."
+    ]
+   },
+   {
+    "id": "u4-t1-m3",
+    "marks": 1,
+    "q": "In UDS with flow in +x the east face value is",
+    "options": [
+     "phi_P",
+     "phi_E",
+     "(phi_P + phi_E)/2",
+     "phi_W"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the upstream node of the east face is P.",
+     "E is downstream.",
+     "That is CDS.",
+     "W is upstream of the west face, not the east face."
+    ]
+   },
+   {
+    "id": "u4-t1-m4",
+    "marks": 1,
+    "q": "A boundary node of an FVM grid has a control volume of width",
+    "options": [
+     "dx/2",
+     "dx",
+     "2 dx",
+     "zero"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: half cell.",
+     "A full cell is for interior nodes.",
+     "Twice as wide is wrong.",
+     "It has half a cell, not zero."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "F = rho u, D = Gamma/dx, Pe = F/D; check Pe < 2 before using CDS.",
+   "CDS: C_AW = D + F/2, C_AE = D - F/2, C_AP = C_AW + C_AE; UDS (F > 0): C_AW = D + F, C_AE = D, C_AP = 2D + F.",
+   "N divisions give N + 1 nodes; boundary nodes are half cells.",
+   "Boundary rows: fixed value T = T0; insulated end with CDS: -(D+F/2)T(N-1) + (D+F/2)T(N) = S dx/2; flux inlet with UDS: D(T1 - T2) = q.",
+   "Solve by Gauss elimination: lower row times the pivot above plus the upper row times the size of the entry under the pivot (3 for -3), then back-substitute."
+  ],
+  "formulas": [
+   "u4-t1-F1",
+   "u4-t1-F2",
+   "u4-t1-F3",
+   "u4-t1-F4"
+  ],
+  "mustDraw": [
+   "u4-f1",
+   "u4-f2"
+  ],
+  "oneMinute": "Convection-diffusion: F = rho u, D = Gamma/dx, Pe = F/D. CDS: C_AW = D + F/2, C_AE = D - F/2, valid for Pe < 2. UDS for F > 0: C_AW = D + F, C_AE = D. Nodes on the boundaries, half cells at the ends, N divisions give N + 1 nodes. Five steps: GDE, BCs, discretise, boundary rows, solve by Gauss elimination."
+ },
+ "pyqRefs": [
+  "25-4b",
+  "25-4c",
+  "m26b-2a",
+  "m26b-2b",
+  "a3-01",
+  "a3-02"
+ ]
+}

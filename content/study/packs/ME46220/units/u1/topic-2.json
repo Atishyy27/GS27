@@ -1,0 +1,255 @@
+{
+ "id": "u1-t2",
+ "unit": "u1",
+ "order": 2,
+ "title": "Boundary conditions: Dirichlet, Neumann, Robin and interface",
+ "priority": "medium",
+ "intro": {
+  "what": "A boundary condition (BC) tells the equation what happens at the edge of the domain. The three basic kinds are Dirichlet (value given), Neumann (flux or gradient given) and Robin (convection, a mix of value and gradient). A fourth case is the interface between two materials.",
+  "why": "Without BCs a PDE has many solutions. Every numerical in the later units (Steps II and IV of sir's method) starts by writing the BCs, and the flux end or insulated end changes the boundary row of the matrix.",
+  "learn": [
+   "write the Dirichlet, Neumann (flux and insulated) and Robin forms",
+   "write the two interface conditions and the effective conductivity",
+   "turn a flux BC into the one-sided difference used in the matrix"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Dirichlet: the value is given",
+   "body": [
+    "The temperature (or any variable) at the boundary is a known number. Example: the left face is held at T_0.",
+    "Written: T at x = 0 equals T_0, and T at x = L equals T_L.",
+    "In the matrix the boundary row is simply T_1 = T_0."
+   ]
+  },
+  {
+   "h": "Neumann: the flux is given",
+   "body": [
+    "The heat flux (the slope of T) at the boundary is known. Finite flux: q'' = -k dT/dx at x = 0, and q'' = k dT/dx at x = L (sign follows the direction of the heat flow).",
+    "Insulated (adiabatic) wall: no heat flows, so dT/dx = 0 at the surface. This is the special case q'' = 0.",
+    "In the matrix, sir uses the one-sided difference. Insulated last node: T_N = T_(N-1). Heater flux q into the slab at the last node: T_N - T_(N-1) = q dx / k.",
+    "Sir's example: k = 1, dx = 0.1, q = 1000 gives -T_5 + T_6 = 100."
+   ]
+  },
+  {
+   "h": "Robin: convection at the surface",
+   "body": [
+    "A fluid at temperature T_inf with heat transfer coefficient h touches the wall. The heat conducted to the surface equals the heat taken away by convection.",
+    "Written: at x = 0, -k dT/dx = h (T - T_inf); at x = L, k dT/dx = h (T - T_inf).",
+    "It mixes the value T and the slope dT/dx, which is why it is called a mixed condition."
+   ]
+  },
+  {
+   "h": "Interface between two materials",
+   "body": [
+    "Two solids A and B touch at x = a. Two things must match at the join: the temperature (no jump) and the heat flux (nothing is lost at the join).",
+    "T_A = T_B at x = a, and k_A dT/dx on the A side = k_B dT/dx on the B side.",
+    "For two layers of equal thickness the effective conductivity is k_eff = 2 k_A k_B / (k_A + k_B), from 1/k_eff = (1/2)(1/k_A + 1/k_B)."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Dirichlet BC fixes the value of the variable at the boundary (T = T_0). Neumann BC fixes its normal gradient, that is the flux (q'' = -k dT/dx), with dT/dx = 0 for an insulated wall. Robin BC is a convective condition, -k dT/dx = h (T - T_inf) at x = 0, linking value and gradient. At an interface of two materials the temperature and the heat flux are continuous.",
+  "book": "Dirichlet: T|x=0 = T_0. Neumann: q'' = -k dT/dx|x=0. Robin: -k dT/dx|x=0 = h [T|x=0 - T_inf]. Interface: T_A = T_B and k_A dT/dx|a- = k_B dT/dx|a+.",
+  "simple": "Dirichlet says what the temperature is, Neumann says how much heat flows, Robin says the wall cools by air.",
+  "real": "A plate held at 100 C on one side (Dirichlet), a heater pad supplying fixed watts (Neumann), a hot plate cooled by a fan (Robin)."
+ },
+ "exam": {
+  "two": "Write one BC formula with the name (Dirichlet T = T_0, or Neumann q'' = -k dT/dx, or Robin).",
+  "three": "Write the three BC types with one formula each and say which variable is given.",
+  "seven": "Define Dirichlet, Neumann (finite flux and insulated) and Robin with the formulas at x = 0 and x = L and one example each, then the two interface conditions and k_eff. Add how a flux BC becomes a matrix row.",
+  "mistakes": [
+   "using the wrong sign: flux at x = 0 is -k dT/dx, at x = L it is +k dT/dx",
+   "calling the convection condition Neumann (it is Robin)",
+   "forgetting that the insulated wall is a Neumann condition with zero gradient",
+   "writing only the temperature continuity at an interface and forgetting the flux continuity"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t2-s1",
+    "marks": 2,
+    "q": "Write the Dirichlet boundary condition at x = 0 for a slab.",
+    "a": "T at x = 0 equals T_0 (the temperature is specified)."
+   },
+   {
+    "id": "u1-t2-s2",
+    "marks": 2,
+    "q": "What is the insulated (adiabatic) boundary condition?",
+    "a": "dT/dx = 0 at the surface, no heat flux. It is a Neumann condition."
+   },
+   {
+    "id": "u1-t2-s3",
+    "marks": 3,
+    "q": "Write the Robin boundary condition at x = 0.",
+    "a": "-k dT/dx at x = 0 equals h [T at x = 0 minus T_inf]."
+   },
+   {
+    "id": "u1-t2-s4",
+    "marks": 3,
+    "q": "State the two conditions at an interface between materials A and B.",
+    "a": "Temperature is continuous (T_A = T_B) and heat flux is continuous (k_A dT/dx = k_B dT/dx at the interface)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t2-m1",
+    "marks": 1,
+    "q": "A surface cooled by moving air is modelled by a",
+    "options": [
+     "Dirichlet condition",
+     "Neumann condition",
+     "Robin condition",
+     "periodic condition"
+    ],
+    "answer": 2,
+    "why": [
+     "Dirichlet would fix the wall temperature.",
+     "Neumann would fix the flux.",
+     "Correct: convection gives -k dT/dx = h (T - T_inf), a Robin condition.",
+     "Periodic is not a heat-transfer BC."
+    ]
+   },
+   {
+    "id": "u1-t2-m2",
+    "marks": 1,
+    "q": "An insulated end of a slab has",
+    "options": [
+     "T = 0",
+     "dT/dx = 0",
+     "T = T_inf",
+     "k = 0"
+    ],
+    "answer": 1,
+    "why": [
+     "The temperature is not zero.",
+     "Correct: no heat flows, so the gradient is zero.",
+     "That would be a fixed ambient temperature.",
+     "Conductivity is a material property, not the BC."
+    ]
+   },
+   {
+    "id": "u1-t2-m3",
+    "marks": 1,
+    "q": "At the interface of two materials the continuous quantities are",
+    "options": [
+     "conductivity and temperature",
+     "temperature and heat flux",
+     "gradient and conductivity",
+     "flux and h"
+    ],
+    "answer": 1,
+    "why": [
+     "Conductivity jumps between materials.",
+     "Correct: T_A = T_B and the heat flux matches.",
+     "The gradient jumps because k differs.",
+     "h belongs to convection, not the interface."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t2-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Practice (my numbers): two layers of equal thickness have k_A = 10 and k_B = 40 W/mK. Find k_eff.",
+    "given": [
+     {
+      "sym": "$k_A$",
+      "val": "10",
+      "unit": "W/mK"
+     },
+     {
+      "sym": "$k_B$",
+      "val": "40",
+      "unit": "W/mK"
+     }
+    ],
+    "find": "$k_{eff}$",
+    "steps": [
+     {
+      "say": "Use the effective conductivity for equal thickness.",
+      "latex": "$$k_{eff}=\\frac{2k_Ak_B}{k_A+k_B}=\\frac{2(10)(40)}{10+40}=\\frac{800}{50}=16$$"
+     }
+    ],
+    "answer": {
+     "text": "k_eff = 16 W/mK"
+    },
+    "check": [
+     {
+      "name": "k_eff",
+      "py": "2*10*40/(10+40)",
+      "expect": 16.0,
+      "tol": 0.0001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Effective conductivity",
+      "latex": "$$k_{eff}=\\frac{2k_Ak_B}{k_A+k_B}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t2-n2",
+    "marks": 2,
+    "level": "easy",
+    "question": "Sir's flux example: k = 1 W/mK, dx = 0.1 m, heater flux q = 1000 W/m2 into the slab at the last node. Write the BC row.",
+    "given": [
+     {
+      "sym": "$k$",
+      "val": "1",
+      "unit": "W/mK"
+     },
+     {
+      "sym": "$\\Delta x$",
+      "val": "0.1",
+      "unit": "m"
+     },
+     {
+      "sym": "$q$",
+      "val": "1000",
+      "unit": "W/m2"
+     }
+    ],
+    "find": "right side of $T_6-T_5$",
+    "steps": [
+     {
+      "say": "One-sided difference at the flux end.",
+      "latex": "$$k\\frac{T_6-T_5}{\\Delta x}=q\\ \\Rightarrow\\ T_6-T_5=\\frac{q\\,\\Delta x}{k}=\\frac{1000(0.1)}{1}=100$$"
+     }
+    ],
+    "answer": {
+     "text": "-T_5 + T_6 = 100"
+    },
+    "check": [
+     {
+      "name": "rhs",
+      "py": "1000*0.1/1",
+      "expect": 100.0,
+      "tol": 0.0001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Flux end",
+      "latex": "$$T_N-T_{N-1}=\\frac{q\\,\\Delta x}{k}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Dirichlet: the value is given, T = T_0 at the boundary.",
+   "Neumann: the flux is given, q'' = -k dT/dx at x = 0 and +k dT/dx at x = L; insulated means dT/dx = 0.",
+   "Robin: convection, -k dT/dx = h (T - T_inf) at x = 0 and k dT/dx = h (T - T_inf) at x = L.",
+   "Interface: temperature and heat flux are both continuous; equal thickness gives k_eff = 2 k_A k_B / (k_A + k_B).",
+   "A flux end in the matrix uses the one-sided difference, T_N - T_(N-1) = q dx / k."
+  ],
+  "oneMinute": "Dirichlet = value, Neumann = flux (insulated = zero gradient), Robin = convection. Interface: T and flux continuous. Flux end: T_N - T_(N-1) = q dx / k."
+ },
+ "pyqRefs": []
+}

@@ -1,0 +1,313 @@
+{
+  "id": "u2-t4",
+  "unit": "u2",
+  "order": 4,
+  "title": "Vibration measuring instruments",
+  "priority": "medium",
+  "intro": {
+    "what": "Seismic instruments measure vibration through the relative motion of a mass on a spring inside a case fixed to the vibrating body. Used above omega_n it reads displacement (vibrometer); used far below omega_n it reads acceleration (accelerometer). Velocity is read by an electrodynamic pick-up.",
+    "why": "Each paper has a 2 or 3 mark question on sensors or accelerometer principle (23-2c, 24-3c, 18-5b) and sometimes a numerical (18-5a, m26b-1b).",
+    "learn": [
+      "seismic instrument equation and Z/Y",
+      "vibrometer r >> 1, accelerometer r << 1",
+      "velocity pick-up",
+      "frequency-measuring instruments (Fullarton tachometer, Frahm reed)",
+      "sensor names"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Why a seismic mass works",
+      "body": [
+        "A heavy soft-sprung mass does not follow fast movements: it hangs still in space while the case moves. The spring stretch Z shows how much the body moved. A pick-up in the case turns Z into a voltage.",
+        "Equation: m z'' + c z' + k z = m omega^2 Y sin(omega t), so Z/Y = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2)."
+      ]
+    },
+    {
+      "h": "Vibrometer and accelerometer",
+      "body": [
+        "Vibrometer: r > 3 or so (very low omega_n: soft spring, large mass). Z is almost equal to Y. It is bulky.",
+        "Accelerometer: r < 0.3 or so (high omega_n: stiff spring, small mass). Z = a / omega_n^2. Damping about 0.7 widens the flat range. It is small and the most used sensor (piezoelectric, strain gauge, MEMS)."
+      ]
+    },
+    {
+      "h": "Velocity pick-up",
+      "body": [
+        "An electrodynamic pick-up has a magnet and coil moving with respect to each other. The output voltage is proportional to the relative velocity, which is proportional to the body velocity when r is large. It needs no power source."
+      ]
+    },
+    {
+      "h": "Frequency-measuring instruments",
+      "body": [
+        "Stroboscope, Fullarton tachometer and Frahm reed: a row of reeds of known natural frequencies, the one that vibrates most gives the frequency of the machine. Also a signal analyser or oscilloscope with a pick-up."
+      ]
+    },
+    {
+      "h": "Sensors and exciters",
+      "body": [
+        "Displacement: LVDT, proximity probe. Velocity: electrodynamic. Acceleration: piezoelectric, strain gauge, MEMS. Exciters: electrodynamic and electrohydraulic shakers, unbalance shaker, impact hammer."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u2-t4-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 520 260' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='60' y='30' width='160' height='190'/><rect x='95' y='95' width='90' height='45' fill='currentColor' fill-opacity='0.15'/><path d='M140 220 l0 -12 l-10 -6 l20 -10 l-20 -10 l20 -10 l-20 -10 l10 -6 l0 -10'/><line x1='95' y1='75' x2='95' y2='95' stroke-dasharray='3 2'/><line x1='185' y1='75' x2='185' y2='95'/><line x1='60' y1='240' x2='220' y2='240'/></g><g stroke='currentColor' fill='none' stroke-width='1.5'><line x1='320' y1='200' x2='500' y2='200'/><line x1='320' y1='200' x2='320' y2='50'/><path d='M320 200 L345 190 L380 160 L400 110 L420 90 L450 78 L500 72' stroke-width='2'/></g><g fill='currentColor' font-size='13'><text x='115' y='122'>mass m</text><text x='150' y='185'>spring k</text><text x='72' y='55'>case (moves with body, y)</text><text x='70' y='256'>vibrating body</text><text x='395' y='220'>r = omega / omega_n</text><text x='330' y='62'>Z / Y</text><text x='420' y='66'>vibrometer</text><text x='335' y='185'>accelerometer</text></g></svg>",
+      "alt": "Seismic instrument: case on the vibrating body with a mass held by a spring; right curve of Z/Y against r",
+      "caption": "Seismic instrument and its response Z/Y. Left of r = 1 it reads acceleration, right of r = 1 it reads displacement.",
+      "explain": [
+        "Case moves with the body; mass lags behind, the relative motion is the signal.",
+        "r much below 1: accelerometer (Z = acceleration / omega_n^2).",
+        "r much above 1: vibrometer (Z = Y)."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "A seismic instrument measures body motion from the relative motion Z of a mass-spring-damper in a case: Z/Y = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2). For r >> 1 it reads displacement; for r << 1 it reads acceleration (Z = a / omega_n^2).",
+    "book": "Rao 10.? : seismic instrument, vibrometer, accelerometer, velometer; Thomson ch. 4.",
+    "simple": "A mass on a long soft spring stays still while you shake your hand: the stretch of the spring tells how much you moved.",
+    "real": "The sensor in a phone or a car airbag is a tiny accelerometer."
+  },
+  "formulas": [
+    {
+      "id": "u2-t4-F1",
+      "name": "Seismic response",
+      "latex": "$$\\frac{Z}{Y}=\\frac{r^2}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}$$",
+      "symbols": [
+        {
+          "sym": "$Z$",
+          "meaning": "relative amplitude",
+          "unit": "m"
+        }
+      ],
+      "when": "All seismic questions.",
+      "conditions": "Base motion Y sin(omega t).",
+      "mistakes": [
+        "confusing relative and absolute motion"
+      ]
+    },
+    {
+      "id": "u2-t4-F2",
+      "name": "Accelerometer range",
+      "latex": "$$Z\\approx\\frac{\\omega^2Y}{\\omega_n^2}=\\frac{a}{\\omega_n^2}$$",
+      "symbols": [
+        {
+          "sym": "$a$",
+          "meaning": "acceleration amplitude",
+          "unit": "m/s^2"
+        }
+      ],
+      "when": "r < 0.3.",
+      "conditions": "",
+      "mistakes": [
+        "forgetting omega_n squared"
+      ]
+    },
+    {
+      "id": "u2-t4-F3",
+      "name": "Undamped pick-up",
+      "latex": "$$Y=\\frac{Z(1-r^2)}{r^2},\\quad \\text{acceleration}=\\omega^2Y$$",
+      "symbols": [
+        {
+          "sym": "$Y$",
+          "meaning": "amplitude of the body",
+          "unit": "m"
+        }
+      ],
+      "when": "Numericals with no damping.",
+      "conditions": "",
+      "mistakes": [
+        "using r from Hz"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u2-t4-e1",
+      "level": "easy",
+      "question": "A vibrometer has omega_n = 10 rad/s and is used at omega = 50 rad/s without damping. Find Z/Y.",
+      "given": [
+        {
+          "sym": "$r$",
+          "val": "5",
+          "unit": ""
+        }
+      ],
+      "find": "Z/Y",
+      "why": "At r = 5 the instrument should read nearly the true displacement.",
+      "steps": [
+        {
+          "say": "Seismic response without damping. WHY: formula Z/Y = r^2/|1 - r^2|.",
+          "latex": "$$\\frac{Z}{Y}=\\frac{25}{|1-25|}=1.042$$"
+        }
+      ],
+      "answer": {
+        "text": "Z/Y = 1.042: reading is 4 percent high"
+      },
+      "check": [
+        {
+          "name": "Z/Y",
+          "py": "25/24",
+          "expect": 1.0416666666666667,
+          "tol": 0.0020833333333333337
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    },
+    {
+      "id": "u2-t4-e2",
+      "level": "exam",
+      "question": "An accelerometer has omega_n = 1000 rad/s and reads a relative amplitude Z = 0.01 mm at a frequency far below omega_n. Find the acceleration amplitude.",
+      "given": [
+        {
+          "sym": "$\\omega_n$",
+          "val": "1000",
+          "unit": "rad/s"
+        },
+        {
+          "sym": "$Z$",
+          "val": "0.01",
+          "unit": "mm"
+        }
+      ],
+      "find": "Acceleration amplitude",
+      "why": "Accelerometer range: a = omega_n^2 Z.",
+      "steps": [
+        {
+          "say": "Convert units. WHY: use metres.",
+          "latex": "$$Z=0.01\\ \\mathrm{mm}=1\\times10^{-5}\\ \\mathrm{m}$$"
+        },
+        {
+          "say": "Acceleration. WHY: Z = a / omega_n^2 for r much below 1.",
+          "latex": "$$a=\\omega_n^2Z=(1000)^2(10^{-5})=10\\ \\mathrm{m/s^2}$$"
+        }
+      ],
+      "answer": {
+        "text": "a = 10 $\\mathrm{m/s}^2$ (about 1.02 g)"
+      },
+      "check": [
+        {
+          "name": "a",
+          "py": "1000**2*0.00001",
+          "expect": 10.0,
+          "tol": 0.02
+        },
+        {
+          "name": "a in g",
+          "py": "1000**2*0.00001/9.81",
+          "expect": 1.019367991845056,
+          "tol": 0.002038735983690112
+        }
+      ],
+      "source": "practice example (not from a paper)"
+    }
+  ],
+  "exam": {
+    "two": "Name the parameters used to quantify vibration; name two sensors.",
+    "three": "Principle of the accelerometer (23-2c); types of sensors and exciters (24-3c).",
+    "seven": "Seismic instrument with sketch and response (m26b-1a); pick-up numericals (18-5a, m26b-1b).",
+    "mistakes": [
+      "not drawing the instrument",
+      "not stating r << 1 for the accelerometer",
+      "mixing up absolute and relative motion",
+      "forgetting to convert N/cm to N/m"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u2-t4-s1",
+        "marks": 2,
+        "q": "When does a seismic instrument work as an accelerometer?",
+        "a": "When omega is much less than omega_n (r < about 0.3); Z = a / omega_n^2."
+      },
+      {
+        "id": "u2-t4-s2",
+        "marks": 2,
+        "q": "When does it work as a vibrometer?",
+        "a": "When r is much more than 1 (about 3 or more); Z is nearly Y."
+      },
+      {
+        "id": "u2-t4-s3",
+        "marks": 3,
+        "q": "List the parameters of vibration.",
+        "a": "Amplitude (displacement, velocity, acceleration; peak, peak-to-peak, RMS), frequency, phase."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u2-t4-m1",
+        "marks": 1,
+        "q": "A good accelerometer has",
+        "options": [
+          "low omega_n",
+          "high omega_n",
+          "zero damping",
+          "large seismic mass"
+        ],
+        "answer": 1,
+        "why": [
+          "That is a vibrometer.",
+          "Correct: it works at r much below 1.",
+          "Damping about 0.7 is used.",
+          "A small mass is used."
+        ]
+      },
+      {
+        "id": "u2-t4-m2",
+        "marks": 1,
+        "q": "For r much greater than 1 the reading Z/Y tends to",
+        "options": [
+          "0",
+          "1",
+          "infinity",
+          "r^2"
+        ],
+        "answer": 1,
+        "why": [
+          "That is for r tending to 0.",
+          "Correct.",
+          "Only at r = 1 with zeta = 0.",
+          "That is for r small."
+        ]
+      },
+      {
+        "id": "u2-t4-m3",
+        "marks": 1,
+        "q": "A velocity pick-up output is proportional to",
+        "options": [
+          "relative velocity",
+          "relative acceleration",
+          "charge",
+          "strain"
+        ],
+        "answer": 0,
+        "why": [
+          "Correct: voltage from a coil moving in a field.",
+          "That is the accelerometer.",
+          "That is a piezoelectric device.",
+          "That is a strain gauge."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Seismic instrument: Z/Y = r^2 / sqrt((1 - r^2)^2 + (2 zeta r)^2).",
+      "Vibrometer: r >> 1, Z = Y, low omega_n.",
+      "Accelerometer: r << 1, Z = a / omega_n^2, high omega_n, zeta about 0.7.",
+      "Velocity pick-up is electrodynamic; accelerometers are piezoelectric, strain gauge or MEMS.",
+      "Measured quantities: amplitude, frequency, phase; V = omega X and A = omega^2 X."
+    ],
+    "oneMinute": "Case on the body, mass on a spring, read Z. Z/Y = r^2/sqrt(...). r large: displacement. r small: acceleration = omega_n^2 Z. Sensors and shakers list."
+  },
+  "pyqRefs": [
+    "24-3c",
+    "23-2c",
+    "18-5a",
+    "18-5b",
+    "m26b-1a",
+    "m26b-1b"
+  ]
+}

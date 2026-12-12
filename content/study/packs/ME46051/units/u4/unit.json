@@ -1,0 +1,307 @@
+{
+ "id": "u4",
+ "no": 4,
+ "title": "Vibration monitoring and sound fundamentals",
+ "syllabus": "Data acquisition, Nyquist sampling, vibration monitoring and severity, SPL / SWL / intensity, decibels, inverse square law, sound fields, loudness",
+ "blurb": "Measure vibration with a sensor, sample it at twice the top frequency, use the FFT to read the spectrum and compare it with a healthy baseline; then the language of sound: decibel levels, the 6 dB rule, sound fields and loudness contours.",
+ "weight": "Q4 slot: 14 marks (2 + 2 + 3 + a 7-mark long part with OR in 2023-2025 papers)",
+ "topicOrder": [
+  "u4-t1",
+  "u4-t2",
+  "u4-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Sampling: f_s, record length, time and frequency resolution",
+   "formula": "$f_s\\ge2f_{max},\\ T=\\dfrac{N}{f_s},\\ \\Delta t=\\dfrac1{f_s},\\ \\Delta f=\\dfrac1T$",
+   "asked": [
+    "24-4a"
+   ],
+   "how": "State Nyquist, f_s = 2 f_max, then T = N / f_s, dt = 1 / f_s, df = 1 / T with units. Check dt x f_s = 1 and df x T = 1."
+  },
+  {
+   "id": "N2",
+   "name": "Decibel arithmetic and inverse square law",
+   "formula": "$L_p=20\\log_{10}\\dfrac p{p_0},\\ \\ L_2=L_1-20\\log_{10}\\dfrac{r_2}{r_1}$",
+   "asked": [
+    "23-4c",
+    "24-4b"
+   ],
+   "how": "20 log for pressure ratios, 10 log for power or intensity. Doubling distance is -6.02 dB, 10 times the distance is -20 dB. Equal sources add +3 dB."
+  },
+  {
+   "id": "N3",
+   "name": "Phon and sone",
+   "formula": "$N=2^{(L_N-40)/10}$",
+   "asked": [
+    "25-4b"
+   ],
+   "how": "Convert phon to sone, multiply by the loudness ratio, convert back. Each doubling of loudness is +10 phon."
+  },
+  {
+   "id": "N4",
+   "name": "Resistance strain gauge on a pressure vessel",
+   "formula": "$\\Delta R=GF\\,\\varepsilon\\,R,\\ \\varepsilon_c=\\dfrac{\\sigma_c-\\mu\\sigma_l}{E}$",
+   "asked": [
+    "m26a-3b"
+   ],
+   "how": "Hoop stress pd/2t, axial stress pd/4t, hoop strain with the Poisson term, then dR = GF x strain x R."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Nyquist criterion",
+    "latex": "$f_s\\ge2f_{max}$",
+    "symbols": "f_s sampling frequency Hz; f_max highest frequency Hz"
+   },
+   {
+    "name": "Record length, dt, df",
+    "latex": "$T=\\dfrac N{f_s},\\ \\Delta t=\\dfrac1{f_s},\\ \\Delta f=\\dfrac1T$",
+    "symbols": "N samples; T s; dt s; df Hz"
+   },
+   {
+    "name": "SPL",
+    "latex": "$L_p=20\\log_{10}\\dfrac p{2\\times10^{-5}}$",
+    "symbols": "p rms pressure Pa"
+   },
+   {
+    "name": "SIL and SWL",
+    "latex": "$L_I=10\\log_{10}\\dfrac I{10^{-12}},\\ L_W=10\\log_{10}\\dfrac W{10^{-12}}$",
+    "symbols": "I W/m^2; W watt"
+   },
+   {
+    "name": "Inverse square law",
+    "latex": "$I=\\dfrac W{4\\pi r^2},\\ \\Delta L=-20\\log_{10}\\dfrac{r_2}{r_1}$",
+    "symbols": "-6.02 dB per doubling of r"
+   },
+   {
+    "name": "Phon to sone",
+    "latex": "$N=2^{(L_N-40)/10}$",
+    "symbols": "N sone; L_N phon; 1 sone = 40 phon"
+   },
+   {
+    "name": "Strain gauge",
+    "latex": "$\\Delta R=GF\\,\\varepsilon\\,R$",
+    "symbols": "GF gauge factor; epsilon strain; R ohm"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Nyquist theorem",
+    "def": "The sampling frequency must be at least twice the highest frequency in the signal."
+   },
+   {
+    "term": "Aliasing",
+    "def": "A false low frequency created when the sampling rate is below twice the highest frequency; prevented by a low-pass filter before the ADC."
+   },
+   {
+    "term": "FFT",
+    "def": "Fast Fourier Transform: converts a time-domain record into a frequency spectrum in N log2 N operations."
+   },
+   {
+    "term": "Vibration signature",
+    "def": "The spectrum of a machine when healthy; later spectra are compared with it."
+   },
+   {
+    "term": "Sound pressure level",
+    "def": "20 log10 (p / 20 micro-pascal) in dB."
+   },
+   {
+    "term": "Audible range",
+    "def": "20 Hz to 20 kHz; 20 micro-pascal (0 dB) to 20 Pa (120 dB)."
+   },
+   {
+    "term": "Phon and sone",
+    "def": "Phon: loudness level, dB of the equally loud 1 kHz tone. Sone: loudness; 1 sone = 40 phon and +10 phon doubles it."
+   },
+   {
+    "term": "Free field and reverberant field",
+    "def": "Free: no reflections, -6 dB per doubling. Reverberant: reflections dominate, SPL nearly constant."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Data acquisition block diagram",
+    "hint": "machine, transducer, signal conditioner with anti-alias filter, ADC, computer or FFT analyser, display"
+   },
+   {
+    "title": "Time waveform and spectrum",
+    "hint": "two sines added on the left, two spectrum lines on the right"
+   },
+   {
+    "title": "Equal loudness contours",
+    "hint": "log frequency 20 Hz to 16 kHz, SPL 0 to 120 dB, curves for threshold, 20, 40, 60, 80, 100 phon, dip at 3 to 4 kHz"
+   },
+   {
+    "title": "Sphere spreading for the 6 dB proof",
+    "hint": "point source, spheres r and 2r, area 4 pi r^2"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "State the Nyquist theorem.",
+    "a": "f_s >= 2 f_max; otherwise aliasing."
+   },
+   {
+    "q": "Reference pressure for SPL?",
+    "a": "20 micro-pascal (2e-5 Pa), 0 dB."
+   },
+   {
+    "q": "Audible frequency range?",
+    "a": "20 Hz to 20 kHz."
+   },
+   {
+    "q": "50 phon is how many sones, and 4 times as loud is what level?",
+    "a": "2 sone; 8 sone, 70 phon."
+   },
+   {
+    "q": "Level change when distance doubles in a free field?",
+    "a": "-6.02 dB (20 log 2)."
+   },
+   {
+    "q": "What is an anechoic chamber?",
+    "a": "A room lined with absorbing wedges, giving a free field with no reflections."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Data acquisition process",
+    "steps": [
+     "Plan: quantity, points, f_max",
+     "Transducer mounted",
+     "Signal conditioner and anti-alias filter",
+     "ADC at f_s >= 2 f_max",
+     "Record N samples, window",
+     "FFT processing",
+     "Display, store, compare with baseline"
+    ],
+    "keywords": [
+     "Nyquist",
+     "ADC",
+     "anti-aliasing",
+     "FFT",
+     "baseline"
+    ]
+   },
+   {
+    "title": "Nyquist numerical",
+    "steps": [
+     "State theorem",
+     "f_s = 2 f_max",
+     "T = N / f_s",
+     "dt = 1 / f_s",
+     "df = 1 / T"
+    ],
+    "keywords": [
+     "f_s",
+     "T",
+     "dt",
+     "df"
+    ]
+   },
+   {
+    "title": "Vibration signature analysis",
+    "steps": [
+     "Define signature and baseline",
+     "Procedure: measure, FFT, compare, trend",
+     "Fault frequencies 1x, 2x, mesh, bearing",
+     "Severity ISO 10816",
+     "Advantages"
+    ],
+    "keywords": [
+     "baseline",
+     "1x unbalance",
+     "2x misalignment",
+     "trend"
+    ]
+   },
+   {
+    "title": "Seven definitions (SPL, SWL, SIL, thresholds, fields)",
+    "steps": [
+     "SPL 20 log p/p0",
+     "SWL 10 log W/W0",
+     "SIL 10 log I/I0",
+     "20 Hz to 20 kHz",
+     "20 micro-pascal and 20 Pa",
+     "free, near, reverberant field"
+    ],
+    "keywords": [
+     "2e-5 Pa",
+     "1e-12",
+     "dB"
+    ]
+   },
+   {
+    "title": "6 dB proof",
+    "steps": [
+     "L_I = 10 log I/I0",
+     "I = W / 4 pi r^2",
+     "ratio r1^2 / r2^2",
+     "-20 log 2 = -6.02 dB"
+    ],
+    "keywords": [
+     "4 pi r^2",
+     "6.02 dB"
+    ]
+   },
+   {
+    "title": "Equal loudness contours",
+    "steps": [
+     "Define loudness, loudness level, phon, sone",
+     "Plot axes and curves",
+     "1 kHz anchor",
+     "low-frequency insensitivity",
+     "peak sensitivity at 3 to 4 kHz",
+     "flattening at high level"
+    ],
+    "keywords": [
+     "phon",
+     "sone",
+     "1 kHz",
+     "ISO 226"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write the formula with the reference value first",
+   "State Nyquist before any sampling number",
+   "Units: Hz, s, dB, Pa, W, W/m^2",
+   "20 log for pressure, 10 log for power",
+   "Label contour axes and curves in phon",
+   "Draw the block diagram with the anti-aliasing filter"
+  ]
+ },
+ "map": [
+  {
+   "h": "Loudness contours and phon-sone: 8 times (25-4b, 25-4e, 24-4c, 19-4c, 18-4b, m24b-2, m18b-3)",
+   "sub": [
+    "25-4e, 24-4c, 19-4c, 18-4b, m24b-2, m18b-3: draw and explain the contours",
+    "25-4b: phon to sone numerical"
+   ]
+  },
+  {
+   "h": "Sound definitions: 6 times (24-4b, 23-4b, 19-4b, m25b-2, m19a-1, 23-4c)",
+   "sub": [
+    "Seven short definitions every year",
+    "23-4c: the 6 dB proof"
+   ]
+  },
+  {
+   "h": "Sampling and data acquisition: 5 times (24-4a, 19-4a, 25-4d, m26a-3a, m26a-3b)",
+   "sub": [
+    "24-4a: the Nyquist numerical",
+    "25-4d, m26a-3a: DAQ block diagram",
+    "m26a-3b: strain gauge"
+   ]
+  },
+  {
+   "h": "FFT, time and frequency domain, signature analysis: 5 times (25-4c, 24-3a, 23-3a, 23-4a, 19-4a)",
+   "sub": [
+    "25-4c and 24-3a: FFT",
+    "23-4a and 19-4a: signature analysis"
+   ]
+  }
+ ]
+}

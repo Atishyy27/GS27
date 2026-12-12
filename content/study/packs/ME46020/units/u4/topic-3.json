@@ -1,0 +1,134 @@
+{
+ "id": "u4-t3",
+ "unit": "u4",
+ "order": 3,
+ "title": "Gauss quadrature",
+ "priority": "medium",
+ "intro": {
+  "what": "Gauss quadrature approximates an integral as a weighted sum of function values at chosen points inside the element.",
+  "why": "Element integrals in isoparametric elements are not polynomial, so they are evaluated numerically.",
+  "learn": [
+   "state the 2-point rule points and weights",
+   "state the exactness degree",
+   "explain reduced integration"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why integrate numerically",
+   "body": [
+    "Isoparametric element integrals are usually not polynomial. Gauss quadrature evaluates the integrand at a few points."
+   ]
+  },
+  {
+   "h": "Points and weights",
+   "body": [
+    "For n points the rule is exact for polynomials up to degree 2n - 1. The 2-point rule uses points plus and minus 1 over root 3, each with weight 1."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Gauss quadrature approximates the integral of f over [-1, 1] as a sum of weights times f at the points. Points and weights are chosen so the rule is exact for polynomials up to degree 2n - 1.",
+  "book": "Two-point rule: points at plus and minus 1 over root 3, weights 1 each.",
+  "simple": "Sample the function at a few clever spots and weight the samples.",
+  "real": "Estimating a crowd by counting a few sections."
+ },
+ "exam": {
+  "format": "State points and weights, substitute, sum; say the order used.",
+  "keywords": [
+   "Gauss points",
+   "weights",
+   "order",
+   "2x2 integration",
+   "exact for polynomials"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t3-s1",
+    "marks": 2,
+    "q": "Give the two-point Gauss rule points and weights on [-1, 1].",
+    "a": "Points plus and minus 1 over root 3, weights 1 each."
+   },
+   {
+    "id": "u4-t3-s2",
+    "marks": 2,
+    "q": "What polynomial degree is a 2-point rule exact for?",
+    "a": "Degree 3, which is 2n - 1 with n = 2."
+   },
+   {
+    "id": "u4-t3-s3",
+    "marks": 3,
+    "q": "What is reduced integration?",
+    "a": "Using fewer Gauss points than needed for full integration; it can relieve locking but may allow spurious zero-energy modes."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t3-m1",
+    "marks": 1,
+    "q": "A 3-point Gauss rule is exact for polynomials up to degree",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "answer": 2,
+    "why": [
+     "Degree 3 is the 2-point result.",
+     "Degree 4 is not 2n - 1.",
+     "Correct: 2 x 3 - 1 = 5.",
+     "6 is too high for n = 3."
+    ]
+   },
+   {
+    "id": "u4-t3-m2",
+    "marks": 1,
+    "q": "The two-point Gauss points on [-1, 1] are",
+    "options": [
+     "0 and 1",
+     "plus and minus 1 over root 3",
+     "plus and minus 1/2",
+     "plus and minus 1"
+    ],
+    "answer": 1,
+    "why": [
+     "0 and 1 are not the 2-point rule.",
+     "Correct: plus and minus 1 over root 3.",
+     "1/2 is not a Gauss point.",
+     "The endpoints are not Gauss points."
+    ]
+   },
+   {
+    "id": "u4-t3-m3",
+    "marks": 1,
+    "q": "The weights of the 2-point rule sum to",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 1,
+    "why": [
+     "The sum is the length of [-1, 1], which is 2.",
+     "Correct: 1 + 1 = 2.",
+     "Three is not the length.",
+     "Four is not the length."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Gauss quadrature is a weighted sum at points.",
+   "Points and weights are tabulated for each order.",
+   "n points are exact up to degree 2n - 1.",
+   "The 2-point rule uses plus and minus 1 over root 3.",
+   "The weights sum to 2 on [-1, 1]."
+  ]
+ }
+}

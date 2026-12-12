@@ -1,0 +1,136 @@
+{
+ "id": "u5-t3",
+ "unit": "u5",
+ "order": 3,
+ "title": "Artificial neuron, logistic regression and binary cross-entropy",
+ "priority": "high",
+ "intro": {
+  "what": "An artificial neuron sums weighted inputs and applies an activation; with a step it computes AND or OR. Logistic regression uses a sigmoid and is trained with binary cross-entropy.",
+  "why": "Two MST and end-sem items ask for the AND/OR neuron and the cost function.",
+  "learn": [
+   "write z = w1 x1 + w2 x2 + b and the step",
+   "AND: w 1,1 b -1.5; OR: w 1,1 b -0.5",
+   "binary cross-entropy formula and 4 properties"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The neuron",
+   "body": [
+    "Compute z = w1 x1 + w2 x2 + b. Output 1 if z is 0 or more, else 0. AND needs b = -1.5 so only (1,1) gives z = 0.5. OR uses b = -0.5."
+   ]
+  },
+  {
+   "h": "The cost",
+   "body": [
+    "Binary cross-entropy L = -[y log p + (1-y) log(1-p)]. It is near 0 when the probability p is right and confident, and large when confident and wrong."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "A neuron computes z = w.x + b and an activation. A step activation gives AND and OR. Logistic regression uses p = sigmoid(z) and the binary cross-entropy cost, which is convex in the weights.",
+  "book": "z = w1x1 + w2x2 + b; step: 1 if z >= 0; L = -[y ln p + (1-y) ln(1-p)]; gradient (p - y) x.",
+  "simple": "Add the inputs with weights, subtract the bias, and switch on if the total is positive.",
+  "real": "A bouncer who lets you in only if enough of the conditions are met."
+ },
+ "exam": {
+  "two": "State the neuron output rule and one bias value for AND.",
+  "three": "Truth table with z for all 4 inputs, and the result.",
+  "seven": "Neuron model, z for each input in order, truth table, then BCE formula, the two numeric values (0.105, 2.303) and the properties.",
+  "mistakes": [
+   "Using bias -1.5 for OR",
+   "Using log base 10 in the BCE examples",
+   "Forgetting to average over samples",
+   "Writing binary entropy instead of cross-entropy"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t3-s1",
+    "marks": 2,
+    "q": "Write the neuron output rule.",
+    "a": "z = w1 x1 + w2 x2 + b; y = 1 if z >= 0, else 0."
+   },
+   {
+    "id": "u5-t3-s2",
+    "marks": 2,
+    "q": "Which bias gives OR?",
+    "a": "b = -0.5 with w1 = w2 = 1."
+   },
+   {
+    "id": "u5-t3-s3",
+    "marks": 3,
+    "q": "Compute L for y = 1, p = 0.9.",
+    "a": "L = -ln(0.9) = 0.105."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t3-m1",
+    "marks": 1,
+    "q": "For AND with w1 = w2 = 1, the bias is",
+    "options": [
+     "-0.5",
+     "-1.5",
+     "0.5",
+     "1.5"
+    ],
+    "answer": 1,
+    "why": [
+     "-0.5 is OR.",
+     "Correct: z = 1 + 1 - 1.5 = 0.5 only at (1,1).",
+     "A positive bias fires too often.",
+     "Positive bias fires too often."
+    ]
+   },
+   {
+    "id": "u5-t3-m2",
+    "marks": 1,
+    "q": "Binary cross-entropy for y = 1, p = 0.1 is about",
+    "options": [
+     "0.105",
+     "0.5",
+     "2.303",
+     "0"
+    ],
+    "answer": 2,
+    "why": [
+     "0.105 is for p = 0.9.",
+     "0.5 is the sigmoid at z = 0.",
+     "Correct: -ln(0.1) = 2.303.",
+     "0 only for perfect confident predictions."
+    ]
+   },
+   {
+    "id": "u5-t3-m3",
+    "marks": 1,
+    "q": "The binary cross-entropy is",
+    "options": [
+     "always negative",
+     "always 0 or more",
+     "always 1",
+     "a sum of inputs"
+    ],
+    "answer": 1,
+    "why": [
+     "Log of a number under 1 is negative, so minus log is positive.",
+     "Correct: L is 0 or more.",
+     "L is not fixed at 1.",
+     "It is a loss, not an input sum."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The neuron computes z = w.x + b, then a step.",
+   "AND: w 1,1 and b = -1.5; OR: w 1,1 and b = -0.5.",
+   "Binary cross-entropy is -[y ln p + (1-y) ln(1-p)], averaged over samples.",
+   "It is 0 or more; 0 only for perfect confident predictions.",
+   "It punishes confident wrong answers: p = 0.1 for y = 1 gives 2.303."
+  ],
+  "oneMinute": "Neuron: z = w1x1 + w2x2 + b, output 1 if z >= 0. AND uses b = -1.5, OR uses b = -0.5. Cross-entropy is -[y ln p + (1-y) ln(1-p)], always 0 or more, and heavy on confident wrong answers."
+ }
+}

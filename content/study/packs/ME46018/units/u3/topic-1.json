@@ -1,0 +1,775 @@
+{
+ "id": "u3-t1",
+ "unit": "u3",
+ "order": 1,
+ "title": "Tyre construction, designation and radii",
+ "priority": "high",
+ "intro": {
+  "what": "A pneumatic tyre is a rubber and cord shell filled with air. Its cross-section, the code printed on its sidewall (such as 245/75 R16) and its radii are exam favourites.",
+  "why": "The aspect ratio and the 245/75 R16 radii question appeared in 2023 and 2025, and the cross-section sketch also came in 2024. These are easy marks if you can draw and calculate.",
+  "where": "Every road vehicle: the tyre is the only part touching the road, so all driving, braking and cornering force passes through it.",
+  "learn": [
+   "Draw a tyre cross-section and label tread, belt, carcass, sidewall, bead.",
+   "Define aspect ratio and decode a signature such as 245/75 R16.",
+   "Calculate rim radius, sidewall height and outer radius in millimetres.",
+   "State the difference between radial and cross-ply (bias) construction."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What a tyre actually is",
+   "body": [
+    "A tyre is a ring of rubber with cords inside it, filled with compressed air. The air carries the weight of the car. The rubber and cords only hold the air in and give shape.",
+    "So a tyre is closer to a strong balloon than to a solid rubber wheel. It also acts as the first spring between the road and the car."
+   ],
+   "analogy": "Like a bicycle tyre, but built to carry much more load and to survive cornering and braking.",
+   "terms": [
+    {
+     "t": "pneumatic",
+     "d": "filled with air"
+    },
+    {
+     "t": "rim",
+     "d": "the metal wheel part the tyre sits on"
+    }
+   ]
+  },
+  {
+   "h": "The parts you must name",
+   "body": [
+    "Cut a tyre across and you see an upside-down U wrapped around the rim. The thick rubber on top is the tread. It touches the road and wears away.",
+    "Under the tread is the belt, a braced layer that keeps the crown flat and stiff. Under that are the carcass plies: layers of cord that run from one side to the other and carry the load.",
+    "At each lower edge sits a bead: a ring of steel wire. It locks the tyre onto the rim. The flexible side wall between tread and bead is the sidewall. A tubeless tyre also has a thin inner liner that holds the air."
+   ],
+   "analogy": "Think of a shoe: tread is the sole, sidewall is the upper, bead is the heel that grips your foot.",
+   "terms": [
+    {
+     "t": "tread",
+     "d": "outer rubber that contacts the road"
+    },
+    {
+     "t": "carcass",
+     "d": "cord layers that carry the load and hold the air pressure"
+    },
+    {
+     "t": "belt",
+     "d": "braced layer under the tread (crown)"
+    },
+    {
+     "t": "bead",
+     "d": "steel-wire ring that anchors the tyre on the rim"
+    },
+    {
+     "t": "sidewall",
+     "d": "flexible side of the tyre between tread and bead"
+    },
+    {
+     "t": "inner liner",
+     "d": "air-retaining rubber lining of a tubeless tyre"
+    }
+   ]
+  },
+  {
+   "h": "Radial or cross-ply?",
+   "body": [
+    "Cross-ply (bias) tyre: the cord layers run diagonally and cross each other. The whole tyre flexes as one piece.",
+    "Radial tyre: carcass cords run straight across at 90 degrees to the centreline of the tread, and a separate belt braces the crown. The sidewall can flex while the tread stays flat on the road.",
+    "Almost all modern cars use radial tyres. That is what the letter R means in the code."
+   ],
+   "terms": [
+    {
+     "t": "cross-ply (bias)",
+     "d": "cords laid diagonally in crossing layers"
+    },
+    {
+     "t": "radial",
+     "d": "carcass cords at 90 degrees to the tread centreline, plus a crown belt"
+    }
+   ]
+  },
+  {
+   "h": "Reading 245/75 R16",
+   "body": [
+    "Take the code 245 / 75 R 16 piece by piece. 245 is the nominal section width in millimetres. 75 is the aspect ratio: sidewall height as a percentage of the width. R means radial. 16 is the rim diameter in inches.",
+    "Aspect ratio is height divided by width, times 100. So 75 means the sidewall is 75 percent as tall as the tyre is wide. A low number (like 45) gives a low-profile, sporty tyre. A high number (like 75) gives a tall, soft sidewall.",
+    "Common trap: R is radial construction, not radius. Another trap: the rim is in inches but the width is in millimetres. Convert 1 in = 25.4 mm before adding."
+   ],
+   "analogy": "Width is like the width of a sandwich, aspect ratio tells you how thick the bread is compared with that width.",
+   "terms": [
+    {
+     "t": "section width",
+     "d": "widest side-to-side dimension of the unloaded tyre"
+    },
+    {
+     "t": "aspect ratio",
+     "d": "section height / section width x 100"
+    }
+   ]
+  },
+  {
+   "h": "Load and speed markings",
+   "body": [
+    "A full tyre marking can carry two more symbols after the size: a load index and a speed symbol. The load index is a code for the greatest load one tyre may carry. The speed symbol is a letter code for the greatest speed it may be used at.",
+    "Exam tip: you are asked to decode only the size part (width, aspect ratio, R, rim). Mention load index and speed symbol in words, do not quote table values you cannot recall."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f1",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 420 320\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><path d=\"M150,250 C120,230 100,170 105,130 C108,90 130,65 160,58 L240,58 C270,65 292,90 295,130 C300,170 280,230 250,250 Z\" fill=\"var(--c1)\" fill-opacity=\"0.35\"/><path d=\"M160,58 L240,58 L240,76 L160,76 Z\" fill=\"var(--c3)\" fill-opacity=\"0.8\"/><path d=\"M180,58 L180,76 M200,58 L200,76 M220,58 L220,76\"/><path d=\"M162,84 L238,84\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/><path d=\"M152,244 C128,222 115,175 118,132 C121,100 138,86 162,80 L238,80 C262,86 279,100 282,132 C285,175 272,222 248,244\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"248\" r=\"8\" fill=\"var(--c4)\"/><circle cx=\"248\" cy=\"248\" r=\"8\" fill=\"var(--c4)\"/><path d=\"M112,266 L150,262 L250,262 L288,266\" stroke-width=\"4\"/><path d=\"M105,130 L105,300 M295,130 L295,300\" stroke-dasharray=\"3 3\" stroke-width=\"1\"/><line x1=\"105\" y1=\"292\" x2=\"295\" y2=\"292\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3a)\" marker-start=\"url(#u3a)\"/><text x=\"200\" y=\"310\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >section width W</text><path d=\"M295,58 L350,58 M255,250 L350,250\" stroke-dasharray=\"3 3\" stroke-width=\"1\"/><line x1=\"340\" y1=\"58\" x2=\"340\" y2=\"250\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3a)\" marker-start=\"url(#u3a)\"/><text x=\"346\" y=\"160\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >section</text><text x=\"346\" y=\"174\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >height H</text><text x=\"200\" y=\"160\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >enclosed air</text><text x=\"20\" y=\"66\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >tread</text><path d=\"M52,62 L158,66\" stroke-width=\"1\"/><text x=\"20\" y=\"92\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >belt (crown)</text><path d=\"M95,88 L160,84\" stroke-width=\"1\"/><text x=\"10\" y=\"175\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >carcass plies</text><path d=\"M82,172 L116,172\" stroke-width=\"1\"/><text x=\"10\" y=\"205\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >sidewall</text><path d=\"M62,202 L108,198\" stroke-width=\"1\"/><text x=\"10\" y=\"240\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >bead (steel wire)</text><path d=\"M105,238 L146,246\" stroke-width=\"1\"/><text x=\"300\" y=\"285\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >rim</text><path d=\"M298,280 L270,268\" stroke-width=\"1\"/></svg>",
+   "alt": "Cross-section of a tyre on a rim showing tread, belt, carcass plies, sidewall, bead, enclosed air, section width W and section height H",
+   "caption": "Tyre cross-section with the two dimensions that make the aspect ratio.",
+   "explain": [
+    "Tread: the thick rubber band at the top that touches the road.",
+    "Belt (crown): the braced layer just under the tread, drawn as a thin dark band.",
+    "Carcass plies: the cord layer that runs up one sidewall, under the crown and down the other sidewall, wrapping round each bead.",
+    "Bead: the steel-wire ring at each lower edge that locks the tyre on the rim.",
+    "W is the widest point side to side; H is from the rim seat to the top of the tread. Aspect ratio = H/W x 100."
+   ],
+   "source": "own simplified schematic, parts after Heisler p280-281 and instinct-notebook s1"
+  },
+  {
+   "id": "u3-f2",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 420 300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><circle cx=\"150\" cy=\"150\" r=\"130\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><circle cx=\"150\" cy=\"150\" r=\"68.3\" fill=\"var(--c2)\" fill-opacity=\"0.45\"/><circle cx=\"150\" cy=\"150\" r=\"4\" fill=\"currentColor\"/><line x1=\"150\" y1=\"150\" x2=\"243\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3b)\" /><text x=\"205\" y=\"95\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" transform=\"rotate(-44 205 95)\">R = 386.95 mm</text><line x1=\"150\" y1=\"150\" x2=\"102\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3b)\" /><text x=\"30\" y=\"206\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >rim radius 203.2 mm</text><path d=\"M219,150 L280,150\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"219\" y1=\"170\" x2=\"280\" y2=\"170\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3b)\" marker-start=\"url(#u3b)\"/><text x=\"250\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >h = 183.75 mm</text><text x=\"285\" y=\"215\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >D = 406.4 + 2(183.75)</text><text x=\"285\" y=\"232\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >= 773.9 mm</text><text x=\"285\" y=\"250\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >R = D/2 = 386.95 mm</text></svg>",
+   "alt": "Side view of a wheel showing rim radius 203.2 mm, tyre section height 183.75 mm and outer radius 386.95 mm for a 245/75 R16 tyre",
+   "caption": "Radii of a 245/75 R16 tyre, drawn to scale.",
+   "explain": [
+    "Inner disc: the rim. Rim diameter is 16 in = 406.4 mm, so rim radius = 203.2 mm.",
+    "Ring between the rim and the outer circle: the sidewall height h = 0.75 x 245 = 183.75 mm.",
+    "Outer circle: nominal unloaded outer radius R = 203.2 + 183.75 = 386.95 mm.",
+    "This is the geometric (nominal, unloaded) radius. The loaded static radius and the rolling radius are smaller, see topic 4."
+   ],
+   "source": "own diagram, numbers from instinct-notebook s2 (Heisler p288-289)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Tread rubber on the outside, with grooves for water drainage.",
+   "Belt or breaker under the tread braces the crown and limits growth.",
+   "Carcass plies of cord (textile or steel) carry the load; ends wrap round the beads.",
+   "Steel-wire beads anchor the casing on the rim; flexible sidewalls protect the carcass.",
+   "Tubeless tyres have an air-retaining inner liner."
+  ],
+  "working": [
+   "Inflation pressure presses outward on the carcass; the cords carry that tension.",
+   "The tyre deflects where it meets the road, forming the contact patch.",
+   "Load is carried by the air pressure acting over the patch plus a little by sidewall stiffness.",
+   "Rubber hysteresis in the repeated flexing creates heat, which is the source of rolling resistance."
+  ],
+  "types": [
+   {
+    "name": "Radial",
+    "desc": "Carcass cords at 90 degrees to the tread centreline; separate crown belt; flexible sidewall, stable tread."
+   },
+   {
+    "name": "Cross-ply (bias)",
+    "desc": "Cords run diagonally in crossing layers; sidewall and tread flex together."
+   },
+   {
+    "name": "Tubeless",
+    "desc": "Air held by an inner liner, no separate tube."
+   }
+  ],
+  "functions": [
+   "Carry vehicle weight on a cushion of air.",
+   "Transmit driving and braking force to the road.",
+   "Generate lateral force for cornering.",
+   "Absorb small road shocks as a first spring."
+  ],
+  "advantages": [
+   "Radial: stiff belt keeps the tread flat, giving more even contact and good grip.",
+   "Radial: flexible sidewall improves ride.",
+   "Tubeless: simpler fitting and slow, safer leak."
+  ],
+  "disadvantages": [
+   "Cross-ply: tread squirms as the whole tyre flexes, giving more wear and heat.",
+   "Low aspect ratio: harsher ride and more risk of rim damage."
+  ],
+  "applications": [
+   "Radial: cars, trucks and buses.",
+   "Cross-ply: older vehicles and some specialist or off-road use."
+  ],
+  "terms": [
+   "tread",
+   "belt",
+   "carcass ply",
+   "bead",
+   "sidewall",
+   "inner liner",
+   "aspect ratio",
+   "radial",
+   "cross-ply",
+   "rim diameter"
+  ]
+ },
+ "definitions": {
+  "dense": "A pneumatic tyre is an air-filled toroidal casing of rubber-covered cord plies, anchored on the rim by steel beads and braced under the tread by a belt, that supports the vehicle load and transmits traction, braking and cornering forces to the road.",
+  "book": "Aspect ratio is the section height divided by the section width, expressed as a percentage; in 245/75 R16 the 245 is the nominal width in mm, 75 the aspect ratio, R radial construction and 16 the rim diameter in inches (Heisler, printed p288-289).",
+  "simple": "A tyre is a strong air-filled rubber ring. Aspect ratio tells how tall its side is compared with its width.",
+  "real": "On a tyre marked 245/75 R16 the sidewall is three-quarters as tall as the tyre is wide, which is why an SUV tyre looks tall and soft while a low-profile sports tyre looks thin."
+ },
+ "formulas": [
+  {
+   "id": "u3-t1-F1",
+   "name": "Section height from aspect ratio",
+   "latex": "$$h=\\frac{AR}{100}\\,W$$",
+   "symbols": [
+    {
+     "sym": "$h$",
+     "meaning": "section (sidewall) height",
+     "unit": "mm"
+    },
+    {
+     "sym": "$AR$",
+     "meaning": "aspect ratio, the second number in the code",
+     "unit": "%"
+    },
+    {
+     "sym": "$W$",
+     "meaning": "nominal section width, the first number in the code",
+     "unit": "mm"
+    }
+   ],
+   "when": "Whenever the question gives a tyre signature and asks for any dimension.",
+   "conditions": "Nominal, unloaded tyre.",
+   "mistakes": [
+    "Using AR as 75 instead of 0.75.",
+    "Taking h as the whole height (it is only one sidewall)."
+   ]
+  },
+  {
+   "id": "u3-t1-F2",
+   "name": "Outer diameter and radius",
+   "latex": "$$D=d_{rim}+2h,\\qquad R=\\frac{D}{2}$$",
+   "symbols": [
+    {
+     "sym": "$d_{rim}$",
+     "meaning": "rim diameter = rim inches x 25.4",
+     "unit": "mm"
+    },
+    {
+     "sym": "$D$",
+     "meaning": "nominal outer diameter",
+     "unit": "mm"
+    },
+    {
+     "sym": "$R$",
+     "meaning": "nominal outer radius",
+     "unit": "mm"
+    }
+   ],
+   "when": "For the radii of a tyre of given signature.",
+   "conditions": "Geometric unloaded result. It is not the rolling radius.",
+   "mistakes": [
+    "Forgetting to double h: the sidewall appears above and below the rim.",
+    "Adding inches to millimetres without converting."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t1-e1",
+   "level": "easy",
+   "question": "A tyre is marked 205/55 R16. Find the sidewall height and the outer radius.",
+   "given": [
+    {
+     "sym": "$W$",
+     "val": "205",
+     "unit": "mm"
+    },
+    {
+     "sym": "$AR$",
+     "val": "55",
+     "unit": "%"
+    },
+    {
+     "sym": "$d_{rim}$",
+     "val": "16",
+     "unit": "in"
+    }
+   ],
+   "find": "h and R in mm",
+   "formulaRef": "u3-t1-F2",
+   "why": "The signature gives width, aspect ratio and rim; the two formulas turn them into lengths.",
+   "steps": [
+    {
+     "say": "Rim diameter in mm.",
+     "latex": "$$d_{rim}=D_{in}\\times25.4=16\\times25.4=406.4\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Sidewall height.",
+     "latex": "$$h=AR\\times W=0.55\\times205=112.75\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Outer diameter then radius.",
+     "latex": "$$D=d_{rim}+2h=406.4+2(112.75)=631.9\\ \\mathrm{mm},\\quad R=\\frac{D}{2}=315.95\\ \\mathrm{mm}$$"
+    }
+   ],
+   "answer": {
+    "text": "h = 112.75 mm, R = 315.95 mm"
+   },
+   "interpret": "The tyre is about 632 mm tall overall, so the wheel centre is roughly 316 mm above flat ground when unloaded.",
+   "check": [
+    {
+     "name": "h",
+     "py": "0.55*205",
+     "expect": 112.75,
+     "tol": 0.01
+    },
+    {
+     "name": "D",
+     "py": "16*25.4+2*0.55*205",
+     "expect": 631.9,
+     "tol": 0.01
+    },
+    {
+     "name": "R",
+     "py": "(16*25.4+2*0.55*205)/2",
+     "expect": 315.95,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t1-e2",
+   "level": "exam",
+   "question": "Determine the tyre radii for a tyre having the signature 245/75 R16 (asked 2023 for 3 marks and 2025 for 2 marks).",
+   "given": [
+    {
+     "sym": "$W$",
+     "val": "245",
+     "unit": "mm"
+    },
+    {
+     "sym": "$AR$",
+     "val": "75",
+     "unit": "%"
+    },
+    {
+     "sym": "$d_{rim}$",
+     "val": "16",
+     "unit": "in"
+    }
+   ],
+   "find": "rim radius, section height, outer radius",
+   "formulaRef": "u3-t1-F2",
+   "why": "All required radii follow from the signature alone, so no loads or speeds are needed.",
+   "steps": [
+    {
+     "say": "Rim diameter and rim radius.",
+     "latex": "$$d_{rim}=D_{in}\\times25.4=16\\times25.4=406.4\\ \\mathrm{mm},\\quad r_{rim}=\\frac{d_{rim}}{2}=203.2\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Section height.",
+     "latex": "$$h=AR\\times W=0.75\\times245=183.75\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Outer diameter.",
+     "latex": "$$D=d_{rim}+2h=406.4+2(183.75)=773.9\\ \\mathrm{mm}$$"
+    },
+    {
+     "say": "Outer radius.",
+     "latex": "$$R=\\frac{773.9}{2}=386.95\\ \\mathrm{mm}=0.38695\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "Rim radius 203.2 mm, section height 183.75 mm, outer diameter 773.9 mm, outer radius 386.95 mm"
+   },
+   "interpret": "These are nominal geometric radii of an unloaded tyre. Under load the axle height (static loaded radius) is smaller.",
+   "check": [
+    {
+     "name": "rim radius",
+     "py": "16*25.4/2",
+     "expect": 203.2,
+     "tol": 0.01
+    },
+    {
+     "name": "h",
+     "py": "0.75*245",
+     "expect": 183.75,
+     "tol": 0.01
+    },
+    {
+     "name": "D",
+     "py": "16*25.4+2*0.75*245",
+     "expect": 773.9,
+     "tol": 0.01
+    },
+    {
+     "name": "R",
+     "py": "(16*25.4+2*0.75*245)/2",
+     "expect": 386.95,
+     "tol": 0.01
+    }
+   ],
+   "source": "instinct-notebook s2 (Heisler p288-289)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Aspect ratio: one line formula, one line meaning, then a small cross-section sketch with W and H marked. For the radii: write the formula, the three numbers and the final radius with units.",
+   "keywords": [
+    "section height",
+    "section width",
+    "percentage",
+    "H/W x 100",
+    "nominal"
+   ],
+   "drawing": "Cross-section with W and H dimension arrows (figure u3-f1)."
+  },
+  "three": {
+   "format": "Decode the code (245 width, 75 aspect ratio, R radial, 16 rim in inches), convert 16 in to 406.4 mm, find h = 183.75 mm, D = 773.9 mm, R = 386.95 mm.",
+   "keywords": [
+    "25.4 mm per inch",
+    "rim diameter",
+    "2h",
+    "nominal radius"
+   ],
+   "drawing": "Optional side view with rim radius and outer radius marked (figure u3-f2)."
+  },
+  "seven": {
+   "format": "2024 asked cross-section plus tread patterns for 7 marks. Give a neat labelled cross-section, name each part in one line, then draw the tread patterns (see topic 2).",
+   "keywords": [
+    "tread",
+    "belt",
+    "carcass plies",
+    "bead wire",
+    "sidewall",
+    "inner liner",
+    "radial"
+   ],
+   "drawing": "Labelled cross-section: tread, belt, carcass, sidewall, bead, rim, with W and H.",
+   "structure": [
+    "One-line definition of a pneumatic tyre.",
+    "Labelled cross-section.",
+    "One line per part and what it does.",
+    "Radial versus cross-ply difference in two lines.",
+    "Closing line on aspect ratio."
+   ]
+  },
+  "mistakes": [
+   "Writing R as radius rather than radial.",
+   "Adding 16 (inches) to 183.75 (mm) without converting.",
+   "Using only h instead of 2h in the diameter.",
+   "Calling the nominal radius the rolling radius."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t1-s1",
+    "marks": 2,
+    "q": "What is aspect ratio of a tyre?",
+    "a": "Section height divided by section width, as a percentage. For 245/75 R16 the sidewall height is 75 percent of 245 mm."
+   },
+   {
+    "id": "u3-t1-s2",
+    "marks": 2,
+    "q": "Name the five main parts of a tyre cross-section.",
+    "a": "Tread, belt (crown), carcass plies, sidewall and bead (plus inner liner in a tubeless tyre)."
+   },
+   {
+    "id": "u3-t1-s3",
+    "marks": 3,
+    "q": "Distinguish radial from cross-ply construction.",
+    "a": "Radial: carcass cords at 90 degrees to the tread centreline with a separate belt. Cross-ply: cords diagonal in crossing layers, tread and sidewall flex together."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t1-m1",
+    "marks": 1,
+    "q": "In the signature 205/55 R16, what does 55 represent?",
+    "options": [
+     "Rim diameter in inches",
+     "Aspect ratio in percent",
+     "Speed rating",
+     "Section width in mm"
+    ],
+    "answer": 1,
+    "why": [
+     "Rim diameter is the last number, 16.",
+     "Correct: 55 is the aspect ratio, sidewall height as % of width.",
+     "Speed rating is a letter, not in the size part.",
+     "Section width is 205, the first number."
+    ]
+   },
+   {
+    "id": "u3-t1-m2",
+    "marks": 1,
+    "q": "The steel-wire ring that locks the tyre on the rim is the",
+    "options": [
+     "tread",
+     "belt",
+     "bead",
+     "sidewall"
+    ],
+    "answer": 2,
+    "why": [
+     "The tread is the road-contact rubber.",
+     "The belt braces the crown under the tread.",
+     "Correct: the bead anchors the casing on the rim.",
+     "The sidewall is the flexible side between tread and bead."
+    ]
+   },
+   {
+    "id": "u3-t1-m3",
+    "marks": 1,
+    "q": "In a radial tyre the carcass cords run",
+    "options": [
+     "diagonally, crossing the next layer",
+     "at 90 degrees to the tread centreline",
+     "parallel to the tread centreline",
+     "only inside the tread"
+    ],
+    "answer": 1,
+    "why": [
+     "That describes cross-ply.",
+     "Correct: radial cords cross at 90 degrees, braced by a crown belt.",
+     "Cords parallel to the centreline would not carry the load across the section.",
+     "Cords run through the sidewalls, not only the tread."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t1-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "Find the outer radius of a 195/65 R15 tyre.",
+    "given": [],
+    "find": "outer radius in mm",
+    "steps": [
+     {
+      "say": "Rim diameter.",
+      "latex": "$$d_{rim}=D_{in}\\times25.4=15\\times25.4=381\\ \\mathrm{mm}$$"
+     },
+     {
+      "say": "Section height.",
+      "latex": "$$h=AR\\times W=0.65\\times195=126.75\\ \\mathrm{mm}$$"
+     },
+     {
+      "say": "Outer diameter and radius.",
+      "latex": "$$D=d_{rim}+2h=381+2(126.75)=634.5\\ \\mathrm{mm},\\quad R=\\frac{D}{2}=317.25\\ \\mathrm{mm}$$"
+     }
+    ],
+    "answer": {
+     "text": "R = 317.25 mm"
+    },
+    "check": [
+     {
+      "name": "R",
+      "py": "(15*25.4+2*0.65*195)/2",
+      "expect": 317.25,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Rim diameter in mm",
+      "latex": "$$d_{rim}=D_{in}\\times25.4$$"
+     },
+     {
+      "name": "Section height",
+      "latex": "$$h=AR\\times W$$"
+     },
+     {
+      "name": "Outer diameter and radius",
+      "latex": "$$D=d_{rim}+2h,\\quad R=\\frac{D}{2}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t1-n2",
+    "marks": 2,
+    "level": "easy",
+    "question": "A tyre has section width 225 mm and section height 135 mm. Find its aspect ratio.",
+    "given": [],
+    "find": "aspect ratio",
+    "steps": [
+     {
+      "say": "Aspect ratio = h/W x 100.",
+      "latex": "$$AR=\\frac{135}{225}\\times100=60\\%$$"
+     }
+    ],
+    "answer": {
+     "text": "60 %, so the code reads 225/60"
+    },
+    "check": [
+     {
+      "name": "AR",
+      "py": "135/225*100",
+      "expect": 60,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Aspect ratio",
+      "latex": "$$AR=\\frac{h}{W}\\times100$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t1-n3",
+    "marks": 3,
+    "level": "hard",
+    "question": "Out-of-balance mass 100 g sits 250 mm from the wheel centre (wheel-balance example). When the car reaches 160 km/h, with rolling diameter 0.5 m, find the wheel speed in rev/min and the centrifugal force of the mass.",
+    "given": [
+     {
+      "sym": "$m$",
+      "val": "0.1",
+      "unit": "kg"
+     },
+     {
+      "sym": "$R$",
+      "val": "0.25",
+      "unit": "m"
+     },
+     {
+      "sym": "$V$",
+      "val": "160",
+      "unit": "km/h"
+     },
+     {
+      "sym": "$D$",
+      "val": "0.5",
+      "unit": "m"
+     }
+    ],
+    "find": "N in rev/min and F in N",
+    "steps": [
+     {
+      "say": "Speed in m/s.",
+      "latex": "$$V=\\frac{160}{3.6}=44.44\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Wheel speed from the rolling circumference.",
+      "latex": "$$N=\\frac{V}{\\pi D}\\times60=\\frac{44.44}{\\pi\\times0.5}\\times60=1697.65\\ \\mathrm{rev/min}$$"
+     },
+     {
+      "say": "Angular speed in rad/s (rolling radius D/2 = 0.25 m).",
+      "latex": "$$\\omega=\\frac{V}{D/2}=\\frac{44.44}{0.25}=177.8\\ \\mathrm{rad/s}$$"
+     },
+     {
+      "say": "Centrifugal force of the mass at its own radius R = 0.25 m from the centre.",
+      "latex": "$$F=m\\,\\omega^2 R=0.1\\times177.8^2\\times0.25=790.1\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "N = 1697.65 rev/min, F = 790.1 N"
+    },
+    "source": "Heisler p301-302 (wheel balancing section; not a core exam topic)",
+    "check": [
+     {
+      "name": "N",
+      "py": "160/3.6/(pi*0.5)*60",
+      "expect": 1697.65,
+      "tol": 0.05
+     },
+     {
+      "name": "F",
+      "py": "0.1*(160/3.6/0.25)**2*0.25",
+      "expect": 790.1,
+      "tol": 0.1
+     },
+     {
+      "name": "omega",
+      "py": "160/3.6/0.25",
+      "expect": 177.78,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Speed conversion",
+      "latex": "$$v=\\frac{V}{3.6}$$"
+     },
+     {
+      "name": "Wheel speed",
+      "latex": "$$N=\\frac{V}{\\pi D}\\times60,\\quad \\omega=\\frac{V}{D/2}$$"
+     },
+     {
+      "name": "Centrifugal force",
+      "latex": "$$F=m\\,\\omega^2 R$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A tyre is an air-filled cord-and-rubber shell: the air carries the load.",
+   "Cross-section parts: tread, belt, carcass plies, sidewall, bead (and inner liner if tubeless).",
+   "Aspect ratio = section height / section width x 100.",
+   "In 245/75 R16: 245 mm width, 75 % aspect ratio, R radial, 16 in rim.",
+   "Outer radius = (rim in mm + 2 x 0.75 x 245) / 2 = 386.95 mm; convert inches first."
+  ],
+  "formulas": [
+   "u3-t1-F1",
+   "u3-t1-F2"
+  ],
+  "mustDraw": [
+   "u3-f1",
+   "u3-f2"
+  ],
+  "oneMinute": "Draw the inverted U: tread on top, belt under it, carcass plies round the beads, sidewalls on both sides. W is the width, H the height, AR = H/W x 100. For 245/75 R16: rim 406.4 mm, h = 183.75 mm, D = 773.9 mm, R = 386.95 mm."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler tyre construction and radii (PDF page = printed + 9)",
+    "page": "printed p280-281, 288-289"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-3a",
+  "25-3a",
+  "23-3c",
+  "25-3b"
+ ],
+ "sources": [
+  "Heisler p280-281, 288-289, 301-302",
+  "instinct-notebook Unit 3 s1-2",
+  "book-numericals-u3 bk-u3-2"
+ ],
+ "gap": "No real drawing of a tyre cross-section was in the catalog, so the cross-section is an own schematic. Load index and speed-symbol tables are not in the sources, so no table values are given.",
+ "gallery": [
+  {
+   "id": "u3-t1-g1",
+   "concept": "Tyre construction: carcass, belt, bead and tread",
+   "search": "tyre cross section carcass belt bead diagram",
+   "items": [
+    {
+     "file": "img/web/u3/tire-scheme.png",
+     "alt": "Tyre cross-section with numbered parts",
+     "caption": "Numbered parts: tread, carcass ply, bead, rim, sidewall.",
+     "credit": {
+      "title": "File:Tire scheme.svg",
+      "author": "Stanisław Skowron",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Tire_scheme.svg"
+     }
+    },
+    {
+     "file": "img/web/u3/tire-plies.png",
+     "alt": "Patent drawing of cross-ply tyre carcass",
+     "caption": "Plies laid at an angle beta to the centre line; bias vs radial is set by this angle.",
+     "credit": {
+      "title": "File:Tire plies.png",
+      "author": "Duduk; Alexander",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Tire_plies.png"
+     }
+    }
+   ]
+  }
+ ]
+}

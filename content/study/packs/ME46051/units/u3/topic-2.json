@@ -1,0 +1,280 @@
+{
+  "id": "u3-t2",
+  "unit": "u3",
+  "order": 2,
+  "title": "Coupled vibration: pitch and bounce of a vehicle",
+  "priority": "medium",
+  "intro": {
+    "what": "A car body on front and rear springs can bounce (go up and down) and pitch (nod). If the springs are not balanced about the centre of gravity (C.G.) the two motions are coupled, and you solve a 2 x 2 frequency equation with the coupling term $k_rl_2-k_fl_1$.",
+    "why": "MST-2 Sep 2019 asked this at 10 marks (m19b-2). It is the only coupled-vibration question in the papers, so it is a likely 'fresh' numerical.",
+    "learn": [
+      "write the force and moment equations about the C.G.",
+      "find J = m k_g^2",
+      "build the 2 x 2 matrix with the coupling term",
+      "solve the quadratic and describe the modes"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Bounce and pitch",
+      "body": [
+        "Bounce is the C.G. moving up and down by $x$. Pitch is a small rotation $\\theta$ of the body about the C.G. The front axle moves $x-l_1\\theta$ and the rear $x+l_2\\theta$ (small angles).",
+        "Each spring force acts on the body: a force on the C.G. and a moment about it."
+      ]
+    },
+    {
+      "h": "Why they are coupled",
+      "body": [
+        "The coupling term is $k_rl_2-k_fl_1$. If front and rear springs balance (this term is zero) a force at the C.G. makes pure bounce and a moment makes pure pitch, and the frequencies are $\\sqrt{(k_f+k_r)/m}$ and $\\sqrt{(k_fl_1^2+k_rl_2^2)/J}$.",
+        "If it is not zero (as in m19b-2) every mode is a mix, and the two frequencies are pushed apart compared with the uncoupled values."
+      ]
+    },
+    {
+      "h": "Reading the modes",
+      "body": [
+        "The mode shape $\\theta/x$ tells where the body pivots: $x/\\theta$ is the distance of the node from the C.G. The mode with the node far from the C.G. is mainly bounce; with the node near the C.G. it is mainly pitch."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "u3-t2-f1",
+      "kind": "svg",
+      "svg": "<svg viewBox='0 0 520 185' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='110' y='50' width='300' height='50' rx='8'/><circle cx='260' cy='75' r='5' fill='currentColor'/><line x1='150' y1='100' x2='150' y2='150'/><line x1='370' y1='100' x2='370' y2='150'/><line x1='120' y1='150' x2='400' y2='150'/><line x1='150' y1='158' x2='260' y2='158' stroke-width='1'/><line x1='260' y1='158' x2='370' y2='158' stroke-width='1'/><text x='150' y='125' font-size='14' fill='currentColor' stroke='none' text-anchor='middle'>kf</text><text x='370' y='125' font-size='14' fill='currentColor' stroke='none' text-anchor='middle'>kr</text><text x='205' y='173' font-size='14' fill='currentColor' stroke='none' text-anchor='middle'>l1</text><text x='315' y='173' font-size='14' fill='currentColor' stroke='none' text-anchor='middle'>l2</text><text x='260' y='40' font-size='14' fill='currentColor' stroke='none' text-anchor='middle'>C.G.: bounce x, pitch theta</text></g></svg>",
+      "alt": "Car body with C.G. and springs kf and kr at distances l1 and l2",
+      "caption": "Vehicle model: bounce x and pitch theta of the C.G.",
+      "explain": [
+        "l1 is front axle to C.G. and l2 is rear axle to C.G.",
+        "Small angles: front axle moves x - l1 theta, rear moves x + l2 theta.",
+        "J = m k_g^2 with k_g the radius of gyration."
+      ]
+    }
+  ],
+  "definitions": {
+    "dense": "Pitch and bounce: $m\\ddot x+(k_f+k_r)x+(k_rl_2-k_fl_1)\\theta=0$, $J\\ddot\\theta+(k_rl_2-k_fl_1)x+(k_fl_1^2+k_rl_2^2)\\theta=0$, solved as a 2-DOF system.",
+    "book": "A vehicle with front and rear suspension stiffness; if $k_fl_1=k_rl_2$ the equations are uncoupled.",
+    "simple": "A car body can go up and down and nod; if the springs are lopsided the two motions mix.",
+    "real": "A car going over a bump bounces and then nods nose down and up."
+  },
+  "formulas": [
+    {
+      "id": "u3-t2-F1",
+      "name": "Pitch and bounce equations",
+      "latex": "$$m\\ddot x+(k_f+k_r)x+(k_rl_2-k_fl_1)\\theta=0,\\ J\\ddot\\theta+(k_rl_2-k_fl_1)x+(k_fl_1^2+k_rl_2^2)\\theta=0$$",
+      "symbols": [
+        {
+          "sym": "$x$",
+          "meaning": "bounce of C.G.",
+          "unit": "m"
+        },
+        {
+          "sym": "$\\theta$",
+          "meaning": "pitch angle",
+          "unit": "rad"
+        },
+        {
+          "sym": "$J$",
+          "meaning": "moment of inertia $=mk_g^2$",
+          "unit": "kg m^2"
+        }
+      ],
+      "when": "Vehicle on two springs.",
+      "conditions": "Small angles, rigid body.",
+      "mistakes": [
+        "wrong sign of l1 and l2 terms",
+        "using the radius of gyration as J"
+      ]
+    },
+    {
+      "id": "u3-t2-F2",
+      "name": "Uncoupled frequencies",
+      "latex": "$$\\omega_b=\\sqrt{\\frac{k_f+k_r}{m}},\\ \\omega_p=\\sqrt{\\frac{k_fl_1^2+k_rl_2^2}{J}}$$",
+      "symbols": [
+        {
+          "sym": "$\\omega_b$",
+          "meaning": "bounce frequency",
+          "unit": "rad/s"
+        },
+        {
+          "sym": "$\\omega_p$",
+          "meaning": "pitch frequency",
+          "unit": "rad/s"
+        }
+      ],
+      "when": "Only when $k_fl_1=k_rl_2$.",
+      "conditions": "Coupling term zero.",
+      "mistakes": [
+        "using these when the springs are not balanced"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u3-t2-e1",
+      "level": "exam",
+      "question": "A vehicle m = 1200 kg, radius of gyration 1.0 m, equal springs 20 kN/m front and rear, l1 = l2 = 1.2 m. Find the bounce and pitch frequencies. (Practice numbers.)",
+      "given": [
+        {
+          "sym": "$m$",
+          "val": "1200",
+          "unit": "kg"
+        },
+        {
+          "sym": "$k_f=k_r$",
+          "val": "20000",
+          "unit": "N/m"
+        },
+        {
+          "sym": "$l_1=l_2$",
+          "val": "1.2",
+          "unit": "m"
+        },
+        {
+          "sym": "$k_g$",
+          "val": "1.0",
+          "unit": "m"
+        }
+      ],
+      "find": "omega_b, omega_p",
+      "why": "Coupling term k_r l2 - k_f l1 is zero, so the two motions separate.",
+      "steps": [
+        {
+          "say": "Coupling term is zero: $20000(1.2)-20000(1.2)=0$, so uncoupled."
+        },
+        {
+          "say": "Bounce.",
+          "latex": "$$\\omega_b=\\sqrt{\\frac{40000}{1200}}=5.774\\ \\mathrm{rad/s}$$"
+        },
+        {
+          "say": "Pitch with $J=1200(1)^2=1200$.",
+          "latex": "$$\\omega_p=\\sqrt{\\frac{2(20000)(1.44)}{1200}}=6.928\\ \\mathrm{rad/s}$$"
+        }
+      ],
+      "answer": {
+        "text": "$\\omega_{b}$ = 5.774 rad/s, $\\omega_{p}$ = 6.928 rad/s"
+      },
+      "check": [
+        {
+          "name": "coupling term",
+          "py": "20000*1.2-20000*1.2",
+          "expect": 0.0,
+          "tol": 1e-09
+        },
+        {
+          "name": "omega_b",
+          "py": "sqrt(40000/1200)",
+          "expect": 5.773502691896258,
+          "tol": 5.773502691896258e-06
+        },
+        {
+          "name": "omega_p",
+          "py": "sqrt((20000*1.2**2+20000*1.2**2)/1200)",
+          "expect": 6.928203230275509,
+          "tol": 6.9282032302755086e-06
+        }
+      ],
+      "source": "practice example"
+    }
+  ],
+  "exam": {
+    "two": "Define pitch and bounce; state when they are uncoupled.",
+    "three": "Write the equations of motion of the vehicle for pitch and bounce.",
+    "seven": "Equations of motion with the coupling term, matrix form, frequency equation, two roots, mode shapes, and the position of the nodes.",
+    "mistakes": [
+      "using the uncoupled formulas when coupling is non-zero",
+      "taking J = k_g instead of m k_g^2",
+      "mixing the sign of l1 and l2"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u3-t2-s1",
+        "marks": 2,
+        "q": "What are pitch and bounce?",
+        "a": "Bounce: up-down motion of the C.G.; pitch: rotation of the body about the lateral axis through the C.G."
+      },
+      {
+        "id": "u3-t2-s2",
+        "marks": 2,
+        "q": "When are pitch and bounce uncoupled?",
+        "a": "When k_f l_1 = k_r l_2, so the coupling term in both equations is zero."
+      },
+      {
+        "id": "u3-t2-s3",
+        "marks": 3,
+        "q": "Write J for a body of mass m and radius of gyration k_g.",
+        "a": "J = m k_g^2 (kg m^2)."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u3-t2-m1",
+        "marks": 1,
+        "q": "The coupling term in the pitch-bounce equations is",
+        "options": [
+          "k_f + k_r",
+          "k_r l_2 - k_f l_1",
+          "k_f l_1^2",
+          "m k_g^2"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the bounce stiffness.",
+          "Correct.",
+          "That is part of the pitch stiffness.",
+          "That is the moment of inertia."
+        ]
+      },
+      {
+        "id": "u3-t2-m2",
+        "marks": 1,
+        "q": "Moment of inertia from the radius of gyration is",
+        "options": [
+          "m k_g",
+          "m k_g^2",
+          "k_g^2/m",
+          "m^2 k_g"
+        ],
+        "answer": 1,
+        "why": [
+          "Dimensions are wrong.",
+          "Correct: J = m k_g^2.",
+          "Dimensions are wrong.",
+          "Dimensions are wrong."
+        ]
+      },
+      {
+        "id": "u3-t2-m3",
+        "marks": 1,
+        "q": "Coupling between pitch and bounce pushes the two frequencies",
+        "options": [
+          "together",
+          "apart",
+          "to zero",
+          "to infinity"
+        ],
+        "answer": 1,
+        "why": [
+          "Coupling does the opposite.",
+          "Correct: one goes below and one above the uncoupled values.",
+          "No.",
+          "No."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Bounce is up-down of the C.G.; pitch is rotation about it.",
+      "Equations: force and moment balance with front axle x - l1 theta and rear x + l2 theta.",
+      "Coupling term k_r l_2 - k_f l_1; zero means uncoupled.",
+      "J = m k_g^2.",
+      "Solve the 2 x 2 quadratic and describe each mode by its node position."
+    ],
+    "oneMinute": "Bounce x, pitch theta, equations with coupling kr l2 minus kf l1, J = m kg squared, determinant gives two frequencies."
+  },
+  "pyqRefs": [
+    "m19b-2"
+  ]
+}

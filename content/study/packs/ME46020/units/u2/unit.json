@@ -1,0 +1,121 @@
+{
+ "id": "u2",
+ "no": 2,
+ "title": "1-D elements",
+ "syllabus": "1-D Elements: Formulation for 1-D applications, linear bar element, quadratic element, shape functions. Application to thermal and fluid flow problems.",
+ "blurb": "Bar elements from shape functions to assembled stiffness, with the same form used for heat conduction and torsion.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (attempt any two of parts (a), (b), (c), 7 marks each).",
+ "topicOrder": [
+  "u2-t1",
+  "u2-t2",
+  "u2-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Stepped bar: displacement and stress",
+   "formula": "$[K]\\{u\\}=\\{F\\}$",
+   "asked": [],
+   "how": "Element k = AE/L for each element, assemble by node, apply supports, solve for u, stress = E times strain."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Linear bar stiffness",
+    "latex": "$[k]=\\frac{AE}{L}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}$",
+    "symbols": "A area; E modulus; L element length"
+   },
+   {
+    "name": "Linear shape functions",
+    "latex": "$N_1=1-\\frac{x}{L},\\ N_2=\\frac{x}{L}$",
+    "symbols": "x measured from node 1"
+   },
+   {
+    "name": "Conduction element",
+    "latex": "$[k]=\\frac{k_t A}{L}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}$",
+    "symbols": "k_t thermal conductivity; A area; L length"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Element stiffness",
+    "def": "Matrix relating nodal forces to nodal displacements for one element."
+   },
+   {
+    "term": "Assembly",
+    "def": "Adding element matrices into the global matrix using node connectivity."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Stepped bar with elements and nodes",
+    "hint": "label each element, node number, area and length"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Write the stiffness matrix of a 2-node bar.",
+    "a": "k = (AE/L) times [[1, -1], [-1, 1]]."
+   },
+   {
+    "q": "What does assembly do?",
+    "a": "It adds each element matrix into the global matrix at its node numbers."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Stepped bar: stiffness, displacement and stress",
+    "steps": [
+     "sketch the bar and number nodes and elements",
+     "write each element stiffness with its own A and L",
+     "assemble the global matrix",
+     "apply the support condition",
+     "solve for nodal displacements",
+     "stress = E times strain in each element"
+    ],
+    "keywords": [
+     "assembly",
+     "boundary condition",
+     "stress",
+     "reaction"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write k for every element with its own A and L",
+   "Show assembly node by node",
+   "Apply boundary conditions before solving",
+   "Give stress with units"
+  ]
+ },
+ "map": [
+  {
+   "h": "★ Stepped bar: 4x",
+   "sub": [
+    "2023 Q2(a), 2024 Q2(a) both ends fixed, 2025 Q2(c), MST Q2",
+    "k = EA/L each, assemble, BC, solve, stress = E(u2-u1)/L, reactions"
+   ]
+  },
+  {
+   "h": "★ Bar element stiffness derivation: 2x",
+   "sub": [
+    "2024 Q2(b), 2025 Q2(b) (with distributed load)",
+    "k = EA/L[1 -1; -1 1], f = cL/2{1, 1}"
+   ]
+  },
+  {
+   "h": "★ Shape functions, linear + quadratic bar: 2x + assignment",
+   "sub": [
+    "2023 Q2(c), 2025 Q2(a) (+ A1 Q18)",
+    "Derive, plot, sum Ni = 1; quadratic ends dip to -1/8"
+   ]
+  },
+  {
+   "h": "Bar + spring, 3 elements: 1x",
+   "sub": [
+    "2024 Q2(c)"
+   ]
+  }
+ ]
+}

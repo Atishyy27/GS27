@@ -1,0 +1,138 @@
+{
+ "id": "u2-t1",
+ "unit": "u2",
+ "order": 1,
+ "title": "Descriptive statistics and EDA",
+ "priority": "high",
+ "intro": {
+  "what": "Descriptive statistics summarise a sample by where it is centred and how spread out it is. EDA plots show the shape.",
+  "why": "Every test in this unit starts from a sample mean and a sample variance, so these must be fast and accurate.",
+  "learn": [
+   "write mean, median, mode, variance and MAD with their formulas",
+   "compute them for a small sample with a deviation column",
+   "say the main property of each measure",
+   "name the plot to use for each data type"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Centre: mean, median, mode",
+   "body": [
+    "Mean = sum / n. Median = middle value after sorting. Mode = most frequent value.",
+    "Mean is pulled by outliers; median is not. Mode is the only one usable for categories."
+   ]
+  },
+  {
+   "h": "Spread: variance and MAD",
+   "body": [
+    "Variance = sum of squared deviations from the mean, divided by n-1 for a sample.",
+    "MAD (mean absolute deviation) = average of |x - mean|. Same units as the data, no squaring."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Sample mean is the sum over n. Sample variance divides the sum of squared deviations from the mean by n-1. MAD divides the sum of absolute deviations from the mean by n. Median is the middle sorted value. Mode is the most frequent value.",
+  "book": "x-bar = (1/n) sum x_i; s^2 = (1/(n-1)) sum (x_i - x-bar)^2; MAD = (1/n) sum |x_i - x-bar|.",
+  "simple": "Centre is where most values sit. Spread is how far they stray.",
+  "real": "Average marks of a class, and how far marks scatter around that average."
+ },
+ "exam": {
+  "two": "Write the formula, then one property (e.g. median ignores extremes).",
+  "three": "Formula, worked example with the deviation column, property for each.",
+  "seven": "All five measures with formulas and the example, then the plot list for 4 marks.",
+  "mistakes": [
+   "dividing the variance by n instead of n-1 for a sample",
+   "median of an even-size set: forgetting to average the two middle values",
+   "MAD with squares (that is variance) or with signs (sums to 0)"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t1-s1",
+    "marks": 2,
+    "q": "Define the mean absolute deviation (MAD).",
+    "a": "MAD = (1/n) sum |x_i - x-bar|, the average absolute distance from the mean."
+   },
+   {
+    "id": "u2-t1-s2",
+    "marks": 2,
+    "q": "Why is the median robust to outliers?",
+    "a": "It depends only on the middle value(s) after sorting, not on how large the extremes are."
+   },
+   {
+    "id": "u2-t1-s3",
+    "marks": 3,
+    "q": "Which plot shows the five-number summary, and what does it show?",
+    "a": "Box plot: min, Q1, median, Q3, max, and outliers beyond 1.5 IQR."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t1-m1",
+    "marks": 1,
+    "q": "Which measure is least affected by one very large value?",
+    "options": [
+     "Mean",
+     "Median",
+     "Variance",
+     "Range"
+    ],
+    "answer": 1,
+    "why": [
+     "The mean moves toward the large value.",
+     "Correct: the median depends only on the middle value.",
+     "The variance grows with the square of the large value.",
+     "The range is set by the largest value directly."
+    ]
+   },
+   {
+    "id": "u2-t1-m2",
+    "marks": 1,
+    "q": "The sample variance divides the sum of squared deviations by",
+    "options": [
+     "n",
+     "n-1",
+     "n+1",
+     "2n"
+    ],
+    "answer": 1,
+    "why": [
+     "n gives the population variance, not the sample one.",
+     "Correct: n-1 corrects the bias.",
+     "n+1 is not used.",
+     "2n is not used."
+    ]
+   },
+   {
+    "id": "u2-t1-m3",
+    "marks": 1,
+    "q": "Which plot checks whether data follows a normal distribution?",
+    "options": [
+     "Pie chart",
+     "Q-Q plot",
+     "Bar chart",
+     "Line chart"
+    ],
+    "answer": 1,
+    "why": [
+     "A pie chart shows shares of a whole.",
+     "Correct: points on a straight line mean the data matches the distribution.",
+     "A bar chart shows counts per category.",
+     "A line chart shows change over an order or time."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Mean is the sum over n; median is the middle sorted value; mode is the most frequent value.",
+   "Sample variance divides by n-1 and is in squared units.",
+   "MAD is the average absolute deviation and is in the data's units.",
+   "Median and MAD resist outliers; mean and variance do not.",
+   "Box plot shows the five-number summary; Q-Q plot checks the distribution shape."
+  ],
+  "oneMinute": "Centre: mean, median, mode. Spread: variance (n-1, squared units) and MAD (absolute, data units). Pick the plot by data type: histogram or box for numbers, bar or pie for categories, scatter for two variables, Q-Q for normality."
+ }
+}

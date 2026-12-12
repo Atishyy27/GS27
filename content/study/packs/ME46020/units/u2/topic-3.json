@@ -1,0 +1,135 @@
+{
+ "id": "u2-t3",
+ "unit": "u2",
+ "order": 3,
+ "title": "1-D heat conduction and torsion elements",
+ "priority": "medium",
+ "intro": {
+  "what": "Steady 1-D heat conduction and torsion of a uniform shaft obey equations of the same form as an axial bar, so the element matrices have the same pattern.",
+  "why": "The same element form covers three problems with different constants.",
+  "learn": [
+   "state the governing equation of 1-D conduction",
+   "state the torsion constant that replaces AE",
+   "write a conduction element matrix"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Heat conduction",
+   "body": [
+    "Steady 1-D conduction with no source: d/dx(k dT/dx) = 0. The element matrix has the bar pattern, with k A in place of A E."
+   ]
+  },
+  {
+   "h": "Torsion",
+   "body": [
+    "Torsion of a circular shaft: T = G J dtheta/dx. The element matrix uses G J / L in place of A E / L."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "Steady 1-D conduction and torsion of a uniform shaft are governed by equations of the same form as an axial bar, so the element stiffness is a material constant times area or polar moment divided by length.",
+  "book": "Analogy: temperature corresponds to displacement, heat flux to force, k A to A E, and G J to A E.",
+  "simple": "Heat moves along a bar the way force moves along a bar, with different constants.",
+  "real": "A heated rod, or a twisted shaft."
+ },
+ "exam": {
+  "format": "State the governing equation, write the element matrix with its constant, assemble.",
+  "keywords": [
+   "conduction",
+   "torsion",
+   "GJ",
+   "heat flux",
+   "temperature",
+   "analogy"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t3-s1",
+    "marks": 2,
+    "q": "Name the analogy between a bar and 1-D conduction.",
+    "a": "Temperature corresponds to displacement, and k A corresponds to A E."
+   },
+   {
+    "id": "u2-t3-s2",
+    "marks": 2,
+    "q": "Which constant replaces AE in torsion?",
+    "a": "G J, where J is the polar moment of inertia."
+   },
+   {
+    "id": "u2-t3-s3",
+    "marks": 3,
+    "q": "Give the element matrix of a 2-node conduction element.",
+    "a": "(k A / L) times [[1, -1], [-1, 1]], with conductivity k, area A and length L."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t3-m1",
+    "marks": 1,
+    "q": "The torsion element stiffness uses",
+    "options": [
+     "EI/L^3",
+     "GJ/L",
+     "AE/L^2",
+     "k/L"
+    ],
+    "answer": 1,
+    "why": [
+     "EI/L^3 is the beam bending form.",
+     "Correct: GJ/L.",
+     "AE/L^2 has the wrong power of L.",
+     "k/L does not contain G or J."
+    ]
+   },
+   {
+    "id": "u2-t3-m2",
+    "marks": 1,
+    "q": "The unknown at a node in steady conduction is",
+    "options": [
+     "heat flux",
+     "temperature",
+     "conductivity",
+     "area"
+    ],
+    "answer": 1,
+    "why": [
+     "Heat flux is a derived quantity.",
+     "Correct: temperature is the nodal unknown.",
+     "Conductivity is a material property.",
+     "Area is a geometry input."
+    ]
+   },
+   {
+    "id": "u2-t3-m3",
+    "marks": 1,
+    "q": "Steady 1-D conduction with no source obeys",
+    "options": [
+     "d/dx(k dT/dx) = 0",
+     "d2u/dx2 = 1",
+     "d4w/dx4 = 0",
+     "omega^2 = k/m"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: the steady conduction equation with no source.",
+     "That is not the conduction equation.",
+     "That is the beam equation without load.",
+     "That is a vibration relation."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Conduction and torsion have the bar pattern.",
+   "Temperature replaces displacement in conduction.",
+   "GJ replaces AE in torsion.",
+   "Conduction element: (kA/L) times [[1, -1], [-1, 1]].",
+   "Assemble and apply conditions as for a bar."
+  ]
+ }
+}

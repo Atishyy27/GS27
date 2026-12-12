@@ -1,0 +1,639 @@
+ME46051 Vibration & Noise Control (SGSITS). Math is LaTeX between $ signs.
+
+UNIT 2: Forced vibration, whirling, measurement  (14 marks in the paper: short parts 2+2+3 and one 7-mark part with OR)
+
+WHAT THIS UNIT IS: A machine pushed by a harmonic force or a moving support: how big the vibration is, how much of it reaches the floor, when a rotating shaft whirls wildly, and how instruments measure it.
+
+A. DEFINITIONS (write these word for word)
+- Resonance: Exciting frequency equals the natural frequency (r = 1): large amplitude, 90 degrees phase.
+- Transmissibility: Ratio of transmitted force (or body motion) to the applied force (or base motion).
+- Critical speed of a shaft: Shaft speed equal to its bending natural frequency; whirl amplitude is largest.
+- Whirling: Rotation of the bent shaft about the bearing axis.
+- Phase reversal: Above the critical speed the centre of gravity lies between the shaft centre and the bearing axis.
+- Quality factor: Peak amplification Q = 1/(2 zeta).
+- Seismic instrument: Mass-spring-damper in a case on the body; the relative motion is read.
+- Vibrometer / accelerometer: Seismic instrument used at r >> 1 (reads displacement) / r << 1 (reads acceleration).
+
+B. FORMULAS (symbols and SI units after the colon)
+- Natural frequency: $\omega_n=\sqrt{k/m},\ \ f_n=\omega_n/2\pi$   [k N/m, m kg, omega_n rad/s]
+- Magnification factor: $M=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$   [r = omega/omega_n, zeta = c/(2 sqrt(km)); X = (F0/k) M]
+- Phase angle: $\tan\phi=\dfrac{2\zeta r}{1-r^2}$   [0, 90, 180 degrees below, at and above resonance]
+- Peak amplitude: $r=\sqrt{1-2\zeta^2},\ \ X_{max}=\dfrac{F_0/k}{2\zeta\sqrt{1-\zeta^2}}$   [zeta below 0.707]
+- Undamped amplitude: $X=\dfrac{F_0}{|k-m\omega^2|}$   [negative bracket: 180 degrees phase]
+- Transmissibility: $TR=\dfrac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$   [equals 1 at r = sqrt 2; isolation for r above sqrt 2]
+- Road frequency: $\omega=\dfrac{2\pi v}{\lambda},\ \ v_c=\dfrac{\omega_n\lambda}{2\pi}$   [v m/s (km/h / 3.6), lambda m]
+- Whirl: $\dfrac{y}{e}=\dfrac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$   [undamped r^2/(1 - r^2); critical speed sqrt(k/m)]
+- Seismic instrument: $\dfrac{Z}{Y}=\dfrac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$   [r >> 1 vibrometer, r << 1 accelerometer Z = a/omega_n^2]
+- Quality factor: $Q=\dfrac{1}{2\zeta}=\dfrac{\omega_n}{\omega_2-\omega_1}$   [half-power frequencies omega_1, omega_2]
+
+C. NUMERICAL PATTERNS (how each type is solved)
+- N1 SDOF forced amplitude, resonance, damping ratio (force on the mass): $X=\dfrac{F_0/k}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$, undamped $X=\dfrac{F_0}{|k-m\omega^2|}$  -> method: Convert Hz or rpm to rad/s, springs in parallel add, find omega_n, r and zeta, then X. For two amplitudes divide the equations so F0/k cancels. A negative k - m omega^2 means 180 degrees phase.
+- N2 Support motion and transmissibility (vehicle on a road, isolators): $TR=\dfrac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$, $\omega=\dfrac{2\pi v}{\lambda}$  -> method: k to N/m, v to m/s, omega = 2 pi v/lambda, r = omega/omega_n, then X = Y x TR. Critical speed is v = omega_n lambda/(2 pi).
+- N3 Critical speed and whirl amplitude of a shaft with a disc: $\omega_c=\sqrt{k/m}$, $\dfrac{y}{e}=\dfrac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$  -> method: I = pi d^4/64, k = 48EI/L^3 (pinned) or 192EI/L^3 (fixed), omega_c = sqrt(k/m), N = 60 omega/(2 pi). Whirl y from r and zeta. Stress from M = F L/4 with F = k y.
+- N4 Seismic instrument (vibration pick-up): $\dfrac{Z}{Y}=\dfrac{r^2}{|1-r^2|}$ (undamped), accelerometer $Z=a/\omega_n^2$  -> method: Find omega_n, r. Y = Z(1 - r^2)/r^2, acceleration = omega^2 Y. Read the question for relative or absolute displacement.
+
+D. THEORY ANSWER FRAMES (7-mark and short answers: points in writing order)
+- Peak amplitude of a damped system (24-2d): X = (F0/k)/sqrt(...) | minimise D = (1 - r^2)^2 + 4 zeta^2 r^2 | dD/dr = 0 gives r = sqrt(1 - 2 zeta^2) | X_max = (F0/k)/(2 zeta sqrt(1 - zeta^2))
+    keywords: derivative, sqrt(1 - 2 zeta^2), zeta < 0.707
+- Damped whirl derivation (19-2c): O, S, G figure | x and y equations | complex variable | R = e r^2/sqrt(...) | phase and limits
+    keywords: eccentricity, self-centring, phase reversal
+- Vehicle on a sine road (23-2e): k in N/m | omega_n | v_c = omega_n lambda/2 pi | X = Y TR at r = 1 | X at the given speed
+    keywords: transmissibility, critical speed, 2 pi v/lambda
+- Seismic instrument (m26b-1a): sketch | equation for z | Z/Y and phi | vibrometer r >> 1 | accelerometer r << 1
+    keywords: relative motion, omega_n, pick-up
+
+E. DIAGRAMS TO DRAW
+- Magnification factor against r for several zeta: peak near r = 1, all curves start at 1, fall below 1 after r = 1.4
+- Transmissibility curve: all curves cross TR = 1 at r = 1.414; shade the isolation region
+- Whirling disc: O, S, G: bearing axis O, shaft centre S at y, centre of gravity G at e beyond S
+- Seismic instrument: case on the body, mass m, spring k, damper c, relative motion z
+
+F. LAST-MINUTE CHECKLIST
+- Convert Hz, rpm, km/h, kgf and cm first
+- Springs in parallel: stiffnesses add
+- Write r and zeta before any amplitude
+- State the sign (phase) of the response above resonance
+- Draw the O, S, G or seismic instrument figure in theory questions
+- Every number with its unit, and a CHECK line at the end
+
+
+===== PAST PAPER MAP (Unit 2: Forced vibration, whirling, measurement) =====
+Source: real ME46051 papers, SGSITS Indore. End-sem = 3 h, 70 marks, 5 questions (one per unit, usually 2+2+3+7 style parts, OR options). MST = mid-sem test.
+Total past parts in this unit: 33 (24 end-sem, 9 MST).
+
+Marks from this unit in each end-sem (OR options counted):
+- End-sem Nov-Dec 2025: 21 marks over 5 parts
+- End-sem Nov 2024: 20 marks over 4 parts
+- End-sem Dec 2023: 21 marks over 5 parts
+- End-sem Nov 2019: 21 marks over 3 parts
+- End-sem Nov 2018: 35 marks over 7 parts
+
+How often each numerical type was asked (ids = year-question+part, m = MST):
+- N1 SDOF forced amplitude, resonance, damping ratio (force on the mass): asked 11 times -> End-sem Nov-Dec 2025 Q2(d) [7m], End-sem Nov 2024 Q2(c) [3m], End-sem Nov 2024 Q2(d) OR [7m], End-sem Dec 2023 Q2(d) [7m], End-sem Nov 2019 Q2(a) [7m], End-sem Nov 2018 Q2(b) [7m], End-sem Nov 2018 Q2(c) [7m], MST-1 Sep 2026 Q2(a) [5m], MST-1 Aug 2025 Q3 [5m], MST-2 Sep 2019 Q1 [10m], MST-2 Sep 2018 Q2 [Nonem]
+- N2 Support motion and transmissibility (vehicle on a road, isolators): asked 6 times -> End-sem Nov-Dec 2025 Q2(c) [3m], End-sem Dec 2023 Q2(d) OR [7m], End-sem Nov 2019 Q2(b) [7m], End-sem Nov 2018 Q2(a) [7m], End-sem Nov 2018 Q3(a) [7m], MST-2 Sep 2018 Q1 [Nonem]
+- N3 Critical speed and whirl amplitude of a shaft with a disc: asked 3 times -> End-sem Nov-Dec 2025 Q2(d) OR [7m], MST-1 Aug 2025 Q2 [5m], End-sem Nov 2018 Q3(c) [7m]
+- N4 Seismic instrument (vibration pick-up): asked 2 times -> End-sem Nov 2018 Q5(a) [Nonem], MST-2 Oct 2026 Q1(b) [5m]
+
+Every past question in this unit with its full worked answer, newest first. The answers and numbers were computed and checked in Python; explain them, do not change them.
+
+### End-sem Nov-Dec 2025 | Q2(a) | 2 marks | type theory/other | id 25-2a
+QUESTION: For an undamped single degree of freedom system, write the values of phase angle (i) before resonance; (ii) At resonance; (iii) After resonance.
+WHY THIS METHOD: In an undamped system the displacement is either exactly in step with the force or exactly opposite to it. The sign of (k - m omega^2) decides which.
+  Formula: for a damped system the phase lag of displacement behind the force is given below. WHY: it comes from the vector (complex) solution of m x'' + c x' + k x = F0 sin(omega t). $$\tan\phi=\frac{2\zeta r}{1-r^2}$$
+  Put zeta = 0 (undamped). WHY: with no damping there is no energy loss, so the lag can only be 0 or 180 degrees. $$\tan\phi=0$$
+  (i) Before resonance, r < 1: (1 - r^2) is positive, so phi = 0 degrees. WHY: the spring force dominates, the mass moves in step with the force. $$\phi=0^\circ$$
+  (ii) At resonance, r = 1: (1 - r^2) = 0, so tan phi tends to infinity and phi = 90 degrees (the amplitude is infinite). WHY: the applied force then balances the velocity-dependent term, the displacement lags by a quarter cycle. $$\phi=90^\circ$$
+  (iii) After resonance, r > 1: (1 - r^2) is negative, so phi = 180 degrees. WHY: the inertia force dominates, the mass moves opposite to the force. $$\phi=180^\circ$$
+  CHECK: the sign of (k - m omega^2) is +, 0, - in the three regions, which is why the phase jumps 0, 90, 180 degrees. In a damped system the same change is smooth and passes through 90 degrees at r = 1.
+ANSWER: (i) $\phi$ = 0 degrees, (ii) $\phi$ = 90 degrees, (iii) $\phi$ = 180 degrees.
+SKETCH: Phase angle phi (0 to 180 degrees) against r: a step for zeta = 0, a smooth S-curve through 90 degrees at r = 1 for damped.
+EXAM TIP: Draw the small phase-versus-r sketch (0 flat, rising to 180) for the extra mark.
+
+### End-sem Nov-Dec 2025 | Q2(b) | 2 marks | type theory/other | id 25-2b
+QUESTION: What is Quality factor, How it is helpful in determining damping ratio?
+WHY THIS METHOD: Q tells how sharp the resonance peak is. A narrow, tall peak means light damping. Measuring the width of the peak on a test gives zeta without knowing c.
+  Definition: the quality factor Q is the amplification of the response at resonance, Q = X_res / X_static (the peak magnification factor). $$Q=\frac{X_{res}}{\delta_{st}}=\frac{1}{2\zeta}$$
+  WHY: at r = 1 the magnification factor is M = 1/(2 zeta), so Q = 1/(2 zeta) for small damping.
+  Half-power points: the two frequencies omega_1 and omega_2 on either side of resonance where the amplitude falls to Q/sqrt(2) times the static value (power falls to half). WHY: power is proportional to amplitude squared, so half power means amplitude divided by sqrt(2). $$M=\frac{Q}{\sqrt2}\ \Rightarrow\ \omega_1,\ \omega_2$$
+  For small damping the width of the peak is: bandwidth = omega_2 - omega_1 = 2 zeta omega_n. WHY: solving 1/sqrt((1-r^2)^2 + (2 zeta r)^2) = 1/(2 zeta sqrt2) gives r^2 = 1 - 2 zeta^2 plus or minus 2 zeta sqrt(1+zeta^2), so r_2 - r_1 is about 2 zeta. $$Q=\frac{\omega_n}{\omega_2-\omega_1}\ ,\qquad \zeta=\frac{\omega_2-\omega_1}{2\omega_n}=\frac{1}{2Q}$$
+  Use: measure the frequency-response curve, read Q (peak / static) or the bandwidth, then get zeta. Example: Q = 10 gives zeta = 1/(2 x 10) = 0.05. $$\zeta=\frac{1}{2(10)}=0.05$$
+  CHECK: larger Q means smaller zeta (sharper peak). zeta is dimensionless and below 1 for an under-damped system.
+ANSWER: Q = $X_{res}$/$X_{static}$ = 1/(2 $\zeta$) = $\omega_{n}$/($\omega_{2}$ - $\omega_{1}$); so $\zeta$ = 1/(2Q) = ($\omega_{2}$ - $\omega_{1}$)/(2 $\omega_{n}$).
+ASSUMPTIONS: The example Q = 10 is a practice value, not from the paper.
+SKETCH: Amplitude against frequency: peak height Q (or X_res), horizontal line at peak/sqrt(2) cutting the curve at omega_1 and omega_2.
+EXAM TIP: Draw the response curve and mark omega_1, omega_n, omega_2 at heights Q/sqrt(2) and Q.
+
+### End-sem Nov-Dec 2025 | Q2(c) | 3 marks | type N2 | id 25-2c
+QUESTION: A machine of mass m=200 kg is mounted on an isolator with stiffness k=1.0×10^6 N/m and damping ratio ζ=0.05. The machine rests on a base that vibrates harmonically at f=30 Hz. Find out Force transmissibility ratio.
+GIVEN: $m=200\ \mathrm{kg},\ k=1000000\ \mathrm{N/m},\ \zeta=0.05,\ f=30\ \mathrm{Hz}$
+TO FIND: Force transmissibility ratio TR
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: Force transmissibility compares the force reaching the foundation with the force acting. Get r = omega/omega_n first, then use the transmissibility formula.
+  Step 1: natural frequency. WHY: the isolator behaves as a spring-mass-damper, so its natural frequency is sqrt(k/m). $$\omega_n=\sqrt{\frac{k}{m}}=\sqrt{\frac{1000000}{200}}=70.71\ \mathrm{rad/s}$$
+  Step 2: forcing frequency in rad/s. WHY: omega = 2 pi f converts cycles per second to radians per second. $$\omega=2\pi f=2\pi(30)=188.5\ \mathrm{rad/s}$$
+  Step 3: frequency ratio. WHY: transmissibility depends only on r and zeta. $$r=\frac{\omega}{\omega_n}=\frac{188.5}{70.71}=2.666$$
+  Step 4: damping term. WHY: 2 zeta r appears in both numerator and denominator. $$2\zeta r=2(0.05)(2.666)=0.2666$$
+  Step 5: numerator and denominator. WHY: numerator is the effect of the damper force passing through; denominator is the dynamic stiffness. $$\text{num}=\sqrt{1+(0.2666)^2}=1.035,\qquad \text{den}=\sqrt{(1-7.106)^2+(0.2666)^2}=6.112$$
+  Step 6: transmissibility ratio. $$TR=\frac{1.035}{6.112}=0.1693$$
+  CHECK: r = 2.666 is greater than sqrt(2) = 1.414, so TR < 1 and the isolator really isolates. The machine is above resonance, so r > 1 is a good design.
+ANSWER: Force transmissibility ratio TR = 0.1693 (about 17 percent of the force reaches the base).
+ASSUMPTIONS: The disturbance is treated as a harmonic force or base motion at 30 Hz; the same expression gives force transmitted to the base and motion transmitted to the machine.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/tr_mf.png): Transmissibility and magnification factor against frequency ratio for several damping ratios. Points: TR = sqrt(1+(2 zeta r)^2) / sqrt((1-r^2)^2+(2 zeta r)^2); MF = 1/sqrt((1-r^2)^2+(2 zeta r)^2). | Both peak near r = 1; damping lowers the peak. | All TR curves pass through 1 at r = sqrt 2; isolation (TR < 1) only for r > sqrt 2. | Above sqrt 2, more damping raises TR: use low damping for isolation, enough to pass resonance safely. | MF tends to 0 for large r; MF = 1 at r = 0.
+EXAM TIP: Write the formula first, then r, then substitute. Do not forget the 1 + (2 zeta r)^2 in the numerator.
+
+### End-sem Nov-Dec 2025 | Q2(d) | 7 marks | type N1 | id 25-2d
+QUESTION: An automotive engine weighing 250 kg is supported on four springs with linear characteristics. Each of the front two springs has a stiffness of 20 MN/m while the stiffness of each rear spring is 36 MN/m.. If harmonic excitation F = Fsinωt. where F = 1000N; and ω = frequency of excitation. Find out (i) the engine speed (in rpm), at which resonance is likely to occur (ii) Response of the mass at 65 Hz and 170 Hz excitation frequencies.
+GIVEN: $m=250\ \mathrm{kg}$, front springs $2\times20$ MN/m, rear springs $2\times36$ MN/m; $F=1000\sin\omega t$ N
+TO FIND: Resonance speed in rpm; Response at 65 Hz and 170 Hz
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Undamped forced amplitude): $$X=\frac{F_0}{|k-m\omega^2|}$$  where F_0 force amplitude (N); k total stiffness (N/m); m mass (kg); omega exciting frequency (rad/s)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: The four springs are in parallel (all carry the same deflection), so stiffnesses add. Resonance occurs at omega = omega_n. For the undamped system X = F0/(k - m omega^2).
+  Step 1: total stiffness. WHY: springs sharing one deflection are in parallel, stiffnesses add. $$k=2(20\times10^6)+2(36\times10^6)=1.120\times 10^{8}\ \mathrm{N/m}$$
+  Step 2: natural frequency. WHY: resonance happens when the exciting frequency equals this. $$\omega_n=\sqrt{\frac{k}{m}}=\sqrt{\frac{1.120\times 10^{8}}{250}}=669.3\ \mathrm{rad/s}\ (f_n=106.5\ \mathrm{Hz})$$
+  (i) Resonance speed. WHY: N rpm = omega x 60 / 2 pi. $$N=\frac{60\,\omega_n}{2\pi}=\frac{60(669.3)}{2\pi}=6392\ \mathrm{rpm}$$
+  (ii) Undamped steady-state amplitude. WHY: with c = 0 the formula of the damped case reduces to this, the sign of the denominator gives the phase. $$X=\frac{F_0}{k-m\omega^2}$$
+  At 65 Hz: omega = 2 pi (65) = 408.4 rad/s, r = 0.6102 (below resonance). $$m\omega^2=41699079,\quad k-m\omega^2=70300921\ \mathrm{N/m}$$
+  Amplitude at 65 Hz. WHY: positive denominator, so the motion is in phase with the force. $$X=\frac{1000}{70300921}=1.422\times 10^{-5}\ \mathrm{m}=14.22\ \mu\mathrm{m}$$
+  At 170 Hz: omega = 2 pi (170) = 1068 rad/s, r = 1.596 (above resonance). $$m\omega^2=2.852\times 10^{8},\quad k-m\omega^2=-1.732\times 10^{8}\ \mathrm{N/m}$$
+  Amplitude at 170 Hz. WHY: the negative sign means the motion is opposite to the force (phase 180 degrees); the size is the modulus. $$X=\frac{1000}{-1.732\times 10^{8}}=-5.773\times 10^{-6}\ \mathrm{m}\ \Rightarrow\ |X|=5.773\ \mu\mathrm{m}$$
+  CHECK: omega_n (669.3 rad/s = 106.5 Hz) lies between 65 and 170 Hz, so one response is in phase and one is reversed. The 65 Hz amplitude is larger because it is nearer resonance.
+ANSWER: (i) Resonance at N = 6392 rpm ($\omega_{n}$ = 669.3 rad/s). (ii) 65 Hz: X = 14.22 micrometre in phase; 170 Hz: X = 5.773 micrometre, 180 degrees out of phase.
+ASSUMPTIONS: Weight 250 kg is taken as the mass 250 kg; damping is not given, so the system is undamped. | All four springs act in parallel.
+EXAM TIP: Convert Hz to rad/s before using the formula. Write the minus sign above resonance.
+
+### End-sem Nov-Dec 2025 | Q2(d) OR (OR) | 7 marks | type N3 | id 25-2e
+QUESTION: A steel shaft of length L=1.20 m is rigidly fixed at both ends and carries a concentrated point load of P = 250 N at its midpoint. The shaft is solid, diameter d=25 mm. Neglect the mass of the shaft itself. Take E=200. (Maximum deflection formula for fixed-fixed beam PL^3/(192EI) , I is Area M.I. ). Find out first critical speed of the shaft in bending oscillations. Also find out ratio of amplitude of oscillation to unbalance eccentricity, if the shaft spins at half of the critical speed. (Considering single degree of freedom system)
+GIVEN: $L=1.2\ \mathrm{m},\ d=25\ \mathrm{mm},\ P=250\ \mathrm{N},\ E=200\ \mathrm{GPa}$
+TO FIND: First critical speed (rpm); y/e at 0.5 N_c
+FORMULA (Fixed-fixed beam stiffness): $$k=\frac{P}{\delta}=\frac{192EI}{L^3}$$  where E Young's modulus (Pa); I second moment of area (m^4); L length (m)
+FORMULA (Whirl amplitude ratio (no damping)): $$\frac{y}{e}=\frac{r^2}{1-r^2}$$  where y shaft whirl amplitude (m); e eccentricity (m); r = omega/omega_c
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: A shaft with a central disc is a spring-mass system. Its critical speed (the speed at which the shaft whirls with a very large amplitude) equals the bending natural frequency.
+  Step 1: second moment of area. WHY: needed for the bending stiffness. $$I=\frac{\pi d^4}{64}=\frac{\pi(0.025)^4}{64}=1.917\times 10^{-8}\ \mathrm{m^4}$$
+  Step 2: stiffness from the given deflection. WHY: k = load / deflection, and delta = P L^3/(192 E I) for fixed-fixed ends. $$\delta=\frac{PL^3}{192EI}\ \Rightarrow\ k=\frac{P}{\delta}=\frac{192EI}{L^3}=\frac{192(2.000\times 10^{11})(1.917\times 10^{-8})}{(1.2)^3}=426106\ \mathrm{N/m}$$
+  Step 3: mass of the load. WHY: P = 250 N is the weight of the disc, m = W/g. $$m=\frac{P}{g}=\frac{250}{9.81}=25.48\ \mathrm{kg}$$
+  Step 4: critical angular speed. WHY: whirling resonance occurs when the shaft speed equals the natural frequency of bending. $$\omega_c=\sqrt{\frac{k}{m}}=\sqrt{\frac{426106}{25.48}}=129.3\ \mathrm{rad/s}$$
+  Step 5: in rpm. $$N_c=\frac{60\,\omega_c}{2\pi}=1235\ \mathrm{rpm}$$
+  Step 6: speed ratio at half the critical speed, r = 0.5. WHY: the whirl equation m(y'' + ...) gives y/e = r^2/(1 - r^2) for no damping. $$\frac{y}{e}=\frac{r^2}{|1-r^2|}=\frac{0.25}{1-0.25}=0.3333$$
+  CHECK: below the critical speed y/e is positive and less than 1 here (0.3333), and y/e tends to infinity as r tends to 1. Units: k in N/m and m in kg give omega in rad/s.
+ANSWER: First critical speed $N_{c}$ = 1235 rpm ($\omega_{c}$ = 129.3 rad/s). At half the critical speed y/e = 1/3 = 0.3333.
+ASSUMPTIONS: Unit of E is missing in the print; E = 200 GPa (steel) is used. | P = 250 N is the weight of the load (disc) so its mass is 250/9.81 kg; the shaft mass is neglected as stated. | Shaft is a single degree of freedom system, as the question says.
+EXAM TIP: State E = 200 GPa as an assumption in one line. Use k = 192EI/L^3.
+
+### End-sem Nov 2024 | Q2(c) | 3 marks | type N1 | id 24-2c
+QUESTION: A mass m is suspended from a spring of stiffness 4000 N/m and is subjected to a harmonic force having an amplitude of 100 N and a frequency of 5 Hz. The amplitude of the forced motion of the mass is observed to be 20 mm. Find the value of mass..
+GIVEN: $k=4000\ \mathrm{N/m},\ F_0=100\ \mathrm{N},\ f=5\ \mathrm{Hz},\ X=0.02\ \mathrm{m}$
+TO FIND: Mass m
+FORMULA (Undamped forced amplitude): $$X=\frac{F_0}{|k-m\omega^2|}$$  where F_0 (N); k (N/m); m (kg); omega (rad/s)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: With no damping stated the amplitude is the force divided by the dynamic stiffness |k - m omega^2|. Solving for m gives the mass.
+  Step 1: forcing frequency in rad/s. WHY: the formula needs omega, not Hz. $$\omega=2\pi f=2\pi(5)=31.42\ \mathrm{rad/s}$$
+  Step 2: undamped amplitude formula. WHY: with c = 0 the response is F0 divided by the difference between spring force and inertia force. $$X=\frac{F_0}{|k-m\omega^2|}$$
+  Step 3: required dynamic stiffness. WHY: rearranging gives the size of (k - m omega^2). $$|k-m\omega^2|=\frac{F_0}{X}=\frac{100}{0.02}=5000\ \mathrm{N/m}$$
+  Step 4: two cases. Case A: k - m omega^2 = +5000 gives m omega^2 = 4000 - 5000 = -1000, so m is negative (impossible). Case B: k - m omega^2 = -5000 gives m omega^2 = 9000. $$m\omega^2=k+\frac{F_0}{X}=4000+5000=9000$$
+  Step 5: mass. WHY: divide by omega squared. $$m=\frac{9000}{(31.42)^2}=\frac{9000}{987}=9.119\ \mathrm{kg}$$
+  CHECK: omega_n = sqrt(4000/9.119) = 20.94 rad/s is below omega = 31.42 rad/s (r = 1.5 > 1), so the mass vibrates above resonance and the amplitude 20 mm is below the static deflection F0/k = 25 mm, as it must be.
+ANSWER: m = 9.119 kg.
+ASSUMPTIONS: No damping is mentioned, so the system is taken as undamped.
+EXAM TIP: Show why the first root is rejected; that is the reasoning mark.
+
+### End-sem Nov 2024 | Q2(d) | 7 marks | type theory/other | id 24-2d
+QUESTION: Find the frequency ratio at which the amplitude of a single-degree-of-freedom damped system attains its maximum value. Also find the value of the maximum amplitude.
+WHY THIS METHOD: The peak of the amplitude curve is not exactly at r = 1 for a damped system. It is found by setting the derivative of the denominator to zero.
+  Start: steady-state amplitude of m x'' + c x' + k x = F0 sin(omega t). WHY: this is the standard result from the complex (vector) solution. $$X=\frac{F_0/k}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$
+  X is maximum when the denominator is minimum. Let D = (1 - r^2)^2 + (2 zeta r)^2. WHY: F0/k is a constant. $$D=(1-r^2)^2+4\zeta^2r^2$$
+  Differentiate and put dD/dr = 0. WHY: a stationary point of D. $$\frac{dD}{dr}=-4r(1-r^2)+8\zeta^2r=0\ \Rightarrow\ r=0\ \text{or}\ 1-r^2=2\zeta^2$$
+  The non-zero root is the frequency ratio at maximum amplitude. WHY: r = 0 is the static case, not a peak. $$r=\sqrt{1-2\zeta^2}\qquad(\zeta<0.707)$$
+  Put this r back in D. WHY: gives the least value of D. $$D_{min}=(2\zeta^2)^2+4\zeta^2(1-2\zeta^2)=4\zeta^2(1-\zeta^2)$$
+  Maximum amplitude. $$X_{max}=\frac{F_0}{k}\cdot\frac{1}{2\zeta\sqrt{1-\zeta^2}}$$
+  Remark: for small damping, r is about 1 and X_max is about F0/(2 zeta k) = Q x static deflection. Example zeta = 0.1: r = 0.9899 and X_max/(F0/k) = 5.025.
+  CHECK: when zeta tends to 0, r tends to 1 and X_max tends to infinity (resonance). When zeta is at least 0.707 there is no peak and X decreases steadily from F0/k.
+ANSWER: r = sqrt(1 - 2 $\zeta^2$) and $X_{max}$ = (F0/k) / (2 $\zeta$ sqrt(1 - $\zeta^2$)).
+SKETCH: Magnification factor M against r for zeta = 0, 0.1, 0.25, 0.5, 0.707, 1; mark the peaks left of r = 1.
+EXAM TIP: Write the derivative step clearly; that is where the marks are. Draw M against r for several zeta.
+
+### End-sem Nov 2024 | Q2(d) OR (OR) | 7 marks | type N1 | id 24-2e
+QUESTION: A spring-mass-damper system is subjected to a b[...] amplitude is found to be 20 mm at resonanc[...] frequency 0.75 times the resonant frequency. [...] ratio of the system.
+GIVEN: $X(r=1)=20\ \mathrm{mm},\ X(r=0.75)=10\ \mathrm{mm}$
+TO FIND: Damping ratio zeta
+FORMULA (Magnification factor (amplitude ratio)): $$M=\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where X steady-state amplitude (m); F_0 force amplitude (N); k stiffness (N/m); r = omega/omega_n frequency ratio; zeta damping ratio
+WHY THIS METHOD: The unknown force and stiffness cancel when the amplitude at resonance is divided by the amplitude at 0.75 times resonance. That leaves only zeta.
+  Step 1: amplitude at resonance (r = 1). WHY: put r = 1 in the amplitude formula. $$X_1=\frac{F_0/k}{2\zeta}=20\ \mathrm{mm}$$
+  Step 2: amplitude at r = 0.75. WHY: use the full formula. $$X_2=\frac{F_0/k}{\sqrt{(1-0.75^2)^2+(2\zeta\,0.75)^2}}=10\ \mathrm{mm}$$
+  Step 3: divide Step 1 by Step 2. WHY: F0/k cancels. $$\frac{X_1}{X_2}=\frac{\sqrt{(0.4375)^2+(1.5\zeta)^2}}{2\zeta}=2$$
+  Step 4: square both sides. WHY: removes the square root. $$0.1914+2.25\zeta^2=16\zeta^2$$
+  Step 5: solve. $$\zeta^2=\frac{0.1914}{13.75}=0.01392\ \Rightarrow\ \zeta=0.118$$
+  CHECK: with zeta = 0.118, X_1/(F0/k) = 1/(2 zeta) = 4.238 and X_2/(F0/k) = 2.119, ratio = 2, as required. zeta is below 0.707, so the answer is valid.
+ANSWER: Damping ratio $\zeta$ = 0.118 (about 11.8 percent of critical).
+ASSUMPTIONS: The 2024 print is cut off. The 10 mm value at 0.75 times the resonant frequency is not visible; it is taken from the 2018 paper (18-2b): 20 mm at resonance and 10 mm at r = 0.75, with a harmonic force. | Resonance is taken at r = 1.
+EXAM TIP: Do not try to find F0 and k separately; divide the two equations.
+
+### End-sem Nov 2024 | Q3(c) | 3 marks | type theory/other | id 24-3c
+QUESTION: Name various types of response and excitation sensors/devices.
+WHY THIS METHOD: In a vibration test, an excitation device shakes the structure and response sensors record how it moves.
+  Response sensors (transducers) by quantity measured. WHY: the choice depends on frequency range and what is needed.
+  (a) Displacement: potentiometer, LVDT (linear variable differential transformer), eddy-current proximity probe, laser displacement sensor.
+  (b) Velocity: electrodynamic (moving coil and magnet) velocity pickup, laser Doppler vibrometer.
+  (c) Acceleration: piezoelectric accelerometer, strain-gauge accelerometer, capacitive and MEMS accelerometer.
+  (d) Strain: electrical resistance strain gauge, piezoelectric film.
+  Excitation devices (exciters). WHY: they apply a known force to the structure.
+  (e) Electrodynamic shaker, electrohydraulic shaker, mechanical shaker with rotating eccentric masses (unbalance shaker), piezoelectric shaker.
+  (f) Impact (modal) hammer with a force sensor, drop test or step relaxation; the force is measured by a force transducer or load cell.
+  CHECK: every sensor is in two parts, the sensing element and a signal conditioner; each quantity has at least two sensor types listed.
+ANSWER: Response: displacement (LVDT, proximity probe), velocity (electrodynamic pickup, laser vibrometer), acceleration (piezoelectric, strain gauge, MEMS accelerometer), strain gauge. Excitation: electrodynamic, electrohydraulic, mechanical unbalance shakers and impact hammer with force transducer.
+EXAM TIP: Write two lists with headings; three marks need at least 5 to 6 names.
+
+### End-sem Dec 2023 | Q2(a) | 2 marks | type theory/other | id 23-2a
+QUESTION: Explain the phenomenon of phase reversal in whirling of shafts.
+WHY THIS METHOD: Whirl amplitude and phase both change near the critical speed. Past it the disc centre of gravity lies between the shaft centre and the bearing axis, which is called phase reversal.
+  Set up: O = bearing axis, S = shaft (geometric) centre of the disc, G = centre of gravity of the disc, e = SG (eccentricity), y = OS (whirl radius). WHY: the equation of motion is written for G.
+  Whirl amplitude (undamped). $$\frac{y}{e}=\frac{r^2}{1-r^2},\quad r=\frac{\omega}{\omega_n}$$
+  Below the critical speed (r < 1): y/e is positive; O, S and G lie in one line with G on the outside of S. The heavy point is outside the shaft centre. WHY: the shaft deflects in the direction of the unbalance force.
+  At r = 1 the amplitude is large; the phase changes through 90 degrees (damped case).
+  Above the critical speed (r > 1): y/e is negative; G lies between O and S (inside). The phase has changed by 180 degrees. This is the phase reversal. WHY: the unbalance force now acts opposite to the shaft deflection.
+  For r much greater than 1, y/e tends to -1, so y = -e, G falls on the bearing axis O. The disc rotates about its own centre of gravity. This is self-centring.
+  CHECK: for the damped case the phase angle is tan phi = 2 zeta r/(1 - r^2), moving from 0 to 180 degrees through resonance.
+ANSWER: Below the critical speed G is outside S (in phase); above it G lies between O and S (180 degrees reversed), and for large r G falls on the bearing axis: self-centring.
+SKETCH: Three small diagrams (r<1, r=1, r>1) with O, S, G in a line; G outside S, then between O and S. Plus y/e against r.
+EXAM TIP: Sketch the three O, S, G diagrams.
+
+### End-sem Dec 2023 | Q2(b) | 2 marks | type theory/other | id 23-2b
+QUESTION: Write the expression of force transmissibility ratio for a single degree of freedom system in terms of frequency ratio and damping factor.
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: The transmitted force is the spring force plus the damper force, which are 90 degrees apart, so they add as a vector sum.
+  Transmitted force amplitude. WHY: spring force kX and damper force c omega X are 90 degrees out of phase. $$F_T=X\sqrt{k^2+(c\omega)^2}$$
+  Put in X from the forced response. WHY: X = (F0/k) M. $$TR=\frac{F_T}{F_0}=\sqrt{\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}}$$
+  Here r = omega/omega_n and zeta = c/c_c. TR < 1 only when r > sqrt(2). CHECK: at r = 0, TR = 1; at r = sqrt(2), TR = 1 for any damping.
+ANSWER: TR = sqrt[(1 + (2 $\zeta$ r)^2) / ((1 - $r^2$)^2 + (2 $\zeta$ r)^2)], with r = $\omega$/$\omega_{n}$.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/tr_mf.png): Transmissibility and magnification factor against frequency ratio for several damping ratios. Points: TR = sqrt(1+(2 zeta r)^2) / sqrt((1-r^2)^2+(2 zeta r)^2); MF = 1/sqrt((1-r^2)^2+(2 zeta r)^2). | Both peak near r = 1; damping lowers the peak. | All TR curves pass through 1 at r = sqrt 2; isolation (TR < 1) only for r > sqrt 2. | Above sqrt 2, more damping raises TR: use low damping for isolation, enough to pass resonance safely. | MF tends to 0 for large r; MF = 1 at r = 0.
+EXAM TIP: Write the symbols: r and zeta.
+
+### End-sem Dec 2023 | Q2(c) | 3 marks | type theory/other | id 23-2c
+QUESTION: Describe the principle of vibration measurement using accelerometer using single dof of freedom theory
+FORMULA (Seismic response): $$\frac{Z}{Y}=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where Z amplitude of relative motion (m); Y amplitude of body motion (m); r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: An accelerometer is a seismic instrument used far below its own natural frequency, where the relative displacement is proportional to the acceleration.
+  Principle: a seismic mass m on a spring k and damper c is attached to a case that is fixed to the vibrating body. WHY: the mass stays almost still in space only if the case moves a lot compared with it, the instrument measures the relative motion between mass and case.
+  Let the body move y = Y sin(omega t) and the relative motion of the mass z = x - y. The equation of motion in z is below. WHY: the base motion acts as an inertia force m omega^2 Y on the mass. $$m\ddot z+c\dot z+kz=m\omega^2Y\sin\omega t$$
+  Amplitude of the relative motion. $$Z=\frac{Y\,r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad r=\frac{\omega}{\omega_n}$$
+  Accelerometer range: omega much smaller than omega_n (r less than about 0.3, that is, a high omega_n). Then the denominator is nearly 1. WHY: the mass follows the body, only the relative motion is small. $$Z\approx\frac{\omega^2Y}{\omega_n^2}=\frac{\text{acceleration amplitude}}{\omega_n^2}$$
+  So Z is proportional to the acceleration of the body. The instrument is stiff, light, damped with zeta about 0.7 for a flat frequency range, and gives a high usable frequency. In a piezoelectric accelerometer the crystal strain gives a charge proportional to Z.
+  CHECK: higher omega_n gives a wider flat range but lower sensitivity (Z = a/omega_n^2).
+ANSWER: Z = ($\omega^2$ Y)/$\omega_{n}^2$ = a/$\omega_{n}^2$ for r << 1: relative motion is proportional to acceleration.
+SKETCH: Seismic instrument: case fixed to the vibrating body (y), mass m inside on spring k and damper c, relative motion z, with a pickup at the mass.
+EXAM TIP: Draw the case, mass, spring, damper and the pickup output.
+
+### End-sem Dec 2023 | Q2(d) | 7 marks | type N1 | id 23-2d
+QUESTION: A 54 N weight is suspended by a spring with a stiffness of 1100 N/m. It is forced to vibrate by a harmonic force of 5 N. Assuming a viscous damping of c = 77 N-s/m, find (a) the resonant frequency, (b) the amplitude at resonance, (c) the phase angle at resonance, (d) the damped natural frequency, (e) the frequency at which maximum amplitude of vibration occurs.
+GIVEN: $W=54\ \mathrm{N},\ k=1100\ \mathrm{N/m},\ F_0=5\ \mathrm{N},\ c=77\ \mathrm{N\,s/m}$
+TO FIND: (a) to (e) as in the question
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Critical damping and damping ratio): $$c_c=2\sqrt{km}=2m\omega_n,\quad \zeta=\frac{c}{c_c}$$  where c damping constant (N s/m); c_c critical damping (N s/m)
+FORMULA (Damped frequency and peak frequency): $$\omega_d=\omega_n\sqrt{1-\zeta^2},\quad \omega_p=\omega_n\sqrt{1-2\zeta^2}$$  where omega_d damped natural frequency; omega_p frequency of peak amplitude (rad/s)
+FORMULA (Phase angle): $$\tan\phi=\frac{2\zeta r}{1-r^2}$$  where phi phase lag of displacement behind the force (rad or deg)
+WHY THIS METHOD: Resonance for the textbook answer is omega = omega_n. The peak amplitude occurs slightly lower, at omega_n sqrt(1 - 2 zeta^2).
+  Step 1: mass. WHY: weight W = m g. $$m=\frac{54}{9.81}=5.505\ \mathrm{kg}$$
+  Step 2: natural frequency. WHY: needed for resonance. $$\omega_n=\sqrt{\frac{k}{m}}=\sqrt{\frac{1100}{5.505}}=14.14\ \mathrm{rad/s}\ (2.25\ \mathrm{Hz})$$
+  Step 3: damping ratio. WHY: needed for phase and the peak. $$c_c=2\sqrt{km}=155.6\ \mathrm{N\,s/m},\qquad \zeta=\frac{77}{155.6}=0.4948$$
+  (a) Resonant frequency. WHY: resonance means omega = omega_n. $$\omega=\omega_n=14.14\ \mathrm{rad/s}\ (2.25\ \mathrm{Hz})$$
+  (b) Amplitude at resonance. WHY: at r = 1 the spring and mass forces cancel, so only the damper resists: F0 = c omega X. $$X=\frac{F_0}{c\,\omega_n}=\frac{5}{(77)(14.14)}=0.004594\ \mathrm{m}=4.594\ \mathrm{mm}$$
+  (c) Phase angle at resonance. WHY: tan phi = 2 zeta r/(1 - r^2) tends to infinity at r = 1. $$\phi=90^\circ$$
+  (d) Damped natural frequency. WHY: damping lowers the free-vibration frequency. $$\omega_d=\omega_n\sqrt{1-\zeta^2}=14.14\sqrt{0.7552}=12.28\ \mathrm{rad/s}\ (1.955\ \mathrm{Hz})$$
+  (e) Frequency at maximum amplitude. WHY: from dX/dr = 0, shown in the 24-2d derivation. $$\omega_p=\omega_n\sqrt{1-2\zeta^2}=14.14\sqrt{0.5104}=10.1\ \mathrm{rad/s}\ (1.607\ \mathrm{Hz})$$
+  The maximum amplitude there is X_max = (F0/k)/(2 zeta sqrt(1 - zeta^2)) = 5.286 mm, slightly more than at omega_n. $$X_{max}=\frac{5/1100}{2(0.4948)\sqrt{0.7552}}=0.005286\ \mathrm{m}$$
+  CHECK: omega_p < omega_d < omega_n, always in this order; zeta < 0.707 so a peak exists.
+ANSWER: (a) $\omega_{n}$ = 14.14 rad/s = 2.25 Hz; (b) X = 4.594 mm; (c) 90 degrees; (d) $\omega_{d}$ = 12.28 rad/s; (e) $\omega_{p}$ = 10.1 rad/s (1.607 Hz).
+ASSUMPTIONS: Resonant frequency means omega = omega_n (the usual textbook meaning); omega_p is given in (e).
+EXAM TIP: Write the three frequencies in a row with their formulas.
+
+### End-sem Dec 2023 | Q2(d) OR (OR) | 7 marks | type N2 | id 23-2e
+QUESTION: A vehicle weighs 490 kg and total spring constant of its suspension system is 60 kg/cm. Considering damping factor as 0.5. The profile of the road may be approximated to a sine curve of amplitude 4 cm and wavelength of 4 meters, determine (a) the critical speed of the vehicle; (b) the amplitude of steady state motion of the mass when the vehicle is driven at critical speed. (c) the amplitude of steady state motion of mass when the vehicle is driven at 57 km/hr.
+GIVEN: $m=490\ \mathrm{kg},\ k=60\ \mathrm{kgf/cm},\ \zeta=0.5,\ Y=4\ \mathrm{cm},\ \lambda=4\ \mathrm{m}$
+TO FIND: (a) critical speed; (b) amplitude at critical speed; (c) amplitude at 57 km/h
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Road frequency): $$\omega=\frac{2\pi v}{\lambda}$$  where v vehicle speed (m/s); lambda wavelength (m)
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: A vehicle on a wavy road is a mass on a spring and damper whose base moves. The amplitude of the body is Y times the displacement transmissibility.
+  Step 1: stiffness in SI. WHY: 60 kgf/cm is converted using 1 kgf = 9.81 N and 1 cm = 0.01 m. $$k=60(9.81)(100)=58860\ \mathrm{N/m}$$
+  Step 2: natural frequency. WHY: critical speed is when the road frequency equals this. $$\omega_n=\sqrt{\frac{58860}{490}}=10.96\ \mathrm{rad/s}$$
+  (a) Critical speed. WHY: road frequency omega = 2 pi v/lambda is set equal to omega_n. $$v_c=\frac{\omega_n\lambda}{2\pi}=\frac{(10.96)(4)}{2\pi}=6.977\ \mathrm{m/s}=25.12\ \mathrm{km/h}$$
+  (b) Amplitude at critical speed: r = 1. WHY: put r = 1 in the transmissibility formula. $$X=Y\frac{\sqrt{1+(2\zeta)^2}}{2\zeta}=0.04\frac{\sqrt{1+1}}{1}=0.05657\ \mathrm{m}=5.657\ \mathrm{cm}$$
+  (c) At 57 km/h: speed and road frequency. WHY: 57 km/h = 57/3.6 m/s. $$v=\frac{57}{3.6}=15.83\ \mathrm{m/s},\quad \omega=\frac{2\pi v}{\lambda}=24.87\ \mathrm{rad/s},\quad r=\frac{\omega}{\omega_n}=2.269$$
+  Transmissibility terms. WHY: 2 zeta r appears in both parts. $$2\zeta r=2.269,\quad \text{num}=\sqrt{1+(2.269)^2}=2.48,\quad \text{den}=\sqrt{(1-5.149)^2+(2.269)^2}=4.729$$
+  Amplitude at 57 km/h. $$X=0.04\,\frac{2.48}{4.729}=0.02097\ \mathrm{m}=2.097\ \mathrm{cm}$$
+  CHECK: at r = 2.269 (above sqrt 2) the transmissibility is below 1, so the body moves less than the road (X < Y = 4 cm); at critical speed it moves more (5.657 cm > 4 cm).
+ANSWER: (a) $v_{c}$ = 6.977 m/s = 25.12 km/h; (b) X = 5.657 cm; (c) X = 2.097 cm at 57 km/h.
+ASSUMPTIONS: The spring constant 60 kg/cm means 60 kgf per cm, so k = 60 x 9.81 x 100 N/m. The mass is 490 kg.
+EXAM TIP: Convert 60 kg/cm to N/m first, and km/h to m/s.
+
+### End-sem Nov 2019 | Q2(a) | 7 marks | type N1 | id 19-2a
+QUESTION: An air compressor of mass 100 kg is mounted on an elastic foundation. It is observed that, when a harmonic force of amplitude 100 N is applied to the compressor, the maximum steady-state displacement of 5 mm occurred at a frequency of 300 rpm. Determine the equivalent stiffness and damping constant of the foundation. What will be the value of critical damping coefficient for the system. It may be noted that the maximum steady state displacement occurs at a frequency ratio (r) of 2ζ sqrt(1 - 2ζ^2).
+GIVEN: $m=100\ \mathrm{kg},\ F_0=100\ \mathrm{N},\ X_{max}=5\ \mathrm{mm}\ \text{at}\ N=300\ \mathrm{rpm}$
+TO FIND: Equivalent stiffness k; Damping constant c; Critical damping c_c
+FORMULA (Peak frequency and amplitude): $$\omega_p=\omega_n\sqrt{1-2\zeta^2},\quad X_{max}=\frac{F_0}{2k\zeta\sqrt{1-\zeta^2}}$$  where omega_p exciting frequency at the peak (rad/s); F_0 (N); k (N/m)
+FORMULA (Critical damping and damping ratio): $$c_c=2\sqrt{km}=2m\omega_n,\quad \zeta=\frac{c}{c_c}$$  where c damping constant (N s/m); c_c critical damping (N s/m)
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+WHY THIS METHOD: A single test (peak amplitude and where it occurs) fixes the stiffness and damping of the foundation.
+  Step 1: peak frequency in rad/s. WHY: the peak was observed at 300 rpm. $$\omega_p=\frac{2\pi(300)}{60}=31.42\ \mathrm{rad/s}$$
+  Step 2: relations at the peak (from the 24-2d derivation). WHY: they link the two unknowns to the test data. $$\omega_p=\omega_n\sqrt{1-2\zeta^2},\qquad X_{max}=\frac{F_0}{k\,2\zeta\sqrt{1-\zeta^2}},\quad k=m\omega_n^2$$
+  Step 3: eliminate omega_n. WHY: substituting omega_n^2 = omega_p^2/(1 - 2 zeta^2) leaves zeta only. $$\frac{1-2\zeta^2}{2\zeta\sqrt{1-\zeta^2}}=\frac{X_{max}\,m\,\omega_p^2}{F_0}=4.935$$
+  Square and write s = zeta^2. WHY: removes the root and gives a quadratic in s. $$s^2-s+\frac{1}{4(1+K^2)}=0,\quad K=4.935,\quad s=\frac{1-K/\sqrt{1+K^2}}{2}=0.00996$$
+  Damping ratio (smaller root, since zeta < 0.707). $$\zeta=\sqrt{0.00996}=0.0998$$
+  Step 4: natural frequency, stiffness and damping constant. $$\omega_n=\frac{\omega_p}{\sqrt{1-2\zeta^2}}=\frac{31.42}{\sqrt{0.9801}}=31.73\ \mathrm{rad/s},\quad k=m\omega_n^2=100702\ \mathrm{N/m}$$
+  Critical damping and c. WHY: c = zeta c_c. $$c_c=2m\omega_n=2(100)(31.73)=6347\ \mathrm{N\,s/m},\qquad c=\zeta c_c=633.4\ \mathrm{N\,s/m}$$
+  CHECK: X_max = F0/(k 2 zeta sqrt(1 - zeta^2)) = 100/((100702)(0.1986)) = 0.005 m = 5 mm, and omega_n sqrt(1 - 2 zeta^2) = 31.42 rad/s. Both match the test data.
+ANSWER: $\zeta$ = 0.0998; k = 100702 N/m; c = 633.4 N s/m; critical damping coefficient $c_{c}$ = 6347 N s/m.
+ASSUMPTIONS: The print is overwritten; it is read as: the peak occurs at the frequency ratio r = sqrt(1 - 2 zeta^2) (standard result). The '2 zeta' in front of the root is taken as a stray mark.
+EXAM TIP: Write the two peak formulas at the top, then say 'two equations, two unknowns'.
+
+### End-sem Nov 2019 | Q2(b) | 7 marks | type N2 | id 19-2b
+QUESTION: A vehicle weighs 490 kg and total spring constant of its suspension system is 60 kg/cm. Considering damping factor as 0.5. The profile of the road may be approximated to a line curve of amplitude 4 cm and wavelength of 4 meters, determine (a) the critical speed of the vehicle; (b) the amplitude of steady state motion of the mass when the vehicle is driven at critical speed. (c) the amplitude of the steady state motion of mass when the vehicle is driven at 57 km/hr.
+GIVEN: $m=490\ \mathrm{kg},\ k=60\ \mathrm{kgf/cm},\ \zeta=0.5,\ Y=4\ \mathrm{cm},\ \lambda=4\ \mathrm{m}$
+TO FIND: (a) critical speed; (b) amplitude at critical speed; (c) amplitude at 57 km/h
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Road frequency): $$\omega=\frac{2\pi v}{\lambda}$$  where v vehicle speed (m/s); lambda wavelength (m)
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: A vehicle on a wavy road is a mass on a spring and damper whose base moves. The amplitude of the body is Y times the displacement transmissibility.
+  Step 1: stiffness in SI. WHY: 60 kgf/cm is converted using 1 kgf = 9.81 N and 1 cm = 0.01 m. $$k=60(9.81)(100)=58860\ \mathrm{N/m}$$
+  Step 2: natural frequency. WHY: critical speed is when the road frequency equals this. $$\omega_n=\sqrt{\frac{58860}{490}}=10.96\ \mathrm{rad/s}$$
+  (a) Critical speed. WHY: road frequency omega = 2 pi v/lambda is set equal to omega_n. $$v_c=\frac{\omega_n\lambda}{2\pi}=\frac{(10.96)(4)}{2\pi}=6.977\ \mathrm{m/s}=25.12\ \mathrm{km/h}$$
+  (b) Amplitude at critical speed: r = 1. WHY: put r = 1 in the transmissibility formula. $$X=Y\frac{\sqrt{1+(2\zeta)^2}}{2\zeta}=0.04\frac{\sqrt{1+1}}{1}=0.05657\ \mathrm{m}=5.657\ \mathrm{cm}$$
+  (c) At 57 km/h: speed and road frequency. WHY: 57 km/h = 57/3.6 m/s. $$v=\frac{57}{3.6}=15.83\ \mathrm{m/s},\quad \omega=\frac{2\pi v}{\lambda}=24.87\ \mathrm{rad/s},\quad r=\frac{\omega}{\omega_n}=2.269$$
+  Transmissibility terms. WHY: 2 zeta r appears in both parts. $$2\zeta r=2.269,\quad \text{num}=\sqrt{1+(2.269)^2}=2.48,\quad \text{den}=\sqrt{(1-5.149)^2+(2.269)^2}=4.729$$
+  Amplitude at 57 km/h. $$X=0.04\,\frac{2.48}{4.729}=0.02097\ \mathrm{m}=2.097\ \mathrm{cm}$$
+  CHECK: at r = 2.269 (above sqrt 2) the transmissibility is below 1, so the body moves less than the road (X < Y = 4 cm); at critical speed it moves more (5.657 cm > 4 cm).
+ANSWER: (a) $v_{c}$ = 6.977 m/s = 25.12 km/h; (b) X = 5.657 cm; (c) X = 2.097 cm at 57 km/h.
+ASSUMPTIONS: Road profile read as a sine curve (the 2019 print says 'line curve'). | 60 kg/cm means 60 kgf/cm so k = 60 x 9.81 x 100 N/m.
+EXAM TIP: Convert 60 kg/cm to N/m first, and km/h to m/s.
+
+### End-sem Nov 2019 | Q2(c) | 7 marks | type theory/other | id 19-2c
+QUESTION: Consider a simply supported shaft (may be assumed massless) with a disc at the center and derive an expression for whirling amplitude at the disc considering damping forces.
+WHY THIS METHOD: Treat the shaft as a spring of stiffness k and apply Newton's second law to the centre of gravity of the disc in two directions, using the complex variable.
+  Model: massless shaft with disc (mass m) at the centre, simply supported, damping c acts on the disc centre. O = bearing axis, S = shaft centre of the disc, G = centre of gravity, e = SG, y = OS (whirl radius). Shaft runs at omega. WHY: the unbalance e causes the rotating force.
+  Coordinates of S are (x, y). G is at e from S, so G = (x + e cos omega t, y + e sin omega t). WHY: the disc spins at omega.
+  Equation of motion in x and y. WHY: elastic force k acts on S and the damping force c acts on S velocity, while inertia acts on G. $$m\ddot x+c\dot x+kx=me\omega^2\cos\omega t,\qquad m\ddot y+c\dot y+ky=me\omega^2\sin\omega t$$
+  Combine into one complex variable r_c = x + i y. WHY: both equations become one. $$m\ddot r_c+c\dot r_c+kr_c=me\omega^2e^{i\omega t}$$
+  Steady-state solution r_c = R e^{i(omega t - phi)}. Substitute. WHY: the particular solution has the same frequency as the force. $$R\,(k-m\omega^2+ic\omega)=me\omega^2e^{i\phi}$$
+  Take the modulus and write r = omega/omega_n, c/m = 2 zeta omega_n. WHY: dividing by k makes it dimensionless. $$R=\frac{me\omega^2}{\sqrt{(k-m\omega^2)^2+(c\omega)^2}}=\frac{e\,r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$
+  Phase angle between the line OS and the line SG. $$\tan\phi=\frac{c\omega}{k-m\omega^2}=\frac{2\zeta r}{1-r^2}$$
+  Results: at r = 1 (critical speed) R = e/(2 zeta), finite only because of damping. For r much greater than 1, R tends to e (self-centring). For r much less than 1, R tends to 0.
+  CHECK: with zeta = 0 the formula reduces to R/e = r^2/(1 - r^2), the undamped result; R/e at r = 1 is 1/(2 zeta).
+ANSWER: R = e $r^2$ / sqrt((1 - $r^2$)^2 + (2 $\zeta$ r)^2), tan $\phi$ = 2 $\zeta$ r/(1 - $r^2$), with r = $\omega$/$\omega_{n}$ and $\zeta$ = c/(2 sqrt(km)).
+SKETCH: Disc cross-section: O (bearing axis), S (shaft centre) at distance y from O, G at distance e from S, with the angle phi between OS and SG; plus R/e against r for several zeta.
+EXAM TIP: Draw the O, S, G figure first and state e, y and phi.
+
+### End-sem Nov 2018 | Q2(a) | 7 marks | type N2 | id 18-2a
+QUESTION: A heavy machine, weighing 3000 N, is supported on a resilient foundation. The static deflection of the foundation due to the weight of the machine is found to be 7.5 cm. It is observed that the machine vibrates with an amplitude of 1 cm when the base of the foundation is subjected to harmonic oscillation at the undamped natural frequency of the system with an amplitude of 0.25 cm. Find (i) the damping constant of the foundation, (ii) the dynamic force amplitude on the base, and (iii) the amplitude of the displacement of the machine relative to the base.
+GIVEN: $W=3000\ \mathrm{N},\ \delta_{st}=7.5\ \mathrm{cm},\ X=1\ \mathrm{cm},\ Y=0.25\ \mathrm{cm}\ \text{at}\ \omega=\omega_n$
+TO FIND: (i) c; (ii) force amplitude on the base; (iii) relative amplitude
+FORMULA (Base excitation at r = 1): $$\frac{X}{Y}=\frac{\sqrt{1+4\zeta^2}}{2\zeta},\quad \frac{Z}{Y}=\frac{1}{2\zeta},\quad F_T=kX\sqrt{1+4\zeta^2}$$  where X absolute amplitude of the machine; Y amplitude of the base; Z relative amplitude (all m); F_T force on base (N)
+FORMULA (Critical damping and damping ratio): $$c_c=2\sqrt{km}=2m\omega_n,\quad \zeta=\frac{c}{c_c}$$  where c damping constant (N s/m); c_c critical damping (N s/m)
+WHY THIS METHOD: For base motion the amplitude ratio at r = 1 is X/Y = sqrt(1 + 4 zeta^2)/(2 zeta). Knowing X/Y = 4 gives zeta.
+  Step 1: mass, stiffness, natural frequency. WHY: k = W/delta_st and omega_n = sqrt(g/delta_st). $$m=\frac{3000}{9.81}=305.8\ \mathrm{kg},\quad k=\frac{3000}{0.075}=40000\ \mathrm{N/m},\quad \omega_n=\sqrt{\frac{9.81}{0.075}}=11.44\ \mathrm{rad/s}$$
+  Step 2: base excited at omega = omega_n, so r = 1. WHY: given in the question. The transmissibility at r = 1 is below. $$\frac{X}{Y}=\frac{\sqrt{1+4\zeta^2}}{2\zeta}=\frac{1}{0.25}=4$$
+  Step 3: solve for zeta. WHY: squaring gives a simple equation. $$1+4\zeta^2=64\zeta^2\ \Rightarrow\ \zeta^2=\frac{1}{60}=0.01667,\quad \zeta=0.1291$$
+  (i) Damping constant. WHY: c = zeta c_c with c_c = 2 sqrt(km). $$c_c=2\sqrt{km}=6995\ \mathrm{N\,s/m},\qquad c=\zeta c_c=903\ \mathrm{N\,s/m}$$
+  (ii) Dynamic force amplitude on the base. WHY: spring force and damper force are 90 degrees apart; at omega = omega_n the damper force is c omega_n X = 2 zeta k X. $$F_T=kX\sqrt{1+4\zeta^2}=(40000)(0.01)(1.033)=413.1\ \mathrm{N}$$
+  (iii) Relative amplitude. WHY: relative motion z = x - y has the amplitude Y r^2 / sqrt(...) which at r = 1 is Y/(2 zeta). $$Z=\frac{Y}{2\zeta}=\frac{0.0025}{2(0.1291)}=0.009682\ \mathrm{m}=0.9682\ \mathrm{cm}$$
+  CHECK: at resonance Z = 0.9682 cm and X = 1 cm are of the same size, and X/Y = sqrt(1 + 4 zeta^2)/(2 zeta) with zeta = 0.1291 gives back 4. The damping ratio is below 1, so the system is under-damped.
+ANSWER: (i) c = 903 N s/m ($\zeta$ = 0.1291); (ii) $F_{T}$ = 413.1 N; (iii) Z = 0.9682 cm.
+ASSUMPTIONS: Weight 3000 N gives m = 3000/9.81 kg.
+EXAM TIP: Compute zeta first; everything else follows.
+
+### End-sem Nov 2018 | Q2(b) | 7 marks | type N1 | id 18-2b
+QUESTION: A spring-mass-damper system is subjected to a harmonic force. The amplitude is found to be 20 mm at resonance and 10 mm at a frequency 0.75 times the resonant frequency. Find the damping ratio of the system.
+GIVEN: $X(r=1)=20\ \mathrm{mm},\ X(r=0.75)=10\ \mathrm{mm}$
+TO FIND: Damping ratio zeta
+FORMULA (Magnification factor (amplitude ratio)): $$M=\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where X steady-state amplitude (m); F_0 force amplitude (N); k stiffness (N/m); r = omega/omega_n frequency ratio; zeta damping ratio
+WHY THIS METHOD: The unknown force and stiffness cancel when the amplitude at resonance is divided by the amplitude at 0.75 times resonance. That leaves only zeta.
+  Step 1: amplitude at resonance (r = 1). WHY: put r = 1 in the amplitude formula. $$X_1=\frac{F_0/k}{2\zeta}=20\ \mathrm{mm}$$
+  Step 2: amplitude at r = 0.75. WHY: use the full formula. $$X_2=\frac{F_0/k}{\sqrt{(1-0.75^2)^2+(2\zeta\,0.75)^2}}=10\ \mathrm{mm}$$
+  Step 3: divide Step 1 by Step 2. WHY: F0/k cancels. $$\frac{X_1}{X_2}=\frac{\sqrt{(0.4375)^2+(1.5\zeta)^2}}{2\zeta}=2$$
+  Step 4: square both sides. WHY: removes the square root. $$0.1914+2.25\zeta^2=16\zeta^2$$
+  Step 5: solve. $$\zeta^2=\frac{0.1914}{13.75}=0.01392\ \Rightarrow\ \zeta=0.118$$
+  CHECK: with zeta = 0.118, X_1/(F0/k) = 1/(2 zeta) = 4.238 and X_2/(F0/k) = 2.119, ratio = 2, as required. zeta is below 0.707, so the answer is valid.
+ANSWER: Damping ratio $\zeta$ = 0.118 (about 11.8 percent of critical).
+ASSUMPTIONS: Resonance is taken at r = 1.
+EXAM TIP: Do not try to find F0 and k separately; divide the two equations.
+
+### End-sem Nov 2018 | Q2(c) | 7 marks | type N1 | id 18-2c
+QUESTION: A turbine rotor is mounted on a stepped shaft that is fixed at both ends as shown in Fig.4. The torsional stiffnesses of the two segments of the shaft are given by kt1 = 3000 N-m/rad and kt2 = 4000 N-m/rad. The turbine generates a harmonic torque given by M(t) = M0 cos wt about the shaft axis with M0 = 200 N-m and w = 300 rad/s. The mass moment of inertia of the rotor about the shaft axis is J0 = 0.05 kg-m2. Assuming the equivalent torsional damping constant of the system as ct = 2.5 N-m/rad, determine the steady-state angular response of the rotor. [Figure: Figure 4: shaft fixed at both ends with turbine rotor J0 in the middle, left segment kt1, right segment kt2, harmonic torque M(t) = M0 cos wt on the rotor]
+FIGURE IN PAPER: Figure 4: shaft fixed at both ends with turbine rotor J0 in the middle, left segment kt1, right segment kt2, harmonic torque M(t) = M0 cos wt on the rotor
+GIVEN: $k_{t1}=3000,\ k_{t2}=4000\ \mathrm{N\,m/rad},\ M_0=200\ \mathrm{N\,m},\ \omega=300\ \mathrm{rad/s},\ J_0=0.05\ \mathrm{kg\,m^2},\ c_t=2.5\ \mathrm{N\,m\,s/rad}$
+TO FIND: Steady-state angular response of the rotor
+FORMULA (Torsional forced response): $$\Theta=\frac{M_0}{\sqrt{(k_t-J_0\omega^2)^2+(c_t\omega)^2}}$$  where Theta angular amplitude (rad); M_0 torque amplitude (N m); J_0 mass moment of inertia (kg m^2); c_t torsional damping (N m s/rad)
+WHY THIS METHOD: Torsional vibration follows the same equations as linear vibration: mass becomes J0, spring becomes k_t, damping becomes c_t, force becomes torque.
+  Step 1: equivalent torsional stiffness. WHY: the rotor twists both segments by the same angle, so the stiffnesses add (parallel). $$k_t=k_{t1}+k_{t2}=3000+4000=7000\ \mathrm{N\,m/rad}$$
+  Step 2: equation of motion. WHY: Newton's law for rotation, inertia + damping + elastic torque = applied torque. $$J_0\ddot\theta+c_t\dot\theta+k_t\theta=M_0\cos\omega t$$
+  Step 3: steady-state solution theta = Theta cos(omega t - phi). WHY: after the transient dies the response has the frequency of the torque. $$\Theta=\frac{M_0}{\sqrt{(k_t-J_0\omega^2)^2+(c_t\omega)^2}},\qquad \phi=\tan^{-1}\frac{c_t\omega}{k_t-J_0\omega^2}$$
+  Step 4: the terms. WHY: need each separately. $$J_0\omega^2=(0.05)(300)^2=4500,\quad k_t-J_0\omega^2=2500,\quad c_t\omega=(2.5)(300)=750$$
+  Step 5: amplitude. $$\Theta=\frac{200}{\sqrt{(2500)^2+(750)^2}}=\frac{200}{2610}=0.07663\ \mathrm{rad}=4.39^\circ$$
+  Step 6: phase. $$\phi=\tan^{-1}\frac{750}{2500}=16.7^\circ$$
+  Step 7: the response. $$\theta(t)=0.07663\cos(300t-16.7^\circ)\ \mathrm{rad}$$
+  CHECK: omega_n = sqrt(k_t/J0) = 374.2 rad/s, so r = 0.8018 (below resonance) and phi is between 0 and 90 degrees, as found; the units N m/rad and kg m^2 give rad/s.
+ANSWER: $\theta$(t) = 0.07663 cos(300 t - 16.7 degrees) rad: amplitude 0.07663 rad, lagging the torque by 16.7 degrees.
+ASSUMPTIONS: Both shaft segments are fixed at their outer ends (as in the figure) so they act in parallel on the rotor. | c_t = 2.5 is taken as N m s/rad (the print shows N-m/rad).
+EXAM TIP: Say 'parallel' for the two shaft segments and give the units of every symbol.
+
+### End-sem Nov 2018 | Q3(a) | 7 marks | type N2 | id 18-3a
+QUESTION: The springs of an automobile trailer are compressed 0.1 mm under its own weight. Find the critical speed when the trailer is passing over a road with a profile of sine wave whose amplitude is 80 mm and the wavelength is 14 m. Find the amplitude of vibration at a speed of 60 km/hr.
+GIVEN: $\delta_{st}=0.1\ \mathrm{m},\ Y=0.08\ \mathrm{m},\ \lambda=14\ \mathrm{m},\ v=60\ \mathrm{km/h}$
+TO FIND: Critical speed; Amplitude at 60 km/h
+FORMULA (Natural frequency from static deflection): $$\omega_n=\sqrt{\frac{g}{\delta_{st}}}$$  where delta_st static deflection (m); g = 9.81 m/s^2
+FORMULA (Road frequency): $$\omega=\frac{2\pi v}{\lambda}$$  where v (m/s); lambda (m)
+FORMULA (Undamped base-motion amplitude): $$X=\frac{Y}{|1-r^2|}$$  where Y road amplitude (m)
+WHY THIS METHOD: At critical speed the road frequency equals omega_n. Below or above it, the undamped amplitude is X = Y/|1 - r^2|.
+  Step 1: natural frequency from the static deflection. WHY: delta_st = mg/k, so omega_n = sqrt(k/m) = sqrt(g/delta_st). $$\omega_n=\sqrt{\frac{g}{\delta_{st}}}=\sqrt{\frac{9.81}{0.1}}=9.905\ \mathrm{rad/s}$$
+  Step 2: critical speed. WHY: road frequency 2 pi v / lambda equals omega_n. $$v_c=\frac{\omega_n\lambda}{2\pi}=\frac{(9.905)(14)}{2\pi}=22.07\ \mathrm{m/s}=79.45\ \mathrm{km/h}$$
+  Step 3: at 60 km/h. WHY: convert to m/s and then to road frequency. $$v=\frac{60}{3.6}=16.67\ \mathrm{m/s},\quad \omega=\frac{2\pi v}{\lambda}=7.48\ \mathrm{rad/s},\quad r=\frac{7.48}{9.905}=0.7552$$
+  Step 4: amplitude. WHY: with no damping the transmissibility is 1/|1 - r^2|. $$X=\frac{Y}{|1-r^2|}=\frac{0.08}{|1-0.5703|}=0.1862\ \mathrm{m}=18.62\ \mathrm{cm}$$
+  CHECK: r = 0.7552 is below 1, so X > Y = 8 cm and the motion is in phase with the road. At r = 1 the answer would be infinite, consistent with an undamped system.
+ANSWER: Critical speed = 22.07 m/s = 79.45 km/h; amplitude at 60 km/h = 18.62 cm.
+ASSUMPTIONS: The print says 0.1 mm; a trailer spring cannot be that stiff, so the standard textbook value 0.1 m is used (the printed 0.1 mm would give omega_n = 313.2 rad/s, critical speed 2512 km/h and X = 80.05 mm at 60 km/h). | No damping is given, so the system is undamped.
+EXAM TIP: State the assumption of 0.1 m in one line, and the undamped assumption.
+
+### End-sem Nov 2018 | Q3(c) | 7 marks | type N3 | id 18-3c
+QUESTION: A disc of mass 4 kg is mounted midway between bearings which may be assumed to be simple supports. The bearing span is 50 cm. The steel shaft is of 10 mm diameter and horizontal. The centre of the gravity of the disc is displaced 2 mm from the geometric centre. The equivalent viscous damping at the centre of the disc shaft may be assumed as 50 N-s/m. If the shaft rotates at 250 rpm, determine the maximum stress in the shaft. Also find the power required to drive the shaft at this speed. Take E= 196 GPa.
+GIVEN: $m=4\ \mathrm{kg},\ L=0.5\ \mathrm{m},\ d=10\ \mathrm{mm},\ e=2\ \mathrm{mm},\ c=50\ \mathrm{N\,s/m},\ N=250\ \mathrm{rpm},\ E=196\ \mathrm{GPa}$
+TO FIND: Maximum bending stress; Power to drive the shaft
+FORMULA (Damped whirl): $$y=\frac{er^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where e eccentricity (m); r = omega/omega_n; zeta = c/(2 sqrt(km))
+FORMULA (Beam bending stress): $$M=\frac{FL}{4},\quad \sigma=\frac{M\,(d/2)}{I}$$  where F = k y load at the centre (N); L span (m); I second moment of area (m^4)
+FORMULA (Power): $$P=c\,\omega^2y^2$$  where c damping (N s/m); omega shaft speed (rad/s); y whirl radius (m)
+WHY THIS METHOD: The deflected shaft acts like a beam with a central load k y. The driving motor must supply the energy removed by the damper in each turn.
+  Step 1: shaft stiffness. WHY: simply supported shaft with a central disc, k = 48EI/L^3. $$I=\frac{\pi d^4}{64}=4.909\times 10^{-10}\ \mathrm{m^4},\quad k=\frac{48(196\times10^9)(4.909\times 10^{-10})}{(0.5)^3}=36945\ \mathrm{N/m}$$
+  Step 2: omega_n, shaft speed, r and zeta. WHY: the whirl formula needs r and zeta. $$\omega_n=\sqrt{\frac{36945}{4}}=96.11\ \mathrm{rad/s},\quad \omega=\frac{2\pi(250)}{60}=26.18\ \mathrm{rad/s},\quad r=0.2724,\quad \zeta=\frac{50}{2\sqrt{(36945)(4)}}=0.06503$$
+  Step 3: whirl amplitude. WHY: from the 19-2c derivation. $$y=\frac{e\,r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}=\frac{0.002(0.07421)}{0.9265}=1.602\times 10^{-4}\ \mathrm{m}=0.1602\ \mathrm{mm}$$
+  Step 4: force on the shaft at the disc. WHY: the spring (shaft) force at deflection y. $$F=ky=(36945)(1.602\times 10^{-4})=5.918\ \mathrm{N}$$
+  Step 5: maximum bending moment and stress. WHY: for a simply supported beam with a central load, M_max = F L/4 at the disc; sigma = M (d/2)/I. $$M=\frac{FL}{4}=0.7398\ \mathrm{N\,m},\quad \sigma=\frac{M(d/2)}{I}=\frac{(0.7398)(0.005)}{4.909\times 10^{-10}}=7.535\ \mathrm{MPa}$$
+  Step 6: power. WHY: damping force c omega y acts along the whirl velocity omega y, so power lost = c (omega y)^2 and the motor must supply it. $$P=c\,\omega^2y^2=(50)(26.18)^2(1.602\times 10^{-4})^2=8.794\times 10^{-4}\ \mathrm{W}$$
+  CHECK: r = 0.2724 is well below 1, so the whirl y = 0.1602 mm is much smaller than e = 2 mm. The stress 7.535 MPa is far below the yield of steel, and the power is tiny because the damping is light and the shaft is far below the critical speed.
+ANSWER: Whirl amplitude y = 0.1602 mm; maximum bending stress = 7.535 MPa; power = 8.794 x 10^-4 W.
+ASSUMPTIONS: The shaft mass is neglected and the static sag due to the disc weight is ignored: the stress is due to the whirl alone. | Power is the energy dissipated by the damper per second.
+EXAM TIP: Show the formula for M_max = F L/4 for a simple support with a central load.
+
+### End-sem Nov 2018 | Q5(a) | None marks | type N4 | id 18-5a
+QUESTION: A simplified spring-mass vibration pick-up is used to measure the vertical acceleration of a train which has vertical frequency of 10 rad/s. The mass weighs 17.2 N and the modulus of the spring is 175 N/cm. The amplitude of the relative motion of the mass is 1.27 mm as recorded by the instrument. Find the maximum vertical acceleration of the train. What is the amplitude of vibration of the train?
+GIVEN: $W=17.2\ \mathrm{N},\ k=175\ \mathrm{N/cm},\ \omega=10\ \mathrm{rad/s},\ Z=1.27\ \mathrm{mm}$
+TO FIND: Maximum acceleration; Amplitude of the train
+FORMULA (Seismic response, undamped): $$\frac{Z}{Y}=\frac{r^2}{|1-r^2|}$$  where Z relative amplitude (m); Y base amplitude (m); r = omega/omega_n
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+WHY THIS METHOD: The pick-up reads the relative motion Z between mass and case. Because r is small, it behaves as an accelerometer.
+  Step 1: mass and stiffness in SI. WHY: 175 N/cm = 17500 N/m. $$m=\frac{17.2}{9.81}=1.753\ \mathrm{kg},\quad k=175\times100=17500\ \mathrm{N/m}$$
+  Step 2: natural frequency and frequency ratio. WHY: r decides the instrument behaviour. $$\omega_n=\sqrt{\frac{17500}{1.753}}=99.91\ \mathrm{rad/s},\qquad r=\frac{10}{99.91}=0.1001$$
+  Step 3: undamped seismic response. WHY: from m z'' + k z = m omega^2 Y sin omega t. $$Z=\frac{Y\,r^2}{1-r^2}\ \Rightarrow\ Y=\frac{Z(1-r^2)}{r^2}$$
+  Step 4: amplitude of the train. $$Y=\frac{(0.00127)(0.99)}{0.01002}=0.1255\ \mathrm{m}=125.5\ \mathrm{mm}$$
+  Step 5: maximum acceleration. WHY: for harmonic motion a_max = omega^2 Y. $$a_{max}=\omega^2Y=(10)^2(0.1255)=12.55\ \mathrm{m/s^2}$$
+  CHECK: the quick accelerometer formula a = omega_n^2 Z = (99.91)^2 (0.00127) = 12.68 m/s^2 agrees with 12.55 m/s^2 to 1 percent, because r is small.
+ANSWER: Maximum acceleration = 12.55 $\mathrm{m/s}^2$ (about 12.68 $\mathrm{m/s}^2$ by a = $\omega_{n}^2$ Z); amplitude of the train = 125.5 mm.
+ASSUMPTIONS: No damping is given, so zeta = 0. The 17.2 N is a weight, so the mass is 17.2/9.81 kg.
+EXAM TIP: Convert N/cm to N/m.
+
+### End-sem Nov 2018 | Q5(b) | None marks | type theory/other | id 18-5b
+QUESTION: Write the names of the parameters which can used to quantify mechanical vibrations. Also explain the working principle of accelerometers.
+WHY THIS METHOD: Vibration is described by how big, how fast and how often it is, and these are measured by displacement, velocity and acceleration sensors.
+  Parameters used to quantify vibration. WHY: each answers a different question.
+  (i) Amplitude as peak, peak-to-peak, average and RMS (root mean square) value, of displacement, velocity or acceleration. WHY: displacement matters for clearances, velocity for severity and fatigue, acceleration for force.
+  (ii) Frequency in Hz (cycles per second) or rad/s, and the period. (iii) Phase angle between two signals. (iv) Spectrum (amplitude at each frequency).
+  Relations for harmonic motion: velocity amplitude = omega x displacement amplitude, acceleration amplitude = omega^2 x displacement amplitude. $$V=\omega X,\qquad A=\omega^2X$$
+  Principle: a seismic mass m on a spring k and damper c is attached to a case that is fixed to the vibrating body. WHY: the mass stays almost still in space only if the case moves a lot compared with it, the instrument measures the relative motion between mass and case.
+  Let the body move y = Y sin(omega t) and the relative motion of the mass z = x - y. The equation of motion in z is below. WHY: the base motion acts as an inertia force m omega^2 Y on the mass. $$m\ddot z+c\dot z+kz=m\omega^2Y\sin\omega t$$
+  Amplitude of the relative motion. $$Z=\frac{Y\,r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad r=\frac{\omega}{\omega_n}$$
+  Accelerometer range: omega much smaller than omega_n (r less than about 0.3, that is, a high omega_n). Then the denominator is nearly 1. WHY: the mass follows the body, only the relative motion is small. $$Z\approx\frac{\omega^2Y}{\omega_n^2}=\frac{\text{acceleration amplitude}}{\omega_n^2}$$
+  So Z is proportional to the acceleration of the body. The instrument is stiff, light, damped with zeta about 0.7 for a flat frequency range, and gives a high usable frequency. In a piezoelectric accelerometer the crystal strain gives a charge proportional to Z.
+  CHECK: higher omega_n gives a wider flat range but lower sensitivity (Z = a/omega_n^2).
+ANSWER: Parameters: amplitude (displacement, velocity, acceleration; peak, peak-to-peak, RMS), frequency, phase, spectrum. Accelerometer: seismic mass-spring, used at r << 1, Z = a/$\omega_{n}^2$.
+SKETCH: Seismic pick-up with case, mass, spring, damper and relative displacement z.
+EXAM TIP: Do the parameter list quickly then spend time on the sketch.
+
+### MST-1 Sep 2026 | Q2(a) | 5 marks | type N1 | id m26a-2a
+QUESTION: A mass m is suspended from a spring of stiffness 4000 N/m and is subjected to harmonic force having an amplitude of 100 N and a frequency of 5 Hz. The amplitude of the forced motion of the mass is observed to be 20 mm. Find the value of m.
+GIVEN: $k=4000\ \mathrm{N/m},\ F_0=100\ \mathrm{N},\ f=5\ \mathrm{Hz},\ X=0.02\ \mathrm{m}$
+TO FIND: Mass m
+FORMULA (Undamped forced amplitude): $$X=\frac{F_0}{|k-m\omega^2|}$$  where F_0 (N); k (N/m); m (kg); omega (rad/s)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: With no damping stated the amplitude is the force divided by the dynamic stiffness |k - m omega^2|. Solving for m gives the mass.
+  Step 1: forcing frequency in rad/s. WHY: the formula needs omega, not Hz. $$\omega=2\pi f=2\pi(5)=31.42\ \mathrm{rad/s}$$
+  Step 2: undamped amplitude formula. WHY: with c = 0 the response is F0 divided by the difference between spring force and inertia force. $$X=\frac{F_0}{|k-m\omega^2|}$$
+  Step 3: required dynamic stiffness. WHY: rearranging gives the size of (k - m omega^2). $$|k-m\omega^2|=\frac{F_0}{X}=\frac{100}{0.02}=5000\ \mathrm{N/m}$$
+  Step 4: two cases. Case A: k - m omega^2 = +5000 gives m omega^2 = 4000 - 5000 = -1000, so m is negative (impossible). Case B: k - m omega^2 = -5000 gives m omega^2 = 9000. $$m\omega^2=k+\frac{F_0}{X}=4000+5000=9000$$
+  Step 5: mass. WHY: divide by omega squared. $$m=\frac{9000}{(31.42)^2}=\frac{9000}{987}=9.119\ \mathrm{kg}$$
+  CHECK: omega_n = sqrt(4000/9.119) = 20.94 rad/s is below omega = 31.42 rad/s (r = 1.5 > 1), so the mass vibrates above resonance and the amplitude 20 mm is below the static deflection F0/k = 25 mm, as it must be.
+ANSWER: m = 9.119 kg.
+ASSUMPTIONS: No damping is mentioned, so the system is taken as undamped.
+EXAM TIP: Show why the first root is rejected; that is the reasoning mark.
+
+### MST-2 Oct 2026 | Q1(a) | 5 marks | type theory/other | id m26b-1a
+QUESTION: Explain the concept of seismic instrument with neat sketch. Write the equation of its response for a vibrating body which has a single harmonic component.
+WHY THIS METHOD: A seismic instrument measures the motion of a body from the relative motion between a mass held on a soft spring and the case fixed to the body.
+  Sketch: case attached to the vibrating body, seismic mass m on spring k and damper c, relative displacement z = x - y read by a pickup. WHY: the mass tries to stay at rest in space while the case moves with the body.
+  Body motion (single harmonic component). $$y=Y\sin\omega t$$
+  Equation of motion of the mass in terms of the relative motion z. WHY: the base motion appears as an inertia force. $$m\ddot z+c\dot z+kz=m\omega^2Y\sin\omega t$$
+  Response (steady state). WHY: from the forced vibration solution. $$z=Z\sin(\omega t-\phi),\quad Z=\frac{Y\,r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad \tan\phi=\frac{2\zeta r}{1-r^2}$$
+  Vibrometer (displacement meter): r much greater than 1 (low omega_n, soft spring and large mass). Then Z tends to Y.
+  Accelerometer: r much less than 1 (high omega_n). Then Z is about omega^2 Y/omega_n^2 = acceleration/omega_n^2.
+  Velocity pick-up: electrodynamic, used above omega_n with a coil that gives voltage proportional to the relative velocity.
+  CHECK: for r tending to infinity Z/Y tends to 1, and for r tending to 0 Z/Y tends to r^2, which is zero.
+ANSWER: z = Z sin($\omega$ t - $\phi$) with Z = Y $r^2$/sqrt((1 - $r^2$)^2 + (2 $\zeta$ r)^2); vibrometer r >> 1 (Z = Y), accelerometer r << 1 (Z = a/$\omega_{n}^2$).
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/seismic.png): Seismic instrument: relative amplitude Z/Y against r. Low r reads acceleration (accelerometer), high r reads displacement (vibrometer). Points: Z/Y = r^2 / sqrt((1-r^2)^2 + (2 zeta r)^2). | r >> 1: Z/Y tends to 1, the mass stays still, reading = base displacement (vibrometer, low natural frequency, heavy). | r << 1: Z = omega^2 Y/omega_n^2 = a/omega_n^2, reading proportional to acceleration (accelerometer, high natural frequency, light). | zeta about 0.7 keeps the flat range widest.
+SKETCH: Seismic instrument: case moving with body (y), mass m inside on spring k and damper c, absolute motion x, relative z = x - y, pickup output; plus Z/Y against r.
+EXAM TIP: Draw the sketch first and label y, x, z.
+
+### MST-2 Oct 2026 | Q1(b) | 5 marks | type N4 | id m26b-1b
+QUESTION: A spring mass system with m = 0.5 kg and k = 10000 N/m, with negligible damping, is used as a vibration pickup. When mounted on the on a structure vibrating with an amplitude of 4 mm, the total displacement of the mass of the pickup is observed to be 12 mm. Find the frequency of vibrating structure.
+GIVEN: $m=0.5\ \mathrm{kg},\ k=10000\ \mathrm{N/m},\ Y=4\ \mathrm{mm},\ X=12\ \mathrm{mm}$
+TO FIND: Frequency of the vibrating structure
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Undamped transmissibility): $$\frac{X}{Y}=\frac{1}{|1-r^2|}$$  where X absolute amplitude of the mass (m); Y amplitude of the structure (m)
+WHY THIS METHOD: A soft undamped spring-mass transfers the base motion to the mass as X/Y = 1/|1 - r^2|, so measuring X and Y tells r.
+  Step 1: natural frequency. WHY: needed to turn r into a frequency. $$\omega_n=\sqrt{\frac{k}{m}}=\sqrt{\frac{10000}{0.5}}=141.4\ \mathrm{rad/s}$$
+  Step 2: amplitude ratio. WHY: absolute motion of the mass over base motion, for no damping. $$\frac{X}{Y}=\frac{1}{|1-r^2|}=\frac{12}{4}=3$$
+  Step 3: two possible solutions for r. WHY: the modulus gives either 1 - r^2 = +1/3 or 1 - r^2 = -1/3. $$r^2=1+\frac13=1.333\ \ \text{(above resonance)},\qquad r^2=1-\frac13=0.6667\ \ \text{(below resonance)}$$
+  Step 4: frequencies. $$\omega=r\,\omega_n=163.3\ \mathrm{rad/s}\ (25.99\ \mathrm{Hz}),\qquad \omega=115.5\ \mathrm{rad/s}\ (18.38\ \mathrm{Hz})$$
+  Step 5: which one. WHY: a pick-up is normally used above omega_n, r > 1, so the main answer is the first one. The second is the other possible value if the structure vibrates below resonance.
+  CHECK: at r^2 = 1.333, 1/|1 - r^2| = 3 and at r^2 = 0.6667 also 3, so both give X/Y = 3.
+ANSWER: Frequency of the structure = 163.3 rad/s (25.99 Hz) [r > 1]; the other possible value is 115.5 rad/s (18.38 Hz) [r < 1].
+ASSUMPTIONS: 'Total displacement of the mass' is read as the absolute displacement X = 12 mm and the damping is zero. | If 12 mm is the relative displacement Z, then Z/Y = r^2/|1 - r^2| = 3 and r^2 = 1.5 would give omega = 173.2 rad/s (or 122.5 rad/s).
+EXAM TIP: State the absolute-motion reading as an assumption.
+
+### MST-1 Aug 2025 | Q2 | 5 marks | type N3 | id m25a-2
+QUESTION: A solid circular steel shaft, simply supported at its ends, has length L=1.20 m, and diameter d=20 mm. A concentrated rigid mass m=15.0 kg is mounted at the mid span and rotates with the shaft. Take E=210 GPa; g=9.81 m/s2. Neglect the mass of the shaft and damping. Find out critical speed of the rotor shaft system.
+GIVEN: $L=1.2\ \mathrm{m},\ d=20\ \mathrm{mm},\ m=15\ \mathrm{kg},\ E=210\ \mathrm{GPa}$
+TO FIND: Critical speed of the rotor-shaft system
+FORMULA (Simply supported beam stiffness): $$k=\frac{48EI}{L^3}$$  where E (Pa); I (m^4); L (m)
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: For a massless shaft with one disc, the critical speed is the natural frequency of the spring-mass system formed by shaft and disc.
+  Step 1: second moment of area. WHY: bending stiffness depends on I. $$I=\frac{\pi d^4}{64}=\frac{\pi(0.02)^4}{64}=7.854\times 10^{-9}\ \mathrm{m^4}$$
+  Step 2: stiffness of a simply supported beam with a central load. WHY: delta = W L^3/(48 E I), and k = W/delta. $$k=\frac{48EI}{L^3}=\frac{48(2.100\times 10^{11})(7.854\times 10^{-9})}{(1.2)^3}=45815\ \mathrm{N/m}$$
+  Step 3: critical angular speed. WHY: whirl resonance at omega = omega_n. $$\omega_c=\sqrt{\frac{k}{m}}=\sqrt{\frac{45815}{15}}=55.27\ \mathrm{rad/s}$$
+  Step 4: in rpm. $$N_c=\frac{60\,\omega_c}{2\pi}=527.8\ \mathrm{rpm}$$
+  CHECK: static deflection mg/k = 3.212 mm, and omega_c = sqrt(g/delta) gives the same 55.27 rad/s.
+ANSWER: Critical speed $N_{c}$ = 527.8 rpm ($\omega_{c}$ = 55.27 rad/s, f = 8.796 Hz).
+EXAM TIP: Quote the 48EI/L^3 formula first.
+
+### MST-1 Aug 2025 | Q3 | 5 marks | type N1 | id m25a-3
+QUESTION: A single-degree-freedom spring-mass is subjected to a sinusoidal force of 10 N amplitude and frequency w along the axis of the spring. The stiffness of the spring is 150 N/m, damping factor is 0.2 and undamped natural frequency is 10 w. At steady state, the amplitude of vibration (in m) is approximately.
+GIVEN: $F_0=10\ \mathrm{N},\ k=150\ \mathrm{N/m},\ \zeta=0.2,\ \omega_n=10\omega$
+TO FIND: Steady-state amplitude (m)
+FORMULA (Magnification factor (amplitude ratio)): $$M=\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where X steady-state amplitude (m); F_0 force amplitude (N); k stiffness (N/m); r = omega/omega_n frequency ratio; zeta damping ratio
+WHY THIS METHOD: Because the forcing frequency is far below omega_n, the amplitude is close to the static deflection F0/k.
+  Step 1: frequency ratio. WHY: the question gives omega_n = 10 omega. $$r=\frac{\omega}{\omega_n}=\frac{\omega}{10\omega}=0.1$$
+  Step 2: static deflection. WHY: the response is this times the magnification factor. $$\delta_{st}=\frac{F_0}{k}=\frac{10}{150}=0.06667\ \mathrm{m}$$
+  Step 3: magnification factor. WHY: formula for a damped system. $$M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}=\frac{1}{\sqrt{(0.99)^2+(0.04)^2}}=\frac{1}{0.9908}$$
+  Step 4: amplitude. $$X=\delta_{st}M=\frac{0.06667}{0.9908}=0.06729\ \mathrm{m}\ (67.29\ \mathrm{mm})$$
+  CHECK: r is small, so X is nearly the static deflection F0/k = 0.06667 m; M is a little above 1, as it should be below resonance.
+ANSWER: Amplitude X = 0.06729 m (about 0.067 m).
+EXAM TIP: Do not use omega_n and omega separately; r = 0.1 is all you need.
+
+### MST-1 Aug 2025 | Q4 | 5 marks | type theory/other | id m25a-4
+QUESTION: Write the mathematical expressions of Amplitude ratio (Magnification factor), Ratio of amplitudes of relative motion to base excitation (absolute motion) and Force transmissibility ratio and the related phase angles.
+FORMULA (Magnification factor (amplitude ratio)): $$M=\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where X steady-state amplitude (m); F_0 force amplitude (N); k stiffness (N/m); r = omega/omega_n frequency ratio; zeta damping ratio
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+FORMULA (Phase angle): $$\tan\phi=\frac{2\zeta r}{1-r^2}$$  where phi phase lag of displacement behind the force (rad or deg)
+WHY THIS METHOD: All of them come from the same complex solution; they differ in the forcing term (force on the mass or motion of the base).
+  (1) Magnification factor (force F0 sin omega t on the mass). WHY: X/(F0/k). $$M=\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi=\frac{2\zeta r}{1-r^2}$$
+  (2) Base excitation y = Y sin omega t, relative motion z = x - y. WHY: the base appears as inertia force m omega^2 Y. $$\frac{Z}{Y}=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi=\frac{2\zeta r}{1-r^2}$$
+  (3) Base excitation, absolute motion x of the mass (displacement transmissibility). WHY: the spring and damper both act on the relative motion. $$\frac{X}{Y}=\sqrt{\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi_1=\frac{2\zeta r^3}{1+(4\zeta^2-1)r^2}$$
+  (4) Force transmissibility (force transmitted to the foundation). WHY: spring force and damper force are 90 degrees apart, so they add as a vector sum. $$TR=\frac{F_T}{F_0}=\sqrt{\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi_1=\frac{2\zeta r^3}{1+(4\zeta^2-1)r^2}$$
+  Here r = omega/omega_n and zeta = c/(2 sqrt(km)). phi is the lag of the displacement behind the force, phi_1 is the lag of the transmitted force or absolute motion behind the force or base motion.
+  CHECK: at r = 0 the ratios M and X/Y and TR are 1 and Z/Y is 0; X/Y and TR equal 1 at r = sqrt(2) for any zeta.
+ANSWER: Formulas (1) to (4) as above, with the phase angles tan $\phi$ = 2 $\zeta$ r/(1 - $r^2$) and tan $\phi_{1}$ = 2 $\zeta$ $r^3$/(1 + (4 $\zeta^2$ - 1) $r^2$).
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/tr_mf.png): Transmissibility and magnification factor against frequency ratio for several damping ratios. Points: TR = sqrt(1+(2 zeta r)^2) / sqrt((1-r^2)^2+(2 zeta r)^2); MF = 1/sqrt((1-r^2)^2+(2 zeta r)^2). | Both peak near r = 1; damping lowers the peak. | All TR curves pass through 1 at r = sqrt 2; isolation (TR < 1) only for r > sqrt 2. | Above sqrt 2, more damping raises TR: use low damping for isolation, enough to pass resonance safely. | MF tends to 0 for large r; MF = 1 at r = 0.
+GRAPH TO DRAW (picture: https://vnc-study.vercel.app/img/plots/phase.png): Phase angle against frequency ratio: 0° well below resonance, 90° at r = 1 for every damping, near 180° well above. Points: tan phi = 2 zeta r/(1 - r^2). | phi = 90 deg at r = 1 whatever zeta. | Low damping makes the jump from 0 to 180 sharp.
+EXAM TIP: Write one line per formula with its symbols.
+
+### MST-2 Sep 2019 | Q1 | 10 marks | type N1 | id m19b-1
+QUESTION: A Machine weighing 1000 kg is mounted on four identical springs of total spring constant k and having negligible damping. The machine is subjected to harmonic external force of amplitude F0=50 kg and frequency 180 cycles per min. Determine (a) Amplitude of motion of the machine and the maximum force transmitted to the foundation because of the unbalance when k = 2000 kg/cm. (b) the same as in case (a) when k = 100 kg/cm
+GIVEN: $m=1000\ \mathrm{kg},\ F_0=50\ \mathrm{kgf},\ N=180\ \mathrm{cpm};\ k=2000$ and $100\ \mathrm{kgf/cm}$
+TO FIND: Amplitude and maximum force transmitted for (a) and (b)
+FORMULA (Undamped amplitude and transmitted force): $$X=\frac{F_0}{|k-m\omega^2|},\quad F_T=kX$$  where F_0 (N); k (N/m); m (kg); omega (rad/s); F_T force on the foundation (N)
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: The undamped amplitude is the force divided by the dynamic stiffness; the force on the foundation is just the spring force k X as there is no damper.
+  Step 1: data in SI. WHY: kg-force must be converted to newton, kg/cm to N/m. $$F_0=50(9.81)=490.5\ \mathrm{N},\quad \omega=\frac{2\pi(180)}{60}=18.85\ \mathrm{rad/s}\ (3\ \mathrm{Hz}),\quad m\omega^2=355306\ \mathrm{N/m}$$
+  (a) k = 2000 kg/cm = 2000(9.81)(100) N/m. WHY: 1 cm = 0.01 m. $$k=1962000\ \mathrm{N/m},\quad \omega_n=44.29\ \mathrm{rad/s},\ r=0.4256\ (\text{below resonance})$$
+  Amplitude (a). WHY: undamped formula. $$X=\frac{F_0}{k-m\omega^2}=\frac{490.5}{1606694}=3.053\times 10^{-4}\ \mathrm{m}=0.3053\ \mathrm{mm}$$
+  Force transmitted (a). WHY: only the spring carries force to the foundation when c = 0. $$F_T=kX=(1962000)(3.053\times 10^{-4})=599\ \mathrm{N}\ (61.06\ \mathrm{kgf})$$
+  (b) k = 100 kg/cm = 100(9.81)(100) N/m. $$k=98100\ \mathrm{N/m},\quad \omega_n=9.905\ \mathrm{rad/s},\ r=1.903\ (\text{above resonance})$$
+  Amplitude (b). WHY: the denominator is negative, the machine moves opposite to the force; the amplitude is the modulus. $$X=\frac{490.5}{-257206}=-0.001907\ \mathrm{m}\ \Rightarrow\ |X|=1.907\ \mathrm{mm}$$
+  Force transmitted (b). $$F_T=k|X|=(98100)(0.001907)=187.1\ \mathrm{N}\ (19.07\ \mathrm{kgf})$$
+  CHECK: the soft spring (b) transmits less force (187.1 N against 599 N) although its amplitude is bigger, because r is above sqrt(2): the isolation effect.
+ANSWER: (a) X = 0.3053 mm, $F_{T}$ = 599 N. (b) |X| = 1.907 mm (out of phase), $F_{T}$ = 187.1 N.
+ASSUMPTIONS: kg-force: 1 kgf = 9.81 N. 180 cycles per min = 180 rpm = 3 Hz. | Negligible damping as stated; the whole machine of 1000 kg is the mass.
+EXAM TIP: Write the force as 490.5 N and the unit of k in N/m before you start.
+
+### MST-2 Sep 2018 | Q1 | None marks | type N2 | id m18b-1
+QUESTION: A vehicle has 1000 kg mass. Its spring constant and damping ratio are 500 kN/m and 0.5 respectively. Vehicle speed is 25 km/hr,. Road surface varies sinusoidally with an amplitude of 0.06m and a wavelength of 5 m. Determine the displacement amplitude of the vehicle.
+GIVEN: $m=1000\ \mathrm{kg},\ k=500\ \mathrm{kN/m},\ \zeta=0.5,\ v=25\ \mathrm{km/h},\ Y=0.06\ \mathrm{m},\ \lambda=5\ \mathrm{m}$
+TO FIND: Displacement amplitude of the vehicle
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Road frequency): $$\omega=\frac{2\pi v}{\lambda}$$  where v (m/s); lambda (m)
+FORMULA (Transmissibility (force, or absolute motion of a moving base)): $$TR=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$  where TR = F_T/F_0 for force transmitted to the base, or X/Y for motion of the mass for a moving base; r = omega/omega_n; zeta damping ratio
+WHY THIS METHOD: The body motion is the road amplitude times the transmissibility of the suspension at the road frequency.
+  Step 1: natural frequency. WHY: needed for r. $$\omega_n=\sqrt{\frac{500000}{1000}}=22.36\ \mathrm{rad/s}$$
+  Step 2: road frequency. WHY: a wheel passes one wavelength every lambda/v seconds. $$v=\frac{25}{3.6}=6.944\ \mathrm{m/s},\quad \omega=\frac{2\pi v}{\lambda}=\frac{2\pi(6.944)}{5}=8.727\ \mathrm{rad/s}$$
+  Step 3: frequency ratio and damping term. $$r=\frac{8.727}{22.36}=0.3903,\qquad 2\zeta r=0.3903$$
+  Step 4: displacement transmissibility. WHY: numerator is the damper contribution, denominator the dynamic stiffness. $$\frac{X}{Y}=\frac{\sqrt{1+(0.3903)^2}}{\sqrt{(1-0.1523)^2+(0.3903)^2}}=\frac{1.073}{0.9332}$$
+  Step 5: amplitude of the vehicle. $$X=0.06\,\frac{1.073}{0.9332}=0.06902\ \mathrm{m}=69.02\ \mathrm{mm}$$
+  CHECK: r = 0.3903 is below 1, so X is slightly larger than the road amplitude of 60 mm; at r = sqrt(2) it would equal 60 mm.
+ANSWER: Displacement amplitude of the vehicle = 69.02 mm.
+EXAM TIP: Convert km/h to m/s first.
+
+### MST-2 Sep 2018 | Q2 | None marks | type N1 | id m18b-2
+QUESTION: An automotive engine weighing 240 kg is supported on four springs with linear characteristics. Each of the front two springs have stiffness of 16 MN/ m while the stiffness of each rear spring is 32 MN / m. Find out the engine speed at which the system will have resonance. Also find out the response of the system for a harmonic force of amplitude 100 N at frequencies half and double of the resonance frequency.
+GIVEN: $m=240\ \mathrm{kg}$, springs $2\times16$ and $2\times32$ MN/m; $F_0=100$ N
+TO FIND: Resonance speed; Response at 0.5 and 2 times resonance
+FORMULA (Natural frequency): $$\omega_n=\sqrt{k/m},\quad f_n=\frac{\omega_n}{2\pi}$$  where omega_n (rad/s); f_n (Hz); k (N/m); m (kg)
+FORMULA (Undamped amplitude): $$X=\frac{F_0}{k|1-r^2|}$$  where F_0 (N); k (N/m); r = omega/omega_n
+FORMULA (Speed conversion): $$\omega=\frac{2\pi N}{60}$$  where N speed (rpm); omega (rad/s)
+WHY THIS METHOD: Using r = omega/omega_n the undamped amplitude is X = F0 / (k |1 - r^2|), which gives the two responses directly.
+  Step 1: total stiffness. WHY: four springs in parallel. $$k=2(16\times10^6)+2(32\times10^6)=96000000\ \mathrm{N/m}$$
+  Step 2: natural frequency. WHY: resonance occurs when the exciting frequency equals omega_n. $$\omega_n=\sqrt{\frac{96000000}{240}}=632.5\ \mathrm{rad/s}$$
+  Step 3: resonance speed. WHY: N = 60 omega/2 pi. $$N=\frac{60(632.5)}{2\pi}=6040\ \mathrm{rpm}\ (f_n=100.7\ \mathrm{Hz})$$
+  Step 4: half the resonance frequency, r = 0.5. WHY: the amplitude formula of the undamped case. $$X=\frac{F_0}{k(1-r^2)}=\frac{100}{(96000000)(0.75)}=1.389\times 10^{-6}\ \mathrm{m}=1.389\ \mu\mathrm{m}\ (\text{in phase})$$
+  Step 5: double the resonance frequency, r = 2. WHY: 1 - r^2 is negative, so the response is opposite to the force. $$X=\frac{100}{(96000000)(1-4)}=-3.472\times 10^{-7}\ \mathrm{m},\ |X|=0.3472\ \mu\mathrm{m}\ (\text{180 degrees out of phase})$$
+  CHECK: the amplitude at r = 2 is smaller than at r = 0.5 because |1 - r^2| = 3 against 0.75.
+ANSWER: Resonance at N = 6040 rpm. At $f_{n}$/2: X = 1.389 micrometre (in phase). At 2 $f_{n}$: X = 0.3472 micrometre (opposite phase).
+ASSUMPTIONS: Weight 240 kg is taken as mass 240 kg. No damping is given, so the system is undamped.

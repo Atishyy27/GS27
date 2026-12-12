@@ -1,0 +1,1872 @@
+{
+ "23-2a": {
+  "topic": "u2-t4",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "25-2c",
+   "note": "Asks the sketch of king pin inclination and castor angle; covered in 2025 Q2(c) (3 marks)"
+  },
+  "solution": {
+   "why": "Kingpin inclination is seen in the front view and castor in the side view, so two small views earn the 2 marks.",
+   "steps": [
+    {
+     "say": "Front view: draw the wheel as a rectangle on the ground line, the axle end and a steering axis (kingpin axis) through the wheel centre region, tilted so the top leans inward. Mark the angle between this axis and the vertical as kingpin inclination (KPI)."
+    },
+    {
+     "say": "Side view: draw the wheel circle with hub centre, and the steering axis tilted so the top leans backward. Mark the angle to the vertical as castor, and mark the point where the axis meets the ground ahead of the contact patch (castor trail)."
+    },
+    {
+     "say": "Label: steering axis, vertical, KPI, castor, direction of travel arrow, contact patch."
+    }
+   ],
+   "answer": "KPI = inward tilt of the steering axis from vertical (front view). Castor = backward tilt of the steering axis from vertical (side view), giving positive trail.",
+   "checklist": [
+    "Front view with steering axis and KPI angle",
+    "Side view with steering axis and castor angle",
+    "Direction of travel and ground intercept labelled",
+    "Both angles measured from the vertical"
+   ],
+   "figures": [
+    "u2-f10",
+    "u2-f11"
+   ],
+   "explain": [
+    "The steering axis is the imaginary line the front wheel pivots about when you turn the steering wheel, like the hinge line of a door. On an older axle it is the kingpin; on a modern car it runs through the top mount and the lower ball joint.",
+    "Kingpin inclination (KPI) is how much this hinge line leans inward at the top when you look at the car from the front. Castor is how much it leans backward at the top when you look from the side, like the angle of a shopping-trolley or bicycle fork.",
+    "Castor makes the contact patch trail behind where the axis hits the ground, so the wheel is pulled straight like a trolley wheel following its pivot. KPI brings the axis down near the tyre centre so steering effort stays small.",
+    "The examiner is testing that you draw two separate views and measure each angle from the vertical, not mix them up."
+   ],
+   "examTip": "Draw two neat views side by side (front and side) with the steering axis dashed and the vertical dotted; label KPI, castor, trail and direction of travel. About half a page earns full marks; the usual slip is measuring the angle from the horizontal or putting castor in the front view.",
+   "asks": "It wants a front-view sketch of a wheel showing king pin inclination (king pin leaning inwards from vertical) and a side-view showing caster angle (king pin leaning backwards or forwards), with the angles marked and named.",
+   "terms": [
+    {
+     "t": "King pin inclination (KPI)",
+     "d": "Angle of the king pin axis from vertical when seen from the front."
+    },
+    {
+     "t": "Castor (caster) angle",
+     "d": "Angle of the king pin axis from vertical when seen from the side."
+    },
+    {
+     "t": "King pin",
+     "d": "The pivot about which the front wheel swivels for steering."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/caster.png",
+     "caption": "Side view of a wheel: the red dashed line is the steering axis tilted by angle theta from the vertical. That tilt is the castor angle.",
+     "credit": "Ktims, public domain, https://commons.wikimedia.org/wiki/File:Caster_angle.svg"
+    },
+    {
+     "src": "img/web/terms/scrub-radius2.jpg",
+     "caption": "Front view: the blue steering axis (king pin line) leans inward from the vertical. That lean is KPI / steering axis inclination; the ground gap between the two lines is scrub radius.",
+     "credit": "Wikisearcher, public domain, https://commons.wikimedia.org/wiki/File:Scrub_Radius_Illustration_-_English.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "n4wbzRa5NJE",
+     "label": "What is Caster, Camber, and Toe? Alignment 101 with animation (YouTube)"
+    },
+    {
+     "id": "mh_BUOguZQk",
+     "label": "How King Pin Inclination Angle (KPI/KPA) Works (YouTube)"
+    }
+   ],
+   "short": "Sketch: front view (wheel, ground line, tilted steering axis) and side view (wheel circle, backward-tilted axis). Label: steering axis, vertical, KPI, castor, direction of travel. KPI = inward tilt of the axis from vertical (front view); castor = backward tilt (side view)."
+  }
+ },
+ "23-2b": {
+  "topic": "u2-t9",
+  "kind": "theory",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "A passenger is comfortable near walking pace, about $1$ to $1.5\\ \\mathrm{Hz}$, so the sprung mass is tuned there.",
+   "steps": [
+    {
+     "say": "Desired ride (body bounce) frequency of the suspension spring is about $1$ to $1.5\\ \\mathrm{Hz}$, close to a walking pace of the human body."
+    },
+    {
+     "say": "Rear suspension is usually made slightly stiffer in frequency ($10$ to $20$ percent higher) than front so the body pitching dies out quickly."
+    },
+    {
+     "say": "Static deflection for $1\\ \\mathrm{Hz}$ follows from $f=\\frac{1}{2\\pi}\\sqrt{g/x}$:",
+     "latex": "$$x=\\frac{g}{(2\\pi f)^2}=\\frac{9.81}{(2\\pi\\times1)^2}=0.248\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "The unsprung wheel-hop mode is a different, higher frequency (about $10$ to $12\\ \\mathrm{Hz}$) and is not the desired ride frequency."
+    },
+    {
+     "say": "Why the sprung mass is tuned to this range: below about $1\\ \\mathrm{Hz}$ people feel floaty and can get motion sick; above about $2\\ \\mathrm{Hz}$ the ride feels harsh."
+    }
+   ],
+   "answer": "About $1$ to $1.5\\ \\mathrm{Hz}$ (static deflection about $0.25\\ \\mathrm{m}$ at $1\\ \\mathrm{Hz}$).",
+   "checklist": [
+    "Value 1 to 1.5 Hz stated",
+    "Reason: matches human walking frequency",
+    "Rear a little higher than front"
+   ],
+   "assumptions": [
+    "The paper gives no value; the standard comfort range of about $1\\ \\mathrm{Hz}$ is used. Wheel-hop ($10$ to $12\\ \\mathrm{Hz}$) is quoted only as a contrast from class material."
+   ],
+   "explain": [
+    "Ride frequency is how many times per second the car body bounces up and down on its springs after a bump, like a person on a pogo stick. It is set by spring stiffness and the mass it carries.",
+    "People are used to walking, which is about 1 to 1.5 steps per second, so a body bounce near that frequency feels natural. Much higher feels harsh and much lower feels floaty and can cause motion sickness.",
+    "The rear is made a little stiffer in frequency than the front so that after a bump the rear catches up with the front and the car does not keep pitching like a rocking horse.",
+    "The examiner is testing whether you know the number and the reason (comfort and pitch), not a derivation."
+   ],
+   "examTip": "Write $1$ to $1.5\\ \\mathrm{Hz}$, give the reason (matches walking), mention rear slightly higher than front, and add the static deflection relation. Two marks needs about two to three crisp points; the slip is quoting the wheel-hop frequency ($10$ to $12\\ \\mathrm{Hz}$) instead.",
+   "asks": "It wants the target natural frequency range for a suspension spring (the value that gives a comfortable ride, about 1 to 1.5 Hz) and a line on why that is chosen.",
+   "terms": [
+    {
+     "t": "Natural frequency",
+     "d": "Rate at which the sprung mass bounces freely on its spring."
+    },
+    {
+     "t": "Suspension spring",
+     "d": "Spring carrying the vehicle body weight and absorbing road shocks."
+    },
+    {
+     "t": "Ride comfort",
+     "d": "Passenger comfort, tied to bounce frequency being near walking pace."
+    }
+   ],
+   "videos": [
+    {
+     "id": "isTySsfLU9Q",
+     "label": "How Shocks & Springs Work (YouTube)"
+    },
+    {
+     "id": "UXn5lgtqrpA",
+     "label": "How Different Types of Suspension System Works (YouTube)"
+    }
+   ],
+   "short": "Desired natural frequency of a suspension spring is about $1$ to $1.5\\ \\mathrm{Hz}$ (60 to 90 cycles/min). Static deflection $\\approx 0.25\\ \\mathrm{m}$ at $1\\ \\mathrm{Hz}$, from $f=\\frac{1}{2\\pi}\\sqrt{g/\\delta_{st}}$."
+  },
+  "check": [
+   {
+    "name": "static deflection at 1 Hz",
+    "py": "9.81/(2*pi*1)**2",
+    "expect": 0.2485,
+    "tol": 0.001
+   }
+  ]
+ },
+ "23-2c": {
+  "topic": "u2-t9",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "A coil spring carries only vertical load, so the sketch must also show the links that locate the axle against drive, brake and side forces.",
+   "steps": [
+    {
+     "say": "Rear view: draw the axle beam with a wheel at each end, a coil spring standing on a spring seat on the axle above each hub, upper seat on the body, and a telescopic damper beside each spring."
+    },
+    {
+     "say": "Add a Panhard rod from the axle on one side to the body on the other side to take lateral force."
+    },
+    {
+     "say": "Side view: add a trailing (or torque) arm from the axle to a rubber-bushed body bracket to take drive and brake force and torque reaction."
+    },
+    {
+     "say": "Label: body, coil spring, spring seat, damper, axle, trailing arm, Panhard rod, wheel."
+    }
+   ],
+   "answer": "Rigid rear axle on coil springs, located by trailing arms (longitudinal) and a Panhard rod (lateral), with dampers alongside the springs.",
+   "checklist": [
+    "Coil spring on seat between axle and body",
+    "Damper beside spring",
+    "Trailing arm for fore-aft location",
+    "Panhard rod for lateral location",
+    "Labels"
+   ],
+   "figures": [
+    "u2-f26"
+   ],
+   "explain": [
+    "A rigid (live) rear axle is a solid beam with a wheel at each end, like a barbell between the rear wheels, and it contains the differential and axle shafts.",
+    "A coil spring is just a vertical spring: it carries weight but cannot hold the axle in place sideways or fore and aft. So other links must be added to locate the axle.",
+    "Trailing arms run forward from the axle to the body and take drive thrust and braking force. The Panhard rod is a sideways bar from one end of the axle to the opposite side of the body, so the axle cannot slide sideways under cornering.",
+    "The examiner is testing whether you show both springs and the locating links, since the spring alone is only half of the answer."
+   ],
+   "examTip": "Draw a rear view with axle, springs, dampers and Panhard rod, and a small side view with the trailing arm; label every part. The usual slip is drawing only springs and forgetting the links that locate the axle.",
+   "asks": "It wants a sketch of the rear axle with a coil spring fitted, showing where the spring sits between axle and body, plus the damper and locating links if you can.",
+   "terms": [
+    {
+     "t": "Rear axle",
+     "d": "The axle assembly carrying the rear wheels."
+    },
+    {
+     "t": "Coil spring",
+     "d": "Helical steel spring used as the suspension's flexible element."
+    },
+    {
+     "t": "Suspension",
+     "d": "System of springs, dampers and links connecting wheels to body."
+    }
+   ],
+   "videos": [
+    {
+     "id": "UXn5lgtqrpA",
+     "label": "How Different Types of Suspension System Works (YouTube)"
+    },
+    {
+     "id": "isTySsfLU9Q",
+     "label": "How Shocks & Springs Work (YouTube)"
+    }
+   ]
+  }
+ },
+ "23-2d": {
+  "topic": "u2-t1",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "25-2d",
+   "note": "Asks the various linkages in a four-wheeler steering system; covered in 2025 Q2(d) (7 marks)"
+  },
+  "solution": {
+   "why": "The linkage question asks for the chain of parts from the steering wheel to the stub axles, with the joints that allow the motion.",
+   "steps": [
+    {
+     "say": "Draw the plan view of the front axle: axle beam with a kingpin and stub axle at each end, a steering arm on each stub axle angled slightly inward."
+    },
+    {
+     "say": "Join the two steering arms with the track rod (tie rod). With the track rod behind the axle the arms angle inward (their lines, extended, meet near the centre of the rear axle), so the track rod is shorter than the kingpin spacing and forms the Ackermann trapezium. If the track rod is ahead of the axle the arms must angle outward instead."
+    },
+    {
+     "say": "Draw the chain: steering wheel, steering column, steering gearbox, drop arm (Pitman arm) swinging in a plane, drag link to the steering arm of one stub axle."
+    },
+    {
+     "say": "Mark ball joints at the ends of the drag link and track rod, and the kingpins at the axle ends."
+    },
+    {
+     "say": "Third linkage, for independent front suspension: the single track rod is split. The drop arm moves a centre (relay) link supported at its other end by an idler arm pivoted on the frame, and two short tie rods with ball joints run from the centre link to the steering arms, so each wheel can rise and fall without steering the other."
+    },
+    {
+     "say": "Second small sketch: rack and pinion, pinion on the column, rack across the car, tie rods with ball joints to the steering arms on the knuckles."
+    },
+    {
+     "say": "Label every part."
+    }
+   ],
+   "answer": "Three linkages: (1) beam axle: steering wheel - column - gearbox - drop arm - drag link - steering arm - stub axle, with a track rod joining both arms (Ackermann trapezium); (2) independent suspension: drop arm - centre link - idler arm, with two short tie rods to the steering arms; (3) rack and pinion: pinion - rack - tie rods - knuckle arms.",
+   "checklist": [
+    "Wheel, column and gearbox",
+    "Drop arm and drag link",
+    "Steering arms and track rod forming a trapezium",
+    "Kingpins/stub axles",
+    "Ball joints marked",
+    "Rack and pinion variant",
+    "Labels",
+    "Idler arm / centre link linkage (independent suspension)"
+   ],
+   "figures": [
+    "u2-f1",
+    "u2-f3"
+   ],
+   "explain": [
+    "Steering is a chain of links that turns the small rotation of the steering wheel into a bigger, controlled swing of both front wheels. Think of it as a hand-crank on your side and two door hinges at the wheels.",
+    "The steering box (or rack) sits low in the engine bay or on the cross-member and changes the wheel rotation into a push-pull motion. The drop arm (Pitman arm) swings that motion out, and the drag link carries it to the steering arm on the wheel knuckle.",
+    "The track rod (tie rod) is a cross-link between the two steering arms so both wheels turn together. Ball joints at the ends let the links move in three dimensions as the suspension goes up and down.",
+    "The examiner is checking that you know the correct order of parts from steering wheel to stub axle and where the joints are."
+   ],
+   "examTip": "Draw a clear plan view with the steering chain in sequence and every part labelled, plus a small rack and pinion sketch if time allows. Typical answer is one full sketch with 8 to 10 labels; the usual slip is leaving out the track rod or the ball joints.",
+   "asks": "It wants sketches of the steering linkages of a car, from steering wheel to the wheels: column, gearbox, drop (Pitman) arm, drag link, steering arms and track rod for a beam axle, plus the split linkage (centre link, idler arm, tie rods) and rack and pinion used with independent suspension, all labelled.",
+   "terms": [
+    {
+     "t": "Steering linkage",
+     "d": "Rods and arms that carry motion from the steering gear to the wheels."
+    },
+    {
+     "t": "Track rod (tie rod)",
+     "d": "Rod joining the left and right steering arms."
+    },
+    {
+     "t": "Pitman arm",
+     "d": "Arm swung by the steering box output shaft, driving the drag link."
+    },
+    {
+     "t": "Four wheeler",
+     "d": "A car or similar vehicle with four wheels."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/ackermann-linkage.png",
+     "caption": "Steering layout: 1 steering wheel, 2 column, 3 steering gear, 4A/4B drop arm and idler, 5 centre link, 6 and 7 tie rod, 8 steering arm on knuckle.",
+     "credit": "KVDP, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ackermann_steering_linkage.png"
+    },
+    {
+     "src": "img/web/terms/steer-system.jpg",
+     "caption": "Rack and pinion steering: 1 steering wheel, 2 column, 3 pinion on rack, 4 tie rods, 5 steering knuckle arms.",
+     "credit": "LaurensvanLieshout, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Steer_system.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "ogIaZTyINiQ",
+     "label": "Types of steering gears (YouTube)"
+    },
+    {
+     "id": "WgGicpsRHeM",
+     "label": "Types of steering gear box and power steering (YouTube)"
+    }
+   ]
+  }
+ },
+ "23-2e": {
+  "topic": "u2-t7",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "24-2e",
+   "note": "Asks roll centre and layout for double wishbone and MacPherson strut; covered in 2024 Q2(e) OR (7 marks)"
+  },
+  "solution": {
+   "why": "The roll centre of an independent suspension is found by the instant-centre construction, one wheel at a time.",
+   "steps": [
+    {
+     "say": "Layout, double wishbone (line diagram, front view): body/chassis line, upper and lower wishbone pivoted on the body, outer ball joints joined by the knuckle (upright), wheel on the knuckle, coil spring and damper between the lower arm and the body. Upper arm usually shorter than the lower."
+    },
+    {
+     "say": "Double wishbone: draw both wheels and the body line. Extend the upper and lower wishbone arms of the left side until they meet at the instant centre $I$. Join $I$ to the tyre contact point of the left wheel."
+    },
+    {
+     "say": "Repeat for the right wheel. The two lines cross on the vehicle centre line; that crossing is the roll centre (RC)."
+    },
+    {
+     "say": "Layout, MacPherson strut (line diagram, front view): strut (coil spring around the damper) with its top mount on the body and its lower end rigidly fixed to the knuckle, one lower control arm from the body to a ball joint at the bottom of the knuckle, wheel on the knuckle. The steering axis runs from the top mount to the lower ball joint."
+    },
+    {
+     "say": "MacPherson strut: at the top strut mount draw a line perpendicular to the strut, extend the lower control arm line, and their intersection is $I$. Join $I$ to the contact point; repeat on the other side; the crossing is RC."
+    },
+    {
+     "say": "Mark RC, the CG and the roll axis; the arm between CG and roll axis is the roll lever."
+    },
+    {
+     "say": "Label $I$, contact points, ground line and RC."
+    },
+    {
+     "say": "Result to write: a double wishbone RC can be placed by the arm angles anywhere from below ground to a little above it (equal parallel arms put RC at ground level); a MacPherson strut usually gives a higher RC, and it moves as the body rolls."
+    }
+   ],
+   "answer": "Two line diagrams (double wishbone, MacPherson strut) with the layout drawn and the roll centre found on each: RC = intersection on the centreline of the lines joining each contact point to its wheel's instant centre. MacPherson RC is usually higher than double wishbone RC.",
+   "checklist": [
+    "Layout line diagram of each suspension",
+    "Arm lines extended to I (wishbone)",
+    "Perpendicular to strut and arm line to I (MacPherson)",
+    "Line from I to contact point on both sides",
+    "RC at intersection on centreline",
+    "Labels",
+    "RC height comparison"
+   ],
+   "figures": [
+    "u2-f17",
+    "u2-f18"
+   ],
+   "explain": [
+    "The roll centre is the point on the car's centreline about which the body appears to rotate when it leans in a corner. Roll axis is the line joining the front and rear roll centres, like the hinge of a door the body swings on.",
+    "For an independent suspension you find it by asking where each wheel's motion centre is. Extend the control-arm lines until they meet; that meeting point is the instant centre, the point the wheel is momentarily rotating about.",
+    "Join the instant centre to the tyre contact patch. Where this line from the left wheel meets the line from the right wheel on the car centreline is the roll centre.",
+    "The examiner is testing whether you can carry out the construction step by step, not just state the definition."
+   ],
+   "examTip": "Draw the construction to scale with arms extended as dashed lines, mark the instant centre $I$, the contact points and RC clearly for each suspension type. The usual slip is joining $I$ to the wheel centre instead of the contact point.",
+   "asks": "It wants two line diagrams, one for a double wishbone and one for a MacPherson strut (the paper spells it 'Mac person'), each with the roll centre located by construction lines.",
+   "terms": [
+    {
+     "t": "Roll centre",
+     "d": "Point in the transverse plane about which the body rolls, found from the suspension geometry."
+    },
+    {
+     "t": "Double wishbone",
+     "d": "Suspension with an upper and a lower A-shaped arm per wheel."
+    },
+    {
+     "t": "MacPherson strut",
+     "d": "Suspension where a strut (spring and damper) forms the upper locating member, with one lower arm."
+    },
+    {
+     "t": "Line diagram",
+     "d": "A skeleton drawing showing only links and joints."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/roll-centre-wishbone.jpg",
+     "caption": "Front view of a double wishbone car: extend the two arms until they meet, join that point to the tyre contact patch, and where the line crosses the car centreline is the roll centre (label in Russian: Центр поперечного крена = roll centre).",
+     "credit": "DL24, CC0, https://commons.wikimedia.org/wiki/File:Roll_center_double_wishbone_RUS.jpg"
+    },
+    {
+     "src": "img/web/terms/roll-centre-macpherson.jpg",
+     "caption": "Same construction for MacPherson strut: perpendicular to the strut at the top and along the lower arm meet at a point; line to contact patch gives the roll centre on the centreline (Russian label = roll centre).",
+     "credit": "DL24, CC0, https://commons.wikimedia.org/wiki/File:McPherson_roll_center_RUS.jpg"
+    },
+    {
+     "src": "img/web/terms/macpherson.jpg",
+     "caption": "MacPherson strut: spring and damper (strut) at the top is part of the steering pivot, only a lower arm below, tie rod pushes the knuckle.",
+     "credit": "User Casito, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mcpherson_strut.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "sJcN9GyzXnM",
+     "label": "Roll Center Explained, Tech Tuesday (YouTube)"
+    },
+    {
+     "id": "BbU269DsMyM",
+     "label": "Double Wishbone vs Macpherson - Pros and Cons (YouTube)"
+    }
+   ]
+  }
+ },
+ "24-2a": {
+  "topic": "u2-t4",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "25-2c",
+   "note": "Asks the sketch of castor, camber and king pin inclination; covered in 2025 Q2(c) (3 marks)"
+  },
+  "solution": {
+   "why": "Camber is a third wheel angle seen in the front view, together with KPI.",
+   "steps": [
+    {
+     "say": "Redraw the KPI and castor views as in 2023 Q2(a)."
+    },
+    {
+     "say": "In the front view add the wheel centre plane and mark camber as its tilt from the vertical; positive when the top leans outward."
+    },
+    {
+     "say": "Label the three angles on their own view: camber and KPI in front view, castor in side view."
+    }
+   ],
+   "answer": "Camber = tilt of the wheel plane from vertical (front view); KPI = inward tilt of the steering axis (front view); castor = backward tilt of the steering axis (side view).",
+   "checklist": [
+    "Camber angle on wheel plane",
+    "KPI on steering axis",
+    "Castor in side view",
+    "Labels and vertical reference"
+   ],
+   "figures": [
+    "u2-f10",
+    "u2-f11"
+   ],
+   "explain": [
+    "Camber is the sideways lean of the wheel itself when you see the car from the front. Top leaning outward is positive camber, like a bowl-legged stance; top leaning inward is negative.",
+    "The steering axis (kingpin axis) is a different line from the wheel centre plane. KPI is the lean of that axis, camber is the lean of the wheel, and the two are drawn as separate angles in the same front view.",
+    "Castor lives in the side view, so it is drawn with a second small sketch. Together camber, castor and KPI are the three main static front-wheel angles.",
+    "The examiner is testing whether you keep the three angles separate and put each in its correct view."
+   ],
+   "examTip": "Draw the front view with both the wheel plane and the steering axis, and the side view for castor; write the three angle names on their own views. Do not confuse camber (wheel lean) with KPI (axis lean); that is the most common lost mark.",
+   "asks": "It wants a front view and side view of a wheel with three angles drawn and named: camber (wheel tilt from vertical), castor (king pin tilt seen from the side) and king pin inclination (king pin tilt seen from the front).",
+   "terms": [
+    {
+     "t": "Camber",
+     "d": "Tilt of the wheel centre plane from vertical, seen from the front."
+    },
+    {
+     "t": "Castor",
+     "d": "Side-view tilt of the king pin axis from vertical."
+    },
+    {
+     "t": "King pin inclination",
+     "d": "Front-view tilt of the king pin axis from vertical."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/caster.png",
+     "caption": "Side view of a wheel: the red dashed line is the steering axis tilted by angle theta from the vertical. That tilt is the castor angle.",
+     "credit": "Ktims, public domain, https://commons.wikimedia.org/wiki/File:Caster_angle.svg"
+    },
+    {
+     "src": "img/web/terms/scrub-radius2.jpg",
+     "caption": "Front view: the blue steering axis (king pin line) leans inward from the vertical. That lean is KPI / steering axis inclination; the ground gap between the two lines is scrub radius.",
+     "credit": "Wikisearcher, public domain, https://commons.wikimedia.org/wiki/File:Scrub_Radius_Illustration_-_English.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "n4wbzRa5NJE",
+     "label": "What is Caster, Camber, and Toe? Alignment 101 with animation (YouTube)"
+    },
+    {
+     "id": "vd9x4xZ1VMM",
+     "label": "Front Suspension Geometry Ep.5 KPI & Scrub Radius Explained (YouTube)"
+    }
+   ],
+   "short": "Sketch: front view (wheel, vertical, wheel centre-plane, steering axis) and side view (wheel, tilted axis). Label: camber, KPI, castor, vertical. Camber = wheel tilt from vertical; KPI = inward axis tilt (front); castor = backward axis tilt (side)."
+  }
+ },
+ "24-2b": {
+  "topic": "u2-t3",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Number of steering-wheel turns N and steering ratio i are linked through the total angle swung by the road wheels: $i=360N/\\text{sweep}$.",
+   "steps": [
+    {
+     "say": "Write the relation. Steering ratio is steering-wheel angle divided by road-wheel angle, so for $N$ turns lock to lock and total road-wheel sweep $\\theta_s$:",
+     "latex": "$$i=\\frac{360\\,N}{\\theta_s}$$"
+    },
+    {
+     "say": "Assume the road wheels sweep $80^\\circ$ lock to lock ($40^\\circ$ each side)."
+    },
+    {
+     "say": "For $3.5$ turns lock to lock:",
+     "latex": "$$i_1=\\frac{360\\,N}{\\theta_s}=\\frac{360\\times3.5}{80}=15.75$$",
+     "part": "(i)"
+    },
+    {
+     "say": "For $8$ turns lock to lock:",
+     "latex": "$$i_2=\\frac{360\\,N}{\\theta_s}=\\frac{360\\times8}{80}=36$$",
+     "part": "(ii)"
+    }
+   ],
+   "answer": "(i) $i_1 = 15.75 : 1$ for $3.5$ turns ; (ii) $i_2 = 36 : 1$ for $8$ turns (with an $80^\\circ$ road-wheel sweep).",
+   "checklist": [
+    "Relation i = 360 N / sweep stated",
+    "Sweep assumption written",
+    "Both ratios with units or as x : 1"
+   ],
+   "assumptions": [
+    "The paper omits the road-wheel sweep. $80^\\circ$ lock to lock ($40^\\circ$ each side) is the textbook example value and is stated before the numbers."
+   ],
+   "figures": [
+    "u2-f6"
+   ],
+   "formulas": [
+    {
+     "name": "Steering ratio",
+     "latex": "$$i=\\frac{360\\,N}{\\theta_s}$$",
+     "where": "$i$ = steering ratio (steering-wheel angle per road-wheel angle, dimensionless); $N$ = turns of steering wheel lock to lock (given); $\\theta_s$ = road-wheel sweep lock to lock (deg, assumed 80°); 360 = degrees per steering-wheel turn"
+    }
+   ],
+   "explain": [
+    "The steering ratio tells you how much the steering wheel must turn to swing the road wheels a certain amount, like gear reduction on a bicycle. A larger ratio means lighter steering but more turns of the wheel.",
+    "Lock to lock means turning the steering wheel from the full left position to the full right position. The road wheels sweep a total angle between the two locks, so ratio equals steering wheel angle divided by road wheel sweep.",
+    "A car with $3.5$ turns feels quick and sporty; one with $8$ turns on a heavy truck feels slow but needs little effort.",
+    "The examiner is testing whether you convert turns into degrees ($360$ per turn) and state your assumed road-wheel sweep."
+   ],
+   "examTip": "Write the formula first, state the assumed sweep, substitute, and give the ratio with units ($x : 1$). Marks are lost for not stating the assumption on the sweep angle.",
+   "given": [
+    "$N_1 = 3.5\\ \\text{turns lock to lock}$",
+    "$N_2 = 8\\ \\text{turns lock to lock}$",
+    "$\\theta_s = 80^\\circ$ (assumed road-wheel sweep, lock to lock)"
+   ],
+   "find": [
+    "(i) steering ratio $i_1$ for $3.5$ turns lock to lock",
+    "(ii) steering ratio $i_2$ for $8$ turns lock to lock"
+   ],
+   "asks": "Find the steering ratio (steering wheel angle divided by road wheel angle) for two cases. The wording is garbled: it means one steering wheel turns 3.5 turns lock to lock, and another turns 8 times, and you compare the two ratios.",
+   "terms": [
+    {
+     "t": "Steering ratio",
+     "d": "Steering wheel rotation divided by road wheel rotation."
+    },
+    {
+     "t": "Lock to lock",
+     "d": "Turning the steering wheel from one extreme to the other (end to end)."
+    },
+    {
+     "t": "Steering wheel turns",
+     "d": "Number of full revolutions of the steering wheel."
+    }
+   ],
+   "short": "$i=\\dfrac{360\\,N}{\\theta_s}$, assuming $\\theta_s=80^\\circ$ road-wheel sweep lock to lock. (i) $i_1=\\dfrac{360\\times3.5}{80}=15.75:1$ (ii) $i_2=\\dfrac{360\\times8}{80}=36:1$"
+  },
+  "check": [
+   {
+    "name": "i for 3.5 turns",
+    "py": "360*3.5/80",
+    "expect": 15.75,
+    "tol": 0.01
+   },
+   {
+    "name": "i for 8 turns",
+    "py": "360*8/80",
+    "expect": 36,
+    "tol": 0.01
+   }
+  ]
+ },
+ "24-2c": {
+  "topic": "u2-t5",
+  "kind": "theory",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Realigning (self-aligning) couple is the moment that turns the steered wheels back to straight ahead; it exists because the tyre force acts behind the steering axis.",
+   "steps": [
+    {
+     "say": "Definition: the moment about the steering axis, produced by tyre-road forces and the weight of the vehicle, that tends to return the steered wheels to the straight-ahead position after a turn."
+    },
+    {
+     "say": "For the tyre alone the self-aligning torque is the lateral force times the pneumatic trail:",
+     "latex": "$$T=F_y\\,t_p$$"
+    },
+    {
+     "say": "Causes: (1) pneumatic trail, the lateral force resultant acts behind the geometric centre of the contact patch; (2) castor, the contact patch trails behind the steering axis ground point (mechanical trail); (3) kingpin inclination, steering away from straight ahead lifts the body so its weight returns the wheel. Note: scrub radius is not a cause of self-centring; with a brake or drive force it gives a steering disturbance torque."
+    },
+    {
+     "say": "Sketch: a contact patch with the lateral force arrow drawn behind the patch centre, the distance marked as pneumatic trail."
+    },
+    {
+     "say": "Effect: it gives directional stability and driver feel, and makes the steering return to centre after a turn. Too large a couple makes the steering heavy."
+    }
+   ],
+   "answer": "Realigning couple $T = F_y \\times$ pneumatic trail (plus castor and KPI effects) returns the wheels to straight ahead.",
+   "checklist": [
+    "Definition",
+    "T = Fy x pneumatic trail",
+    "Pneumatic trail",
+    "Castor/mechanical trail",
+    "KPI weight lifting",
+    "Scrub radius noted as a disturbance, not a centring cause"
+   ],
+   "figures": [
+    "u2-f14"
+   ],
+   "explain": [
+    "When you let go of the steering wheel after a turn the wheels swing back to straight ahead by themselves. The moment that does this is the realigning, or self-aligning, couple.",
+    "One cause is pneumatic trail: when a tyre runs sideways, the side force acts slightly behind the middle of the contact patch, like a trailing caster, and its moment turns the wheel back to straight.",
+    "Castor and KPI add to it. Castor gives a trailing contact point, and KPI makes the body lift slightly when steered, so the weight of the car pushes the wheel back to straight.",
+    "The examiner is testing whether you can name the causes and write the moment as force times trail."
+   ],
+   "examTip": "Define it in one line, list the causes (pneumatic trail, castor, KPI) and show $T = F_y \\times \\text{trail}$ with a small patch sketch. The usual slip is naming only one cause.",
+   "asks": "It wants a definition of the realigning couple (the torque that straightens the wheel after a turn) and a list of what causes it.",
+   "terms": [
+    {
+     "t": "Realigning couple (self-aligning torque)",
+     "d": "Moment from the tyre contact patch that tries to turn the steered wheel back to straight-ahead."
+    },
+    {
+     "t": "Pneumatic trail",
+     "d": "Distance behind the centre of the tyre contact patch at which the tyre side force effectively acts."
+    },
+    {
+     "t": "Steering system",
+     "d": "Mechanism that turns the front wheels in response to the driver."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/slip-angle.png",
+     "caption": "Lateral force against slip angle: straight part has slope = cornering stiffness, curve flattens at the peak slip angle.",
+     "credit": "Paradigm Shift Driver Development, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tire_Sip_Angle.png"
+    }
+   ],
+   "videos": [
+    {
+     "id": "9bs2cEyK7Uo",
+     "label": "Slip Angles - Tire Traction - Explained (Engineering Explained)"
+    },
+    {
+     "id": "ubftSWltZ5E",
+     "label": "Top Gear Explains Understeer and Oversteer (YouTube)"
+    }
+   ]
+  }
+ },
+ "24-2d": {
+  "topic": "u2-t1",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "25-2d",
+   "note": "Asks the steering system layout in a four wheeler; covered in 2025 Q2(d) (7 marks)"
+  },
+  "solution": {
+   "why": "The system layout is the chain from steering wheel to stub axles, drawn on a plan view of the whole vehicle.",
+   "steps": [
+    {
+     "say": "Draw a plan view of the car outline: front axle, rear axle, wheelbase $L$ and track marked, so the layout reads as a four wheeler."
+    },
+    {
+     "say": "Steering wheel on the steering shaft inside the column tube, running down and forward to the steering gearbox bolted to the frame side member."
+    },
+    {
+     "say": "Steering gearbox (worm and sector or recirculating ball) gives the speed reduction; its output (rocker) shaft carries the drop arm (Pitman arm), which swings fore and aft."
+    },
+    {
+     "say": "Drag link from the drop arm, with a ball joint at each end, to the steering arm on one stub axle."
+    },
+    {
+     "say": "Stub axles pivoted on kingpins at each end of the front axle beam; each carries a steering arm (track-rod arm)."
+    },
+    {
+     "say": "Track rod (tie rod) joining the two steering arms. The arms are angled inward so the arms and track rod form the Ackermann trapezium (inner wheel turns more)."
+    },
+    {
+     "say": "Rack and pinion version in one corner: pinion at the lower end of the column meshes with a rack across the car; tie rods with ball joints go from the rack ends to the knuckle arms. No drop arm or drag link is needed."
+    },
+    {
+     "say": "Label all parts: steering wheel, column, gearbox, drop arm, drag link, steering arm, kingpin, stub axle, track rod, ball joints, front and rear axle."
+    }
+   ],
+   "answer": "Steering wheel - column - gearbox - drop arm - drag link - steering arm - stub axle, with track rod joining the two front wheels.",
+   "checklist": [
+    "Car outline with axles",
+    "Wheel, column, gearbox",
+    "Drop arm, drag link",
+    "Steering arms and track rod",
+    "Stub axles and kingpins",
+    "Labels"
+   ],
+   "figures": [
+    "u2-f1"
+   ],
+   "explain": [
+    "Steering is a chain of links that turns the small rotation of the steering wheel into a bigger, controlled swing of both front wheels. Think of it as a hand-crank on your side and two door hinges at the wheels.",
+    "The steering box (or rack) sits low in the engine bay or on the cross-member and changes the wheel rotation into a push-pull motion. The drop arm (Pitman arm) swings that motion out, and the drag link carries it to the steering arm on the wheel knuckle.",
+    "The track rod (tie rod) is a cross-link between the two steering arms so both wheels turn together. Ball joints at the ends let the links move in three dimensions as the suspension goes up and down.",
+    "The examiner is checking that you know the correct order of parts from steering wheel to stub axle and where the joints are."
+   ],
+   "examTip": "Show a plan view of the car with the whole chain, front and rear axle and wheel base, every part labelled; add the rack and pinion version if time allows. The usual slip is a side view that hides the track rod.",
+   "asks": "It wants one layout diagram of the whole steering system of a car, from steering wheel to the road wheels, with every part named.",
+   "terms": [
+    {
+     "t": "Steering system layout",
+     "d": "Arrangement of wheel, column, gear box, linkage and arms."
+    },
+    {
+     "t": "Steering gear box",
+     "d": "Unit that converts steering wheel rotation to arm motion with a gear reduction."
+    },
+    {
+     "t": "Four wheeler",
+     "d": "A vehicle with four wheels."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/ackermann-linkage.png",
+     "caption": "Steering layout: 1 steering wheel, 2 column, 3 steering gear, 4A/4B drop arm and idler, 5 centre link, 6 and 7 tie rod, 8 steering arm on knuckle.",
+     "credit": "KVDP, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ackermann_steering_linkage.png"
+    },
+    {
+     "src": "img/web/terms/steer-system.jpg",
+     "caption": "Rack and pinion steering: 1 steering wheel, 2 column, 3 pinion on rack, 4 tie rods, 5 steering knuckle arms.",
+     "credit": "LaurensvanLieshout, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Steer_system.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "ogIaZTyINiQ",
+     "label": "Types of steering gears (YouTube)"
+    },
+    {
+     "id": "M7TqyFZ0d-U",
+     "label": "Hydraulic Power Steering System Working Explained with Diagram (YouTube)"
+    }
+   ]
+  }
+ },
+ "24-2e": {
+  "topic": "u2-t7",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Same instant-centre idea, now applied to a rigid axle and a semi-trailing arm.",
+   "steps": [
+    {
+     "say": "a) Rigid axle on leaf springs: roll centre sits about at the spring-eye or spring-seat height on the centreline (with a Panhard rod, at the height of the rod where it crosses the centreline). Draw axle, springs, body and mark RC."
+    },
+    {
+     "say": "b) Double wishbone: construction as in the 2023 Q2(e) steps below: extend arms to $I$ on each side, join to contact points, intersection is RC."
+    },
+    {
+     "say": "c) Semi-trailing arm: draw the rear view; extend the oblique pivot axis to the transverse plane of the wheel to get the virtual pivot $I$, join $I$ to the contact point on each side, intersection is RC. Add a small plan view of the oblique pivot axis."
+    },
+    {
+     "say": "Mark roll axis and CG."
+    },
+    {
+     "say": "Also asked as 2023 Q2(e) OR (7 marks): schematically represent the roll centre and layout for a double wishbone and a MacPherson strut. Write:"
+    },
+    {
+     "say": "Layout, double wishbone (line diagram, front view): body/chassis line, upper and lower wishbone pivoted on the body, outer ball joints joined by the knuckle (upright), wheel on the knuckle, coil spring and damper between the lower arm and the body. Upper arm usually shorter than the lower."
+    },
+    {
+     "say": "Double wishbone: draw both wheels and the body line. Extend the upper and lower wishbone arms of the left side until they meet at the instant centre $I$. Join $I$ to the tyre contact point of the left wheel."
+    },
+    {
+     "say": "Repeat for the right wheel. The two lines cross on the vehicle centre line; that crossing is the roll centre (RC)."
+    },
+    {
+     "say": "Layout, MacPherson strut (line diagram, front view): strut (coil spring around the damper) with its top mount on the body and its lower end rigidly fixed to the knuckle, one lower control arm from the body to a ball joint at the bottom of the knuckle, wheel on the knuckle. The steering axis runs from the top mount to the lower ball joint."
+    },
+    {
+     "say": "MacPherson strut: at the top strut mount draw a line perpendicular to the strut, extend the lower control arm line, and their intersection is $I$. Join $I$ to the contact point; repeat on the other side; the crossing is RC."
+    },
+    {
+     "say": "Mark RC, the CG and the roll axis; the arm between CG and roll axis is the roll lever."
+    },
+    {
+     "say": "Label $I$, contact points, ground line and RC."
+    },
+    {
+     "say": "Result to write: a double wishbone RC can be placed by the arm angles anywhere from below ground to a little above it (equal parallel arms put RC at ground level); a MacPherson strut usually gives a higher RC, and it moves as the body rolls."
+    },
+    {
+     "say": "Also asked as MST-I August 2024 Q3 (marks not recovered): roll-centre sketches for leaf spring, double wishbone, MacPherson strut and semi-trailing suspensions. Write:"
+    },
+    {
+     "say": "Four small sketches, each with its construction lines and the roll centre RC marked on the centreline: leaf spring is the rigid-axle case, RC at spring-seat or spring-eye height (step a above); double wishbone and MacPherson strut by the instant-centre construction (2023 Q2(e) steps above); semi-trailing arm from the virtual pivot of the oblique axis (step c above)."
+    }
+   ],
+   "answer": "Three roll-centre line diagrams: rigid axle (at spring/Panhard height), double wishbone and semi-trailing (instant-centre construction). MacPherson strut (asked in 2023 Q2(e) OR and MST-I '24 Q3): perpendicular to the strut at the top mount meets the extended lower arm at I; join I to the contact point on both sides, and the crossing on the centreline is RC.",
+   "checklist": [
+    "Layout line diagram of each suspension",
+    "Rigid axle RC at spring or Panhard height",
+    "Wishbone instant-centre construction",
+    "Semi-trailing virtual pivot from oblique axis",
+    "Plan view of the oblique pivot",
+    "RC marked in each",
+    "Labels",
+    "Arm lines extended to I (wishbone)",
+    "Perpendicular to strut and arm line to I (MacPherson)",
+    "Line from I to contact point on both sides",
+    "RC at intersection on centreline",
+    "Leaf spring RC at spring height",
+    "Wishbone construction",
+    "MacPherson construction",
+    "Semi-trailing construction",
+    "RC labelled"
+   ],
+   "figures": [
+    "u2-f20",
+    "u2-f17",
+    "u2-f19",
+    "u2-f18"
+   ],
+   "explain": [
+    "A rigid axle has both wheels on one beam, so when one wheel rises the other tilts. The body rotates about a height set by the springs and any locating rod, which is why its roll centre is roughly at spring height.",
+    "A double wishbone has two arms per wheel. Extending them to meet gives the instant centre; joining it to the contact patch gives the line used for the roll centre, as in the earlier question.",
+    "A semi-trailing arm pivots on an axis slanted in plan view, so the wheel swings both up and slightly in toe. Its virtual pivot is found from that slanted axis in the rear view.",
+    "The examiner is testing whether you can adapt one idea, the instant centre, to three different layouts."
+   ],
+   "examTip": "Draw three small rear views, each with its construction lines and RC marked, and label which is which. The usual slip is using the double wishbone construction for the rigid axle.",
+   "asks": "It wants three line diagrams, one each for rigid axle, double wishbone and semi-trailing arm suspension (printed 'semtrailing'), with the roll centre marked on each.",
+   "terms": [
+    {
+     "t": "Roll centre",
+     "d": "Point about which the body rolls relative to the ground, located from link geometry."
+    },
+    {
+     "t": "Rigid axle",
+     "d": "Suspension where left and right wheels share one solid axle."
+    },
+    {
+     "t": "Double wishbone",
+     "d": "Upper and lower A-arms per wheel."
+    },
+    {
+     "t": "Semi-trailing arm",
+     "d": "Independent suspension whose arm pivots on an axis slanted to the car centreline."
+    }
+   ],
+   "assumptions": [
+    "Mid-sem wording is condensed; the question is taken as four roll-centre sketches, marks not recovered."
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/roll-centre-wishbone.jpg",
+     "caption": "Front view of a double wishbone car: extend the two arms until they meet, join that point to the tyre contact patch, and where the line crosses the car centreline is the roll centre (label in Russian: Центр поперечного крена = roll centre).",
+     "credit": "DL24, CC0, https://commons.wikimedia.org/wiki/File:Roll_center_double_wishbone_RUS.jpg"
+    },
+    {
+     "src": "img/web/terms/double-wishbone.jpg",
+     "caption": "Real double wishbone front suspension cutaway: yellow upper and lower arms, red coil spring, blue damper, hub and disc.",
+     "credit": "RB30DE, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Double_wishbone_suspension.jpg"
+    },
+    {
+     "src": "img/web/terms/semi-trailing-arm.png",
+     "caption": "Top view of a semi-trailing arm rear axle: each arm pivots on a slanted axis (red dashed lines) that meet near the centre.",
+     "credit": "Tennen-Gas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Axle_-_Semi_trailing-arm_23.svg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "oZz7RD7KRI0",
+     "label": "Macpherson Strut, Double Wishbone, Trailing Arm Suspension Types Working Animation (YouTube)"
+    },
+    {
+     "id": "sJcN9GyzXnM",
+     "label": "Roll Center Explained, Tech Tuesday (YouTube)"
+    }
+   ]
+  }
+ },
+ "25-2a": {
+  "topic": "u2-t1",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "The knuckle joint is the hinge between the axle beam and the stub axle; the kingpin is its pin, and the steering axis runs along it.",
+   "steps": [
+    {
+     "say": "Draw the end of the axle beam as a yoke (fork) with two jaws, upper and lower."
+    },
+    {
+     "say": "Place the stub axle with its knuckle eye between the jaws and pass the kingpin vertically through yoke and knuckle, with bushes in the eye and a thrust bearing between the upper jaw and the top of the eye (the axle load presses down through it onto the stub axle)."
+    },
+    {
+     "say": "Bolt the steering arm to the knuckle; draw the stub axle projecting outward carrying the wheel hub."
+    },
+    {
+     "say": "Mark the kingpin axis as the steering axis, and label axle beam, yoke, kingpin, stub axle, thrust bearing, steering arm, wheel hub."
+    },
+    {
+     "say": "Name the type under the sketch: Elliot (fork on the axle beam). Add one line: in the reversed Elliot the fork is on the stub axle and fits over a plain axle-beam end; in the Lemoine type an L-shaped stub axle is pinned below a plain axle-beam end (no fork); the Marmon type is a variant of Lemoine."
+    }
+   ],
+   "answer": "Axle-beam yoke, stub axle eye and kingpin form the knuckle joint; the kingpin axis is the steering axis about which the wheel pivots.",
+   "checklist": [
+    "Yoke on axle beam",
+    "Kingpin through yoke and eye",
+    "Stub axle and hub",
+    "Thrust bearing and bush",
+    "Steering arm",
+    "Kingpin axis marked"
+   ],
+   "figures": [
+    "u2-f2"
+   ],
+   "explain": [
+    "The steering knuckle joint is the hinge that lets the wheel turn while staying attached to the axle. The axle beam ends in a fork (yoke) and the stub axle with the wheel hub sits between the two jaws.",
+    "A vertical pin, the kingpin, passes through the fork and the stub axle eye like the pin of a door hinge. The wheel rotates on the stub axle and the whole stub axle pivots about the kingpin.",
+    "A thrust bearing or washer sits between yoke and knuckle to carry the vehicle weight and let the stub axle turn easily. A steering arm bolted to the stub axle pushes it round.",
+    "The examiner is testing whether you can draw the fork, pin and stub axle correctly and show the kingpin as the steering axis."
+   ],
+   "examTip": "Draw a sectional front view with yoke, kingpin, bush, thrust bearing, stub axle and steering arm, all labelled. The usual slip is not showing the thrust bearing or the steering arm.",
+   "asks": "It wants a labelled sketch of the hinge that lets a front wheel steer: the axle beam end (fork), the knuckle between its jaws, the kingpin through both, the stub axle carrying the wheel, and the steering arm. Draw the front view; naming the type (Elliot) earns extra credit.",
+   "terms": [
+    {
+     "t": "Knuckle joint",
+     "d": "Hinge piece to which the wheel hub is fixed and which pivots on the king pin."
+    },
+    {
+     "t": "King pin",
+     "d": "Pivot axis about which the knuckle swivels for steering."
+    },
+    {
+     "t": "Front wheel",
+     "d": "The steerable wheel at the front axle."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/scrub-radius2.jpg",
+     "caption": "Front view: the blue steering axis (king pin line) leans inward from the vertical. That lean is KPI / steering axis inclination; the ground gap between the two lines is scrub radius.",
+     "credit": "Wikisearcher, public domain, https://commons.wikimedia.org/wiki/File:Scrub_Radius_Illustration_-_English.jpg"
+    },
+    {
+     "src": "img/web/terms/scrub-radius.png",
+     "caption": "Zoom circles show where the steering axis meets the ground relative to the tyre centre: zero, positive or negative scrub radius.",
+     "credit": "TilmannR, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Scrub_radius_posneg.svg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "mh_BUOguZQk",
+     "label": "How King Pin Inclination Angle (KPI/KPA) Works (YouTube)"
+    },
+    {
+     "id": "vd9x4xZ1VMM",
+     "label": "Front Suspension Geometry Ep.5 KPI & Scrub Radius Explained (YouTube)"
+    }
+   ],
+   "short": "Sketch: axle-beam end with a yoke (fork), the stub axle eye between the jaws, and a vertical kingpin through both. Label: axle beam, yoke, kingpin (steering axis), stub axle, wheel. Wheel pivots about the kingpin to steer."
+  }
+ },
+ "25-2b": {
+  "topic": "u2-t3",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none",
+   "note": "Inverse of 2024 Q2(b): there the turns are given and the ratio is asked; here the ratio is given and the turns are asked. (different data: solved separately inside this card)"
+  },
+  "solution": {
+   "why": "Same relation as 2024 Q2(b) read the other way: $N=i\\,\\theta_s/360$.",
+   "steps": [
+    {
+     "say": "Relation:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}$$"
+    },
+    {
+     "say": "This is the reverse of 2024 Q2(b). There: turns given, find ratio, $i = 360N/\\theta_s$. Here: ratio given, find turns, $N = i\\,\\theta_s/360$. Same relation, solved the other way."
+    },
+    {
+     "say": "Same assumption: road-wheel sweep $80^\\circ$ lock to lock."
+    },
+    {
+     "say": "For $i = 25$:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{25\\times80}{360}=5.56\\ \\text{turns}$$",
+     "part": "(i)"
+    },
+    {
+     "say": "For $i = 50$:",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}=\\frac{50\\times80}{360}=11.11\\ \\text{turns}$$",
+     "part": "(ii)"
+    },
+    {
+     "say": "From straight ahead to one lock the turns are half: $2.78$ and $5.56$."
+    },
+    {
+     "say": "If the paper means the steering gearbox ratio (steering wheel to drop arm), use the drop-arm sweep instead, about $70^\\circ$ lock to lock (assumed):",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}:\\ N_{25}=\\frac{25\\times70}{360}=4.86,\\quad N_{50}=\\frac{50\\times70}{360}=9.72$$"
+    }
+   ],
+   "answer": "(i) $N = 5.56$ turns lock to lock for $i = 25$ ; (ii) $N = 11.11$ turns lock to lock for $i = 50$ ($2.78$ and $5.56$ turns from centre to one lock). If $25$ and $50$ are taken as gearbox ratios with a $70^\\circ$ drop-arm sweep: $4.86$ and $9.72$ turns. State the sweep you assume.",
+   "checklist": [
+    "Relation N = i x sweep / 360",
+    "Sweep assumption stated",
+    "Both answers in turns"
+   ],
+   "assumptions": [
+    "Road-wheel sweep is not given in the paper; $\\theta_s = 80^\\circ$ lock to lock is assumed, as in 2024 Q2(b).",
+    "'Ratio of a gear box' may mean the steering gearbox ratio; then the drop-arm sweep (about $70^\\circ$, assumed) replaces the road-wheel sweep."
+   ],
+   "figures": [
+    "u2-f6",
+    "u2-f8"
+   ],
+   "formulas": [
+    {
+     "name": "Turns lock to lock",
+     "latex": "$$N=\\frac{i\\,\\theta_s}{360}$$",
+     "where": "$N$ = turns of steering wheel lock to lock (turns); $i$ = steering ratio (given, dimensionless); $\\theta_s$ = road-wheel sweep lock to lock (deg, assumed 80°); 360 = degrees per turn"
+    }
+   ],
+   "explain": [
+    "This is the same ratio idea as a gear train: the steering wheel turns many times while the road wheels turn only a fraction of a turn. Multiplying and dividing by $360$ just converts turns to degrees.",
+    "If the ratio is given, the number of turns needed is the road wheel sweep times the ratio, divided by 360. A bigger ratio means more turns lock to lock.",
+    "The paper does not give the road wheel sweep, so an assumed value (about $70^\\circ$ to $80^\\circ$ lock to lock) is stated and used.",
+    "The examiner is testing that you state the assumption and work in consistent units."
+   ],
+   "examTip": "State the assumed sweep, show the formula, substitute and give turns lock to lock and one lock. Mention the other reading if the ratio is the gearbox ratio. The usual slip is silently assuming a sweep.",
+   "given": [
+    "$i_1 = 25$",
+    "$i_2 = 50$",
+    "$\\theta_s = 80^\\circ$ (assumed road-wheel sweep, lock to lock)"
+   ],
+   "find": [
+    "(i) turns of steering wheel $N$ for $i = 25$",
+    "(ii) turns of steering wheel $N$ for $i = 50$"
+   ],
+   "asks": "Find the number of steering-wheel turns lock to lock for steering ratios 25 and 50. Turns = ratio $\\times$ road-wheel sweep $/ 360$; the paper omits the sweep, so assume $80^\\circ$ lock to lock and say so.",
+   "terms": [
+    {
+     "t": "Steering ratio",
+     "d": "Steering wheel angle divided by road wheel angle."
+    },
+    {
+     "t": "Gear box ratio",
+     "d": "Reduction inside the steering box, one part of the overall steering ratio."
+    },
+    {
+     "t": "Number of turns",
+     "d": "Revolutions of the steering wheel needed for full wheel lock."
+    }
+   ],
+   "short": "$N=\\dfrac{i\\,\\theta_s}{360}$, assuming $\\theta_s=80^\\circ$ road-wheel sweep lock to lock. (i) $i=25$: $N=\\dfrac{25\\times80}{360}=5.56$ turns (ii) $i=50$: $N=\\dfrac{50\\times80}{360}=11.11$ turns"
+  },
+  "check": [
+   {
+    "name": "turns i=25",
+    "py": "25*80/360",
+    "expect": 5.556,
+    "tol": 0.01
+   },
+   {
+    "name": "turns i=50",
+    "py": "50*80/360",
+    "expect": 11.111,
+    "tol": 0.01
+   },
+   {
+    "name": "gb25",
+    "py": "25*70/360",
+    "expect": 4.861,
+    "tol": 0.001
+   },
+   {
+    "name": "gb50",
+    "py": "50*70/360",
+    "expect": 9.722,
+    "tol": 0.001
+   }
+  ]
+ },
+ "25-2c": {
+  "topic": "u2-t4",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Two sketches (drawn step by step in the 2023 Q2(a) and 2024 Q2(a) steps below) plus the two distances, which are the lever arms of tyre forces about the steering axis.",
+   "steps": [
+    {
+     "say": "Front view: wheel plane, steering axis, camber and KPI as drawn in the 2024 Q2(a) steps below. Extend the steering axis to the ground and mark the sideways distance from that point to the tyre contact centre: lateral reaction distance (scrub radius)."
+    },
+    {
+     "say": "Side view: steering axis and castor angle. Mark the fore-aft distance between the steering-axis ground point and the contact centre: longitudinal reaction distance (castor trail)."
+    },
+    {
+     "say": "State: lateral reaction distance is the lever arm of braking or tractive force about the steering axis; longitudinal reaction distance is the lever arm of side force."
+    },
+    {
+     "say": "Also asked as 2023 Q2(a) (2 marks): schematically represent king pin inclination and castor angle. Write:"
+    },
+    {
+     "say": "Front view: draw the wheel as a rectangle on the ground line, the axle end and a steering axis (kingpin axis) through the wheel centre region, tilted so the top leans inward. Mark the angle between this axis and the vertical as kingpin inclination (KPI)."
+    },
+    {
+     "say": "Side view: draw the wheel circle with hub centre, and the steering axis tilted so the top leans backward. Mark the angle to the vertical as castor, and mark the point where the axis meets the ground ahead of the contact patch (castor trail)."
+    },
+    {
+     "say": "Label: steering axis, vertical, KPI, castor, direction of travel arrow, contact patch."
+    },
+    {
+     "say": "Also asked as 2024 Q2(a) (2 marks): schematically represent castor, camber and king pin inclination. Write:"
+    },
+    {
+     "say": "Redraw the KPI and castor views exactly as in the 2023 Q2(a) steps above."
+    },
+    {
+     "say": "In the front view add the wheel centre plane and mark camber as its tilt from the vertical; positive when the top leans outward."
+    },
+    {
+     "say": "Label the three angles on their own view: camber and KPI in front view, castor in side view."
+    }
+   ],
+   "answer": "Lateral reaction distance = scrub radius (front view, sideways); longitudinal reaction distance = castor trail (side view, fore and aft). Some texts name each distance by the force it carries, which swaps the two labels; write both: scrub radius (sideways, lever arm of braking/drive force) and castor trail (fore-aft, lever arm of side force).",
+   "checklist": [
+    "Castor, camber, KPI drawn",
+    "Lateral reaction distance defined and marked",
+    "Longitudinal reaction distance defined and marked",
+    "Their role as lever arms",
+    "Camber angle on wheel plane",
+    "KPI on steering axis",
+    "Castor in side view",
+    "Labels and vertical reference",
+    "Front view with steering axis and KPI angle",
+    "Side view with steering axis and castor angle",
+    "Direction of travel and ground intercept labelled",
+    "Both angles measured from the vertical"
+   ],
+   "figures": [
+    "u2-f10",
+    "u2-f11"
+   ],
+   "assumptions": [
+    "Naming follows the direction of the distance. If your notes name it by the force, swap the labels; the drawing and the lever-arm roles do not change."
+   ],
+   "explain": [
+    "The tyre touches the road in a flat patch. Braking and driving forces act at that patch, and side forces act there too.",
+    "Because the wheel turns about the steering axis, any force at the patch has a lever arm equal to the distance from the patch to where the steering axis meets the ground. Seen from the front, this sideways distance is the scrub radius; seen from the side, the fore-aft distance is the castor trail (mechanical trail).",
+    "A large scrub radius makes braking forces twist the steering wheel; a large castor trail gives a strong self-centring pull but a heavier steering feel.",
+    "The examiner is testing whether you draw both views and mark the two distances on the ground line, with their meaning."
+   ],
+   "examTip": "Redraw the camber, KPI and castor views, extend the steering axis to the ground and mark the two distances; add one line on what force each lever arm belongs to. Note both names in case the paper's labels differ; a missing ground intercept is the usual slip.",
+   "asks": "It wants a diagram of castor, camber and king pin inclination, and then a short explanation of two distances: the lateral and longitudinal 'reaction distances' (scrub radius type offsets where the tyre force acts relative to the king pin axis).",
+   "terms": [
+    {
+     "t": "Castor",
+     "d": "Side-view tilt of the king pin axis."
+    },
+    {
+     "t": "Camber",
+     "d": "Front-view tilt of the wheel."
+    },
+    {
+     "t": "King pin inclination",
+     "d": "Front-view tilt of the king pin axis."
+    },
+    {
+     "t": "Lateral/longitudinal reaction distance",
+     "d": "Sideways and fore-aft offsets between the king pin axis ground point and the tyre contact centre."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/caster.png",
+     "caption": "Side view of a wheel: the red dashed line is the steering axis tilted by angle theta from the vertical. That tilt is the castor angle.",
+     "credit": "Ktims, public domain, https://commons.wikimedia.org/wiki/File:Caster_angle.svg"
+    },
+    {
+     "src": "img/web/terms/scrub-radius2.jpg",
+     "caption": "Front view: the blue steering axis (king pin line) leans inward from the vertical. That lean is KPI / steering axis inclination; the ground gap between the two lines is scrub radius.",
+     "credit": "Wikisearcher, public domain, https://commons.wikimedia.org/wiki/File:Scrub_Radius_Illustration_-_English.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "n4wbzRa5NJE",
+     "label": "What is Caster, Camber, and Toe? Alignment 101 with animation (YouTube)"
+    },
+    {
+     "id": "mh_BUOguZQk",
+     "label": "How King Pin Inclination Angle (KPI/KPA) Works (YouTube)"
+    }
+   ]
+  }
+ },
+ "25-2d": {
+  "topic": "u2-t2",
+  "kind": "sketch",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Two drawings: the component layout and the Ackermann geometry that explains why the steering arms are angled inward.",
+   "steps": [
+    {
+     "say": "Layout: as drawn in the 2023 Q2(d) steps below: wheel, column, gearbox, drop arm, drag link, steering arms, track rod, stub axles."
+    },
+    {
+     "say": "Ackermann sketch: draw the rear axle line extended sideways. Draw both front wheels turned and extend their axes (perpendicular to each wheel plane); they meet the extended rear axle line at one point O, the common centre."
+    },
+    {
+     "say": "Mark inner angle $\\delta_i$ larger than outer angle $\\delta_o$, wheelbase $L$ and the distance between kingpin centres $w$ (slightly less than the track)."
+    },
+    {
+     "say": "Write the condition ($w$ = distance between the two kingpin (pivot) centres (m); $L$ = wheelbase (m); $\\delta_i$, $\\delta_o$ = inner and outer wheel steer angles):",
+     "latex": "$$\\cot\\delta_o-\\cot\\delta_i=\\frac{w}{L}$$"
+    },
+    {
+     "say": "State that the steering arms angled inward with the track rod form a trapezium that approximates this condition."
+    },
+    {
+     "say": "Also asked as 2023 Q2(d) (7 marks): schematically represent the various linkages used in a four-wheeler steering system. Write:"
+    },
+    {
+     "say": "Draw the plan view of the front axle: axle beam with a kingpin and stub axle at each end, a steering arm on each stub axle angled slightly inward."
+    },
+    {
+     "say": "Join the two steering arms with the track rod (tie rod). With the track rod behind the axle the arms angle inward (their lines, extended, meet near the centre of the rear axle), so the track rod is shorter than the kingpin spacing and forms the Ackermann trapezium. If the track rod is ahead of the axle the arms must angle outward instead."
+    },
+    {
+     "say": "Draw the chain: steering wheel, steering column, steering gearbox, drop arm (Pitman arm) swinging in a plane, drag link to the steering arm of one stub axle."
+    },
+    {
+     "say": "Mark ball joints at the ends of the drag link and track rod, and the kingpins at the axle ends."
+    },
+    {
+     "say": "Third linkage, for independent front suspension: the single track rod is split. The drop arm moves a centre (relay) link supported at its other end by an idler arm pivoted on the frame, and two short tie rods with ball joints run from the centre link to the steering arms, so each wheel can rise and fall without steering the other."
+    },
+    {
+     "say": "Second small sketch: rack and pinion, pinion on the column, rack across the car, tie rods with ball joints to the steering arms on the knuckles."
+    },
+    {
+     "say": "Label every part."
+    },
+    {
+     "say": "Also asked as 2024 Q2(d) (7 marks): schematically represent the steering system layout in a four wheeler. Write:"
+    },
+    {
+     "say": "Draw the chain exactly as in the 2023 Q2(d) steps above on a plan view of the car."
+    },
+    {
+     "say": "Show the front axle, rear axle and wheel base outline so the layout reads as a four wheeler."
+    },
+    {
+     "say": "Add the rack and pinion version in one corner if time remains."
+    },
+    {
+     "say": "Label all parts."
+    }
+   ],
+   "answer": "Layout as listed, plus Ackermann: all wheel axes meet at one centre on the rear axle line, $\\cot\\delta_o-\\cot\\delta_i=w/L$.",
+   "checklist": [
+    "Layout components labelled",
+    "Common centre on rear axle line",
+    "Inner angle greater than outer",
+    "Formula cot do - cot di = w/L",
+    "Steering trapezium mentioned",
+    "Car outline with axles",
+    "Wheel, column, gearbox",
+    "Drop arm, drag link",
+    "Steering arms and track rod",
+    "Stub axles and kingpins",
+    "Labels",
+    "Wheel, column and gearbox",
+    "Drop arm and drag link",
+    "Steering arms and track rod forming a trapezium",
+    "Kingpins/stub axles",
+    "Ball joints marked",
+    "Rack and pinion variant",
+    "Idler arm / centre link linkage (independent suspension)"
+   ],
+   "figures": [
+    "u2-f1",
+    "u2-f4",
+    "u2-f5",
+    "u2-f3"
+   ],
+   "explain": [
+    "Layout part: the same chain as before, from steering wheel through box, drop arm, drag link and steering arm to the stub axle, with the track rod joining both sides.",
+    "Ackermann principle: when a car turns, the inner front wheel must turn more than the outer one, because both wheels are on circles of different radii around the same centre. If each wheel is square to its own radius, the tyres do not scrub sideways.",
+    "To achieve this, the front wheel axes (extended) must meet on the line of the rear axle. In practice the steering arms are angled inward so the track rod and arms form a trapezium that does this approximately.",
+    "The examiner is testing whether you can explain why inner angle is greater than outer angle."
+   ],
+   "examTip": "Draw the layout first, then a separate Ackermann sketch with the rear axle extended and the common centre marked; write the equation $\\cot\\delta_o - \\cot\\delta_i = w/L$. The usual slip is swapping inner and outer angle.",
+   "asks": "It wants two sketches: a labelled layout of the steering system, and a diagram of the Ackerman principle (inner wheel turns more than outer so all axes meet at one point on the rear axle line).",
+   "terms": [
+    {
+     "t": "Steering components",
+     "d": "Wheel, column, gear box, drop arm, links, arms and track rod."
+    },
+    {
+     "t": "Ackerman principle",
+     "d": "Geometry that makes inner and outer wheels turn different angles so they roll without slip in a turn."
+    },
+    {
+     "t": "Instantaneous centre",
+     "d": "Point about which the whole vehicle turns at that moment."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/ackermann-turning.png",
+     "caption": "Dashed lines from both front wheels and the rear axle meet at one centre of turning circle. Inner wheel turns more than outer wheel.",
+     "credit": "User:Bromskloss / An, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ackermann_turning.svg"
+    },
+    {
+     "src": "img/web/terms/ackermann-linkage.png",
+     "caption": "Steering layout: 1 steering wheel, 2 column, 3 steering gear, 4A/4B drop arm and idler, 5 centre link, 6 and 7 tie rod, 8 steering arm on knuckle.",
+     "credit": "KVDP, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ackermann_steering_linkage.png"
+    }
+   ],
+   "videos": [
+    {
+     "id": "oYMMdjbmQXc",
+     "label": "Ackerman Steering - Explained (YouTube)"
+    },
+    {
+     "id": "O2ONv5MrpFg",
+     "label": "How does Ackerman Steering actually work? Pro and Anti Ackerman (YouTube)"
+    }
+   ]
+  }
+ },
+ "25-2e": {
+  "topic": "u2-t8",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Picture the body as a box hinged on an invisible horizontal axle running front to back (the roll axis). In a turn a sideways force acts at the CG, 0.2 m above that axle, so it twists the body about the axle. The springs twist back. The body stops leaning when the spring torque equals the twisting torque: $\\phi = M/K$.",
+   "steps": [
+    {
+     "say": "Step 1. Turn '0.25 g' into m/s². Here $k = 0.25$.",
+     "latex": "$$a_y = k\\,g = 0.25\\times9.81 = 2.4525\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "Step 2. Sideways force on the body, acting outward at the CG.",
+     "latex": "$$F = m\\,a_y = 2000\\times2.4525 = 4905\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Step 3. This force twists the body about the roll axis. Lever arm = CG to roll axis = 200 mm = 0.2 m. (The 0.5 m CG height above the ground is NOT used: the body leans about the roll axis, not about the ground.)",
+     "latex": "$$M = F\\,h = 4905\\times0.2 = 981\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Step 4. Front and rear springs both resist the lean, so their stiffnesses add.",
+     "latex": "$$K = K_f + K_r = 1750 + 380 = 2130\\ \\mathrm{N\\,m/deg}$$"
+    },
+    {
+     "say": "Step 5. The body leans until spring torque = roll moment.",
+     "latex": "$$\\phi = \\frac{M}{K} = \\frac{981}{2130} = 0.461^\\circ$$"
+    },
+    {
+     "say": "Extra (if asked how the moment splits): each end takes moment in proportion to its stiffness. Front $M_f = M K_f/K = 981\\times1750/2130 = 806\\ \\mathrm{N\\,m}$; rear $M_r = 981\\times380/2130 = 175\\ \\mathrm{N\\,m}$. The stiffer front carries most of it."
+    },
+    {
+     "say": "Refinement (only if you have time): as the body leans, the CG shifts sideways and the weight adds a moment $m g h \\phi$. With $K$ in N m/rad: $K = 2130\\times180/\\pi = 122040\\ \\mathrm{N\\,m/rad}$, $m g h = 2000\\times9.81\\times0.2 = 3924\\ \\mathrm{N\\,m/rad}$:",
+     "latex": "$$\\phi=\\frac{m\\,a_y\\,h}{K-m\\,g\\,h}=\\frac{981}{122040-3924}=0.00831\\ \\mathrm{rad}=0.476^\\circ$$"
+    }
+   ],
+   "answer": "Roll angle $\\phi = M/K = 981/2130 \\approx 0.46^\\circ$ (body leans outward).",
+   "checklist": [
+    "Lateral force m ay",
+    "Lever arm taken as CG to roll axis (0.2 m)",
+    "Stiffnesses added",
+    "Roll angle in degrees",
+    "Front/rear moment split"
+   ],
+   "assumptions": [
+    "First-order (small-angle) result $0.46^\\circ$: the body weight moment from the CG shifting sideways is neglected; including it gives $0.476^\\circ$ (last step). $H_{cg} = 0.5\\ \\mathrm{m}$ is not needed because the distance to the roll axis is given."
+   ],
+   "figures": [
+    "u2-f21"
+   ],
+   "formulas": [
+    {
+     "name": "Lateral acceleration from 'k g'",
+     "latex": "$$a_y = k\\,g$$",
+     "where": "$a_y$ = sideways (lateral) acceleration in the turn (m/s²); $k$ = how many g's: the paper says 0.25 g, so $k = 0.25$; $g = 9.81$ m/s²"
+    },
+    {
+     "name": "Sideways force at the CG",
+     "latex": "$$F = m\\,a_y$$",
+     "where": "$F$ = lateral (centrifugal) force acting outward at the CG (N); $m$ = vehicle mass (kg)"
+    },
+    {
+     "name": "Roll moment (twisting torque about the roll axis)",
+     "latex": "$$M = F\\,h$$",
+     "where": "$M$ = roll moment (N m); $h$ = distance from CG down to the roll axis (m): the lever arm. Not the CG height above the ground."
+    },
+    {
+     "name": "Total roll stiffness",
+     "latex": "$$K = K_f + K_r$$",
+     "where": "$K_f$, $K_r$ = roll stiffness of front and rear springs (N m per degree of lean); both resist the same lean, so they add"
+    },
+    {
+     "name": "Roll angle",
+     "latex": "$$\\phi = \\frac{M}{K}$$",
+     "where": "$\\phi$ = roll angle (degrees, because $K$ is per degree)"
+    }
+   ],
+   "explain": [
+    "When a car goes round a bend, the body leans outward. The sideways inertia force acts at the centre of gravity (CG) and tries to tip the body about the roll axis, which sits lower than the CG.",
+    "The lever arm of that force is the vertical distance from the CG to the roll axis, not the CG height above the ground. The bigger this arm, the more the body leans.",
+    "Springs and anti-roll bars resist the lean, and the front and rear stiffnesses work in parallel, so the total is their sum. Roll angle is moment divided by total roll stiffness.",
+    "The examiner is testing whether you pick the right lever arm and add the stiffnesses."
+   ],
+   "examTip": "Write each step with units: lateral force, moment about roll axis, total stiffness, angle in degrees. Marks go for using $0.2\\ \\mathrm{m}$ as the arm and for adding $K_f$ and $K_r$; the usual slip is using the CG height $0.5\\ \\mathrm{m}$.",
+   "given": [
+    "$m = 2000\\ \\mathrm{kg}$",
+    "$K_f = 1750\\ \\mathrm{Nm/deg}$",
+    "$K_r = 380\\ \\mathrm{Nm/deg}$",
+    "$a_y = 0.25\\ g$ (lateral acceleration)",
+    "$h = 200\\ \\mathrm{mm} = 0.2\\ \\mathrm{m}$ (CG to roll axis)",
+    "$H_{cg} = 0.5\\ \\mathrm{m}$ (CG height above ground, not needed)"
+   ],
+   "find": [
+    "roll angle $\\phi$ in degrees"
+   ],
+   "asks": "In a turn the car body leans outward (body roll). Find how many degrees it leans. The springs resist the lean: their stiffness is given per degree of lean, front and rear. The body is pushed by the sideways force at its CG, acting with a lever arm of 200 mm about the roll axis.",
+   "terms": [
+    {
+     "t": "Roll angle",
+     "d": "Angle the body tilts about the roll axis during cornering."
+    },
+    {
+     "t": "Roll stiffness",
+     "d": "Restoring moment per degree of roll, in Nm/deg."
+    },
+    {
+     "t": "Roll axis",
+     "d": "Line about which the sprung body rolls."
+    },
+    {
+     "t": "Cornering at 0.25g",
+     "d": "Lateral acceleration equal to $0.25 \\times 9.81$ m/s$^2$."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/roll-centre-wishbone.jpg",
+     "caption": "Front view of a double wishbone car: extend the two arms until they meet, join that point to the tyre contact patch, and where the line crosses the car centreline is the roll centre (label in Russian: Центр поперечного крена = roll centre).",
+     "credit": "DL24, CC0, https://commons.wikimedia.org/wiki/File:Roll_center_double_wishbone_RUS.jpg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "sJcN9GyzXnM",
+     "label": "Roll Center Explained, Tech Tuesday (YouTube)"
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "force",
+    "py": "2000*0.25*9.81",
+    "expect": 4905,
+    "tol": 0.01
+   },
+   {
+    "name": "roll moment",
+    "py": "2000*0.25*9.81*0.2",
+    "expect": 981,
+    "tol": 0.01
+   },
+   {
+    "name": "roll angle deg",
+    "py": "981/(1750+380)",
+    "expect": 0.4606,
+    "tol": 0.001
+   },
+   {
+    "name": "front moment",
+    "py": "981*1750/2130",
+    "expect": 806,
+    "tol": 1
+   },
+   {
+    "name": "roll angle with weight term",
+    "py": "981/(2130*180/pi-2000*9.81*0.2)*180/pi",
+    "expect": 0.4759,
+    "tol": 0.001
+   }
+  ]
+ },
+ "m24a-3": {
+  "topic": "u2-t7",
+  "kind": "sketch",
+  "repeat": {
+   "type": "concept",
+   "of": "24-2e",
+   "note": "Asks roll-centre sketches for leaf spring, double wishbone, MacPherson strut and semi-trailing; covered in 2024 Q2(e) OR (7 marks)"
+  },
+  "solution": {
+   "why": "Four roll-centre constructions, all already solved in earlier answers.",
+   "steps": [
+    {
+     "say": "Leaf spring (rigid axle): RC roughly at spring-eye or spring-seat height on the centreline, as in 2024 Q2(e)a."
+    },
+    {
+     "say": "Double wishbone: extend both arms to $I$, join to contact point, repeat, crossing is RC (2023 Q2(e)a)."
+    },
+    {
+     "say": "MacPherson strut: perpendicular to strut at the top mount meets the extended lower arm at $I$; join to contact point on both sides (2023 Q2(e)b)."
+    },
+    {
+     "say": "Semi-trailing arm: virtual pivot from the oblique axis, join to contact points (2024 Q2(e)c). Label RC on every sketch."
+    }
+   ],
+   "answer": "Four line diagrams with the roll centre located by the instant-centre construction (leaf spring: at spring height).",
+   "checklist": [
+    "Leaf spring RC at spring height",
+    "Wishbone construction",
+    "MacPherson construction",
+    "Semi-trailing construction",
+    "RC labelled"
+   ],
+   "assumptions": [
+    "Mid-sem wording is condensed; the question is taken as four roll-centre sketches, marks not recovered."
+   ],
+   "figures": [
+    "u2-f20",
+    "u2-f17",
+    "u2-f18",
+    "u2-f19"
+   ],
+   "explain": [
+    "Each of these suspension types has a different way of guiding the wheel, so the roll centre is found with a different drawing. All use the same idea of an instant centre joined to the contact patch.",
+    "Leaf spring: the axle is a rigid beam held by the spring, so roll centre is at about spring height, like the axle of a cart. Double wishbone and MacPherson strut use the instant centre construction, and the strut one starts with a line perpendicular to the strut.",
+    "Semi-trailing arm: the arm swings about a slanted pivot, so find its virtual pivot in the rear view and join it to the contact patch.",
+    "The examiner is testing whether you can quickly draw four neat constructions, one after another."
+   ],
+   "examTip": "Draw four small, labelled sketches, each with construction lines and RC marked on the centreline. About a quarter page each is enough; the usual slip is drawing only two of the four.",
+   "asks": "It wants four line diagrams, one each for leaf spring, double wishbone, MacPherson strut and semi-trailing suspension, with the roll centre located on each.",
+   "terms": [
+    {
+     "t": "Roll centre",
+     "d": "Point about which the body rolls, found from the suspension geometry."
+    },
+    {
+     "t": "Leaf spring",
+     "d": "Suspension using stacked curved steel plates as the spring and axle locator."
+    },
+    {
+     "t": "MacPherson strut",
+     "d": "Strut with spring and damper plus one lower arm."
+    },
+    {
+     "t": "Semi-trailing arm",
+     "d": "Arm pivoting on an inclined axis, between trailing and swing arm."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/roll-centre-macpherson.jpg",
+     "caption": "Same construction for MacPherson strut: perpendicular to the strut at the top and along the lower arm meet at a point; line to contact patch gives the roll centre on the centreline (Russian label = roll centre).",
+     "credit": "DL24, CC0, https://commons.wikimedia.org/wiki/File:McPherson_roll_center_RUS.jpg"
+    },
+    {
+     "src": "img/web/terms/leaf-spring.jpg",
+     "caption": "Shapes of leaf spring (A to F): semi-elliptic, quarter-elliptic etc. with eye ends.",
+     "credit": "Rankin Kennedy C.E., public domain, https://commons.wikimedia.org/wiki/File:Leaf_spring_shapes.jpg"
+    },
+    {
+     "src": "img/web/terms/semi-trailing-arm.png",
+     "caption": "Top view of a semi-trailing arm rear axle: each arm pivots on a slanted axis (red dashed lines) that meet near the centre.",
+     "credit": "Tennen-Gas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Axle_-_Semi_trailing-arm_23.svg"
+    }
+   ],
+   "videos": [
+    {
+     "id": "oZz7RD7KRI0",
+     "label": "Macpherson Strut, Double Wishbone, Trailing Arm Suspension Types Working Animation (YouTube)"
+    },
+    {
+     "id": "BbU269DsMyM",
+     "label": "Double Wishbone vs Macpherson - Pros and Cons (YouTube)"
+    }
+   ]
+  }
+ },
+ "m25-2": {
+  "topic": "u2-t6",
+  "kind": "numerical",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "In steady turning the lateral force at each axle is shared like the static load (moments about the CG), and slip angle follows from $\\alpha=F/C$; the larger front slip angle means understeer.",
+   "steps": [
+    {
+     "say": "Speed and lateral acceleration:",
+     "latex": "$$v=\\frac{V}{3.6}=\\frac{60}{3.6}=16.67\\ \\mathrm{m/s},\\quad a_y=\\frac{v^2}{R}=\\frac{16.67^2}{25}=11.11\\ \\mathrm{m/s^2}$$"
+    },
+    {
+     "say": "Total lateral force:",
+     "latex": "$$F=m\\,a_y=3000\\times11.11=33333\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Wheelbase $L = 2.1\\ \\mathrm{m}$ and CG $0.9\\ \\mathrm{m}$ behind the front axle, so $a = 0.9\\ \\mathrm{m}$ and $b = 1.2\\ \\mathrm{m}$."
+    },
+    {
+     "say": "Axle forces:",
+     "latex": "$$F_f=\\frac{F\\,b}{L}=\\frac{33333\\times1.2}{2.1}=19048\\ \\mathrm{N},\\quad F_r=\\frac{F\\,a}{L}=\\frac{33333\\times0.9}{2.1}=14286\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Cornering stiffness $150\\ \\mathrm{kgf/deg}$ is for the two tyres of an axle combined: $150\\times9.81 = 1471.5\\ \\mathrm{N/deg}$ per axle.",
+     "latex": "$$C_\\alpha=k_{kgf}\\,g=150\\times9.81=1471.5\\ \\mathrm{N/deg}$$"
+    },
+    {
+     "say": "Slip angles:",
+     "latex": "$$\\alpha_f=\\frac{F_f}{C_\\alpha}=\\frac{19048}{1471.5}=12.94^\\circ,\\qquad \\alpha_r=\\frac{F_r}{C_\\alpha}=\\frac{14286}{1471.5}=9.71^\\circ$$",
+     "part": "(i), (ii)"
+    },
+    {
+     "say": "Since the front slip angle is larger than the rear ($\\alpha_f > \\alpha_r$), the car understeers.",
+     "part": "(iii)"
+    },
+    {
+     "say": "Steering angle needed (small angles, in degrees): Ackermann angle L/R plus the slip-angle difference.",
+     "latex": "$$\\delta=\\frac{L}{R}\\cdot\\frac{180}{\\pi}+\\alpha_f-\\alpha_r=4.81+12.94-9.71=8.04^\\circ$$"
+    }
+   ],
+   "answer": "(i) $\\alpha_f = 12.94^\\circ$ ; (ii) $\\alpha_r = 9.71^\\circ$ ($150\\ \\mathrm{kgf/deg}$ is the combined stiffness of the two tyres of an axle) ; (iii) $\\alpha_f > \\alpha_r$, so the vehicle understeers.",
+   "checklist": [
+    "Lateral force m v^2/R",
+    "Split of force by CG position",
+    "Slip angle = force/stiffness",
+    "Comparison alpha_f > alpha_r",
+    "Understeer conclusion"
+   ],
+   "assumptions": [
+    "The condensed paper does not say whether $150\\ \\mathrm{kgf/deg}$ is per tyre or per axle; it is taken here as the two tyres of an axle combined, so $C_\\alpha = 150\\times9.81 = 1471.5\\ \\mathrm{N/deg}$ per axle.",
+    "CG $0.9\\ \\mathrm{m}$ behind the front axle: $a = 0.9\\ \\mathrm{m}$, $b = 1.2\\ \\mathrm{m}$. Linear small-angle tyre model (exam simplification).",
+    "If your paper reads $150\\ \\mathrm{kgf/deg}$ PER TYRE instead, each axle has $2943\\ \\mathrm{N/deg}$ and the angles halve to $6.47^\\circ$ (front) and $4.85^\\circ$ (rear). Understeer either way. Write the reading you used in the exam."
+   ],
+   "figures": [
+    "u2-f16"
+   ],
+   "formulas": [
+    {
+     "name": "Speed conversion",
+     "latex": "$$v=\\frac{V}{3.6}$$",
+     "where": "$v$ = speed (m/s); $V$ = speed (km/h); 3.6 = conversion factor from km/h to m/s"
+    },
+    {
+     "name": "Lateral acceleration",
+     "latex": "$$a_y=\\frac{v^2}{R}$$",
+     "where": "$a_y$ = lateral acceleration (m/s²); $v$ = vehicle speed (m/s); $R$ = turning radius (m)"
+    },
+    {
+     "name": "Lateral force",
+     "latex": "$$F=m\\,a_y$$",
+     "where": "$F$ = lateral (centrifugal) force at the CG (N); $m$ = vehicle mass (kg); $a_y$ = lateral acceleration (m/s²)"
+    },
+    {
+     "name": "Axle lateral forces",
+     "latex": "$$F_f=\\frac{F\\,b}{L},\\quad F_r=\\frac{F\\,a}{L}$$",
+     "where": "$F_f$ = lateral force on front axle (N); $F_r$ = lateral force on rear axle (N); $F$ = total lateral force at CG (N); $a$ = CG distance behind front axle (m, given 0.9); $b$ = CG distance ahead of rear axle (m, $L-a$); $L$ = wheelbase (m, given 2.1)"
+    },
+    {
+     "name": "Stiffness from kgf",
+     "latex": "$$C_\\alpha=k_{kgf}\\,g$$",
+     "where": "$C_\\alpha$ = cornering stiffness (N/deg); $k_{kgf}$ = cornering stiffness in kgf/deg (given 150); $g$ = 9.81 m/s² (converts kgf to N)"
+    },
+    {
+     "name": "Slip angle from force",
+     "latex": "$$\\alpha=\\frac{F}{C_\\alpha}$$",
+     "where": "$\\alpha$ = tyre slip angle (deg); $F$ = lateral force on the axle (N); $C_\\alpha$ = cornering stiffness of the axle (N/deg)"
+    },
+    {
+     "name": "Steering angle with slip",
+     "latex": "$$\\delta=\\frac{L}{R}\\cdot\\frac{180}{\\pi}+\\alpha_f-\\alpha_r$$",
+     "where": "$\\delta$ = steer angle of the front wheels (deg); $L$ = wheelbase (m); $R$ = turning radius (m); $\\frac{180}{\\pi}$ = rad to deg; $\\alpha_f$ = front slip angle (deg); $\\alpha_r$ = rear slip angle (deg)"
+    }
+   ],
+   "explain": [
+    "A tyre must be pointing slightly away from its direction of travel to generate cornering force. That angle between where the tyre points and where it actually moves is the slip angle.",
+    "In a steady turn the side force on each axle depends on the weight it carries; the axle closer to the CG takes more of the side force, found by taking moments about the CG.",
+    "Slip angle is axle force divided by cornering stiffness. If the front slip angle is larger than the rear one, the car needs extra steering to follow the same circle, which is understeer; the reverse is oversteer.",
+    "The examiner is testing the sequence: lateral force, axle shares, slip angles, then the understeer verdict."
+   ],
+   "examTip": "Show lateral force, axle forces, slip angles and the final understeer or oversteer statement with the comparison. State that the stiffness is per axle. The usual slip is using per-tyre stiffness without noting it and so halving or doubling the angle.",
+   "given": [
+    "$m = 3000\\ \\mathrm{kg}$",
+    "$L = 2.1\\ \\mathrm{m}$ (wheelbase)",
+    "$a = 0.9\\ \\mathrm{m}$ (CG behind front axle)",
+    "$R = 25\\ \\mathrm{m}$",
+    "$V = 60\\ \\mathrm{km/h}$",
+    "$C_\\alpha = 150\\ \\mathrm{kgf/deg}$ (two tyres of an axle combined)"
+   ],
+   "find": [
+    "(i) front tyre slip angle $\\alpha_f$",
+    "(ii) rear tyre slip angle $\\alpha_r$",
+    "(iii) whether the vehicle oversteers or understeers"
+   ],
+   "asks": "Find the slip angle of the front tyres and of the rear tyres in a steady turn, then compare them: if front slip is larger the car understeers, if rear is larger it oversteers. Work out the axle loads from the CG position, the lateral force from $mv^2/R$, and divide by the cornering stiffness.",
+   "terms": [
+    {
+     "t": "Slip angle",
+     "d": "Angle between the wheel's heading and its actual direction of travel."
+    },
+    {
+     "t": "Cornering stiffness",
+     "d": "Lateral force per degree of slip angle."
+    },
+    {
+     "t": "Understeer",
+     "d": "Front slip angle greater than rear; car turns less than steered."
+    },
+    {
+     "t": "Oversteer",
+     "d": "Rear slip angle greater than front; car turns more than steered."
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/web/terms/slip-angle.png",
+     "caption": "Lateral force against slip angle: straight part has slope = cornering stiffness, curve flattens at the peak slip angle.",
+     "credit": "Paradigm Shift Driver Development, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tire_Sip_Angle.png"
+    }
+   ],
+   "videos": [
+    {
+     "id": "9bs2cEyK7Uo",
+     "label": "Slip Angles - Tire Traction - Explained (Engineering Explained)"
+    },
+    {
+     "id": "yIGuXKlAY94",
+     "label": "Oversteer vs Understeer Explained (YouTube)"
+    }
+   ]
+  },
+  "check": [
+   {
+    "name": "alpha_f",
+    "py": "(3000*(60/3.6)**2/25*1.2/2.1)/(150*9.81)",
+    "expect": 12.94,
+    "tol": 0.02
+   },
+   {
+    "name": "alpha_r",
+    "py": "(3000*(60/3.6)**2/25*0.9/2.1)/(150*9.81)",
+    "expect": 9.71,
+    "tol": 0.02
+   },
+   {
+    "name": "delta",
+    "py": "2.1/25*180/3.141592653589793+12.94-9.71",
+    "expect": 8.04,
+    "tol": 0.01
+   }
+  ]
+ },
+ "m25-3": {
+  "topic": "u2-t10",
+  "kind": "theory",
+  "repeat": {
+   "type": "none"
+  },
+  "solution": {
+   "why": "Four short concept answers; the mid-sem wording is condensed, so give a definition and one cause each with a small sketch.",
+   "steps": [
+    {
+     "say": "Roll steer: change of toe (steering) of the wheels caused by suspension geometry as the body rolls, for example a semi-trailing arm or a leaf-spring axle swinging in plan. It adds understeer or oversteer without driver input."
+    },
+    {
+     "say": "Steering due to vertical load: with kingpin inclination the wheel end drops as it is steered, so the body is lifted; the weight then produces a moment returning the wheel to straight ahead. Castor also gives a vertical-load moment, but it cancels between left and right wheels when their loads are equal, so it matters only under load transfer."
+    },
+    {
+     "say": "Steering due to lateral load: the side force acts behind the steering axis (castor trail plus pneumatic trail), so the moment $T=F_y\\,(t_c+t_p)$ aligns the wheel."
+    },
+    {
+     "say": "Bore torque: torque needed to twist (scrub) the tyre contact patch about the road-normal axis when steering at standstill or very low speed; largest while parking and reduced by power steering. Simple sliding model with a circular patch of radius $R_P$ and uniform pressure:",
+     "latex": "$$T_{B,max}=\\frac{2}{3}\\,\\mu\\,F_z\\,R_P$$"
+    }
+   ],
+   "answer": "Roll steer = geometry-induced toe change on roll; vertical load gives a KPI weight-lift return moment; lateral load gives a castor/pneumatic trail moment; bore torque = contact-patch twisting torque at standstill.",
+   "checklist": [
+    "Roll steer defined",
+    "Vertical-load return moment through KPI",
+    "Lateral-load moment through trail",
+    "Bore torque defined",
+    "Bore torque formula 2/3 mu Fz R_P"
+   ],
+   "assumptions": [
+    "Mid-sem wording is condensed and the class-note wording for bore torque was not recovered; answers are definitions from the textbook concepts."
+   ],
+   "figures": [
+    "u2-f9"
+   ],
+   "explain": [
+    "Roll steer: as the body leans in a corner, the suspension geometry can make the wheels turn slightly on their own, like a car steering itself a little. A designer uses this on purpose to give mild understeer.",
+    "Steering due to vertical load: because the steering axis is tilted, turning the wheel lifts the body a little. The car's weight then wants to push it back down, which straightens the wheels.",
+    "Steering due to lateral load: side force at the tyre acts behind the steering axis, so it creates a moment that tries to straighten the wheel, like a caster wheel following its pivot.",
+    "Bore torque: the moment needed to twist the tyre patch about a vertical axis when the wheel is turned at rest, like turning a shoe sole on the ground. It is why steering is heavy when parking."
+   ],
+   "examTip": "Give each of the four items a definition and one cause in two or three lines, with a small sketch where easy. The usual slip is writing only the definition and not the cause.",
+   "asks": "It wants short definitions of four things: roll steer, steer caused by vertical load, steer caused by lateral load, and bore torque. Give a line and a sketch idea for each.",
+   "terms": [
+    {
+     "t": "Roll steer",
+     "d": "Steering of a wheel caused by body roll through suspension geometry."
+    },
+    {
+     "t": "Steer due to vertical load",
+     "d": "Steering moment from the wheel load acting through kingpin inclination (the body lifts when steered, so the weight returns the wheel)."
+    },
+    {
+     "t": "Steer due to lateral load",
+     "d": "Steering moment from the tyre side force acting behind the steering axis (castor trail plus pneumatic trail)."
+    },
+    {
+     "t": "Bore torque",
+     "d": "Twisting moment at the tyre contact patch about the vertical axis."
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Bore torque (sliding)",
+     "latex": "$$T_{B,max}=\\frac{2}{3}\\,\\mu\\,F_z\\,R_P$$",
+     "where": "$T_{B,max}$ = maximum bore torque (N m); $\\mu$ = tyre-road friction coefficient; $F_z$ = wheel load (N); $R_P$ = radius of the circular contact patch approximation (m)"
+    }
+   ]
+  }
+ }
+}

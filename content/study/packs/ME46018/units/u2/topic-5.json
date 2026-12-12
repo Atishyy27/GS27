@@ -1,0 +1,694 @@
+{
+ "id": "u2-t5",
+ "unit": "u2",
+ "order": 5,
+ "title": "Realigning couple and pneumatic trail",
+ "priority": "medium",
+ "intro": {
+  "what": "The realigning couple is the turning moment about the steering axis that tends to bring the steered wheels back to straight ahead. Pneumatic trail is the tyre's own contribution to it.",
+  "why": "It was a 3-mark question in 2024 (define and list the causes). The 2025 mid-sem on steering due to vertical and lateral load builds on the same idea.",
+  "where": "Every steered wheel: it is why the steering wheel unwinds in your hands when you loosen your grip after a turn.",
+  "learn": [
+   "define the realigning couple and list its causes",
+   "explain pneumatic trail with the contact patch picture",
+   "use T = Fy x trail",
+   "explain why steering feels lighter near the limit of grip"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "The wheel straightens itself",
+   "body": [
+    "Take a corner and then relax your grip on the steering wheel. It spins back toward straight ahead without your help. That self-straightening push is the realigning couple.",
+    "A couple is simply a pure turning effect. Here it acts about the steering axis, on the steered wheels."
+   ],
+   "analogy": "A weathervane always turns to face into the wind. The wheels turn to face the way the car is going.",
+   "terms": [
+    {
+     "t": "realigning couple",
+     "d": "turning moment about the steering axis that returns the wheels to straight ahead"
+    },
+    {
+     "t": "self-aligning torque",
+     "d": "the part of it produced by the tyre itself, T = Fy x pneumatic trail"
+    }
+   ]
+  },
+  {
+   "h": "Cause 1: the tyre patch is lopsided (pneumatic trail)",
+   "body": [
+    "When a tyre corners, the tread in the contact patch is pushed sideways by the road. The tread builds up its sideways deflection as it goes through the patch, so the sideways force is not spread evenly.",
+    "In Heisler's picture the pressure distribution is lopsided toward the rear of the patch. The resultant sideways force acts at a point behind the geometric centre of the patch.",
+    "That backward distance is the pneumatic trail t_p. The sideways force times this distance is a turning moment that tries to line the wheel up with its direction of travel: T_sat = Fy x t_p."
+   ],
+   "analogy": "Pushing a door near its edge, away from the hinge, turns it more than pushing near the hinge.",
+   "terms": [
+    {
+     "t": "pneumatic trail",
+     "d": "distance behind the geometric contact centre at which the resultant lateral force acts"
+    },
+    {
+     "t": "contact patch",
+     "d": "the small area of tread touching the road"
+    }
+   ]
+  },
+  {
+   "h": "Cause 2: castor trail (mechanical trail)",
+   "body": [
+    "From the previous topic: because of castor, the tyre contact centre lies behind the point where the steering axis meets the road.",
+    "A sideways force at the contact centre then has a lever arm about the steering axis. It turns the wheel back toward straight ahead, just like a trolley caster."
+   ],
+   "analogy": "The pivot of a shopping trolley wheel is ahead of where it touches the floor.",
+   "terms": [
+    {
+     "t": "mechanical trail",
+     "d": "castor trail; geometric distance between the axis ground point and the contact centre"
+    }
+   ]
+  },
+  {
+   "h": "Causes 3 and 4: weight lift and scrub radius",
+   "body": [
+    "Kingpin inclination: steering about an inclined axis lifts the car slightly. Gravity then pushes the wheels back toward straight ahead.",
+    "Scrub radius with drive or brake force: the longitudinal force acts at a lever arm equal to the scrub radius. It can add to the restoring moment or oppose it depending on the direction of the force and the sign of the scrub radius.",
+    "These are different effects. The distance is the same word, trail, but it is not one quantity."
+   ],
+   "analogy": "Several springs pulling on a gate in the same direction; you add their pulls.",
+   "terms": [
+    {
+     "t": "weight lift",
+     "d": "the small raising of the car when steering about an inclined axis"
+    }
+   ]
+  },
+  {
+   "h": "Why steering goes light near the limit",
+   "body": [
+    "As cornering gets harder, the rear of the contact patch starts to slide first. The centre of the sideways force then moves forward toward the middle of the patch. So the pneumatic trail gets shorter.",
+    "A shorter trail means a smaller realigning torque, so the steering wheel feels lighter. That lightness is a useful warning that the front tyres are near their limit of grip."
+   ],
+   "analogy": "The door feels lighter when you push it nearer the hinge.",
+   "terms": []
+  },
+  {
+   "h": "Not the same as bore torque",
+   "body": [
+    "Bore torque (later topic) is the resisting twist of the contact patch when a tyre is turned at almost zero speed. It is a different effect from the pneumatic trail moment of a rolling tyre. Keep the two answers separate in the exam."
+   ],
+   "analogy": "Twisting your shoe on the floor versus a rolling tyre being pushed sideways.",
+   "terms": []
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f14",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 225' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><rect x='10' y='15' width='200' height='42' rx='6' fill='var(--c2)'/><text x='18' y='33' stroke='none' fill='currentColor'>1 Pneumatic trail (tyre)</text><text x='18' y='48' stroke='none' fill='currentColor' font-size='10'>force acts behind patch centre: T = Fy x tp</text><rect x='10' y='65' width='200' height='42' rx='6' fill='var(--c3)'/><text x='18' y='83' stroke='none' fill='currentColor'>2 Castor / mechanical trail</text><text x='18' y='98' stroke='none' fill='currentColor' font-size='10'>contact patch trails behind steering axis</text><rect x='10' y='115' width='200' height='42' rx='6' fill='var(--c4)'/><text x='18' y='133' stroke='none' fill='currentColor'>3 Kingpin inclination</text><text x='18' y='148' stroke='none' fill='currentColor' font-size='10'>steering lifts the car, weight pushes back</text><rect x='10' y='165' width='200' height='42' rx='6' fill='var(--c5)'/><text x='18' y='183' stroke='none' fill='currentColor'>4 Scrub radius with drive or brake force</text><text x='18' y='198' stroke='none' fill='currentColor' font-size='10'>can add to or oppose the others</text><line x1='210' y1='36' x2='270' y2='106' stroke-width='1.5'/><line x1='210' y1='86' x2='270' y2='110' stroke-width='1.5'/><line x1='210' y1='136' x2='270' y2='116' stroke-width='1.5'/><line x1='210' y1='186' x2='270' y2='122' stroke-width='1.5'/><rect x='270' y='80' width='120' height='64' rx='8' fill='var(--c1)'/><text x='280' y='106' stroke='none' fill='currentColor'>Realigning</text><text x='280' y='122' stroke='none' fill='currentColor'>couple about</text><text x='280' y='138' stroke='none' fill='currentColor'>steering axis</text></svg>",
+   "alt": "Four boxes for the causes pneumatic trail, castor trail, kingpin inclination and scrub radius with drive or brake force, all feeding one box, the realigning couple",
+   "caption": "The causes of the realigning couple, for a 3-mark list.",
+   "explain": [
+    "Boxes 1 to 3 always tend to return the wheels to straight ahead.",
+    "Box 1 belongs to the tyre, box 2 to the side view geometry, box 3 to the front view geometry.",
+    "Box 4 depends on the direction of the drive or brake force and the sign of the scrub radius, so it can add or oppose.",
+    "All of these are related restoring effects, not different names for one distance."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Sketch: contact patch in plan with the lateral force Fy drawn behind the centre of the patch by the pneumatic trail t_p.",
+   "Castor trail: seen in the side view, the axis ground point ahead of the contact centre.",
+   "Kingpin inclination: seen in the front view, the inward tilt of the steering axis."
+  ],
+  "working": [
+   "The tyre is pushed sideways in a corner; the contact patch develops a slip angle.",
+   "The resultant lateral force acts behind the geometric centre by t_p, so T_sat = Fy x t_p acts to align the wheel.",
+   "Castor trail and KPI add their own restoring moments; a drive or brake force at the scrub radius adds or opposes.",
+   "The steering wheel feels the sum through the steering box."
+  ],
+  "types": [
+   {
+    "name": "Tyre self-aligning torque",
+    "desc": "T_sat = Fy x t_p, from the displaced lateral force."
+   },
+   {
+    "name": "Mechanical trail effect",
+    "desc": "Lateral force times castor trail."
+   },
+   {
+    "name": "Weight lift effect",
+    "desc": "KPI raises the car on steering; weight returns the wheels."
+   },
+   {
+    "name": "Drive or brake force at scrub radius",
+    "desc": "Can add or oppose."
+   }
+  ],
+  "functions": [
+   "Return the wheels to straight ahead.",
+   "Give the driver a feel of the grip level.",
+   "Stabilise straight-line running."
+  ],
+  "advantages": [
+   "Self-centring steering without effort.",
+   "Feedback on tyre grip."
+  ],
+  "disadvantages": [
+   "Too much realigning torque makes steering heavy.",
+   "Near the limit the torque drops, so steering feels light."
+  ],
+  "applications": [
+   "All steered wheels; steering feel tuning."
+  ],
+  "terms": [
+   "realigning couple",
+   "self-aligning torque",
+   "pneumatic trail",
+   "castor trail",
+   "mechanical trail",
+   "kingpin inclination",
+   "scrub radius",
+   "lateral force"
+  ]
+ },
+ "definitions": {
+  "dense": "Moment about the steering axis that tends to return the steered wheels to straight ahead, arising from pneumatic trail, castor trail, kingpin inclination and scrub radius forces.",
+  "book": "Heisler (printed p291): tyre self-aligning torque equals the cornering force multiplied by the pneumatic trail, T_sat = Fy x t_p.",
+  "simple": "Let go of the wheel after a turn and it spins back by itself: that push is the realigning couple.",
+  "real": "Exit a roundabout and loosen your grip: the steering wheel unwinds in your hands."
+ },
+ "formulas": [
+  {
+   "id": "u2-t5-F1",
+   "name": "Tyre self-aligning torque",
+   "latex": "$$T_{sat}=F_y\\,t_p$$",
+   "symbols": [
+    {
+     "sym": "$F_y$",
+     "meaning": "lateral (cornering) force at the contact patch",
+     "unit": "N"
+    },
+    {
+     "sym": "$t_p$",
+     "meaning": "pneumatic trail",
+     "unit": "m"
+    },
+    {
+     "sym": "$T_{sat}$",
+     "meaning": "self-aligning torque at the road wheel",
+     "unit": "N m"
+    }
+   ],
+   "when": "To find the tyre's own realigning torque.",
+   "conditions": "Rolling tyre in a corner; pneumatic trail is small (tens of millimetres) and falls near the grip limit.",
+   "mistakes": [
+    "Leaving the trail in mm with the force in N.",
+    "Treating the result as the driver's torque at the steering wheel rim."
+   ]
+  },
+  {
+   "id": "u2-t5-F2",
+   "name": "Combined restoring moment from the two trails",
+   "latex": "$$T=F_y\\,(t_p+d_c)$$",
+   "symbols": [
+    {
+     "sym": "$d_c$",
+     "meaning": "castor (mechanical) trail",
+     "unit": "m"
+    },
+    {
+     "sym": "$t_p$, $F_y$",
+     "meaning": "as above",
+     "unit": "m, N"
+    }
+   ],
+   "when": "When both pneumatic trail and castor trail are given and both act in the same direction.",
+   "conditions": "Valid only when both moments act the same way; geometry and force directions decide whether they add or oppose.",
+   "mistakes": [
+    "Adding trails that act in opposite senses."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t5-e1",
+   "level": "easy",
+   "question": "A tyre generates a lateral force of 2 kN with a pneumatic trail of 30 mm. Find the self-aligning torque.",
+   "given": [
+    {
+     "sym": "$F_y$",
+     "val": "2",
+     "unit": "kN"
+    },
+    {
+     "sym": "$t_p$",
+     "val": "30",
+     "unit": "mm"
+    }
+   ],
+   "find": "self-aligning torque",
+   "formulaRef": "u2-t5-F1",
+   "why": "Torque is force times the pneumatic trail lever arm.",
+   "steps": [
+    {
+     "say": "Convert units:",
+     "latex": "$$2\\ \\mathrm{kN}=2000\\ \\mathrm{N},\\quad 30\\ \\mathrm{mm}=0.030\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Multiply:",
+     "latex": "$$T_{sat}=F_y\\,t_p=2000\\times0.030=60\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "60 N m"
+   },
+   "interpret": "This is a road-wheel moment. Steering ratio, friction and assistance stand between it and the driver's hands.",
+   "check": [
+    {
+     "name": "T",
+     "py": "2000*0.030",
+     "expect": 60.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "unit2.html, Heisler p291"
+  },
+  {
+   "id": "u2-t5-e2",
+   "level": "exam",
+   "question": "A lateral tyre force of 3 kN acts with a pneumatic trail of 25 mm and a castor trail of 15 mm. Find the total realigning torque, assuming both act the same way. Name two more causes of realigning couple.",
+   "given": [
+    {
+     "sym": "$F_y$",
+     "val": "3",
+     "unit": "kN"
+    },
+    {
+     "sym": "$t_p$",
+     "val": "25",
+     "unit": "mm"
+    },
+    {
+     "sym": "$d_c$",
+     "val": "15",
+     "unit": "mm"
+    }
+   ],
+   "find": "total torque",
+   "formulaRef": "u2-t5-F2",
+   "why": "Both trails are lever arms for the same lateral force, so add them.",
+   "steps": [
+    {
+     "say": "Convert: 3 kN = 3000 N, 25 mm = 0.025 m, 15 mm = 0.015 m."
+    },
+    {
+     "say": "Total lever arm:",
+     "latex": "$$\\ell=t_p+d_c=0.025+0.015=0.040\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Torque:",
+     "latex": "$$T=F_y\\,\\ell=3000\\times0.040=120\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "120 N m. Other causes: kingpin inclination (weight lift), and scrub radius with drive or brake force."
+   },
+   "interpret": "The tyre contributes 75 N m and the castor trail 45 N m of the total.",
+   "check": [
+    {
+     "name": "T",
+     "py": "3000*(0.025+0.015)",
+     "expect": 120.0,
+     "tol": 0.001
+    },
+    {
+     "name": "tyre part",
+     "py": "3000*0.025",
+     "expect": 75.0,
+     "tol": 0.001
+    },
+    {
+     "name": "castor part",
+     "py": "3000*0.015",
+     "expect": 45.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "unit2.html hand-built page"
+  },
+  {
+   "id": "u2-t5-e3",
+   "level": "exam",
+   "question": "A test shows a self-aligning torque of 45 N m for a lateral force of 1.5 kN. Find the pneumatic trail.",
+   "given": [
+    {
+     "sym": "$T_{sat}$",
+     "val": "45",
+     "unit": "N m"
+    },
+    {
+     "sym": "$F_y$",
+     "val": "1.5",
+     "unit": "kN"
+    }
+   ],
+   "find": "pneumatic trail",
+   "formulaRef": "u2-t5-F1",
+   "why": "Rearrange T = Fy x t_p for the trail.",
+   "steps": [
+    {
+     "say": "Convert 1.5 kN to 1500 N."
+    },
+    {
+     "say": "Rearrange:",
+     "latex": "$$t_p=\\frac{T_{sat}}{F_y}=\\frac{45}{1500}=0.030\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "30 mm"
+   },
+   "interpret": "A trail of about 30 mm is of the order of the example in Heisler's figure. If the measured trail falls with rising force, the tyre is approaching its limit.",
+   "check": [
+    {
+     "name": "tp",
+     "py": "45/1500",
+     "expect": 0.03,
+     "tol": 0.0001
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Two lines: realigning couple is the moment about the steering axis that returns the wheels to straight ahead; T_sat = Fy x t_p.",
+   "keywords": [
+    "realigning couple",
+    "steering axis",
+    "straight ahead",
+    "pneumatic trail"
+   ],
+   "drawing": "optional small sketch of the contact patch"
+  },
+  "three": {
+   "format": "Define, sketch the contact patch with the lateral force acting behind the patch centre by t_p, and list the causes: pneumatic trail, castor (mechanical) trail, kingpin inclination (weight lift), and scrub radius with drive or brake force.",
+   "keywords": [
+    "pneumatic trail",
+    "castor",
+    "kingpin inclination",
+    "scrub radius",
+    "T = Fy x tp"
+   ],
+   "drawing": "u2-f13 contact patch sketch"
+  },
+  "seven": {
+   "format": "Not asked as a 7-mark. If it appears, combine with the alignment angles topic: sketches of castor and KPI plus this explanation.",
+   "keywords": [
+    "realigning couple",
+    "pneumatic trail",
+    "castor trail",
+    "KPI",
+    "self-centring"
+   ],
+   "drawing": "u2-f13, u2-f10, u2-f11",
+   "structure": [
+    "definition",
+    "contact patch sketch",
+    "all causes",
+    "formula and a closing line on grip feel"
+   ]
+  },
+  "mistakes": [
+   "Calling all causes by the single name pneumatic trail.",
+   "Forgetting that the lateral force acts behind the centre, not at it.",
+   "Mixing bore torque with the realigning couple."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t5-s1",
+    "marks": 2,
+    "q": "Name two causes of the realigning couple.",
+    "a": "Castor (mechanical trail) and kingpin inclination (weight lift). Pneumatic trail of the tyre is another."
+   },
+   {
+    "id": "u2-t5-s2",
+    "marks": 2,
+    "q": "What is pneumatic trail?",
+    "a": "The distance behind the geometric centre of the contact patch at which the resultant lateral force acts."
+   },
+   {
+    "id": "u2-t5-s3",
+    "marks": 3,
+    "q": "Why does steering feel lighter as the tyre nears its limit of grip?",
+    "a": "The rear of the contact patch starts sliding, so the pneumatic trail shrinks and the aligning torque falls."
+   },
+   {
+    "id": "u2-t5-s4",
+    "marks": 3,
+    "q": "Write the formula for tyre self-aligning torque and state its symbols.",
+    "a": "T_sat = Fy x t_p. Fy lateral force in N, t_p pneumatic trail in m, T_sat in N m."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t5-m1",
+    "marks": 1,
+    "q": "The lateral force at a cornering tyre acts",
+    "options": [
+     "at the centre of the patch",
+     "behind the centre of the patch",
+     "ahead of the centre of the patch",
+     "at the steering axis"
+    ],
+    "answer": 1,
+    "why": [
+     "Then there would be no trail and no torque.",
+     "Correct: the resultant is displaced behind the centre by the pneumatic trail.",
+     "That would give a destabilising moment.",
+     "It acts in the patch, not at the axis."
+    ]
+   },
+   {
+    "id": "u2-t5-m2",
+    "marks": 1,
+    "q": "A force of 2.5 kN with a pneumatic trail of 28 mm gives a torque of",
+    "options": [
+     "70 N m",
+     "7 N m",
+     "89 N m",
+     "0.07 N m"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 2500 x 0.028 = 70 N m.",
+     "That is a factor ten off.",
+     "That divides instead of multiplying.",
+     "That is a unit error."
+    ]
+   },
+   {
+    "id": "u2-t5-m3",
+    "marks": 1,
+    "q": "As a tyre approaches the limit of grip, the pneumatic trail",
+    "options": [
+     "increases",
+     "decreases",
+     "stays constant",
+     "becomes negative at once"
+    ],
+    "answer": 1,
+    "why": [
+     "It does not increase.",
+     "Correct: the rear of the patch slides first and the trail shrinks.",
+     "It changes with load and slip.",
+     "It falls toward zero before it can become negative."
+    ]
+   },
+   {
+    "id": "u2-t5-m4",
+    "marks": 1,
+    "q": "Which is NOT a cause of the realigning couple?",
+    "options": [
+     "castor trail",
+     "kingpin inclination",
+     "pneumatic trail",
+     "wheelbase of the car"
+    ],
+    "answer": 3,
+    "why": [
+     "Castor trail is a cause.",
+     "KPI is a cause.",
+     "Pneumatic trail is a cause.",
+     "Correct: the wheelbase does not act about the steering axis."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t5-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A lateral force of 4 kN acts with a pneumatic trail of 28 mm. Find the self-aligning torque.",
+    "given": [],
+    "find": "torque",
+    "steps": [
+     {
+      "say": "Convert and multiply:",
+      "latex": "$$T_{sat}=F_y\\,t_p=4000\\times0.028=112\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "112 N m"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "4000*0.028",
+      "expect": 112.0,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Self-aligning torque",
+      "latex": "$$T_{sat}=F_y\\,t_p$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t5-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A lateral force of 1.8 kN acts with a pneumatic trail of 35 mm and a castor trail of 18 mm. Find the total realigning torque if both act the same way.",
+    "given": [],
+    "find": "torque",
+    "steps": [
+     {
+      "say": "Total lever arm:",
+      "latex": "$$\\ell=t_p+d_c=0.035+0.018=0.053\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Torque:",
+      "latex": "$$T=F_y\\,\\ell=1800\\times0.053=95.4\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "95.4 N m"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "1800*(0.035+0.018)",
+      "expect": 95.4,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Self-aligning torque with castor trail",
+      "latex": "$$T=F_y\\,(t_p+d_c)$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The realigning couple is the moment about the steering axis that returns the wheels to straight ahead.",
+   "Pneumatic trail is the distance behind the patch centre at which the lateral force acts: T_sat = Fy x t_p.",
+   "Causes to list: pneumatic trail, castor (mechanical) trail, kingpin inclination (weight lift) and scrub radius with drive or brake force.",
+   "These are related effects and not one distance; they can add or oppose depending on force directions.",
+   "Near the limit of grip the pneumatic trail shrinks, so steering feels lighter."
+  ],
+  "formulas": [
+   "u2-t5-F1"
+  ],
+  "mustDraw": [
+   "u2-f14"
+  ],
+  "oneMinute": "Realigning couple returns the wheels to straight ahead. Tyre part: T_sat = Fy x t_p, with the lateral force acting behind the patch centre. Other causes: castor trail, KPI weight lift, scrub radius with drive or brake force. Near the grip limit t_p shrinks so the steering lightens. Not the same as bore torque."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, self-aligning torque",
+    "page": "printed pp291-292, 369-372 (PDF pages 300-301, 378-381)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-2c",
+  "m25-3"
+ ],
+ "sources": [
+  "Heisler printed pp291-292, 369-372, Fig 8.35",
+  "unit2.html topic 5",
+  "instinct-notebook.txt Unit 2 topic 5"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g13",
+   "concept": "Pneumatic trail and tyre side slip",
+   "search": "pneumatic trail slip angle tyre contact patch",
+   "items": [
+    {
+     "file": "img/web/u2/pneumatic-trail-diagram.png",
+     "alt": "Tyre contact patch diagram labelled Direction of travel, Sideslip angle, Pneumatic trail, Resultant lateral force and Lateral tension profile",
+     "caption": "The lateral force acts behind the patch centre by the pneumatic trail, which gives the self-aligning moment.",
+     "credit": {
+      "title": "File:Tire pneumatic trail.png",
+      "author": "AndrewDressel (talk)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tire_pneumatic_trail.png"
+     }
+    },
+    {
+     "file": "img/web/u2/tyre-slip-angle.png",
+     "alt": "Graph of lateral force against slip angle with regions labelled Linear and Transitional, a slope marked cornering stiffness, and a peak lateral force slip angle line",
+     "caption": "Force rises linearly with slip angle at first (slope = cornering stiffness), then flattens near the peak.",
+     "credit": {
+      "title": "File:Tire Sip Angle.png",
+      "author": "Paradigm Shift Driver Development",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tire_Sip_Angle.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g14",
+   "concept": "Scrub radius: zero, positive and negative",
+   "search": "scrub radius positive negative zero diagram",
+   "items": [
+    {
+     "file": "img/web/u2/scrub-radius-zero.jpg",
+     "alt": "Front view with tilted blue steering axis meeting the ground at the wheel centreline, labelled Reifen and Lenkdrehachse",
+     "caption": "Zero case: steering axis and wheel centreline meet at the ground.",
+     "credit": {
+      "title": "File:Lenkrollradius 0.jpg",
+      "author": "File:Lenkrollradius.jpg: ? (self made picture); derivative work: Hietzinger Friedhof",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lenkrollradius_0.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/scrub-radius-posneg-svg.png",
+     "alt": "Two side-by-side front-view drawings where the steering axis meets the ground on opposite sides of the wheel centreline, with zoom circles",
+     "caption": "The two non-zero cases, one on each side of the wheel centreline. Compare with the zero case.",
+     "credit": {
+      "title": "File:Scrub radius posneg.svg",
+      "author": "TilmannR based on image by Wikisearcher~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Scrub_radius_posneg.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

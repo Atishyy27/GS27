@@ -1,0 +1,827 @@
+{
+ "id": "u2-t4",
+ "unit": "u2",
+ "order": 4,
+ "title": "Camber, castor, kingpin inclination, toe and reaction distances",
+ "priority": "high",
+ "intro": {
+  "what": "Wheel alignment angles are the small tilts of the wheel and of the steering axis, seen from the front, the side and above. Reaction distances are the lever arms that road forces use about the steering axis.",
+  "why": "A sketch of castor, camber and kingpin inclination has appeared as a 2-mark question in 2023 and 2024 and as a 3-mark question (with reaction distances) in 2025. It is the most repeated sketch in the unit.",
+  "where": "Every steered wheel. These angles are set when a car is aligned at a workshop.",
+  "learn": [
+   "define camber, kingpin inclination, castor and toe and name the view for each",
+   "draw front-view and side-view sketches with the angles and the reaction distances",
+   "say what each angle is for",
+   "calculate a moment about the steering axis from a force and a reaction distance"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why a wheel is not simply bolted on straight",
+   "body": [
+    "If every wheel and pivot were perfectly vertical and parallel, the car would still drive. But it would wander, wear its tyres unevenly and not straighten itself after a turn.",
+    "So designers tilt the wheel and the steering pivot by small angles. Four angles matter: camber, kingpin inclination, castor and toe. Each is easiest to see from one particular side."
+   ],
+   "analogy": "The way you stand: feet slightly turned and knees slightly bent make you steadier than standing like a ruler.",
+   "terms": [
+    {
+     "t": "alignment angles",
+     "d": "small deliberate tilts of the wheel and its steering axis"
+    },
+    {
+     "t": "steering axis",
+     "d": "the line about which the wheel turns when steering; the kingpin axis"
+    }
+   ]
+  },
+  {
+   "h": "Camber: the lean seen from the front",
+   "body": [
+    "Stand in front of the car. The top of the wheel may lean away from the car (outward) or toward it (inward). That tilt of the wheel plane from vertical is camber.",
+    "Top outward is positive camber, top inward is negative, zero is upright. It is the wheel plane that tilts, not the steering axis.",
+    "It affects tread wear and cornering grip. A cambered tyre also creates a sideways camber thrust. Heisler quotes about one third to one and a half degrees as typical on the road."
+   ],
+   "analogy": "A coin tilted on its edge rolls in a circle, not a straight line.",
+   "terms": [
+    {
+     "t": "camber",
+     "d": "tilt of the wheel plane from vertical, seen from the front; top outward is positive"
+    },
+    {
+     "t": "camber thrust",
+     "d": "sideways force produced by a leaning rolling tyre"
+    }
+   ]
+  },
+  {
+   "h": "Kingpin inclination (KPI): the steering pivot leaning in",
+   "body": [
+    "From the front, the steering axis is not vertical. Its top leans inward by an angle called the kingpin inclination, also called swivel axis inclination. Heisler quotes about 8 to 12 degrees as typical.",
+    "The class notes explain why: the offset between the axis and the tyre should be small, which is why the kingpin is inclined and not straight.",
+    "It has a second job. When you steer away from straight ahead about an inclined axis, the car body is lifted slightly. Gravity then tries to push the wheels back to straight ahead. This is a weight-based self-centring effect."
+   ],
+   "analogy": "A door whose hinge line leans slightly will swing shut by its own weight.",
+   "terms": [
+    {
+     "t": "kingpin inclination (KPI)",
+     "d": "inward tilt of the steering axis from vertical, seen from the front"
+    },
+    {
+     "t": "offset",
+     "d": "sideways distance between the steering axis and the wheel centre plane"
+    }
+   ]
+  },
+  {
+   "h": "Castor: the pivot leaning back, seen from the side",
+   "body": [
+    "Look at the car from the side. The steering axis leans backward at the top. That tilt from vertical is castor, positive when the top leans back.",
+    "Because of it, the tyre contact point sits behind the point where the axis meets the road. The wheel is dragged along behind its pivot and tends to straighten itself.",
+    "It gives straight-line stability and self-centring. The distance between the two points is the castor trail."
+   ],
+   "analogy": "A shopping trolley caster wheel trails behind its pivot and lines itself up when you push.",
+   "terms": [
+    {
+     "t": "castor",
+     "d": "backward tilt of the steering axis from vertical, seen from the side"
+    },
+    {
+     "t": "castor trail",
+     "d": "fore-and-aft distance from the axis ground point back to the tyre contact centre"
+    }
+   ]
+  },
+  {
+   "h": "Toe: the foot-like direction seen from above",
+   "body": [
+    "From above, the front wheels may point slightly toward each other or away from each other, like your feet.",
+    "If the front edges of the tyres are closer together than the rear edges, that is toe-in (positive). If the front edges are farther apart, it is toe-out (negative).",
+    "A small amount of toe offsets the effect of camber and driving forces and stops the wheels wandering. Toe is a plan view angle, so never sketch it in the front elevation."
+   ],
+   "analogy": "Toe-in: pigeon-toed. Toe-out: duck-footed.",
+   "terms": [
+    {
+     "t": "toe-in",
+     "d": "front edges of the wheels closer together than the rear edges"
+    },
+    {
+     "t": "toe-out",
+     "d": "front edges farther apart than the rear edges"
+    }
+   ]
+  },
+  {
+   "h": "Reaction distances: levers about the steering axis",
+   "body": [
+    "Road forces act at the tyre contact centre, but the wheel pivots about the steering axis, not about the contact point. The distance between the two decides how much turning effect a force has about the axis.",
+    "In the front view, the sideways distance from the axis ground point to the contact centre is the scrub radius, the lateral reaction distance. A braking or driving force acting along it twists the wheel about the axis.",
+    "In the side view, the fore-and-aft distance is the castor trail, the longitudinal reaction distance. A sideways force acting along it twists the wheel about the axis too (the force times the lever arm perpendicular to the force).",
+    "Remember: the force direction decides which lever arm matters."
+   ],
+   "analogy": "Opening a door: pushing far from the hinge turns it easily; pushing close to the hinge hardly does.",
+   "terms": [
+    {
+     "t": "scrub radius",
+     "d": "lateral reaction distance, front view"
+    },
+    {
+     "t": "castor trail",
+     "d": "longitudinal reaction distance, side view"
+    },
+    {
+     "t": "moment",
+     "d": "turning effect of a force about a point, force times perpendicular distance"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f9",
+   "kind": "img",
+   "src": "img/notebook/nb09.jpg",
+   "alt": "Hand-drawn plan views of a car with four wheels showing toe-in on the left and toe-out on the right",
+   "caption": "Lab journal drawing: toe-in (positive) and toe-out (negative) in plan view.",
+   "explain": [
+    "Left drawing is labelled Toe in (+). The two upper wheels are the steered front wheels, drawn tilted so their dashed centre lines come together toward the front.",
+    "Right drawing is labelled Toe-out (-). The front wheel centre lines spread apart toward the front.",
+    "The two lower wheels in each drawing are the rear wheels, drawn straight.",
+    "Toe is therefore a plan view angle, different from camber (front view) and castor (side view)."
+   ],
+   "source": "lab journal drawing, toe-in and toe-out (alignment)"
+  },
+  {
+   "id": "u2-f10",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='5' y1='220' x2='395' y2='220' stroke-width='1'/><rect x='132' y='100' width='36' height='120' fill='var(--c4)' transform='rotate(-4.3 150 220)'/><line x1='150' y1='90' x2='150' y2='225' stroke-dasharray='4 3' stroke-width='1'/><line x1='204' y1='50' x2='204' y2='220' stroke-dasharray='4 3' stroke-width='1'/><line x1='204' y1='60' x2='170' y2='220' stroke='var(--c1)' stroke-width='3'/><circle cx='170' cy='220' r='4' fill='var(--c1)'/><circle cx='150' cy='220' r='4' fill='currentColor'/><line x1='150' y1='238' x2='170' y2='238' stroke-width='2'/><text x='60' y='256' stroke='none' fill='currentColor'>scrub radius = lateral reaction distance</text><text x='212' y='95' stroke='none' fill='var(--c1)'>kingpin inclination (KPI)</text><text x='212' y='108' stroke='none' fill='currentColor' font-size='10'>steering axis tilts inward</text><text x='20' y='80' stroke='none' fill='currentColor'>camber: wheel plane</text><text x='20' y='93' stroke='none' fill='currentColor'>tilted from vertical</text><text x='290' y='160' stroke='none' fill='currentColor'>to car centre</text><line x1='290' y1='168' x2='350' y2='168' stroke-width='1.5'/><text x='95' y='212' stroke='none' fill='currentColor' font-size='10'>tyre contact</text></svg>",
+   "alt": "Front view of a left front wheel with camber, the inward-leaning steering axis, and the sideways distance between the steering axis ground point and the tyre contact centre",
+   "caption": "Front view: camber, kingpin inclination and scrub radius (angles exaggerated).",
+   "explain": [
+    "The shaded block is the wheel seen from the front. It leans a little from the vertical dashed line: that lean is the camber angle (top outward here means positive).",
+    "The thick line is the steering axis (kingpin axis). It leans inward at the top, toward the centre of the car. The angle between it and the vertical dashed line is the kingpin inclination.",
+    "The axis meets the ground at the dot on the right. The tyre contact centre is the dot on the left.",
+    "The sideways gap between those two dots is the scrub radius, the lateral reaction distance."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f11",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='5' y1='220' x2='395' y2='220' stroke-width='1'/><circle cx='200' cy='160' r='60' fill='var(--c4)' fill-opacity='0.5'/><line x1='200' y1='50' x2='200' y2='225' stroke-dasharray='4 3' stroke-width='1'/><line x1='163.6' y1='60' x2='221.8' y2='220' stroke='var(--c1)' stroke-width='3'/><circle cx='200' cy='220' r='4' fill='currentColor'/><circle cx='221.8' cy='220' r='4' fill='var(--c1)'/><line x1='200' y1='238' x2='222' y2='238' stroke-width='2'/><text x='232' y='242' stroke='none' fill='currentColor'>castor trail = longitudinal reaction distance</text><text x='40' y='70' stroke='none' fill='var(--c1)'>steering axis: top leans back</text><text x='40' y='84' stroke='none' fill='currentColor' font-size='10'>angle to vertical = castor</text><text x='252' y='160' stroke='none' fill='currentColor' font-size='10'>tyre contact is behind</text><text x='252' y='173' stroke='none' fill='currentColor' font-size='10'>the axis ground point</text><line x1='300' y1='40' x2='370' y2='40' stroke-width='2'/><text x='305' y='32' stroke='none' fill='currentColor'>front of car</text></svg>",
+   "alt": "Side view of a wheel with the steering axis leaning back at the top, so the tyre contact point lies behind the point where the axis meets the road",
+   "caption": "Side view: castor angle and castor trail (angle exaggerated).",
+   "explain": [
+    "The shaded circle is the wheel seen from the side. The car moves to the right.",
+    "The thick line is the steering axis, leaning backward at the top. Its angle to the vertical dashed line is the castor.",
+    "The axis meets the road at the coloured dot, ahead of the tyre contact centre (black dot).",
+    "So the tyre contact trails behind the axis. The distance between the dots is the castor trail, the longitudinal reaction distance."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u2-f12",
+   "kind": "img",
+   "src": "img/notes/p16.jpg",
+   "alt": "Class notes page headed suspension geometry of front wheel, with handwritten sketches of camber, kingpin and stub axle, tyre slip angle and castor",
+   "caption": "Teacher's class notes page (dated 16/8/25 on the page) on the geometry of the front wheel.",
+   "explain": [
+    "At the top left is a sketch with the camber angle, the king pin and the stub axle. The side note says that when the camber angle is not zero and the top tilts outward it is positive camber.",
+    "Below it is a contact patch sketch with the tyre slip angle, with the remark that understeering is desirable.",
+    "The note under it says a positively cambered wheel produces more slip than a negatively cambered wheel.",
+    "Lower down is a castor sketch with a positive castor label, and thrust force arrows.",
+    "The handwriting is rough, so use this page as a reminder of the teacher's order of topics, not as a label list."
+   ],
+   "source": "class notes p16"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Wheel carried on the stub axle of a knuckle; knuckle turns on the steering axis (kingpin or the line through the upper and lower swivel joints).",
+   "Alignment angles are fixed by the geometry of the knuckle, the suspension arms and the tie rod length (toe is adjusted with the tie rod adjuster)."
+  ],
+  "working": [
+   "Camber: seen from the front, the tilt of the wheel plane from vertical (top outward positive).",
+   "Kingpin inclination: seen from the front, the inward tilt of the steering axis. With the wheel offset it sets the scrub radius, and steering about it lifts the car, giving weight-based self-centring.",
+   "Castor: seen from the side, the backward tilt of the steering axis; the contact centre trails behind the axis ground point and provides self-centring and stability.",
+   "Toe: seen from above, the difference in direction of the two wheels; toe-in has the front edges closer.",
+   "Reaction distances: scrub radius (lateral, front view) and castor trail (longitudinal, side view) are lever arms for the road forces about the steering axis."
+  ],
+  "types": [
+   {
+    "name": "Camber (front view)",
+    "desc": "Wheel plane tilt. Purpose: even tread wear, cornering grip, light steering."
+   },
+   {
+    "name": "Kingpin inclination (front view)",
+    "desc": "Steering axis leans inward at the top. Purpose: self-centring by lifting the car, small scrub radius."
+   },
+   {
+    "name": "Castor (side view)",
+    "desc": "Steering axis leans back at the top. Purpose: straight-line stability and self-centring."
+   },
+   {
+    "name": "Toe (plan view)",
+    "desc": "Toe-in or toe-out. Purpose: offsets camber and drive forces, stops wander."
+   }
+  ],
+  "functions": [
+   "Self-centring of the steering after a turn.",
+   "Straight-line stability.",
+   "Even tyre wear.",
+   "Reduce steering effort and road-shock kickback.",
+   "Keep the contact patch flat on the road in cornering."
+  ],
+  "advantages": [
+   "Small scrub radius reduces kickback.",
+   "Positive castor and KPI return the wheels to straight ahead."
+  ],
+  "disadvantages": [
+   "Large scrub radius gives road shocks and braking forces a long lever: kickback, pull under braking, heavier steering.",
+   "Excess camber wears the tyre edges."
+  ],
+  "applications": [
+   "All steered vehicles; set at wheel alignment service."
+  ],
+  "terms": [
+   "camber",
+   "positive camber",
+   "kingpin inclination",
+   "swivel axis",
+   "castor",
+   "castor trail",
+   "toe-in",
+   "toe-out",
+   "scrub radius",
+   "lateral reaction distance",
+   "longitudinal reaction distance",
+   "self-centring"
+  ]
+ },
+ "definitions": {
+  "dense": "Alignment angles of the wheel plane and the steering axis relative to the vertical and the vehicle axes, setting tyre contact, steering return and effort.",
+  "book": "Heisler (printed pp339-343, 368-374): camber is the wheel plane tilt from vertical in the front view; kingpin inclination is the inward tilt of the steering axis in the front view; castor is the fore-and-aft tilt of the steering axis in the side view; toe is a plan view difference in wheel direction.",
+  "simple": "Camber is the wheel leaning, kingpin inclination is the pivot leaning in, castor is the pivot leaning back, and toe is the wheels pointing in or out like your feet.",
+  "real": "A shopping trolley caster trails behind its pivot and straightens itself: that is castor. Worn inner tyre edges mean too much negative camber."
+ },
+ "formulas": [
+  {
+   "id": "u2-t4-F1",
+   "name": "Moment of a road force about the steering axis",
+   "latex": "$$M=F\\,d$$",
+   "symbols": [
+    {
+     "sym": "$F$",
+     "meaning": "road force at the contact centre",
+     "unit": "N"
+    },
+    {
+     "sym": "$d$",
+     "meaning": "perpendicular distance from the steering axis to the line of the force (scrub radius for a braking force, castor trail for a lateral force)",
+     "unit": "m"
+    },
+    {
+     "sym": "$M$",
+     "meaning": "turning moment about the steering axis",
+     "unit": "N m"
+    }
+   ],
+   "when": "To find how hard a force twists the wheel about its pivot.",
+   "conditions": "Use the lever arm perpendicular to the force direction.",
+   "mistakes": [
+    "Using millimetres with newtons: convert to metres.",
+    "Using the castor trail for a braking force."
+   ]
+  },
+  {
+   "id": "u2-t4-F2",
+   "name": "Mechanical trail from castor",
+   "latex": "$$d_c=r\\,\\tan c$$",
+   "symbols": [
+    {
+     "sym": "$r$",
+     "meaning": "loaded wheel radius (height of wheel centre above the road)",
+     "unit": "m"
+    },
+    {
+     "sym": "$c$",
+     "meaning": "castor angle",
+     "unit": "degree"
+    },
+    {
+     "sym": "$d_c$",
+     "meaning": "castor trail (mechanical trail)",
+     "unit": "m"
+    }
+   ],
+   "when": "To estimate the castor trail from the castor angle.",
+   "conditions": "Own geometry, not from a source: valid when the steering axis passes through the wheel centre in side view; otherwise add the offset of the axis from the wheel centre.",
+   "mistakes": [
+    "Using the tyre diameter instead of the radius."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t4-e1",
+   "level": "easy",
+   "question": "A force of 1000 N acts at the tyre contact centre with a perpendicular lever arm of 0.02 m about the steering axis. What is its moment?",
+   "given": [
+    {
+     "sym": "$F$",
+     "val": "1000",
+     "unit": "N"
+    },
+    {
+     "sym": "$d$",
+     "val": "0.02",
+     "unit": "m"
+    }
+   ],
+   "find": "moment about the steering axis",
+   "formulaRef": "u2-t4-F1",
+   "why": "A moment is force times the perpendicular lever arm.",
+   "steps": [
+    {
+     "say": "Multiply:",
+     "latex": "$$M=F\\,d=1000\\times0.02=20\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "20 N m"
+   },
+   "interpret": "Halve the lever arm and the twisting effect halves: this is why designers keep the reaction distances small.",
+   "check": [
+    {
+     "name": "M",
+     "py": "1000*0.02",
+     "expect": 20.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "instinct-notebook.txt Unit 2 topic 4 (constructed example)"
+  },
+  {
+   "id": "u2-t4-e2",
+   "level": "exam",
+   "question": "A wheel has a loaded radius of 0.30 m and a castor angle of 4 degrees, with the steering axis through the wheel centre. A lateral force of 2 kN acts at the tyre contact centre. Find the castor trail and the moment about the steering axis.",
+   "given": [
+    {
+     "sym": "$r$",
+     "val": "0.30",
+     "unit": "m"
+    },
+    {
+     "sym": "$c$",
+     "val": "4",
+     "unit": "degree"
+    },
+    {
+     "sym": "$F_y$",
+     "val": "2",
+     "unit": "kN"
+    }
+   ],
+   "find": "castor trail and moment",
+   "formulaRef": "u2-t4-F2",
+   "why": "A sideways force is resisted by the castor trail lever arm. First get the trail from the geometry.",
+   "steps": [
+    {
+     "say": "Trail:",
+     "latex": "$$d_c=r\\tan\\theta_c=0.30\\times\\tan4^\\circ=0.30\\times0.0699=0.0210\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Convert the force: 2 kN = 2000 N."
+    },
+    {
+     "say": "Moment about the steering axis:",
+     "latex": "$$M=F\\,d_c=2000\\times0.0210=42.0\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "Castor trail 21.0 mm and a moment of about 42 N m."
+   },
+   "interpret": "The lateral force acting behind the axis tries to turn the wheel back toward its direction of travel, which is the self-centring effect of castor.",
+   "check": [
+    {
+     "name": "trail",
+     "py": "0.30*tan(radians(4))",
+     "expect": 0.02098,
+     "tol": 0.0001
+    },
+    {
+     "name": "M",
+     "py": "2000*0.30*tan(radians(4))",
+     "expect": 41.96,
+     "tol": 0.05
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u2-t4-e3",
+   "level": "exam",
+   "question": "A braking force of 1.2 kN acts at the contact centre of one front wheel whose scrub radius is 35 mm. Find the moment about the steering axis and say what the driver feels if only that wheel brakes.",
+   "given": [
+    {
+     "sym": "$F$",
+     "val": "1.2",
+     "unit": "kN"
+    },
+    {
+     "sym": "$d$",
+     "val": "35",
+     "unit": "mm"
+    }
+   ],
+   "find": "moment about the steering axis",
+   "formulaRef": "u2-t4-F1",
+   "why": "A longitudinal braking force has the lateral scrub radius as its lever arm.",
+   "steps": [
+    {
+     "say": "Convert units:",
+     "latex": "$$1.2\\ \\mathrm{kN}=1200\\ \\mathrm{N},\\quad 35\\ \\mathrm{mm}=0.035\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Moment:",
+     "latex": "$$M=F\\,d=1200\\times0.035=42\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "42 N m about the steering axis."
+   },
+   "interpret": "If the two sides brake unequally, the unbalanced moment pulls the steering to one side. Smaller scrub radius means a smaller pull.",
+   "check": [
+    {
+     "name": "M",
+     "py": "1200*0.035",
+     "expect": 42.0,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Draw two small sketches side by side. Front view: wheel, vertical dashed line, steering axis leaning inward at the top (KPI) and the wheel plane tilt (camber). Side view: steering axis leaning back at the top (castor). Label each angle.",
+   "keywords": [
+    "camber",
+    "king pin inclination",
+    "castor",
+    "steering axis",
+    "vertical",
+    "front view",
+    "side view"
+   ],
+   "drawing": "u2-f10 and u2-f11"
+  },
+  "three": {
+   "format": "The 2025 question also asks for lateral and longitudinal reaction distances. Add them to the same two sketches: scrub radius in the front view and castor trail in the side view, with one line each on what they are.",
+   "keywords": [
+    "lateral reaction distance",
+    "scrub radius",
+    "longitudinal reaction distance",
+    "castor trail",
+    "lever arm"
+   ],
+   "drawing": "u2-f10 and u2-f11 with the distances marked"
+  },
+  "seven": {
+   "format": "No direct 7-mark was asked, but the alignment angles are a natural half of a 7-mark. Give four definitions, a front view and side view sketch with the reaction distances, one line each on purpose, and self-centring via KPI and castor.",
+   "keywords": [
+    "camber",
+    "KPI",
+    "castor",
+    "toe",
+    "scrub radius",
+    "castor trail",
+    "self-centring"
+   ],
+   "drawing": "u2-f10, u2-f11 and u2-f9",
+   "structure": [
+    "one-line definitions of the four angles",
+    "front view sketch with camber, KPI and scrub radius",
+    "side view sketch with castor and trail",
+    "purpose of each in one line"
+   ]
+  },
+  "mistakes": [
+   "Sketching toe in the front elevation.",
+   "Tilting the steering axis the wrong way (KPI leans inward at the top; castor leans back at the top).",
+   "Confusing camber (wheel) with KPI (steering axis).",
+   "Labelling the reaction distances on the wrong view: lateral in front, longitudinal in side."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t4-s1",
+    "marks": 2,
+    "q": "Which angle is seen from the side: camber, KPI or castor?",
+    "a": "Castor. Camber and KPI are front view angles; toe is a plan view angle."
+   },
+   {
+    "id": "u2-t4-s2",
+    "marks": 2,
+    "q": "How does kingpin inclination help the steering return to straight ahead?",
+    "a": "Steering about an inclined axis lifts the front of the car slightly; its weight pushes the wheels back to straight ahead."
+   },
+   {
+    "id": "u2-t4-s3",
+    "marks": 3,
+    "q": "Define the lateral and longitudinal reaction distances.",
+    "a": "Lateral reaction distance (scrub radius): in the front view, the sideways distance between the steering axis ground point and the tyre contact centre. Longitudinal reaction distance (castor trail): in the side view, the fore-and-aft distance between the same two points. Both are lever arms of road forces about the steering axis."
+   },
+   {
+    "id": "u2-t4-s4",
+    "marks": 3,
+    "q": "What is the effect of too large a scrub radius?",
+    "a": "Road bumps and braking forces get a long lever about the steering axis: kickback, pull under braking and heavier steering."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t4-m1",
+    "marks": 1,
+    "q": "Toe-in means that, seen from above, the",
+    "options": [
+     "front edges of the tyres are closer than the rear edges",
+     "front edges of the tyres are farther apart",
+     "tops of the wheels lean inward",
+     "steering axis leans back"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: toe-in is a plan view convergence.",
+     "That is toe-out.",
+     "That is negative camber, a front view angle.",
+     "That is castor, a side view angle."
+    ]
+   },
+   {
+    "id": "u2-t4-m2",
+    "marks": 1,
+    "q": "Positive camber means that, seen from the front, the",
+    "options": [
+     "top of the wheel leans outward",
+     "top of the wheel leans inward",
+     "steering axis leans back",
+     "wheels point toward each other"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: top outward is positive.",
+     "Top inward is negative.",
+     "That is castor.",
+     "That is toe-in."
+    ]
+   },
+   {
+    "id": "u2-t4-m3",
+    "marks": 1,
+    "q": "The scrub radius is measured in the",
+    "options": [
+     "plan view",
+     "front view",
+     "side view",
+     "rear view only"
+    ],
+    "answer": 1,
+    "why": [
+     "Plan view shows toe.",
+     "Correct: the sideways distance is seen from the front.",
+     "The side view shows the castor trail.",
+     "It is not limited to the rear."
+    ]
+   },
+   {
+    "id": "u2-t4-m4",
+    "marks": 1,
+    "q": "A force of 800 N with a lever arm of 25 mm gives a moment of",
+    "options": [
+     "20 N m",
+     "200 N m",
+     "32 N m",
+     "2 N m"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: 800 x 0.025 = 20 N m.",
+     "That forgets to convert mm to m.",
+     "That divides instead of multiplying.",
+     "That is a unit slip by a factor of ten."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t4-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "A lateral tyre force of 1500 N acts with a lever arm of 35 mm about the steering axis. Find the moment.",
+    "given": [],
+    "find": "moment",
+    "steps": [
+     {
+      "say": "Convert 35 mm to 0.035 m and multiply:",
+      "latex": "$$M=F\\,d=1500\\times0.035=52.5\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "52.5 N m"
+    },
+    "check": [
+     {
+      "name": "M",
+      "py": "1500*0.035",
+      "expect": 52.5,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Moment about an axis",
+      "latex": "$$M=F\\,d$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t4-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A wheel with loaded radius 0.32 m has 5 degrees of castor, steering axis through the wheel centre. Find the castor trail and the moment of a 2.5 kN lateral force about the steering axis.",
+    "given": [],
+    "find": "trail and moment",
+    "steps": [
+     {
+      "say": "Trail:",
+      "latex": "$$d_c=r\\tan\\theta_c=0.32\\times\\tan5^\\circ=0.0280\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Moment:",
+      "latex": "$$M=F\\,d_c=2500\\times0.0280=70.0\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "Trail 28.0 mm; moment 70 N m."
+    },
+    "check": [
+     {
+      "name": "trail",
+      "py": "0.32*tan(radians(5))",
+      "expect": 0.028,
+      "tol": 0.0001
+     },
+     {
+      "name": "M",
+      "py": "2500*0.32*tan(radians(5))",
+      "expect": 70.0,
+      "tol": 0.1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Castor trail",
+      "latex": "$$d_c=r\\tan\\theta_c$$"
+     },
+     {
+      "name": "Moment about an axis",
+      "latex": "$$M=F\\,d$$"
+     }
+    ]
+   }
+  ]
+ },
+ "gap": "Toe in millimetres at the rim against toe in degrees is not reproduced because the sources give no formula. The source notebook gives typical KPI and camber ranges only; no typical castor value is given.",
+ "summary": {
+  "takeaways": [
+   "Camber (front view) is the tilt of the wheel plane; kingpin inclination (front view) is the inward tilt of the steering axis; castor (side view) is the backward tilt of the steering axis; toe is a plan view angle.",
+   "KPI lifts the car when steering, so its weight returns the wheels to straight ahead; castor puts the tyre contact behind the axis so the wheel trails and self-centres.",
+   "Lateral reaction distance (scrub radius) is seen in the front view; longitudinal reaction distance (castor trail) is seen in the side view.",
+   "Both are lever arms of road forces about the steering axis, M = F x d; the force direction decides which one applies.",
+   "Sketch the angles in the right views: toe-in has the front edges closer together, positive camber has the top outward."
+  ],
+  "formulas": [
+   "u2-t4-F1"
+  ],
+  "mustDraw": [
+   "u2-f10",
+   "u2-f11",
+   "u2-f9"
+  ],
+  "oneMinute": "Front view: camber (wheel lean, top out is positive), KPI (axis top leans in), scrub radius (lateral reaction distance). Side view: castor (axis top leans back), castor trail (longitudinal reaction distance). Plan view: toe. KPI self-centres by lifting the car, castor by trailing. M = F x d. Large scrub radius means kickback and pull under braking."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler, alignment angles",
+    "page": "printed pp339-343, 368-374 (PDF pages 348-352, 377-383)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes: front wheel geometry",
+    "page": "p16-p17"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-2a",
+  "24-2a",
+  "25-2c",
+  "m25-3"
+ ],
+ "sources": [
+  "Heisler printed pp339-343, 368-374",
+  "class notes p16, p17",
+  "lab journal toe drawing",
+  "unit2.html topic 4",
+  "instinct-notebook.txt Unit 2 topic 4"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g9",
+   "concept": "Camber angle",
+   "search": "wheel camber angle diagram",
+   "items": [
+    {
+     "file": "img/web/u2/camber-angle-diagram.png",
+     "alt": "Front view of a wheel tilted from the vertical with a dashed line through the wheel centre and a vertical line, with the axle stub drawn on the right",
+     "caption": "Compare the dashed wheel centreline with the vertical line: that tilt is camber. No labels in the image.",
+     "credit": {
+      "title": "File:Cambe angle.svg",
+      "author": "Camber_angle.jpg: GRAHAMUK; derivative work: McSush (talk)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cambe_angle.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g10",
+   "concept": "Castor angle and trail",
+   "search": "caster angle trail diagram wheel",
+   "items": [
+    {
+     "file": "img/web/u2/caster-angle-diagram.png",
+     "alt": "Side view of a wheel with a red tilted line through the hub marked with angle theta from the vertical",
+     "caption": "The red line is the tilted pivot axis; theta is its angle from the vertical in side view, which is castor.",
+     "credit": {
+      "title": "File:Caster angle.svg",
+      "author": "Ktims at English Wikipedia",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Caster_angle.svg"
+     }
+    },
+    {
+     "file": "img/web/u2/caster-shopping-trolley.png",
+     "alt": "Side view of a trolley caster: a pivot fixed under a block, a curved fork to the wheel hub, and the horizontal distance to the ground contact labelled Nachlauf",
+     "caption": "Nachlauf is German for trail. The wheel contact trails behind the pivot line, which is why the caster straightens itself, the same idea as castor in a car.",
+     "credit": {
+      "title": "File:Nachlauf Einkaufswagen.png",
+      "author": "Gluon",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Nachlauf_Einkaufswagen.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g11",
+   "concept": "Kingpin (steering axis) inclination and scrub radius",
+   "search": "kingpin inclination steering axis scrub radius diagram",
+   "items": [
+    {
+     "file": "img/web/u2/scrub-radius-zero.jpg",
+     "alt": "Front view of a wheel and suspension with the tilted blue steering axis meeting the ground at the wheel centreline, labelled Reifen (tyre) and Lenkdrehachse (steering axis)",
+     "caption": "Tilted blue line = steering axis, vertical blue line = wheel centreline. Here they meet at the ground, so there is zero offset.",
+     "credit": {
+      "title": "File:Lenkrollradius 0.jpg",
+      "author": "File:Lenkrollradius.jpg: ? (self made picture); derivative work: Hietzinger Friedhof",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lenkrollradius_0.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/scrub-radius-posneg-svg.png",
+     "alt": "Two side-by-side front-view drawings of the same wheel and strut where the tilted steering axis meets the ground on opposite sides of the wheel centreline, with zoomed circles",
+     "caption": "In the two panels the steering axis hits the ground on either side of the wheel centreline. The zoom circles show the gap at ground level. No labels in the image.",
+     "credit": {
+      "title": "File:Scrub radius posneg.svg",
+      "author": "TilmannR based on image by Wikisearcher~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Scrub_radius_posneg.svg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g12",
+   "concept": "Toe-in and toe-out",
+   "search": "wheel toe in toe out diagram",
+   "items": [],
+   "gap": "No clear free-licensed toe diagram found on Wikimedia Commons; use the Google Images link."
+  }
+ ]
+}

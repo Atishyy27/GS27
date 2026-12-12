@@ -1,0 +1,443 @@
+{
+ "id": "u1-t7",
+ "unit": "u1",
+ "order": 7,
+ "title": "Integral body, subframes and collision safety",
+ "priority": "low",
+ "intro": {
+  "what": "The unit-body construction of cars: three boxes, subframes carrying engine and suspension, and the crumple zones around a rigid passenger cell.",
+  "why": "No question yet in 2023-2025, but it is in the syllabus and the lab manual Exp 1 Part B and class notes p2 ask for the integral body.",
+  "where": "Almost all passenger cars today.",
+  "learn": [
+   "describe the three-box integral body",
+   "name key body parts: pillars, sills, bulkhead, scuttle and others",
+   "say what subframes are for and give three types",
+   "explain crumple zones and the passenger cell"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "No separate frame",
+   "body": [
+    "In an integral (unitary) body the shell itself is the structure. Floor, sills, pillars and roof are welded into one rigid unit and carry all loads.",
+    "This saves the weight of a heavy separate frame."
+   ],
+   "analogy": "An egg: the shell carries the load, there is no skeleton inside.",
+   "terms": [
+    {
+     "t": "integral body",
+     "d": "body and frame welded into one structure"
+    },
+    {
+     "t": "monocoque",
+     "d": "another word for a single-shell body"
+    }
+   ]
+  },
+  {
+   "h": "Three boxes",
+   "body": [
+    "The lab manual describes the body as three box compartments. The middle and largest holds the passengers between the axles. The front box over and ahead of the front wheels encloses engine and transmission. The rear box behind the rear axle gives boot space.",
+    "Each box is built as a framework of ties (taking tension) and struts (taking compression)."
+   ],
+   "analogy": "A three-room house: living room in the centre, store rooms at either end.",
+   "terms": [
+    {
+     "t": "tie",
+     "d": "member loaded in tension"
+    },
+    {
+     "t": "strut",
+     "d": "member loaded in compression"
+    }
+   ]
+  },
+  {
+   "h": "Subframes",
+   "body": [
+    "A subframe is a small separate frame that carries the engine or the suspension and bolts to the body through rubber mounts.",
+    "Heisler shows rectangular, horseshoe and beam cross-member types. The rubber keeps tyre and road vibration and noise away from the shell."
+   ],
+   "analogy": "A tray holding a heavy dish, itself sitting on a soft mat.",
+   "terms": [
+    {
+     "t": "subframe",
+     "d": "detachable carrier for engine or suspension"
+    }
+   ]
+  },
+  {
+   "h": "Crumple zones protect the cell",
+   "body": [
+    "Designers make the passenger cell rigid and crushproof. The front and rear ends are built to collapse progressively in a crash.",
+    "The kinetic energy of the car is spent bending metal in the crumple zones, so very little energy reaches the cell and people."
+   ],
+   "analogy": "A cyclist's helmet: the foam crushes so the head does not.",
+   "terms": [
+    {
+     "t": "crumple zone",
+     "d": "part designed to collapse and absorb energy"
+    },
+    {
+     "t": "passenger cell",
+     "d": "rigid compartment holding the occupants"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f19",
+   "kind": "img",
+   "src": "img/notes/p02.jpg",
+   "alt": "Class notes sketch of an integrated body",
+   "caption": "Class notes p2 (30/7/25): sketch titled 'Integrated body' with passenger space and boot space, a box sketch with floor pan and sills, and a side view with pillars and roof.",
+   "explain": [
+    "Top: side view of a car with the parts marked engine, passenger space and boot space.",
+    "Middle: a 3D box with floor pan and sills labelled; dash pan and rear pan written at left.",
+    "Note on engine mounting for rear-wheel drive versus front-wheel drive (handwriting partly unclear).",
+    "Bottom: side view of the shell with front post, central pillar, rear post and a roof labelled hemispherical roof."
+   ],
+   "source": "class notes p2"
+  },
+  {
+   "id": "u1-f20",
+   "kind": "img",
+   "src": "img/lab/p05.jpg",
+   "alt": "Lab manual Experiment 1 Part B",
+   "caption": "Lab manual page 5: aim to study integral body construction; theory of the three box compartments and the start of the body component list.",
+   "explain": [
+    "Aim: study of the integral body construction of an automobile.",
+    "Theory: middle and largest compartment between the front and rear axles gives passenger space.",
+    "Extended front box over and ahead of the front wheels holds engine and transmission.",
+    "Rear box behind the rear axle gives boot space for luggage.",
+    "Boxes are frameworks of ties (tensile) and struts (compressive); item 1 window and door pillars starts the list."
+   ],
+   "source": "lab manual Exp 1 Part B p5"
+  },
+  {
+   "id": "u1-f21",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 220' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><rect x='30' y='70' width='120' height='80' fill='var(--c3)'/><rect x='150' y='60' width='220' height='100' fill='var(--c2)'/><rect x='370' y='70' width='120' height='80' fill='var(--c3)'/><path d='M50 70 L60 90 L50 110 L60 130 L50 150' stroke='var(--c5)'/><path d='M470 70 L460 90 L470 110 L460 130 L470 150' stroke='var(--c5)'/></g><g font-size='12' fill='currentColor' text-anchor='middle'><text x='90' y='105'>front crumple</text><text x='90' y='122'>zone: engine box</text><text x='260' y='105'>rigid passenger cell</text><text x='260' y='122'>(crushproof)</text><text x='430' y='105'>rear crumple zone:</text><text x='430' y='122'>boot box</text><text x='260' y='195'>plan view; energy of a crash goes into folding the end boxes</text></g></svg>",
+   "alt": "Crumple zones and rigid cell",
+   "caption": "Plan view of the three boxes with crumple zones at both ends and a rigid central passenger cell.",
+   "explain": [
+    "Left box: front crumple zone, engine and transmission.",
+    "Centre: rigid crushproof passenger cell.",
+    "Right box: rear crumple zone, boot.",
+    "Zigzag lines at the ends show progressive collapse."
+   ],
+   "source": "own schematic after Heisler p11 Fig 1.8"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Three boxes of ties and struts: front (engine and transmission), middle (passengers), rear (boot).",
+   "Box, tunnel and swaged sections stiffen the shell because bending resistance grows with the square of section depth (Heisler Fig 1.5, p8).",
+   "Subframes: rectangular, horseshoe and beam cross-member forms (Heisler Fig 1.6, p9) bolted through rubber.",
+   "Body parts (lab manual p5-7): window and door pillars, windscreen and rear window rails, centrails (roof side members), roof structure of four channel sections, upper quarter panel, floor/seat/boot pans, central tunnel, sills, bulkhead, scuttle, front longitudinals, front valance."
+  ],
+  "working": [
+   "Loads from suspension and subframes enter the shell at defined points.",
+   "The shell resists bending and torsion as a closed box.",
+   "In a crash the crumple zones deform progressively and absorb kinetic energy as strain and plastic energy; the rigid cell keeps its shape."
+  ],
+  "types": [
+   {
+    "name": "Subframe uses (lab manual p2-3)",
+    "desc": "Rubber mounting to isolate high-frequency vibration; carrying a stiff sub-assembly such as engine or gearbox isolated from chassis flexing by a three-point mounting system; carrying front or rear suspension."
+   },
+   {
+    "name": "Rubber-mounted subframe shapes",
+    "desc": "Rectangular, horseshoe, beam cross-member."
+   }
+  ],
+  "functions": [
+   "Carry vehicle loads with less weight.",
+   "Isolate engine and road vibration from occupants.",
+   "Protect occupants in a crash."
+  ],
+  "advantages": [
+   "Lighter than a body on a separate frame.",
+   "Lower floor and better packaging.",
+   "Controlled crash behaviour."
+  ],
+  "disadvantages": [
+   "Costly to repair after major damage.",
+   "Body panels are stressed and need good corrosion protection.",
+   "Not suited to very heavy loads."
+  ],
+  "applications": [
+   "Passenger cars",
+   "SUV crossovers"
+  ],
+  "terms": [
+   "integral body",
+   "three-box",
+   "ties",
+   "struts",
+   "pillars",
+   "sills",
+   "bulkhead",
+   "scuttle",
+   "subframe",
+   "crumple zone",
+   "passenger cell"
+  ],
+  "gap": "Heisler pages beyond p11 (collision details) not read for this topic."
+ },
+ "definitions": {
+  "dense": "An integral (unitary) body is a welded shell of three box compartments built of ties and struts that carries all loads without a separate chassis frame, with a rigid passenger cell between collapsible front and rear crumple zones.",
+  "book": "Lab manual Exp 1 Part B: the integral body of a car can be considered as made in the form of three box compartments; Heisler p11: a central crushproof cell with front and rear extensions designed to collapse progressively.",
+  "simple": "A car body that is its own frame, with soft ends and a hard middle.",
+  "real": "After a head-on crash the front of a modern car is folded like an accordion but the doors and windscreen of the cabin stay in place."
+ },
+ "exam": {
+  "two": {
+   "format": "Name three boxes with one line each, plus a block sketch.",
+   "keywords": [
+    "three box",
+    "passenger space",
+    "engine box",
+    "boot"
+   ],
+   "drawing": "Block sketch of three boxes (u1-f21)"
+  },
+  "three": {
+   "format": "Explain crumple zones with a sketch: rigid cell, collapsing ends, energy absorbed.",
+   "keywords": [
+    "crumple zone",
+    "passenger cell",
+    "kinetic energy",
+    "plastic deformation"
+   ],
+   "drawing": "u1-f21"
+  },
+  "seven": {
+   "format": "Describe the integral body (three boxes, ties and struts), list ten parts with one-line functions, then subframes and crash safety.",
+   "keywords": [
+    "pillars",
+    "sills",
+    "bulkhead",
+    "scuttle",
+    "front longitudinal",
+    "valance",
+    "subframe",
+    "crumple zone"
+   ],
+   "drawing": "Side view with pillars and the plan view of crumple zones (u1-f19, u1-f21)",
+   "structure": [
+    "definition",
+    "three-box diagram",
+    "parts and functions",
+    "subframes",
+    "crumple zones and cell"
+   ]
+  },
+  "mistakes": [
+   "Saying the cell crumples (it must stay rigid).",
+   "Confusing sills with roof rails.",
+   "Forgetting that subframes are rubber-mounted."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t7-s1",
+    "marks": 2,
+    "q": "What are the three box compartments of an integral body?",
+    "a": "Front box (engine and transmission), middle passenger box between the axles, rear box (boot) behind the rear axle."
+   },
+   {
+    "id": "u1-t7-s2",
+    "marks": 2,
+    "q": "What is a subframe?",
+    "a": "A small frame carrying engine or suspension, mounted to the body through rubber to isolate vibration."
+   },
+   {
+    "id": "u1-t7-s3",
+    "marks": 3,
+    "q": "How do crumple zones protect occupants?",
+    "a": "Front and rear extensions collapse progressively and absorb the kinetic energy as plastic deformation, while the rigid passenger cell keeps its shape."
+   },
+   {
+    "id": "u1-t7-s4",
+    "marks": 2,
+    "q": "What are ties and struts?",
+    "a": "Ties carry tension, struts carry compression in the body framework."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t7-m1",
+    "marks": 1,
+    "q": "The passenger cell is designed to be",
+    "options": [
+     "crushable",
+     "rigid and crushproof",
+     "very soft",
+     "removable"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the end zones.",
+     "Correct.",
+     "Opposite.",
+     "Not so."
+    ]
+   },
+   {
+    "id": "u1-t7-m2",
+    "marks": 1,
+    "q": "Bulkhead separates",
+    "options": [
+     "boot and cabin",
+     "passenger and engine compartments",
+     "roof and floor",
+     "wheels and body"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the rear panel.",
+     "Correct.",
+     "Not a bulkhead role.",
+     "Not a bulkhead role."
+    ]
+   },
+   {
+    "id": "u1-t7-m3",
+    "marks": 1,
+    "q": "Sub-frames are connected to the body mostly through",
+    "options": [
+     "welding",
+     "rubber mounts",
+     "pins only",
+     "none"
+    ],
+    "answer": 1,
+    "why": [
+     "They are detachable and isolated.",
+     "Correct.",
+     "Rubber is the isolating element.",
+     "They are connected."
+    ]
+   },
+   {
+    "id": "u1-t7-m4",
+    "marks": 1,
+    "q": "The largest box compartment is",
+    "options": [
+     "front box",
+     "rear box",
+     "middle box",
+     "engine bay"
+    ],
+    "answer": 2,
+    "why": [
+     "Smaller.",
+     "Smaller.",
+     "Correct.",
+     "Part of the front box."
+    ]
+   }
+  ],
+  "numerical": []
+ },
+ "summary": {
+  "takeaways": [
+   "An integral body is a welded shell with no separate frame; it saves weight.",
+   "Three boxes: engine at front, passengers in the middle (largest), boot at the rear.",
+   "Boxes are frameworks of ties (tension) and struts (compression).",
+   "Subframes carry engine or suspension and are rubber-mounted to the shell.",
+   "Rigid passenger cell plus collapsing crumple zones absorb crash energy."
+  ],
+  "formulas": [],
+  "mustDraw": [
+   "u1-f21"
+  ],
+  "oneMinute": "Integral body = shell is the frame. Three boxes: front (engine, transmission), middle (passengers), rear (boot). Parts: pillars, sills, bulkhead, scuttle, front longitudinals, valance. Subframes carry engine or suspension on rubber. Crash: crumple zones fold, rigid cell stays."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 1 Part B",
+    "page": "p5-p7"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes integrated body",
+    "page": "p2"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler integral body",
+    "page": "p1, p7-11 (pdf 10, 16-20)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "lab manual p2-p7",
+  "class notes p2",
+  "Heisler p1, p7-11",
+  "instinct notebook unit 1"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t7-g1",
+   "concept": "Integral (monocoque) body: the shell is the frame",
+   "search": "monocoque unibody car body shell cutaway",
+   "items": [
+    {
+     "file": "img/web/u1/unitary-citroen-traction-avant.jpg",
+     "alt": "Citroen Traction Avant 1935 body-chassis unit",
+     "caption": "One of the first mass-produced unitary bodies; no separate frame.",
+     "credit": {
+      "title": "File:Citroen Traction Avant body-chassis unit (Autocar Handbook, 13th ed, 1935).jpg",
+      "author": "Andy Dingley (scanner)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Citroen_Traction_Avant_body-chassis_unit_(Autocar_Handbook,_13th_ed,_1935).jpg"
+     }
+    },
+    {
+     "file": "img/web/u1/unibody-saab-9000-section.jpg",
+     "alt": "Saab 9000 cutaway showing different strength of steel",
+     "caption": "Orange is the strongest steel around the cabin; the yellow front is softer so it crumples.",
+     "credit": {
+      "title": "File:Cross section of Saab 9000.jpg",
+      "author": "Marcusroos",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_section_of_Saab_9000.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t7-g2",
+   "concept": "Subframe (cradle) carrying suspension and powertrain",
+   "search": "car subframe cradle suspension mounting",
+   "items": [
+    {
+     "file": "img/web/u1/subframe-tesla.jpg",
+     "alt": "Tesla Model S front subframe and chassis",
+     "caption": "A subframe is a separate structure bolted to the body that carries suspension and drive units.",
+     "credit": {
+      "title": "File:Tesla Model S subframe front 01.jpg",
+      "author": "Alison Cassidy",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tesla_Model_S_subframe_front_01.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u1-t7-g3",
+   "concept": "Crumple zone and collision safety",
+   "search": "car crumple zone crash test structure",
+   "items": [],
+   "gap": "No free-licensed image verified yet."
+  }
+ ]
+}

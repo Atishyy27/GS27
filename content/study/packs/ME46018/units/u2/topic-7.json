@@ -1,0 +1,807 @@
+{
+ "id": "u2-t7",
+ "unit": "u2",
+ "order": 7,
+ "title": "Roll centre and roll axis",
+ "priority": "high",
+ "intro": {
+  "what": "The roll centre is the point, seen from the front or rear, about which the body instantaneously rolls relative to the ground. The roll axis is the line joining the front and rear roll centres.",
+  "why": "A 7-mark roll-centre layout appeared in 2023, 2024 and MST-I 2024, and the roll angle numerical of 2025 depends on the roll axis. The faculty said these drawings come from the lab journal.",
+  "where": "Every suspension: double wishbone, MacPherson strut, semi-trailing arm and rigid axle.",
+  "learn": [
+   "explain roll, roll centre and roll axis, and why neither is the centre of gravity",
+   "draw the construction for a double wishbone, a MacPherson strut, a semi-trailing arm and a rigid axle",
+   "explain why the roll centre height matters for body roll"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What is body roll?",
+   "body": [
+    "When you corner, the body of the car leans outward. This sideways lean about a front-to-back line is called roll.",
+    "The body does not lean about just any line. The suspension geometry decides a point in the front or rear view about which the body turns at that instant."
+   ],
+   "analogy": "A person on a swing seat leans about the hinge point at the top. The car leans about its roll centre.",
+   "terms": [
+    {
+     "t": "roll",
+     "d": "sideways lean of the body about a front-to-back axis"
+    },
+    {
+     "t": "sprung mass",
+     "d": "the body and everything the springs carry"
+    }
+   ]
+  },
+  {
+   "h": "Roll centre and roll axis in one line each",
+   "body": [
+    "The roll centre is the point in the transverse (front or rear) view about which the body instantaneously rolls. Each axle has its own roll centre, and it depends on the suspension geometry.",
+    "The roll axis is the straight line joining the front roll centre and the rear roll centre.",
+    "Neither is the centre of gravity. The CG sits above the roll axis, and the distance between them is the lever that makes the body roll.",
+    "The roll centre can move as the suspension moves; do not keep an old dot after changing the geometry."
+   ],
+   "analogy": "The axle of a seesaw is the roll centre; you sit on top of it, not at it.",
+   "terms": [
+    {
+     "t": "roll centre (RC)",
+     "d": "point about which the body instantaneously rolls, seen in the transverse plane of an axle"
+    },
+    {
+     "t": "roll axis",
+     "d": "line joining the front and rear roll centres"
+    }
+   ]
+  },
+  {
+   "h": "The instantaneous centre idea",
+   "body": [
+    "At any instant, a rigid body that moves in a plane can be treated as turning about one point, called its instantaneous centre. Extend the lines of two links and they meet at that centre.",
+    "For a wheel on a suspension, we find the instantaneous centre of the wheel relative to the body, using the geometry of the arms."
+   ],
+   "analogy": "Open a door a little: every point on the door moves about the hinge line, even though the door is flat.",
+   "terms": [
+    {
+     "t": "instantaneous centre",
+     "d": "the point about which a body is turning at that instant"
+    },
+    {
+     "t": "virtual pivot",
+     "d": "an instantaneous centre that is not a real hinge but acts like one"
+    }
+   ]
+  },
+  {
+   "h": "The drawing recipe",
+   "body": [
+    "Step 1: draw the ground line, the body and the tyre contact centres. Step 2: find each wheel's instantaneous centre relative to the body. Step 3: join that point to the tyre contact centre of the same wheel. Step 4: repeat for the other wheel. The two lines cross at the roll centre.",
+    "In the lab journal drawings the instantaneous centres are labelled IWB1, IWB2, the ground points under the tyres are IWA1, IWA2, and the roll centre is labelled IBG (RC), as they appear on the scan."
+   ],
+   "analogy": "Triangulation: two lines from two known points meet at the unknown point.",
+   "terms": [
+    {
+     "t": "tyre contact centre",
+     "d": "the middle of the tyre footprint on the road"
+    }
+   ]
+  },
+  {
+   "h": "Double wishbone and MacPherson",
+   "body": [
+    "Double wishbone: extend the upper arm line and the lower arm line on one side until they meet. That is the instantaneous centre of that wheel. Join it to the tyre contact centre. Repeat on the other side. The intersection is RC. If the arms are parallel, the meeting point is at infinity, and the contact-centre lines are parallel to the arms.",
+    "MacPherson strut: at the upper strut mounting draw a line perpendicular to the strut axis. Extend the lower control arm line until it meets this perpendicular line. That meeting point is the instantaneous centre. Then join it to the tyre contact centre and repeat for the other side. Do not simply extend the strut axis itself."
+   ],
+   "analogy": "The strut can only slide along its own axis, so the wheel must turn about a point on the line perpendicular to it.",
+   "terms": [
+    {
+     "t": "double wishbone",
+     "d": "suspension with an upper and a lower A-shaped arm"
+    },
+    {
+     "t": "MacPherson strut",
+     "d": "telescopic strut that doubles as the upper locating member, with a lower control arm"
+    }
+   ]
+  },
+  {
+   "h": "Semi-trailing arm and rigid axle",
+   "body": [
+    "Semi-trailing arm: the arm pivots on an oblique axis. From the rear view you get an equivalent virtual swing arm. Use the pivot geometry to find the virtual pivot I for each wheel, join it to the tyre contact centre, and find where the two lines cross. Also show the oblique pivot axis in a plan view sketch.",
+    "Rigid axle: the roll centre depends on how the axle is located. With longitudinal semi-elliptic leaf springs it is roughly at the spring eye or spring seat level and changes with load. With a Panhard rod it is about at the rod's mid-position. With a Watt linkage it is at the central balance lever pivot. There is no single rigid-axle roll centre height."
+   ],
+   "analogy": "How the axle is held decides where it pivots.",
+   "terms": [
+    {
+     "t": "semi-trailing arm",
+     "d": "independent suspension arm pivoting about an axis inclined to both the car centre line and the transverse line"
+    },
+    {
+     "t": "Panhard rod",
+     "d": "a rod holding the axle sideways relative to the body"
+    },
+    {
+     "t": "Watt linkage",
+     "d": "two links and a central lever that locate the axle sideways"
+    }
+   ]
+  },
+  {
+   "h": "Why the height matters",
+   "body": [
+    "The roll axis is the pivot of the body. The CG sits above it. The farther the CG is above the roll axis, the longer the lever for the sideways force, so the more the body rolls.",
+    "Raising the roll centre shortens the lever and reduces roll, but it also increases jacking: the sideways tyre forces start to lift the body. So designers choose it carefully."
+   ],
+   "analogy": "Push a tall box and a short box with the same sideways force: the tall box tips more.",
+   "terms": [
+    {
+     "t": "jacking",
+     "d": "lifting of the body by sideways tyre forces acting at a high roll centre"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u2-f17",
+   "kind": "img",
+   "src": "img/notebook/nb05.jpg",
+   "alt": "Hand-drawn double wishbone suspension roll-centre construction with instantaneous centres and the roll centre marked",
+   "caption": "Lab journal drawing: double wishbone roll-centre construction (7-mark layout).",
+   "explain": [
+    "The rectangle B in the middle is the body; the two rectangles W are the wheels. The line G at the bottom is the ground.",
+    "Each wheel has an upper and a lower arm drawn as short bars between the body and the wheel upright.",
+    "Long lines from each arm run outward to the left and right. They end in arrowheads labelled IWB1 and IWB2 with an infinity sign, marking where the arm lines meet far away.",
+    "Under each tyre on the ground line are the labels IWA1 and IWA2 (as read on the scan), the tyre contact points.",
+    "Lines from the tyre contact points cross each other in the middle, at the point labelled IBG (RC): the roll centre."
+   ],
+   "source": "lab journal drawing, double wishbone suspension system"
+  },
+  {
+   "id": "u2-f18",
+   "kind": "img",
+   "src": "img/notebook/nb06.jpg",
+   "alt": "Hand-drawn MacPherson strut suspension roll-centre construction",
+   "caption": "Lab journal drawing: MacPherson strut roll-centre construction.",
+   "explain": [
+    "B at the top is the body. A strut (with a shock absorber cylinder) runs down from each side of the body to the wheel upright W.",
+    "At the bottom, a lower control arm joins each wheel upright to the body.",
+    "The points labelled IWB1 and IWB2 sit left and right outside the wheels. They are the instantaneous centres found from the strut perpendicular and the lower arm line.",
+    "IWA1 and IWA2 (as read) are labelled on the ground line G under the tyres.",
+    "Lines from the instantaneous centres cross in the middle. The dot where they meet is labelled IBG (RC), the roll centre."
+   ],
+   "source": "lab journal drawing, MacPherson strut suspension system"
+  },
+  {
+   "id": "u2-f19",
+   "kind": "img",
+   "src": "img/notebook/nb08.jpg",
+   "alt": "Hand-drawn semi-trailing arm suspension roll-centre construction",
+   "caption": "Lab journal drawing: semi-trailing arm roll-centre construction.",
+   "explain": [
+    "The body is labelled B and the wheels W on either side, with the ground line G.",
+    "Each side has a V-shaped trailing arm drawn from two pivot points on the body down to the wheel hub.",
+    "Points IWB1 and IWB2 are marked near the arms, and IWA1 and IWA2 (as read) under the tyres on the ground line.",
+    "Straight lines cross in the middle at the point labelled IBG (RC), the roll centre.",
+    "Two dimensions are drawn: a horizontal dimension marked a and a vertical dimension marked b at the right."
+   ],
+   "source": "lab journal drawing, semi-trailing arm"
+  },
+  {
+   "id": "u2-f20",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' fill='none' stroke='currentColor' stroke-width='2'><line x1='5' y1='225' x2='395' y2='225' stroke-width='1'/><rect x='80' y='50' width='240' height='80' rx='4' fill='var(--c2)' fill-opacity='0.5'/><rect x='30' y='150' width='30' height='75' fill='var(--c4)'/><rect x='340' y='150' width='30' height='75' fill='var(--c4)'/><line x1='60' y1='195' x2='340' y2='195' stroke-width='6'/><line x1='75' y1='185' x2='300' y2='130' stroke='var(--c1)' stroke-width='3'/><circle cx='75' cy='185' r='4' fill='currentColor'/><circle cx='300' cy='130' r='4' fill='currentColor'/><line x1='200' y1='40' x2='200' y2='225' stroke-dasharray='4 3' stroke-width='1'/><circle cx='200' cy='158' r='6' fill='var(--c5)'/><text x='212' y='164' stroke='none' fill='currentColor'>RC at the rod height on the centre line</text><text x='150' y='85' stroke='none' fill='currentColor'>body</text><text x='95' y='210' stroke='none' fill='currentColor' font-size='10'>rigid axle</text><text x='215' y='108' stroke='none' fill='var(--c1)'>Panhard rod</text><text x='10' y='20' stroke='none' fill='currentColor' font-weight='bold'>Rear view: rigid axle located sideways by a Panhard rod</text></svg>",
+   "alt": "Rear view of a body above a rigid axle with a Panhard rod from the left of the axle to the right of the body, and the roll centre marked where the rod crosses the centre line",
+   "caption": "Roll centre of a rigid axle with a Panhard rod: about the rod height at the centre line.",
+   "explain": [
+    "The shaded rectangle is the body, the thick horizontal bar is the rigid axle, with a wheel at each end.",
+    "The Panhard rod runs from the axle on the left up to a bracket on the body on the right. It stops the axle sliding sideways relative to the body.",
+    "The dashed vertical line is the centre line of the car.",
+    "The roll centre is taken about where the rod crosses the centre line (the mid-position of the rod), shown by the dot.",
+    "With a leaf-spring axle there is no such rod; the roll centre is roughly at the spring-seat or spring-eye level in Heisler's construction and varies with load."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Double wishbone: upper and lower arms (parallel or converging), wheel upright, body. The two arm lines meet at the instantaneous centre of each wheel.",
+   "MacPherson strut: telescopic strut with the spring and damper, lower control arm and body mount; the strut slides along its own axis.",
+   "Semi-trailing arm: an arm pivoted about an oblique axis on the body, carrying the wheel.",
+   "Rigid axle: axle beam with leaf springs (or coil springs with locating links); lateral location by the springs, a Panhard rod or a Watt linkage."
+  ],
+  "working": [
+   "Draw the ground line, the body and the tyre contact centres.",
+   "Find the instantaneous centre of each wheel relative to the body from the link geometry.",
+   "Join each instantaneous centre to the contact centre of its own wheel.",
+   "The intersection of the two lines is the roll centre; the roll axis joins the front and rear roll centres.",
+   "The distance from the CG to the roll axis is the lever for the roll moment."
+  ],
+  "types": [
+   {
+    "name": "Double wishbone",
+    "desc": "Extend upper and lower arms to meet at I, join I to the contact point, repeat, intersect."
+   },
+   {
+    "name": "MacPherson strut",
+    "desc": "Line perpendicular to the strut at the top mount, meet the extended lower arm at I, then as above."
+   },
+   {
+    "name": "Semi-trailing arm",
+    "desc": "Use the oblique pivot axis to get a virtual swing arm, then as above; show the plan view of the pivot too."
+   },
+   {
+    "name": "Rigid axle",
+    "desc": "Roughly spring eye height with leaf springs; about the mid-position of a Panhard rod; at the pivot of the Watt linkage lever."
+   }
+  ],
+  "functions": [
+   "Decide how the body rolls in a corner.",
+   "Set the roll lever arm h.",
+   "Influence jacking and the camber change of the wheels."
+  ],
+  "advantages": [
+   "A higher roll centre means less roll for a given CG.",
+   "Known construction gives repeatable design."
+  ],
+  "disadvantages": [
+   "A higher roll centre increases jacking.",
+   "The roll centre moves with suspension travel, so the geometry is only exact in the static position."
+  ],
+  "applications": [
+   "Suspension design and the 7-mark roll-centre layout question."
+  ],
+  "terms": [
+   "roll",
+   "roll centre",
+   "roll axis",
+   "instantaneous centre",
+   "tyre contact centre",
+   "double wishbone",
+   "MacPherson strut",
+   "semi-trailing arm",
+   "Panhard rod",
+   "Watt linkage",
+   "jacking"
+  ]
+ },
+ "definitions": {
+  "dense": "Roll centre: the point in the transverse plane of an axle about which the sprung body instantaneously rolls relative to the ground; the roll axis joins the front and rear roll centres.",
+  "book": "Heisler (printed pp375-381): found by joining each wheel's instantaneous centre to its tyre contact point; the two lines meet at the roll centre.",
+  "simple": "The pivot point the body leans about when you corner.",
+  "real": "A higher roll centre means less body lean but more jacking; sports cars set it carefully."
+ },
+ "formulas": [
+  {
+   "id": "u2-t7-F1",
+   "name": "Roll lever arm and roll moment",
+   "latex": "$$h=h_{CG}-h_{RC},\\qquad M_\\phi=m\\,a_y\\,h$$",
+   "symbols": [
+    {
+     "sym": "$h$",
+     "meaning": "distance from the roll axis to the CG (perpendicular, taken as the vertical difference for a nearly level axis)",
+     "unit": "m"
+    },
+    {
+     "sym": "$h_{CG}$",
+     "meaning": "height of the CG above the ground",
+     "unit": "m"
+    },
+    {
+     "sym": "$h_{RC}$",
+     "meaning": "height of the roll axis at the CG position above the ground",
+     "unit": "m"
+    },
+    {
+     "sym": "$a_y$",
+     "meaning": "lateral acceleration",
+     "unit": "m/s^2"
+    },
+    {
+     "sym": "$M_\\phi$",
+     "meaning": "roll moment about the roll axis",
+     "unit": "N m"
+    }
+   ],
+   "when": "To find how the roll centre height changes the roll moment.",
+   "conditions": "Small roll angle; roll axis near horizontal; if the problem gives the roll-axis-to-CG distance directly, use it as h.",
+   "mistakes": [
+    "Using the CG height above the ground as the lever arm.",
+    "Forgetting that raising RC lowers h."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u2-t7-e1",
+   "level": "easy",
+   "question": "A car's CG is 0.55 m above the ground and its roll axis is 0.10 m above the ground at the CG position. Find the roll lever arm.",
+   "given": [
+    {
+     "sym": "$h_{CG}$",
+     "val": "0.55",
+     "unit": "m"
+    },
+    {
+     "sym": "$h_{RC}$",
+     "val": "0.10",
+     "unit": "m"
+    }
+   ],
+   "find": "lever arm h",
+   "formulaRef": "u2-t7-F1",
+   "why": "The lever is the distance between the CG and the roll axis, not the CG height.",
+   "steps": [
+    {
+     "say": "Subtract:",
+     "latex": "$$h=h_{cg}-h_{ra}=0.55-0.10=0.45\\ \\mathrm{m}$$"
+    }
+   ],
+   "answer": {
+    "text": "h = 0.45 m"
+   },
+   "interpret": "The 0.10 m of the roll axis above the ground shortens the lever from 0.55 m to 0.45 m.",
+   "check": [
+    {
+     "name": "h",
+     "py": "0.55-0.10",
+     "expect": 0.45,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u2-t7-e2",
+   "level": "exam",
+   "question": "A 1500 kg car corners at 0.3 g with its CG 0.55 m above the ground. Compare the roll moment when the roll axis is 0.10 m high and when it is raised to 0.30 m.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1500",
+     "unit": "kg"
+    },
+    {
+     "sym": "$a_y$",
+     "val": "0.3 g",
+     "unit": ""
+    },
+    {
+     "sym": "$h_{CG}$",
+     "val": "0.55",
+     "unit": "m"
+    },
+    {
+     "sym": "$h_{RC}$",
+     "val": "0.10 and 0.30",
+     "unit": "m"
+    }
+   ],
+   "find": "roll moment in both cases",
+   "formulaRef": "u2-t7-F1",
+   "why": "Same force, different lever arm.",
+   "steps": [
+    {
+     "say": "Lateral force:",
+     "latex": "$$F=m\\,a_y=m\\,(0.3\\,g)=1500\\times0.3\\times9.81=4414.5\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Roll axis at 0.10 m: h = 0.45 m",
+     "latex": "$$M=F\\,h=4414.5\\times0.45=1986.5\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Roll axis at 0.30 m: h = 0.25 m",
+     "latex": "$$M=F\\,h=4414.5\\times0.25=1103.6\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "1987 N m with the low roll axis and 1104 N m with the raised one: 44 percent less roll moment."
+   },
+   "interpret": "Raising the roll centre cuts the roll moment, so less body roll, at the cost of more jacking.",
+   "check": [
+    {
+     "name": "F",
+     "py": "1500*0.3*9.81",
+     "expect": 4414.5,
+     "tol": 0.1
+    },
+    {
+     "name": "M1",
+     "py": "1500*0.3*9.81*0.45",
+     "expect": 1986.5,
+     "tol": 0.5
+    },
+    {
+     "name": "M2",
+     "py": "1500*0.3*9.81*0.25",
+     "expect": 1103.6,
+     "tol": 0.5
+    },
+    {
+     "name": "reduction",
+     "py": "1-0.25/0.45",
+     "expect": 0.444,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define roll centre and roll axis in one line each, and draw a small double wishbone sketch with the roll centre marked.",
+   "keywords": [
+    "roll centre",
+    "roll axis",
+    "instantaneous centre",
+    "tyre contact point"
+   ],
+   "drawing": "u2-f17 (simplified)"
+  },
+  "three": {
+   "format": "Draw the construction for one layout and give the 4 steps. Label the ground line, wheels, body, instantaneous centres and RC.",
+   "keywords": [
+    "instantaneous centre",
+    "contact point",
+    "intersection",
+    "RC"
+   ],
+   "drawing": "u2-f17 or u2-f18"
+  },
+  "seven": {
+   "format": "Each year two or three layouts are asked: 2023 double wishbone and MacPherson; 2024 rigid axle, double wishbone and semi-trailing; MST-I leaf spring, double wishbone, MacPherson and semi-trailing. Draw each as a large labelled line diagram with the construction lines, give 2 lines of method per layout and one line on the roll axis.",
+   "keywords": [
+    "roll centre",
+    "instantaneous centre",
+    "contact point",
+    "wishbone",
+    "strut perpendicular",
+    "oblique pivot axis",
+    "Panhard rod",
+    "leaf spring"
+   ],
+   "drawing": "u2-f17, u2-f18, u2-f19, u2-f20",
+   "structure": [
+    "definition of roll centre and roll axis",
+    "diagram 1 with construction lines and labels",
+    "diagram 2 and 3 with their special step",
+    "closing line: RC height sets the roll lever arm"
+   ]
+  },
+  "mistakes": [
+   "Extending the strut axis instead of drawing the perpendicular at the top mount.",
+   "Calling the roll centre the centre of gravity.",
+   "Not joining the instantaneous centre to the tyre contact point of the same wheel.",
+   "Giving a single RC height for every rigid axle."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u2-t7-s1",
+    "marks": 2,
+    "q": "What is the roll axis?",
+    "a": "The line joining the front roll centre and the rear roll centre."
+   },
+   {
+    "id": "u2-t7-s2",
+    "marks": 2,
+    "q": "In a MacPherson strut roll-centre construction, which line do you draw at the top mount?",
+    "a": "A line perpendicular to the strut axis, which is extended to meet the lower control arm line at the instantaneous centre."
+   },
+   {
+    "id": "u2-t7-s3",
+    "marks": 3,
+    "q": "Describe the roll-centre construction for a double wishbone.",
+    "a": "Extend the upper and lower arm lines on one side until they meet: that is the instantaneous centre. Join it to the tyre contact point. Repeat on the other side. The intersection of the two lines is the roll centre."
+   },
+   {
+    "id": "u2-t7-s4",
+    "marks": 3,
+    "q": "Where is the roll centre of a rigid axle located with a Panhard rod, and why is there no single height for all rigid axles?",
+    "a": "About the mid-position of the Panhard rod. It depends on how the axle is located (leaf springs, Panhard rod, Watt linkage)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u2-t7-m1",
+    "marks": 1,
+    "q": "The roll centre is found by joining each wheel's instantaneous centre to",
+    "options": [
+     "the CG",
+     "its own tyre contact centre",
+     "the other wheel's hub",
+     "the steering axis"
+    ],
+    "answer": 1,
+    "why": [
+     "The CG is not used in the construction.",
+     "Correct: join to the contact point of the same wheel.",
+     "That is not the method.",
+     "That belongs to steering geometry."
+    ]
+   },
+   {
+    "id": "u2-t7-m2",
+    "marks": 1,
+    "q": "A higher roll centre (with the same CG) gives",
+    "options": [
+     "a longer lever and more roll",
+     "a shorter lever and less roll",
+     "no change in roll",
+     "negative roll stiffness"
+    ],
+    "answer": 1,
+    "why": [
+     "That is the opposite.",
+     "Correct: h = h_CG - h_RC becomes smaller.",
+     "It changes h.",
+     "Roll stiffness is a separate quantity."
+    ]
+   },
+   {
+    "id": "u2-t7-m3",
+    "marks": 1,
+    "q": "For a MacPherson strut, the correct line at the upper mount is",
+    "options": [
+     "along the strut axis",
+     "perpendicular to the strut axis",
+     "horizontal always",
+     "along the lower arm"
+    ],
+    "answer": 1,
+    "why": [
+     "The strut axis is not used directly.",
+     "Correct: perpendicular to the strut axis.",
+     "It need not be horizontal.",
+     "The lower arm is extended separately."
+    ]
+   },
+   {
+    "id": "u2-t7-m4",
+    "marks": 1,
+    "q": "The roll axis joins",
+    "options": [
+     "the CG and the roll centre",
+     "front and rear roll centres",
+     "front and rear axles",
+     "kingpin tops"
+    ],
+    "answer": 1,
+    "why": [
+     "That gives the lever arm, not the axis.",
+     "Correct.",
+     "Axles are not the roll axis.",
+     "Kingpin tops belong to steering."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u2-t7-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A car of mass 1800 kg corners at 0.4 g. Its CG is 0.60 m above the ground and the roll axis is 0.15 m high at the CG position. Find the roll lever arm and the roll moment.",
+    "given": [],
+    "find": "h and M",
+    "steps": [
+     {
+      "say": "Lever arm:",
+      "latex": "$$h=h_{cg}-h_{ra}=0.60-0.15=0.45\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Force and moment:",
+      "latex": "$$F=m\\,a_y=1800\\times0.4\\times9.81=7063.2\\ \\mathrm{N},\\quad M=F\\,h=7063.2\\times0.45=3178.4\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "h = 0.45 m, M = 3178 N m"
+    },
+    "check": [
+     {
+      "name": "h",
+      "py": "0.60-0.15",
+      "expect": 0.45,
+      "tol": 0.001
+     },
+     {
+      "name": "M",
+      "py": "1800*0.4*9.81*0.45",
+      "expect": 3178.4,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Roll lever arm",
+      "latex": "$$h=h_{cg}-h_{ra}$$"
+     },
+     {
+      "name": "Lateral force",
+      "latex": "$$F=m\\,a_y$$"
+     },
+     {
+      "name": "Roll moment",
+      "latex": "$$M=F\\,h$$"
+     }
+    ]
+   },
+   {
+    "id": "u2-t7-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A 1000 kg vehicle corners at 0.3 g with CG at 0.50 m. By how much does the roll moment drop if the roll axis is raised from 0.08 m to 0.20 m?",
+    "given": [],
+    "find": "reduction in roll moment",
+    "steps": [
+     {
+      "say": "Levers: 0.42 m and 0.30 m. Force 1000 x 0.3 x 9.81 = 2943 N."
+     },
+     {
+      "say": "Moments:",
+      "latex": "$$M=F\\,h:\\ M_1=2943\\times0.42=1236.1\\ \\mathrm{N\\,m},\\quad M_2=2943\\times0.30=882.9\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "Drop:",
+      "latex": "$$\\Delta M=M_1-M_2=1236.1-882.9=353.2\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "The roll moment drops by 353 N m (about 29 percent)."
+    },
+    "check": [
+     {
+      "name": "M1",
+      "py": "1000*0.3*9.81*0.42",
+      "expect": 1236.06,
+      "tol": 0.1
+     },
+     {
+      "name": "M2",
+      "py": "1000*0.3*9.81*0.30",
+      "expect": 882.9,
+      "tol": 0.1
+     },
+     {
+      "name": "drop",
+      "py": "1000*0.3*9.81*0.12",
+      "expect": 353.16,
+      "tol": 0.1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Lateral force",
+      "latex": "$$F=m\\,a_y$$"
+     },
+     {
+      "name": "Roll moment",
+      "latex": "$$M=F\\,h$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Roll centre: the point in the transverse view about which the body instantaneously rolls; roll axis: the line joining the front and rear roll centres. Neither is the CG.",
+   "Construction: find each wheel's instantaneous centre relative to the body, join it to that wheel's tyre contact centre, and intersect the two lines.",
+   "Double wishbone: extend both arms. MacPherson: perpendicular to the strut at the top mount meets the lower arm line. Semi-trailing: virtual pivot from the oblique axis.",
+   "Rigid axle: no single height; roughly spring-eye level for leaf springs, about the rod mid-position for a Panhard rod, the lever pivot for a Watt linkage.",
+   "The distance from the CG to the roll axis is the roll lever: a higher roll centre means less roll but more jacking."
+  ],
+  "formulas": [
+   "u2-t7-F1"
+  ],
+  "mustDraw": [
+   "u2-f17",
+   "u2-f18",
+   "u2-f19",
+   "u2-f20"
+  ],
+  "oneMinute": "RC is where the body pivots in the front or rear view. Find each wheel's instantaneous centre from the links, join it to its tyre contact centre, and intersect. Wishbone: extend arms. MacPherson: perpendicular to the strut at the top mount. Semi-trailing: oblique pivot gives a virtual arm. Rigid axle depends on its locating links. h = CG to roll axis."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 2 suspension theory (types)",
+    "page": "p9-p10"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler, roll centre",
+    "page": "printed pp375-381 (PDF pages 384-390)"
+   },
+   {
+    "key": "notes",
+    "label": "Class notes: semi-trailing arm and rigid axle",
+    "page": "p14-p15"
+   }
+  ],
+  "yt": [
+   {
+    "id": "1GEQwWGUEBI",
+    "label": "Roll, pitch and yaw motion"
+   }
+  ]
+ },
+ "pyqRefs": [
+  "23-2e",
+  "24-2e",
+  "m24a-3"
+ ],
+ "sources": [
+  "lab journal drawings (double wishbone, MacPherson, semi-trailing)",
+  "Heisler printed pp375-381",
+  "class notes p14-p15",
+  "unit2.html topic 7",
+  "instinct-notebook.txt Unit 2 topic 7"
+ ],
+ "gallery": [
+  {
+   "id": "u2-g17",
+   "concept": "Double wishbone suspension",
+   "search": "double wishbone suspension cutaway",
+   "items": [
+    {
+     "file": "img/web/u2/double-wishbone-photo.jpg",
+     "alt": "Cutaway front suspension on a display: yellow upper and lower wishbone arms, a red coil spring over a blue damper, and a cut-away hub with brake disc and caliper",
+     "caption": "Two arms, upper and lower, hold the hub; the spring and damper sit between the lower arm and the body.",
+     "credit": {
+      "title": "File:Double wishbone suspension.jpg",
+      "author": "RB30DE",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Double_wishbone_suspension.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g18",
+   "concept": "MacPherson strut",
+   "search": "MacPherson strut suspension",
+   "items": [
+    {
+     "file": "img/web/u2/macpherson-strut-diagram.jpg",
+     "alt": "3D render of a strut suspension: a strut with coil spring on top, a single blue lower arm, a cyan track rod, and the wheel",
+     "caption": "One lower arm only; the strut with its spring does the job of the upper arm and carries the wheel.",
+     "credit": {
+      "title": "File:Mcpherson strut.jpg",
+      "author": "User Casito on en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mcpherson_strut.jpg"
+     }
+    },
+    {
+     "file": "img/web/u2/macpherson-strut-cad.jpg",
+     "alt": "3D model of a strut with a red coil spring around a damper rod, a triangular top mount plate with studs, and a lower bracket",
+     "caption": "The spring surrounds the damper and the top plate bolts to the body, so the strut is a single load-carrying unit.",
+     "credit": {
+      "title": "File:CAD model of MacPherson Strut.jpg",
+      "author": "Atharv Chandel",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:CAD_model_of_MacPherson_Strut.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2-g19",
+   "concept": "Semi-trailing arm suspension",
+   "search": "semi-trailing arm rear suspension diagram",
+   "items": [
+    {
+     "file": "img/web/u2/semi-trailing-arm-diagram.png",
+     "alt": "Plan view of a rear axle with two yellow arms, red dashed lines showing the arm pivot axes that cross near the centre, and an arrow marked Front side",
+     "caption": "The pivot axes of the two arms are angled (red dashed lines), not parallel to the car axis.",
+     "credit": {
+      "title": "File:Axle - Semi trailing-arm 23.svg",
+      "author": "Axle_-_Semi_trailing-arm_23.gif: Tennen-Gas; derivative work: Snubcube (talk)",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Axle_-_Semi_trailing-arm_23.svg"
+     }
+    }
+   ]
+  }
+ ]
+}

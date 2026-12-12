@@ -1,0 +1,675 @@
+{
+ "id": "u3-t7",
+ "unit": "u3",
+ "order": 7,
+ "title": "Disc brakes, shoes and pads",
+ "priority": "medium",
+ "intro": {
+  "what": "A disc brake clamps two friction pads against both faces of a spinning disc. Alongside it you need to know what drum-brake expanders and adjusters do.",
+  "why": "Disc, pad and adjuster are syllabus topics. No separate question was recorded in 2023-2025, but a 3 to 7 mark question is possible and the torque formula is short.",
+  "where": "Front brakes of almost all cars, motorcycles, and many heavy vehicles.",
+  "learn": [
+   "Draw and label a disc brake.",
+   "Use T = 2 mu N Rm.",
+   "Explain expander versus adjuster.",
+   "Compare disc with drum brakes."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "How a disc brake works",
+   "body": [
+    "The disc (also called the rotor) is a metal plate attached to the wheel. A caliper straddles the edge of the disc like a clamp. Inside the caliper, two brake pads sit one on each side of the disc.",
+    "Pressing the pedal pushes a piston in the caliper. It squeezes the pads against the disc. Friction slows the disc and so the wheel."
+   ],
+   "analogy": "Squeezing a spinning bicycle wheel's rim between your finger and thumb.",
+   "terms": [
+    {
+     "t": "disc (rotor)",
+     "d": "wheel-mounted plate that rotates"
+    },
+    {
+     "t": "caliper",
+     "d": "clamp holding the pads and piston"
+    },
+    {
+     "t": "pad",
+     "d": "friction material on a backing plate"
+    }
+   ]
+  },
+  {
+   "h": "Pads",
+   "body": [
+    "A pad is a block of friction lining stuck to a steel backing plate. The lining rubs on the disc and is the part that wears. Lab Exp 7 describes pads as friction material pressing against rotors or drums to slow down.",
+    "Because the pad is clamped from both sides, the force on the disc is pushed equally in and out. There is no self-energising effect, unlike a leading drum shoe. Braking torque follows pedal force more predictably."
+   ]
+  },
+  {
+   "h": "Disc versus drum",
+   "body": [
+    "Heat: the disc is open to the air and sheds heat more easily than a drum, where heat is trapped inside. So discs resist fade (loss of braking when hot) better.",
+    "Behaviour: drum brakes with leading shoes boost themselves but are touchy to changes in friction; discs give smoother, more predictable torque.",
+    "Where: discs on the front (where most braking happens), drums often still on the rear of cheaper cars."
+   ]
+  },
+  {
+   "h": "Expanders and adjusters (drum brakes)",
+   "body": [
+    "An expander turns the actuator's push into outward force on the shoes. Types: a hydraulic wheel cylinder, an S-cam (used on air brakes) and a wedge.",
+    "An adjuster takes up the clearance that grows as the lining wears, so the pedal does not need more and more travel. Examples: a sector-and-pawl self-adjuster in a hydraulic brake and a slack adjuster on an S-cam camshaft lever.",
+    "Remember: an expander applies the brake. An adjuster only sets the rest clearance."
+   ],
+   "terms": [
+    {
+     "t": "expander",
+     "d": "mechanism that pushes shoes outward when braking"
+    },
+    {
+     "t": "adjuster",
+     "d": "mechanism that compensates lining wear"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f16",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 420 320\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"190\" y=\"60\" width=\"20\" height=\"200\" fill=\"var(--c1)\" fill-opacity=\"0.45\"/><rect x=\"165\" y=\"75\" width=\"12\" height=\"70\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><rect x=\"177\" y=\"75\" width=\"13\" height=\"70\" fill=\"var(--c3)\" fill-opacity=\"0.8\"/><rect x=\"210\" y=\"75\" width=\"13\" height=\"70\" fill=\"var(--c3)\" fill-opacity=\"0.8\"/><rect x=\"223\" y=\"75\" width=\"12\" height=\"70\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><path d=\"M247,150 L247,45 L98,45 L98,150\"/><rect x=\"98\" y=\"70\" width=\"47\" height=\"80\"/><rect x=\"145\" y=\"85\" width=\"20\" height=\"50\" fill=\"var(--c4)\" fill-opacity=\"0.8\"/><path d=\"M115,150 L115,195\" stroke-width=\"3\"/><line x1=\"115\" y1=\"215\" x2=\"115\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3g)\" /><text x=\"115\" y=\"232\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >fluid pressure in</text><line x1=\"130\" y1=\"110\" x2=\"162\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3g)\" /><text x=\"112\" y=\"104\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >N</text><line x1=\"268\" y1=\"110\" x2=\"238\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3g)\" /><text x=\"272\" y=\"114\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >N</text><path d=\"M175,290 L225,290\" stroke-dasharray=\"4 3\"/><text x=\"200\" y=\"306\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >axis of rotation (disc spins about this)</text><line x1=\"300\" y1=\"290\" x2=\"300\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3g)\" marker-start=\"url(#u3g)\"/><text x=\"306\" y=\"205\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Rm</text><path d=\"M235,110 L300,110 M225,290 L300,290\" stroke-dasharray=\"3 3\" stroke-width=\"1\"/><text x=\"14\" y=\"172\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >cylinder</text><text x=\"14\" y=\"186\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >block</text><text x=\"150\" y=\"160\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >piston</text><text x=\"100\" y=\"38\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >caliper (straddles the disc)</text><text x=\"262\" y=\"70\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >disc (rotor)</text><text x=\"155\" y=\"68\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >pad</text><text x=\"222\" y=\"68\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >pad</text><text x=\"250\" y=\"230\" font-size=\"10\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >backing plate</text><path d=\"M247,226 L236,140\" stroke-width=\"1\"/><text x=\"250\" y=\"246\" font-size=\"10\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >friction lining</text><path d=\"M247,242 L224,142\" stroke-width=\"1\"/></svg>",
+   "alt": "Cross-section of a disc brake showing a disc between two pads, a piston in a cylinder block, a caliper straddling the disc, the clamp force N on each pad and the effective radius Rm",
+   "caption": "Disc brake: caliper, piston, two pads and a rotating disc.",
+   "explain": [
+    "The tall bar in the middle is the disc (rotor), fixed to the wheel hub and spinning.",
+    "On each side of the disc is a pad: a backing plate (outer) and a friction lining (touching the disc).",
+    "Fluid pressure enters the cylinder block and pushes the piston and the left pad against the disc. The caliper body slides, so the right pad is pulled onto the other face with the same force N.",
+    "Rm is the effective friction radius, from the axis to where the pads grip. Brake torque = 2 mu N Rm (two faces)."
+   ],
+   "source": "own simplified schematic of a single-piston floating caliper, after Heisler p455-457"
+  },
+  {
+   "id": "u3-f17",
+   "kind": "img",
+   "src": "img/lab/p20.jpg",
+   "alt": "Lab manual page 20: wheel cylinders and brake pads definitions and the four types of brake system: hydraulic, brake-drum, disc and anti-lock",
+   "caption": "Lab manual Exp 7 page 20: the faculty's own list of brake types.",
+   "explain": [
+    "Top: definitions of wheel cylinders (hydraulic cylinders that apply pressure to the brake pads) and brake pads (friction materials that press against the brake rotors or drums to slow down).",
+    "Types of brake system: 1) hydraulic, 2) brake-drum system (shoes expand against the drum), 3) disc-brake system (pads press against a brake rotor), 4) anti-lock brake system (prevents wheel lock-up).",
+    "The page has no drawing: use it for definitions."
+   ],
+   "source": "lab manual Exp 7 p20"
+  },
+  {
+   "id": "u3-f18",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 440 210\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3h\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><text x=\"105\" y=\"22\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >S-cam expander</text><circle cx=\"55\" cy=\"105\" r=\"16\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><circle cx=\"155\" cy=\"105\" r=\"16\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><ellipse cx=\"105\" cy=\"105\" rx=\"38\" ry=\"14\" transform=\"rotate(35 105 105)\" fill=\"var(--c4)\" fill-opacity=\"0.7\"/><path d=\"M20,130 L20,170 M190,130 L190,170\" stroke-width=\"5\" stroke=\"var(--c1)\"/><text x=\"105\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >cam turns, rollers move apart</text><text x=\"55\" y=\"80\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >roller</text><text x=\"155\" y=\"80\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >roller</text><text x=\"330\" y=\"22\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >wedge expander</text><polygon points=\"290,105 370,70 370,140\" fill=\"var(--c4)\" fill-opacity=\"0.7\"/><rect x=\"300\" y=\"40\" width=\"40\" height=\"22\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><rect x=\"300\" y=\"148\" width=\"40\" height=\"22\" fill=\"var(--c2)\" fill-opacity=\"0.6\"/><line x1=\"410\" y1=\"105\" x2=\"375\" y2=\"105\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3h)\" /><text x=\"412\" y=\"125\" font-size=\"10\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\" >axial push</text><line x1=\"320\" y1=\"38\" x2=\"320\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3h)\" /><line x1=\"320\" y1=\"172\" x2=\"320\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1.3\" marker-end=\"url(#u3h)\" /><text x=\"330\" y=\"196\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >tappets pushed outward</text></svg>",
+   "alt": "Two small sketches: an S-cam turning between two rollers to push drum-brake shoes apart, and a wedge between two tappets pushed outward by an axial force",
+   "caption": "Two drum-brake expanders: S-cam and wedge.",
+   "explain": [
+    "Left: an S-shaped cam sits between two rollers on the shoe tips. When the camshaft turns, the cam lobes push the rollers apart and the shoes outward.",
+    "Right: a wedge pushed axially forces two opposed tappets outward against the shoe ends.",
+    "In both the actuator motion is converted into outward shoe force: that is the job of an expander."
+   ],
+   "source": "own simplified schematic after Heisler p461-467, instinct-notebook s13"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Disc (rotor) on the hub, caliper fixed to the axle/knuckle, one or more pistons in cylinders, two pads with friction lining on backing plates, seals and a fluid inlet."
+  ],
+  "working": [
+   "Fluid pressure acts on the piston area and creates clamp force N.",
+   "In a floating caliper, the piston pushes one pad and the reaction pulls the caliper body so the other pad also clamps with N.",
+   "Friction on both disc faces gives brake torque T = 2 mu N Rm.",
+   "On release, the piston seal rolls back slightly and the pads clear the disc."
+  ],
+  "types": [
+   {
+    "name": "Fixed caliper",
+    "desc": "Pistons on both sides, rigid caliper."
+   },
+   {
+    "name": "Floating (sliding) caliper",
+    "desc": "Piston(s) on one side; caliper slides to clamp the other pad."
+   },
+   {
+    "name": "Expander: wheel cylinder / S-cam / wedge",
+    "desc": "Drum brake shoe applicators."
+   },
+   {
+    "name": "Adjuster: sector-and-pawl, slack adjuster",
+    "desc": "Take up lining wear."
+   }
+  ],
+  "functions": [
+   "Pads convert kinetic energy to heat at the disc faces.",
+   "Expander applies shoes; adjuster keeps clearance."
+  ],
+  "advantages": [
+   "Good heat dissipation, less fade.",
+   "Torque proportional to clamp force, predictable.",
+   "Self-cleaning of water and dirt."
+  ],
+  "disadvantages": [
+   "No self-energising, so more clamp force (often a servo) needed.",
+   "Exposed to dirt and weather; pads wear quickly under hard use."
+  ],
+  "applications": [
+   "Car front brakes, motorcycles; drums with expanders on rear and heavy vehicles."
+  ],
+  "terms": [
+   "disc",
+   "rotor",
+   "caliper",
+   "piston",
+   "pad",
+   "backing plate",
+   "friction lining",
+   "fade",
+   "expander",
+   "adjuster",
+   "S-cam",
+   "slack adjuster"
+  ]
+ },
+ "gap": "Pad material grades and wear indicators are not in the supplied sources, so they are not covered. Only the single-piston floating caliper is drawn.",
+ "definitions": {
+  "dense": "A disc brake is a friction brake in which a hydraulically actuated caliper clamps a pair of friction pads against the two faces of a wheel-mounted rotating disc, producing brake torque T = 2 mu N Rm.",
+  "book": "If N is the normal force on each face and Rm the effective friction radius, the ideal torque is Tb = 2 mu N Rm; the exposed disc generally sheds heat more readily than an enclosed drum (Heisler p455-457; instinct-notebook s10).",
+  "simple": "A disc brake squeezes pads on both sides of a spinning plate to slow the wheel.",
+  "real": "Look through a car's alloy wheel and you will see a shiny plate with a clamp across its edge: that is the disc and caliper."
+ },
+ "formulas": [
+  {
+   "id": "u3-t7-F1",
+   "name": "Disc brake torque",
+   "latex": "$$T_b=2\\mu N R_m$$",
+   "symbols": [
+    {
+     "sym": "$\\mu$",
+     "meaning": "pad-disc friction coefficient",
+     "unit": "dimensionless"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "normal force on EACH face",
+     "unit": "N"
+    },
+    {
+     "sym": "$R_m$",
+     "meaning": "effective friction radius",
+     "unit": "m"
+    },
+    {
+     "sym": "$T_b$",
+     "meaning": "brake torque on the disc",
+     "unit": "N m"
+    }
+   ],
+   "when": "Torque of a disc brake from clamp force.",
+   "conditions": "Ideal. N is for one face; the 2 is for the two faces.",
+   "mistakes": [
+    "Using the sum of both faces for N and also multiplying by 2."
+   ]
+  },
+  {
+   "id": "u3-t7-F2",
+   "name": "Clamp force from hydraulic pressure",
+   "latex": "$$N=pA=p\\,\\frac{\\pi d^{2}}{4}$$",
+   "symbols": [
+    {
+     "sym": "$p$",
+     "meaning": "line pressure",
+     "unit": "Pa"
+    },
+    {
+     "sym": "$A$",
+     "meaning": "piston area",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$d$",
+     "meaning": "piston diameter",
+     "unit": "m"
+    }
+   ],
+   "when": "Finding N from the fluid pressure.",
+   "conditions": "Single-piston floating caliper: the same N acts on both pads.",
+   "mistakes": [
+    "Using the diameter in mm without converting to m."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t7-e1",
+   "level": "easy",
+   "question": "A disc brake has pad friction coefficient 0.35, clamp force 1000 N per face and effective radius 0.12 m. Find the brake torque.",
+   "given": [
+    {
+     "sym": "$\\mu$",
+     "val": "0.35",
+     "unit": ""
+    },
+    {
+     "sym": "$N$",
+     "val": "1000",
+     "unit": "N"
+    },
+    {
+     "sym": "$R_m$",
+     "val": "0.12",
+     "unit": "m"
+    }
+   ],
+   "find": "T_b",
+   "formulaRef": "u3-t7-F1",
+   "why": "Two faces each give mu N Rm.",
+   "steps": [
+    {
+     "say": "Substitute.",
+     "latex": "$$T_b=2\\,\\mu\\,N\\,R_m=2(0.35)(1000)(0.12)=84\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "84 N m"
+   },
+   "interpret": "With a 0.30 m tyre radius this gives about 280 N of braking force at the road.",
+   "check": [
+    {
+     "name": "T",
+     "py": "2*0.35*1000*0.12",
+     "expect": 84,
+     "tol": 0.01
+    }
+   ],
+   "source": "Heisler p456 example (instinct-notebook s10)"
+  },
+  {
+   "id": "u3-t7-e2",
+   "level": "exam",
+   "question": "A caliper has one piston of diameter 50 mm fed with 3 MPa. Pad friction is 0.38 and Rm = 0.12 m. Find the clamp force, brake torque and the braking force at the road for a tyre radius 0.30 m.",
+   "given": [
+    {
+     "sym": "$p$",
+     "val": "3",
+     "unit": "MPa"
+    },
+    {
+     "sym": "$d$",
+     "val": "50",
+     "unit": "mm"
+    },
+    {
+     "sym": "$\\mu$",
+     "val": "0.38",
+     "unit": ""
+    },
+    {
+     "sym": "$R_m$",
+     "val": "0.12",
+     "unit": "m"
+    },
+    {
+     "sym": "$R$",
+     "val": "0.30",
+     "unit": "m"
+    }
+   ],
+   "find": "N, T_b, F",
+   "formulaRef": "u3-t7-F1",
+   "why": "Pressure gives clamp force; clamp force gives torque; torque over tyre radius gives road force.",
+   "steps": [
+    {
+     "say": "Piston area.",
+     "latex": "$$A=\\frac{\\pi d^2}{4}=\\frac{\\pi(0.05)^2}{4}=1.9635\\times10^{-3}\\ \\mathrm{m^2}$$"
+    },
+    {
+     "say": "Clamp force.",
+     "latex": "$$N=p\\,A=3\\times10^{6}\\times1.9635\\times10^{-3}=5890\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Torque.",
+     "latex": "$$T_b=2\\,\\mu\\,N\\,R_m=2(0.38)(5890)(0.12)=537\\ \\mathrm{N\\,m}$$"
+    },
+    {
+     "say": "Road force.",
+     "latex": "$$F=\\frac{T_b}{R}=\\frac{537}{0.30}=1791\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "N = 5890 N, T_b = 537 N m, F = 1791 N"
+   },
+   "interpret": "One wheel brake gives about 1.8 kN of retarding force; four wheels together decelerate the car.",
+   "check": [
+    {
+     "name": "A",
+     "py": "pi*0.05**2/4",
+     "expect": 0.0019635,
+     "tol": 5e-07
+    },
+    {
+     "name": "N",
+     "py": "3e6*pi*0.05**2/4",
+     "expect": 5890.5,
+     "tol": 0.5
+    },
+    {
+     "name": "Tb",
+     "py": "2*0.38*3e6*pi*0.05**2/4*0.12",
+     "expect": 537.2,
+     "tol": 0.2
+    },
+    {
+     "name": "F",
+     "py": "2*0.38*3e6*pi*0.05**2/4*0.12/0.30",
+     "expect": 1790.7,
+     "tol": 0.5
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define disc brake in two lines or list three advantages over drum; or distinguish expander from adjuster in one line each.",
+   "keywords": [
+    "caliper",
+    "pads",
+    "rotor",
+    "heat dissipation",
+    "self-energising"
+   ],
+   "drawing": "Small disc-caliper sketch (figure u3-f16)."
+  },
+  "three": {
+   "format": "Labelled sketch of a disc brake with a three-line working and the torque formula T = 2 mu N Rm.",
+   "keywords": [
+    "piston",
+    "caliper",
+    "pad",
+    "disc",
+    "two faces"
+   ],
+   "drawing": "Figure u3-f16."
+  },
+  "seven": {
+   "format": "Disc brake with labelled diagram, working steps, advantages and disadvantages against drum, and the formula.",
+   "keywords": [
+    "caliper",
+    "piston",
+    "friction pad",
+    "backing plate",
+    "rotor",
+    "fade",
+    "floating caliper"
+   ],
+   "drawing": "Disc brake cross-section (u3-f16) and optionally the expander sketch (u3-f18).",
+   "structure": [
+    "Definition.",
+    "Labelled diagram.",
+    "Working in 4 steps.",
+    "Torque formula with symbols.",
+    "Comparison with drum in 3 points."
+   ]
+  },
+  "mistakes": [
+   "Forgetting the factor 2 for two faces, or doubling it twice.",
+   "Saying a disc is self-energising.",
+   "Mixing up expander and adjuster."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t7-s1",
+    "marks": 2,
+    "q": "Why do discs resist fade better than drums?",
+    "a": "The disc is exposed to the air and sheds heat easily, whereas a drum traps heat inside."
+   },
+   {
+    "id": "u3-t7-s2",
+    "marks": 3,
+    "q": "Write the brake torque of a disc brake and define each symbol.",
+    "a": "T = 2 mu N Rm: mu pad friction, N clamp force per face, Rm effective friction radius, factor 2 for two faces."
+   },
+   {
+    "id": "u3-t7-s3",
+    "marks": 2,
+    "q": "What is the difference between an expander and an adjuster?",
+    "a": "An expander applies the shoes outward during braking; an adjuster compensates lining wear to keep clearance."
+   },
+   {
+    "id": "u3-t7-s4",
+    "marks": 2,
+    "q": "Name two types of expander.",
+    "a": "Hydraulic wheel cylinder, S-cam, wedge (any two)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t7-m1",
+    "marks": 1,
+    "q": "In T = 2 mu N Rm the factor 2 is because of",
+    "options": [
+     "two pistons",
+     "two faces of the disc",
+     "two wheels",
+     "two circuits"
+    ],
+    "answer": 1,
+    "why": [
+     "Pistons are not why.",
+     "Correct: both disc faces give friction.",
+     "The formula is for one wheel brake.",
+     "Circuits are not relevant."
+    ]
+   },
+   {
+    "id": "u3-t7-m2",
+    "marks": 1,
+    "q": "An S-cam is a",
+    "options": [
+     "adjuster",
+     "expander",
+     "caliper",
+     "master cylinder"
+    ],
+    "answer": 1,
+    "why": [
+     "Adjusters take up wear.",
+     "Correct: it pushes shoe tips apart.",
+     "A caliper clamps a disc.",
+     "A master cylinder makes pressure."
+    ]
+   },
+   {
+    "id": "u3-t7-m3",
+    "marks": 1,
+    "q": "Compared with a leading drum shoe, a disc brake",
+    "options": [
+     "has no self-energising effect",
+     "has stronger self-energising",
+     "uses no friction",
+     "cannot use hydraulics"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: clamp force from both sides balances.",
+     "That is the drum leading shoe.",
+     "It relies on friction.",
+     "Hydraulics are standard on discs."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t7-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Disc brake with mu = 0.4, N = 2500 N per face and Rm = 0.10 m. Find the torque.",
+    "given": [],
+    "find": "T",
+    "steps": [
+     {
+      "say": "Torque.",
+      "latex": "$$T_b=2\\,\\mu\\,N\\,R_m=2(0.4)(2500)(0.10)=200\\ \\mathrm{N\\,m}$$"
+     }
+    ],
+    "answer": {
+     "text": "200 N m"
+    },
+    "check": [
+     {
+      "name": "T",
+      "py": "2*0.4*2500*0.1",
+      "expect": 200,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Disc brake torque",
+      "latex": "$$T_b=2\\,\\mu\\,N\\,R_m$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t7-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A piston of diameter 40 mm is fed with 5 MPa. Find the clamp force.",
+    "given": [],
+    "find": "N",
+    "steps": [
+     {
+      "say": "Area.",
+      "latex": "$$A=\\frac{\\pi d^2}{4}=\\pi(0.04)^2/4=1.2566\\times10^{-3}\\ \\mathrm{m^2}$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$N=p\\,A=5\\times10^6\\times1.2566\\times10^{-3}=6283\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "6283 N"
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "5e6*pi*0.04**2/4",
+      "expect": 6283.2,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Disc clamp force",
+      "latex": "$$N=p\\,A,\\quad A=\\frac{\\pi d^2}{4}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t7-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "What clamp force per face gives 300 N m with mu = 0.35 and Rm = 0.11 m?",
+    "given": [],
+    "find": "N",
+    "steps": [
+     {
+      "say": "Rearrange.",
+      "latex": "$$N=\\frac{T}{2\\mu R_m}=\\frac{300}{2(0.35)(0.11)}=3896\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "3896 N"
+    },
+    "check": [
+     {
+      "name": "N",
+      "py": "300/(2*0.35*0.11)",
+      "expect": 3896.1,
+      "tol": 0.2
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Clamp force from torque",
+      "latex": "$$N=\\frac{T}{2\\mu R_m}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "A disc brake clamps two pads on both faces of a rotating disc with a hydraulic caliper.",
+   "Torque T = 2 mu N Rm: N per face, factor 2 for two faces.",
+   "No self-energising effect, and open to cooling air, so less fade than a drum.",
+   "An expander (wheel cylinder, S-cam, wedge) applies drum shoes; an adjuster takes up lining wear.",
+   "Pads are friction lining on a backing plate; the lining is what wears."
+  ],
+  "formulas": [
+   "u3-t7-F1",
+   "u3-t7-F2"
+  ],
+  "mustDraw": [
+   "u3-f16"
+  ],
+  "oneMinute": "Disc brake: disc, caliper, piston, two pads (lining on backing plate). Fluid pushes the piston, the pads clamp both faces. T = 2 mu N Rm. No self-energising, better cooling than a drum. Expander = apply shoes (cylinder, S-cam, wedge). Adjuster = remove wear clearance (sector-and-pawl, slack adjuster)."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 7 page 20 (brake types, pads)",
+    "page": "p20"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler disc brakes and expanders (PDF = printed + 9)",
+    "page": "printed p455-457, 461-467"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "Heisler p455-457, 461-467",
+  "instinct-notebook Unit 3 s10, s13",
+  "lab manual Exp 7 p19-20"
+ ],
+ "gallery": [
+  {
+   "id": "u3-t7-g1",
+   "concept": "Disc brake: rotor and caliper",
+   "search": "disc brake rotor caliper pads",
+   "items": [
+    {
+     "file": "img/web/u3/lada-niva-brakes-4725640095.jpg",
+     "alt": "Car front disc and caliper",
+     "caption": "Floating caliper straddles the rotor at the hub.",
+     "credit": {
+      "title": "File:Lada Niva brakes (4725640095).jpg",
+      "author": "dave_7 from Lethbridge, Canada",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lada_Niva_brakes_(4725640095).jpg"
+     }
+    },
+    {
+     "file": "img/web/u3/bike-disc-break-disc-pads-and-caliper.jpg",
+     "alt": "Ventilated disc and caliper on a bicycle",
+     "caption": "Drilled rotor, caliper holding pads either side.",
+     "credit": {
+      "title": "File:Bike disc break disc pads and caliper.jpg",
+      "author": "Alextredz",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bike_disc_break_disc_pads_and_caliper.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

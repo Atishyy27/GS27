@@ -1,0 +1,257 @@
+{
+ "id": "u5",
+ "no": 5,
+ "title": "Noise control",
+ "syllabus": "Effects of noise, exposure limits and daily noise dose, weighting networks, octave bands, background noise, combining SPLs, acoustic chambers, absorbing materials, industrial noise control",
+ "blurb": "How much noise is harmful, how it is measured with weighted and octave-band readings, how levels are added and corrected, and how it is controlled at the source, along the path and at the receiver.",
+ "weight": "Q5 slot: 14 marks (2 + 2 + 3 + a 7-mark long part with OR in 2023-2025 papers)",
+ "topicOrder": [
+  "u5-t1",
+  "u5-t2",
+  "u5-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Daily noise dose (OSHA, 5 dB rule)",
+   "formula": "$D=\\sum C_i/T_i,\\quad T_i=\\dfrac{8}{2^{(L_i-90)/5}}$",
+   "asked": [
+    "25-5d",
+    "24-5b",
+    "23-5b",
+    "19-5b",
+    "18-4c"
+   ],
+   "how": "Definition, rule (90 dB(A) for 8 h, halve every 5 dB), table L, C_i, T_i, C_i/T_i, sum, then 'D > 1 so exceeded'. Asked in every end-sem (5 of 5)."
+  },
+  {
+   "id": "N2",
+   "name": "Adding and subtracting SPLs",
+   "formula": "$L_T=10\\log_{10}\\sum 10^{L_i/10}$",
+   "asked": [
+    "25-4a",
+    "18-4a"
+   ],
+   "how": "Convert to 10^(L/10), add or subtract, convert back. For the third source: L3 = 10 log(10^(Lnew/10) - 10^(L12/10)). For bands, p^2 = p_ref^2 x sum."
+  },
+  {
+   "id": "N3",
+   "name": "Background noise correction",
+   "formula": "$L_s=10\\log_{10}\\left(10^{L_{s+b}/10}-10^{L_b/10}\\right)$",
+   "asked": [
+    "23-5a",
+    "m18a-1"
+   ],
+   "how": "Subtract the background power from every reading first, then add the corrected machines."
+  },
+  {
+   "id": "N4",
+   "name": "Noise reduction coefficient and room absorption",
+   "formula": "$NRC=\\dfrac{\\alpha_{250}+\\alpha_{500}+\\alpha_{1000}+\\alpha_{2000}}{4}$",
+   "asked": [],
+   "how": "Mean of alpha at 250, 500, 1000, 2000 Hz, rounded to the nearest 0.05. Not yet asked as a numerical; likely follow-up of 25-5c."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "SPL",
+    "latex": "$L_p=10\\log_{10}\\dfrac{p^2}{p_{ref}^2},\\ p_{ref}=20\\ \\mu\\mathrm{Pa}$",
+    "symbols": "p rms pressure Pa"
+   },
+   {
+    "name": "Adding levels",
+    "latex": "$L_T=10\\log_{10}\\sum 10^{L_i/10}$",
+    "symbols": "equal sources: +3 dB per doubling; +10 log n for n equal"
+   },
+   {
+    "name": "Background correction",
+    "latex": "$L_s=10\\log_{10}(10^{L_{s+b}/10}-10^{L_b/10})$",
+    "symbols": "gap of 10 dB or more: no correction needed"
+   },
+   {
+    "name": "Permissible time (OSHA)",
+    "latex": "$T=\\dfrac{8}{2^{(L-90)/5}}\\ \\mathrm{h}$",
+    "symbols": "L dB(A); halves every 5 dB"
+   },
+   {
+    "name": "Daily noise dose",
+    "latex": "$D=\\sum C_i/T_i$",
+    "symbols": "D > 1 means exceeded"
+   },
+   {
+    "name": "NRC",
+    "latex": "$NRC=\\tfrac14(\\alpha_{250}+\\alpha_{500}+\\alpha_{1000}+\\alpha_{2000})$",
+    "symbols": "alpha absorption coefficient"
+   },
+   {
+    "name": "Octave band",
+    "latex": "$f_u=2f_l,\\ f_c=\\sqrt{f_lf_u},\\ \\Delta f=0.707f_c$",
+    "symbols": "1/3 octave: f_u = 2^(1/3) f_l, delta f = 0.232 f_c"
+   },
+   {
+    "name": "Distance effect",
+    "latex": "$\\Delta L=L_2-L_1=-20\\log_{10}(r_2/r_1)$",
+    "symbols": "level falls 6 dB per doubling of distance (free field)"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Daily noise dose",
+    "def": "Sum of C_i/T_i: the actual exposure time at each level divided by the permissible time at that level. D > 1 means the limit is exceeded."
+   },
+   {
+    "term": "Weighting network",
+    "def": "A filter in the sound level meter that makes the reading follow the ear's response: A (40 phon), B (70 phon), C (100 phon)."
+   },
+   {
+    "term": "Sound absorption coefficient",
+    "def": "Ratio of absorbed to incident sound energy, 0 to 1."
+   },
+   {
+    "term": "Octave band",
+    "def": "Frequency band whose upper edge is twice the lower edge."
+   },
+   {
+    "term": "Background noise",
+    "def": "Noise at the measuring point when the machine under test is off."
+   },
+   {
+    "term": "NRC",
+    "def": "Mean of alpha at 250, 500, 1000 and 2000 Hz."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "A, B, C weighting curves",
+    "hint": "relative response in dB vs log frequency, all 0 dB at 1 kHz"
+   },
+   {
+    "title": "Source - path - receiver diagram",
+    "hint": "three boxes with control methods under each"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "State the OSHA permissible exposure at 90 dB(A) and the exchange rate.",
+    "a": "8 h at 90 dB(A); time halves for each 5 dB increase (95 dB(A) for 4 h)."
+   },
+   {
+    "q": "What does alpha = 0.8 mean?",
+    "a": "80 percent of the incident sound energy is absorbed, 20 percent reflected."
+   },
+   {
+    "q": "Two equal sources of 80 dB. Total?",
+    "a": "83 dB (10 log 2 = 3 dB more)."
+   },
+   {
+    "q": "Name three effects of noise on workers.",
+    "a": "Hearing loss, masked speech and warnings (accidents), reduced concentration and stress."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Daily noise dose numerical",
+    "steps": [
+     "definition D = sum C_i/T_i",
+     "rule: 90 dB(A) for 8 h, halve every 5 dB",
+     "table of T_i",
+     "table of C_i/T_i",
+     "sum D",
+     "D > 1 so exceeded"
+    ],
+    "keywords": [
+     "OSHA",
+     "5 dB",
+     "T_i = 8/2^((L-90)/5)",
+     "exceeded"
+    ]
+   },
+   {
+    "title": "Weighting networks",
+    "steps": [
+     "definition",
+     "need: ear sensitivity varies with frequency",
+     "A (40 phon)",
+     "B (70 phon)",
+     "C (100 phon)",
+     "D, Z and response curves"
+    ],
+    "keywords": [
+     "phon",
+     "dB(A)",
+     "equal loudness contour"
+    ]
+   },
+   {
+    "title": "Background noise numerical",
+    "steps": [
+     "background 86 dB as 10^8.6",
+     "correct each machine",
+     "add powers",
+     "89.72 dB"
+    ],
+    "keywords": [
+     "subtract power",
+     "10^(L/10)"
+    ]
+   },
+   {
+    "title": "Noise control methods",
+    "steps": [
+     "source examples",
+     "path examples",
+     "receiver examples",
+     "6 dB per doubling",
+     "engineering control first"
+    ],
+    "keywords": [
+     "source-path-receiver",
+     "enclosure",
+     "barrier",
+     "ear muffs"
+    ]
+   }
+  ],
+  "checklist": [
+   "Write the definition of daily noise dose before the table",
+   "State which standard (OSHA, 5 dB) before computing T_i",
+   "Never add dB directly: convert to 10^(L/10)",
+   "Subtract background from each machine before adding",
+   "End the dose answer with 'D > 1, exceeded'",
+   "Draw the weighting curves or the source-path-receiver diagram"
+  ]
+ },
+ "map": [
+  {
+   "h": "Daily noise dose: 5 times (25-5d, 24-5b, 23-5b, 19-5b, 18-4c)",
+   "sub": [
+    "Every end-sem. Same method, only the table changes. D is about 2.1 to 2.3 in all, so 'exceeded'."
+   ]
+  },
+  {
+   "h": "Weighting networks: 5 times (25-5e, 23-5c, 19-5c, 18-5c, m24b-3)",
+   "sub": [
+    "Theory, 7 marks. Learn A, B, C with phon contours and uses."
+   ]
+  },
+  {
+   "h": "Adding SPLs and background correction (25-4a, 23-5a, m18a-1, 18-4a)",
+   "sub": [
+    "Convert to power, add or subtract, convert back."
+   ]
+  },
+  {
+   "h": "Noise control and effects (25-5a, 25-5b, 25-5c, 19-5a, m26b-2a, m26b-2b)",
+   "sub": [
+    "Source-path-receiver; hearing loss, communication, performance, health."
+   ]
+  },
+  {
+   "h": "Spectra and filters (24-5a, 24-5c)",
+   "sub": [
+    "Constant bandwidth vs constant percentage; octave band relations."
+   ]
+  }
+ ]
+}

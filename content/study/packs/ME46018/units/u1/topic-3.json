@@ -1,0 +1,1055 @@
+{
+ "id": "u1-t3",
+ "unit": "u1",
+ "order": 3,
+ "title": "Axle loads and weight transfer",
+ "priority": "high",
+ "intro": {
+  "what": "How the weight of a vehicle splits between front and rear axles, and how braking, climbing and accelerating move it.",
+  "why": "A numerical on this has been a 7-mark question in 2023 and 2025 and the MST-I. Faculty: each 7-mark is a lab layout or a numerical.",
+  "where": "Brake design, traction limits, suspension geometry and tipping-over checks.",
+  "learn": [
+   "find static axle loads from CG position",
+   "find load transfer when braking or accelerating",
+   "find axle loads on a gradient with and without acceleration",
+   "check every answer by adding the axle loads"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Weight is shared between two axles",
+   "body": [
+    "A car does not weigh the same on each axle. The centre of gravity (CG) is the balance point of the whole vehicle. The closer the CG is to an axle, the more weight that axle carries.",
+    "Think of the car as a plank on two supports and the CG as the load on the plank."
+   ],
+   "analogy": "Two people carrying a heavy box on a pole: the person closer to the box carries more.",
+   "terms": [
+    {
+     "t": "CG",
+     "d": "centre of gravity, the balance point of weight"
+    },
+    {
+     "t": "wheelbase l",
+     "d": "distance between front and rear axle"
+    },
+    {
+     "t": "a, b",
+     "d": "CG distance behind the front axle, and ahead of the rear axle; a + b = l"
+    },
+    {
+     "t": "h",
+     "d": "height of CG above the ground"
+    }
+   ]
+  },
+  {
+   "h": "Taking moments gives the loads",
+   "body": [
+    "Put the car on a level road. Take turning effects (moments) about the rear tyre contact point. The front axle load times the wheelbase must equal weight times b.",
+    "So $R_f = Wb/l$ and, by the same logic about the front contact point, $R_r = Wa/l$."
+   ],
+   "analogy": "A seesaw balances when load times distance matches on both sides.",
+   "terms": [
+    {
+     "t": "moment",
+     "d": "force times perpendicular distance"
+    },
+    {
+     "t": "static load",
+     "d": "axle load when standing still"
+    }
+   ]
+  },
+  {
+   "h": "Braking tips weight forward",
+   "body": [
+    "When you brake, the road pushes the tyres backward at ground level while the mass of the car wants to keep going forward from the CG height. This pair of forces tips the car forward: nose dives.",
+    "The weight lost by the rear axle is gained by the front axle. This shift is the weight transfer."
+   ],
+   "analogy": "Passengers lunge forward in a braking bus.",
+   "terms": [
+    {
+     "t": "weight transfer",
+     "d": "shift of load between axles due to acceleration or braking"
+    },
+    {
+     "t": "deceleration",
+     "d": "slowing rate; written as a fraction of g"
+    }
+   ]
+  },
+  {
+   "h": "Gradient and acceleration",
+   "body": [
+    "On a climb, part of the weight pulls the car down the slope, acting at the CG height. That pushes load to the rear axle. Accelerating does the same. Braking and descending do the opposite.",
+    "A '1 in 10' hill means tan(theta) = 0.1, so theta = 5.71 degrees."
+   ],
+   "analogy": "Walking uphill your weight leans back onto your heels.",
+   "terms": [
+    {
+     "t": "gradient 1 in n",
+     "d": "rise of 1 for every n of run; tan theta = 1/n"
+    },
+    {
+     "t": "percent grade",
+     "d": "100 times tan theta"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u1-f8",
+   "kind": "img",
+   "src": "img/notes/p03.jpg",
+   "alt": "Class notes page: load transfer derivation",
+   "caption": "Class notes p3: derivation of axle reactions R1 (front) and R2 (rear) for low-speed acceleration, then on an incline. Handwriting is faint in parts.",
+   "explain": [
+    "Top sketch: a vehicle with reactions R1 and R2, wheelbase l, distances a and b, CG height h and the force a x W/g at the CG.",
+    "Left side: reactions at the front and rear axle are written in terms of W, a, b and l (handwriting unclear).",
+    "The longitudinal weight transfer is written with a boxed result and the term marked 'dynamic load'.",
+    "Lower sketch: the vehicle on an incline with W cos and W sin components.",
+    "Below it the inclined equations, then the same equations again 'considering acceleration'."
+   ],
+   "source": "class notes p3"
+  },
+  {
+   "id": "u1-f9",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 270' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='20' y1='220' x2='500' y2='220'/><rect x='80' y='120' width='360' height='50' rx='10' fill='var(--c1)'/><circle cx='130' cy='195' r='25' fill='var(--c3)'/><circle cx='390' cy='195' r='25' fill='var(--c3)'/><circle cx='250' cy='125' r='6' fill='var(--c5)'/><line x1='250' y1='131' x2='250' y2='190' stroke-width='3'/><line x1='130' y1='245' x2='130' y2='225' stroke-width='3'/><line x1='390' y1='245' x2='390' y2='225' stroke-width='3'/><line x1='250' y1='125' x2='180' y2='125' stroke-width='3'/><path d='M180 125 L192 119 M180 125 L192 131' stroke-width='3'/><line x1='130' y1='220' x2='250' y2='220' stroke-dasharray='4 3' stroke='none'/><line x1='130' y1='258' x2='250' y2='258'/><line x1='250' y1='258' x2='390' y2='258'/><line x1='455' y1='125' x2='455' y2='220'/></g><g font-size='12' fill='currentColor' text-anchor='middle'><text x='250' y='115'>CG</text><text x='262' y='160' text-anchor='start'>W = mg</text><text x='130' y='240'>Rf</text><text x='390' y='240'>Rr</text><text x='125' y='108'>inertia force m d (forward)</text><text x='190' y='253'>a</text><text x='320' y='253'>b</text><text x='475' y='175'>h</text><text x='250' y='20'>wheelbase l = a + b, front on the left</text></g></svg>",
+   "alt": "Free-body diagram for braking weight transfer",
+   "caption": "Free-body diagram on a level road. The inertia force at the CG, at height h, and the tyre braking force form a pair that tips weight toward the front.",
+   "explain": [
+    "W acts down at the CG.",
+    "The inertia force m d acts forward at the CG while the tyres push the car backwards at the road; this pair tips weight onto the front axle.",
+    "Rf and Rr are the road reactions at the front and rear tyre contacts.",
+    "a and b locate the CG from the axles, h is its height.",
+    "Moments about the rear contact give $R_f = Wb/l + W(d/g)h/l$."
+   ],
+   "source": "own free-body diagram"
+  },
+  {
+   "id": "u1-f10",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 520 260' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='30' y1='230' x2='480' y2='230' stroke-dasharray='4 3'/><line x1='30' y1='230' x2='472' y2='69'/><polygon points='137,172 125,140 332,65 343,97' fill='var(--c1)'/><circle cx='198' cy='152' r='16' fill='var(--c3)'/><circle cx='339' cy='100' r='16' fill='var(--c3)'/><circle cx='250' cy='102' r='5' fill='var(--c5)'/><line x1='250' y1='102' x2='250' y2='172' stroke-width='3'/><line x1='250' y1='102' x2='272' y2='164' stroke-width='3'/><line x1='250' y1='102' x2='227' y2='110' stroke-width='3'/><line x1='204' y1='167' x2='192' y2='135' stroke-width='3'/><line x1='345' y1='115' x2='333' y2='83' stroke-width='3'/><path d='M90 230 A60 60 0 0 0 86 210'/></g><g font-size='12' fill='currentColor'><text x='254' y='176'>W</text><text x='278' y='170'>W cos θ</text><text x='167' y='106'>W sin θ</text><text x='96' y='226'>θ</text><text x='196' y='197'>Rr</text><text x='337' y='145'>Rf</text><text x='40' y='25'>Climbing a gradient: front uphill (right), slope force acts down the slope at CG height h</text></g></svg>",
+   "alt": "Vehicle on a gradient with weight components",
+   "caption": "On a gradient the weight splits into W cos theta (into the road) and W sin theta (down the slope at the CG height).",
+   "explain": [
+    "W cos theta is perpendicular to the road, pressing the car into it.",
+    "W sin theta acts down the slope through the CG at height h; the car is climbing to the right, so it tips load toward the rear.",
+    "Rf (front, uphill) and Rr (rear, downhill) are the reactions on the sloping road.",
+    "The reactions add to W cos theta, not W."
+   ],
+   "source": "own free-body diagram"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Model the vehicle as a rigid body of weight W on two contact points.",
+   "Locate the CG by a (from front axle), b (from rear axle) and h (height).",
+   "Treat braking, acceleration and slope as horizontal forces acting at the CG."
+  ],
+  "working": [
+   "Take moments about a tyre contact point.",
+   "Add the inertia term (a_x/g) h for braking or acceleration.",
+   "Add the slope terms (cos theta and sin theta) for gradients.",
+   "Check that the loads add to W (level) or W cos theta (slope)."
+  ],
+  "types": [
+   {
+    "name": "Static loads",
+    "desc": "$R_f = Wb/l$, $R_r = Wa/l$."
+   },
+   {
+    "name": "Braking",
+    "desc": "Load moves to the front by $W(d/g)h/l$."
+   },
+   {
+    "name": "Accelerating",
+    "desc": "Load moves to the rear by $W(a_x/g)h/l$."
+   },
+   {
+    "name": "Climbing",
+    "desc": "Slope adds load to the rear axle; descending adds to the front."
+   },
+   {
+    "name": "Climbing and accelerating",
+    "desc": "Both effects add (MST-I problem)."
+   }
+  ],
+  "functions": [
+   "Decide brake force distribution between axles.",
+   "Find the traction limit of a driven axle.",
+   "Check tipping and wheel lift-off."
+  ],
+  "advantages": [
+   "One method (moments) covers every case.",
+   "Easy check by summing loads."
+  ],
+  "disadvantages": [
+   "Assumes a rigid body and ignores suspension pitching and tyre drag (class notes p6 add air drag)."
+  ],
+  "applications": [
+   "Brake balance",
+   "Traction and gradeability",
+   "Pitch behaviour"
+  ],
+  "terms": [
+   "CG",
+   "wheelbase",
+   "static load",
+   "dynamic load",
+   "weight transfer",
+   "moments",
+   "gradient",
+   "gradeability"
+  ]
+ },
+ "definitions": {
+  "dense": "Weight transfer is the redistribution of normal load between axles produced by the moment of inertial, braking or gravity-slope forces acting at the centre-of-gravity height.",
+  "book": "Class notes p3: R1 = Wb/l - (W/g) a_x h/l for the front axle and R2 = Wa/l + (W/g) a_x h/l for the rear axle in acceleration; longitudinal weight transfer is the dynamic load term.",
+  "simple": "When you brake the car's weight tips forward onto the front tyres.",
+  "real": "The nose dips when you slam the brakes and the rear lifts, because the front axle is carrying more."
+ },
+ "formulas": [
+  {
+   "id": "u1-t3-F1",
+   "name": "Static axle loads",
+   "latex": "$$R_f = \\frac{W b}{l},\\qquad R_r = \\frac{W a}{l}$$",
+   "symbols": [
+    {
+     "sym": "$W$",
+     "meaning": "weight = mg",
+     "unit": "N"
+    },
+    {
+     "sym": "$a$",
+     "meaning": "CG distance behind the front axle",
+     "unit": "m"
+    },
+    {
+     "sym": "$b$",
+     "meaning": "CG distance ahead of the rear axle, l minus a",
+     "unit": "m"
+    },
+    {
+     "sym": "$l$",
+     "meaning": "wheelbase",
+     "unit": "m"
+    }
+   ],
+   "when": "Standing still on level ground.",
+   "conditions": "Rigid vehicle, level road.",
+   "mistakes": [
+    "Swapping a and b (the nearer axle carries more).",
+    "Using mass in kg instead of weight in N."
+   ]
+  },
+  {
+   "id": "u1-t3-F2",
+   "name": "Weight transfer in braking or acceleration",
+   "latex": "$$\\Delta W = \\frac{W}{g}\\,a_x\\,\\frac{h}{l} = W\\,\\frac{d}{g}\\,\\frac{h}{l}$$",
+   "symbols": [
+    {
+     "sym": "$\\Delta W$",
+     "meaning": "load moved between axles",
+     "unit": "N"
+    },
+    {
+     "sym": "$d/g$",
+     "meaning": "deceleration as a fraction of g (0.3 for 0.3 g)",
+     "unit": "-"
+    },
+    {
+     "sym": "$h$",
+     "meaning": "CG height",
+     "unit": "m"
+    }
+   ],
+   "when": "Level road; braking: $R_f = Wb/l + \\Delta W$, $R_r = Wa/l - \\Delta W$; accelerating: signs reversed.",
+   "conditions": "Rigid body, no air drag.",
+   "mistakes": [
+    "Using h from the axle instead of from the ground.",
+    "Forgetting to subtract from the rear."
+   ]
+  },
+  {
+   "id": "u1-t3-F3",
+   "name": "Axle loads on a gradient (with acceleration)",
+   "latex": "$$R_f = \\frac{W\\left(b\\cos\\theta - h\\sin\\theta - \\frac{a_x}{g}h\\right)}{l},\\quad R_r = \\frac{W\\left(a\\cos\\theta + h\\sin\\theta + \\frac{a_x}{g}h\\right)}{l}$$",
+   "symbols": [
+    {
+     "sym": "$\\theta$",
+     "meaning": "slope angle, $\\tan\\theta$ = gradient",
+     "unit": "deg"
+    },
+    {
+     "sym": "$a_x$",
+     "meaning": "forward acceleration (0 at steady speed)",
+     "unit": "m/s^2"
+    }
+   ],
+   "when": "Climbing a hill; use $a_x = 0$ for constant speed. For braking uphill use a negative $a_x$.",
+   "conditions": "Climbing. For descending change the sign of the sine terms. Axle loads sum to $W\\cos\\theta$.",
+   "mistakes": [
+    "Using sine for a gradient given as 1 in 10 instead of finding tan then angle.",
+    "Forgetting that the sum is $W\\cos\\theta$, not $W$."
+   ]
+  },
+  {
+   "id": "u1-t3-F4",
+   "name": "Maximum traction acceleration (rear drive)",
+   "latex": "$$\\frac{a_x}{g} = \\frac{\\mu\\,a}{l-\\mu h}$$",
+   "symbols": [
+    {
+     "sym": "$\\mu$",
+     "meaning": "tyre-road friction coefficient",
+     "unit": "-"
+    }
+   ],
+   "when": "Largest acceleration a rear-drive car can reach on level ground.",
+   "conditions": "Derived here from F2 with tractive force equal to mu times rear load; class notes p5 state only 'max traction = weight x mu'.",
+   "mistakes": [
+    "Using the static rear load only, which understates the limit."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u1-t3-e1",
+   "level": "easy",
+   "question": "A car of mass 1200 kg has wheelbase 2.5 m and its CG is 1.1 m behind the front axle. Find the static axle loads.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1200",
+     "unit": "kg"
+    },
+    {
+     "sym": "$l$",
+     "val": "2.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$a$",
+     "val": "1.1",
+     "unit": "m"
+    }
+   ],
+   "find": "$R_f$ and $R_r$",
+   "formulaRef": "u1-t3-F1",
+   "why": "At rest only gravity acts, so moments about one tyre contact point give the other axle load.",
+   "steps": [
+    {
+     "say": "Weight in newtons.",
+     "latex": "$$W=mg=1200\\times9.81=11772\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Distance of CG ahead of rear axle.",
+     "latex": "$$b = l-a = 2.5-1.1 = 1.4\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "Front axle load.",
+     "latex": "$$R_f=\\frac{Wb}{l}=\\frac{11772\\times1.4}{2.5}=6592\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Rear axle load.",
+     "latex": "$$R_r=\\frac{Wa}{l}=\\frac{11772\\times1.1}{2.5}=5180\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Check the sum.",
+     "latex": "$$R_f+R_r=W:\\ 6592+5180=11772\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "Rf = 6592 N, Rr = 5180 N"
+   },
+   "interpret": "The CG is nearer the front axle (1.1 m versus 1.4 m), so the front axle carries the larger share, 56%.",
+   "check": [
+    {
+     "name": "W",
+     "py": "1200*9.81",
+     "expect": 11772.0,
+     "tol": 0.01
+    },
+    {
+     "name": "Rf",
+     "py": "1200*9.81*1.4/2.5",
+     "expect": 6592.32,
+     "tol": 0.5
+    },
+    {
+     "name": "Rr",
+     "py": "1200*9.81*1.1/2.5",
+     "expect": 5179.68,
+     "tol": 0.5
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t3-e2",
+   "level": "easy",
+   "question": "The same car (CG height 0.5 m) brakes at 0.5 g. Find the weight transfer and the axle loads.",
+   "given": [
+    {
+     "sym": "$h$",
+     "val": "0.5",
+     "unit": "m"
+    },
+    {
+     "sym": "$d/g$",
+     "val": "0.5",
+     "unit": "-"
+    }
+   ],
+   "find": "$\\Delta W$, $R_f$, $R_r$",
+   "formulaRef": "u1-t3-F2",
+   "why": "The braking force acts at the road, the inertia at the CG height, so a pitching moment moves load to the front.",
+   "steps": [
+    {
+     "say": "Transfer.",
+     "latex": "$$\\Delta W = \\frac{W (d/g) h}{l} = \\frac{11772\\times0.5\\times0.5}{2.5} = 1177\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Front load rises.",
+     "latex": "$$R_f'=R_f+\\Delta W=6592+1177=7770\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Rear load falls.",
+     "latex": "$$R_r'=R_r-\\Delta W=5180-1177=4003\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "dW = 1177 N; Rf = 7770 N, Rr = 4003 N"
+   },
+   "interpret": "Rear axle loses 23% of its static load, which is why rear wheels lock first without brake-force proportioning.",
+   "check": [
+    {
+     "name": "dW",
+     "py": "11772*0.5*0.5/2.5",
+     "expect": 1177.2,
+     "tol": 0.5
+    },
+    {
+     "name": "Rf",
+     "py": "11772*1.4/2.5+11772*0.5*0.5/2.5",
+     "expect": 7769.52,
+     "tol": 1
+    },
+    {
+     "name": "Rr",
+     "py": "11772*1.1/2.5-11772*0.5*0.5/2.5",
+     "expect": 4002.48,
+     "tol": 1
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t3-e3",
+   "level": "exam",
+   "question": "A car of 1800 kg has wheelbase 2.7 m, CG 1.2 m behind the front axle and 0.55 m high. Find (a) static axle loads, (b) loads when braking at 0.4 g, (c) loads when climbing a gradient of 1 in 8.",
+   "given": [
+    {
+     "sym": "$m$",
+     "val": "1800",
+     "unit": "kg"
+    },
+    {
+     "sym": "$l$",
+     "val": "2.7",
+     "unit": "m"
+    },
+    {
+     "sym": "$a$",
+     "val": "1.2",
+     "unit": "m"
+    },
+    {
+     "sym": "$h$",
+     "val": "0.55",
+     "unit": "m"
+    }
+   ],
+   "find": "axle loads in three cases",
+   "formulaRef": "u1-t3-F3",
+   "why": "Any horizontal force at the CG height tips load between axles; gravity along the slope is one such force.",
+   "steps": [
+    {
+     "say": "Weight and b.",
+     "latex": "$$W=mg=1800\\times9.81=17658\\ \\mathrm{N},\\quad b=l-a=2.7-1.2=1.5\\ \\mathrm{m}$$"
+    },
+    {
+     "say": "(a) Static.",
+     "latex": "$$R_f=\\frac{Wb}{l}=\\frac{17658\\times1.5}{2.7}=9810\\ \\mathrm{N},\\quad R_r=\\frac{Wa}{l}=\\frac{17658\\times1.2}{2.7}=7848\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "(b) Braking transfer.",
+     "latex": "$$\\Delta W=\\frac{W(a_x/g)h}{l}=\\frac{17658\\times0.4\\times0.55}{2.7}=1439\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Braking loads.",
+     "latex": "$$R_f'=R_f+\\Delta W=9810+1439=11249\\ \\mathrm{N},\\quad R_r'=R_r-\\Delta W=7848-1439=6409\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "(c) Gradient 1 in 8 means tan theta = 0.125.",
+     "latex": "$$\\tan\\theta=0.125:\\ \\theta=7.125^\\circ,\\ \\cos\\theta=0.9923,\\ \\sin\\theta=0.1240$$"
+    },
+    {
+     "say": "Slope loads.",
+     "latex": "$$R_f=\\frac{W(b\\cos\\theta-h\\sin\\theta)}{l}=\\frac{17658(1.5\\times0.9923-0.55\\times0.1240)}{2.7}=9288\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "",
+     "latex": "$$R_r=\\frac{W(a\\cos\\theta+h\\sin\\theta)}{l}=\\frac{17658(1.2\\times0.9923+0.55\\times0.1240)}{2.7}=8234\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Check: sum equals $W\\cos\\theta$.",
+     "latex": "$$R_f+R_r=W\\cos\\theta:\\ 9288+8234=17522\\approx17658\\times0.9923=17522$$"
+    }
+   ],
+   "answer": {
+    "text": "Static 9810 / 7848 N; braking 11249 / 6409 N; 1 in 8: 9288 / 8234 N"
+   },
+   "interpret": "Braking moves 1439 N forward; climbing moves 522 N backward relative to static.",
+   "check": [
+    {
+     "name": "Rf static",
+     "py": "1800*9.81*1.5/2.7",
+     "expect": 9810.0,
+     "tol": 0.5
+    },
+    {
+     "name": "Rr static",
+     "py": "1800*9.81*1.2/2.7",
+     "expect": 7848.0,
+     "tol": 0.5
+    },
+    {
+     "name": "dW",
+     "py": "1800*9.81*0.4*0.55/2.7",
+     "expect": 1438.8,
+     "tol": 0.5
+    },
+    {
+     "name": "Rf slope",
+     "py": "1800*9.81*(1.5*cos(atan(1/8))-0.55*sin(atan(1/8)))/2.7",
+     "expect": 9288.09303,
+     "tol": 1
+    },
+    {
+     "name": "Rr slope",
+     "py": "1800*9.81*(1.2*cos(atan(1/8))+0.55*sin(atan(1/8)))/2.7",
+     "expect": 8233.549717,
+     "tol": 1
+    }
+   ],
+   "source": "earlier unit1.html"
+  },
+  {
+   "id": "u1-t3-e4",
+   "level": "exam",
+   "question": "A car weighing 3246 lb has CG height 20 in, CG 40 in behind the front wheel, wheelbase 106 in. Find the front and rear axle weights (a) static, (b) climbing a 6% gradient while accelerating at 6 ft/s^2. Also find the gradient at which the front axle just unloads.",
+   "given": [
+    {
+     "sym": "$W$",
+     "val": "3246",
+     "unit": "lb"
+    },
+    {
+     "sym": "$h$",
+     "val": "20",
+     "unit": "in"
+    },
+    {
+     "sym": "$a$",
+     "val": "40",
+     "unit": "in"
+    },
+    {
+     "sym": "$l$",
+     "val": "106",
+     "unit": "in"
+    },
+    {
+     "sym": "$a_x$",
+     "val": "6",
+     "unit": "ft/s^2"
+    }
+   ],
+   "find": "FAW, RAW and limiting gradient",
+   "formulaRef": "u1-t3-F3",
+   "why": "Acceleration adds the same kind of tipping term as braking but toward the rear. The paper is in imperial units, so solve in imperial.",
+   "steps": [
+    {
+     "say": "Distances.",
+     "latex": "$$b=l-a=106-40=66\\ \\mathrm{in}$$"
+    },
+    {
+     "say": "Static.",
+     "latex": "$$\\mathrm{FAW}=\\frac{Wb}{l}=\\frac{3246\\times66}{106}=2021\\ \\mathrm{lb},\\quad \\mathrm{RAW}=\\frac{Wa}{l}=\\frac{3246\\times40}{106}=1225\\ \\mathrm{lb}$$"
+    },
+    {
+     "say": "6% gradient: tan theta = 0.06.",
+     "latex": "$$\\cos\\theta = 0.9982,\\ \\sin\\theta = 0.0599$$"
+    },
+    {
+     "say": "Inertia term, both units in the same system (ft/s^2 divided by ft/s^2).",
+     "latex": "$$\\frac{a_x}{g}h = \\frac{6}{32.2}\\times20 = 3.73\\ \\mathrm{in}$$"
+    },
+    {
+     "say": "Front axle.",
+     "latex": "$$\\mathrm{FAW}=\\frac{W(b\\cos\\theta-h\\sin\\theta-\\frac{a_x}{g}h)}{l}=\\frac{3246(66\\times0.9982-20\\times0.0599-3.73)}{106}=1867\\ \\mathrm{lb}$$"
+    },
+    {
+     "say": "Rear axle.",
+     "latex": "$$\\mathrm{RAW}=\\frac{W(a\\cos\\theta+h\\sin\\theta+\\frac{a_x}{g}h)}{l}=\\frac{3246(40\\times0.9982+20\\times0.0599+3.73)}{106}=1374\\ \\mathrm{lb}$$"
+    },
+    {
+     "say": "Front just unloads when FAW = 0 (no acceleration, no friction data given).",
+     "latex": "$$\\tan\\theta = \\frac{b}{h} = \\frac{66}{20} = 3.3,\\ \\theta = 73.1^\\circ$$"
+    }
+   ],
+   "answer": {
+    "text": "Static 2021 / 1225 lb; 6% and accelerating: 1867 / 1374 lb; limit about 330% grade (73 deg), stability limit only, traction needs mu"
+   },
+   "interpret": "The front axle loses about 150 lb and the rear gains about 150 lb. The 73 degree figure is a tipping-back limit; real limit is traction, so state that mu is not given.",
+   "check": [
+    {
+     "name": "FAW static",
+     "py": "3246*66/106",
+     "expect": 2021.09434,
+     "tol": 0.5
+    },
+    {
+     "name": "RAW static",
+     "py": "3246*40/106",
+     "expect": 1224.90566,
+     "tol": 0.5
+    },
+    {
+     "name": "FAW slope acc",
+     "py": "3246*(66*cos(atan(0.06))-20*sin(atan(0.06))-6/32.2*20)/106",
+     "expect": 1866.663315,
+     "tol": 1
+    },
+    {
+     "name": "RAW slope acc",
+     "py": "3246*(40*cos(atan(0.06))+20*sin(atan(0.06))+6/32.2*20)/106",
+     "expect": 1373.509614,
+     "tol": 1
+    },
+    {
+     "name": "limit deg",
+     "py": "degrees(atan(66/20))",
+     "expect": 73.141601,
+     "tol": 0.1
+    }
+   ],
+   "source": "instinct notebook unit 1 worked MST-I Aug 2024 Q1"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "State the formula, substitute, answer with unit in 3 lines. Example: static front load or the transfer in braking.",
+   "keywords": [
+    "static load",
+    "weight transfer",
+    "moment about contact point"
+   ],
+   "drawing": "Small free-body diagram showing W, Rf, Rr, a, b, h"
+  },
+  "three": {
+   "format": "Draw the free-body diagram, give the three formulas and the final numbers.",
+   "keywords": [
+    "Rf",
+    "Rr",
+    "h",
+    "wheelbase",
+    "deceleration"
+   ],
+   "drawing": "u1-f9 style"
+  },
+  "seven": {
+   "format": "Write given data in SI, draw one free-body diagram, solve each case separately, check that loads sum, and comment in one line.",
+   "keywords": [
+    "W = mg",
+    "b = l - a",
+    "delta W",
+    "cos theta",
+    "sin theta",
+    "1 in 10 means tan theta = 0.1"
+   ],
+   "drawing": "Free-body on level road and slope (u1-f9, u1-f10)",
+   "structure": [
+    "given data and unit conversion",
+    "free-body diagram with a, b, h",
+    "static loads",
+    "braking transfer and loads",
+    "gradient loads",
+    "check: sum = W or W cos theta",
+    "one-line interpretation"
+   ]
+  },
+  "mistakes": [
+   "Taking 1 in 10 as sin or angle 10 degrees instead of tan theta = 0.1.",
+   "Not converting kg to N.",
+   "Adding transfer to the wrong axle.",
+   "Mixing units (lb with m) in imperial problems.",
+   "Using sum = W on a slope."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t3-s1",
+    "marks": 2,
+    "q": "What is weight transfer?",
+    "a": "The shift of axle load caused by horizontal forces at CG height: braking moves load forward, acceleration and climbing move it rearward."
+   },
+   {
+    "id": "u1-t3-s2",
+    "marks": 2,
+    "q": "Write the static axle loads.",
+    "a": "$R_f = Wb/l$ and $R_r = Wa/l$ with a measured from the front axle."
+   },
+   {
+    "id": "u1-t3-s3",
+    "marks": 3,
+    "q": "Why does the sum of axle loads equal $W\\cos\\theta$ on a slope?",
+    "a": "The axles support only the weight component perpendicular to the road, which is $W\\cos\\theta$."
+   },
+   {
+    "id": "u1-t3-s4",
+    "marks": 2,
+    "q": "What is a 1 in 10 gradient in degrees?",
+    "a": "tan theta = 0.1, so theta = 5.71 degrees (10% grade)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t3-m1",
+    "marks": 1,
+    "q": "In braking, load moves",
+    "options": [
+     "to the rear axle",
+     "to the front axle",
+     "to the left side",
+     "not at all"
+    ],
+    "answer": 1,
+    "why": [
+     "That is for acceleration.",
+     "Correct.",
+     "Side transfer is in cornering.",
+     "There is always a shift."
+    ]
+   },
+   {
+    "id": "u1-t3-m2",
+    "marks": 1,
+    "q": "If the CG is nearer the front axle, the front axle carries",
+    "options": [
+     "less",
+     "the same",
+     "more",
+     "zero"
+    ],
+    "answer": 2,
+    "why": [
+     "Reverse.",
+     "Only if CG is mid-way.",
+     "Correct.",
+     "Not possible."
+    ]
+   },
+   {
+    "id": "u1-t3-m3",
+    "marks": 1,
+    "q": "Weight transfer in braking is proportional to",
+    "options": [
+     "h/l",
+     "l/h",
+     "b/l",
+     "mu only"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: $W(d/g)h/l$.",
+     "Inverted.",
+     "That is the static share.",
+     "Friction appears only in traction limits."
+    ]
+   },
+   {
+    "id": "u1-t3-m4",
+    "marks": 1,
+    "q": "On a slope, front plus rear axle loads equal",
+    "options": [
+     "W",
+     "W sin theta",
+     "W cos theta",
+     "W tan theta"
+    ],
+    "answer": 2,
+    "why": [
+     "Only on level ground.",
+     "That is the slope force.",
+     "Correct.",
+     "Not a force."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u1-t3-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A car of 1500 kg has wheelbase 2.6 m, CG 1.2 m behind the front axle, CG height 0.55 m. Find the front and rear axle loads when braking at 0.6 g.",
+    "given": [
+     {
+      "sym": "$m$",
+      "val": "1500",
+      "unit": "kg"
+     }
+    ],
+    "find": "$R_f$, $R_r$",
+    "steps": [
+     {
+      "say": "Weight, b.",
+      "latex": "$$W=mg=14715\\ \\mathrm{N},\\ b=l-a=1.4\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Static front.",
+      "latex": "$$R_f=\\frac{Wb}{l}=14715\\times1.4/2.6=7923\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Transfer.",
+      "latex": "$$\\Delta W=\\frac{W(a_x/g)h}{l}=14715\\times0.6\\times0.55/2.6=1868\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Braking loads.",
+      "latex": "$$R_f'=R_f+\\Delta W=7923+1868=9791\\ \\mathrm{N},\\quad R_r'=R_r-\\Delta W=6792-1868=4924\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "Rf = 9791 N, Rr = 4924 N"
+    },
+    "check": [
+     {
+      "name": "Rf",
+      "py": "1500*9.81*1.4/2.6+1500*9.81*0.6*0.55/2.6",
+      "expect": 9791.134615,
+      "tol": 1
+     },
+     {
+      "name": "Rr",
+      "py": "1500*9.81*1.2/2.6-1500*9.81*0.6*0.55/2.6",
+      "expect": 4923.865385,
+      "tol": 1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Weight",
+      "latex": "$$W=mg$$"
+     },
+     {
+      "name": "Static axle loads",
+      "latex": "$$R_f=\\frac{Wb}{l},\\quad R_r=\\frac{Wa}{l},\\quad b=l-a$$"
+     },
+     {
+      "name": "Load transfer in braking",
+      "latex": "$$\\Delta W=\\frac{W\\,(a_x/g)\\,h}{l}$$"
+     },
+     {
+      "name": "Axle loads while braking",
+      "latex": "$$R_f'=R_f+\\Delta W,\\quad R_r'=R_r-\\Delta W$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t3-n2",
+    "marks": 7,
+    "level": "hard",
+    "question": "A vehicle of 2000 kg has wheelbase 2.8 m, CG 1.5 m behind the front axle and 0.6 m high. Find (a) static axle loads, (b) loads when climbing 1 in 12 at constant speed, (c) the load transferred to the rear compared with static.",
+    "given": [
+     {
+      "sym": "$m$",
+      "val": "2000",
+      "unit": "kg"
+     },
+     {
+      "sym": "$l$",
+      "val": "2.8",
+      "unit": "m"
+     },
+     {
+      "sym": "$a$",
+      "val": "1.5",
+      "unit": "m"
+     },
+     {
+      "sym": "$h$",
+      "val": "0.6",
+      "unit": "m"
+     }
+    ],
+    "find": "loads",
+    "steps": [
+     {
+      "say": "W and b.",
+      "latex": "$$W=mg=19620\\ \\mathrm{N},\\ b=l-a=1.3\\ \\mathrm{m}$$"
+     },
+     {
+      "say": "Static.",
+      "latex": "$$R_f=\\frac{Wb}{l}=19620\\times1.3/2.8=9109,\\ R_r=\\frac{Wa}{l}=19620\\times1.5/2.8=10511\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Gradient: tan theta = 1/12.",
+      "latex": "$$\\tan\\theta=\\frac{1}{12}:\\ \\cos\\theta=\\frac{1}{\\sqrt{1+\\tan^2\\theta}}=0.99654,\\ \\sin\\theta=\\cos\\theta\\tan\\theta=0.08305$$"
+     },
+     {
+      "say": "Slope loads.",
+      "latex": "$$R_f=\\frac{W(b\\cos\\theta-h\\sin\\theta)}{l}=8729\\ \\mathrm{N},\\quad R_r=\\frac{W(a\\cos\\theta+h\\sin\\theta)}{l}=10824\\ \\mathrm{N}$$"
+     },
+     {
+      "say": "Transfer to the rear.",
+      "latex": "$$\\text{transfer}=R_{f,static}-R_{f,slope}=9109-8729=381\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "Static 9109 / 10511 N; on 1 in 12: 8729 / 10824 N; 381 N moves to the rear"
+    },
+    "check": [
+     {
+      "name": "Rf slope",
+      "py": "2000*9.81*(1.3*cos(atan(1/12))-0.6*sin(atan(1/12)))/2.8",
+      "expect": 8728.673115,
+      "tol": 1
+     },
+     {
+      "name": "Rr slope",
+      "py": "2000*9.81*(1.5*cos(atan(1/12))+0.6*sin(atan(1/12)))/2.8",
+      "expect": 10823.554662,
+      "tol": 1
+     },
+     {
+      "name": "transfer",
+      "py": "2000*9.81*1.3/2.8-2000*9.81*(1.3*cos(atan(1/12))-0.6*sin(atan(1/12)))/2.8",
+      "expect": 380.6126,
+      "tol": 1
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Weight",
+      "latex": "$$W=mg$$"
+     },
+     {
+      "name": "Static axle loads",
+      "latex": "$$R_f=\\frac{Wb}{l},\\quad R_r=\\frac{Wa}{l},\\quad b=l-a$$"
+     },
+     {
+      "name": "Gradient angle",
+      "latex": "$$\\cos\\theta=\\frac{1}{\\sqrt{1+\\tan^2\\theta}},\\quad \\sin\\theta=\\cos\\theta\\tan\\theta$$"
+     },
+     {
+      "name": "Axle loads on a gradient",
+      "latex": "$$R_f=\\frac{W(b\\cos\\theta-h\\sin\\theta)}{l},\\quad R_r=\\frac{W(a\\cos\\theta+h\\sin\\theta)}{l}$$"
+     }
+    ]
+   },
+   {
+    "id": "u1-t3-n3",
+    "marks": 3,
+    "level": "hard",
+    "question": "A rear-wheel-drive car has l = 2.5 m, CG 1.1 m behind the front axle, h = 0.5 m and tyre friction mu = 0.8. Find the maximum acceleration in g that traction allows on level ground.",
+    "given": [
+     {
+      "sym": "$\\mu$",
+      "val": "0.8",
+      "unit": "-"
+     }
+    ],
+    "find": "max $a_x/g$",
+    "steps": [
+     {
+      "say": "Rear load includes the acceleration transfer, tractive force limit mu times rear load.",
+      "latex": "$$\\frac{a_x}{g} = \\frac{\\mu a}{l-\\mu h}$$"
+     },
+     {
+      "say": "Substitute.",
+      "latex": "$$\\frac{a_x}{g}=\\frac{\\mu a}{l-\\mu h}=\\frac{0.8\\times1.1}{2.5-0.8\\times0.5}=0.419$$"
+     }
+    ],
+    "answer": {
+     "text": "0.42 g (about 4.1 m/s^2)"
+    },
+    "check": [
+     {
+      "name": "ax/g",
+      "py": "0.8*1.1/(2.5-0.8*0.5)",
+      "expect": 0.419048,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Traction-limited acceleration (rear drive)",
+      "latex": "$$\\frac{a_x}{g}=\\frac{\\mu a}{l-\\mu h}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Static: Rf = Wb/l, Rr = Wa/l; the axle nearer the CG carries more.",
+   "Braking moves W(d/g)h/l from rear to front; acceleration does the opposite.",
+   "On a gradient: Rf = W(b cos theta - h sin theta)/l and Rr = W(a cos theta + h sin theta)/l.",
+   "1 in n means tan theta = 1/n; axle loads on a slope add to W cos theta.",
+   "Always convert to N and m first, draw a free-body diagram and check the sum."
+  ],
+  "formulas": [
+   "u1-t3-F1",
+   "u1-t3-F2",
+   "u1-t3-F3"
+  ],
+  "mustDraw": [
+   "u1-f9",
+   "u1-f10"
+  ],
+  "oneMinute": "W = mg. b = l - a. Static: Wb/l front, Wa/l rear. Braking at d: transfer W(d/g)h/l to the front. Climbing: use cos and sin terms, load goes rearward. 1 in 10: tan theta 0.1, cos 0.995, sin 0.0995. Check the sum of loads."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "notes",
+    "label": "Class notes load transfer",
+    "page": "p3-p8"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-1d",
+  "25-1e",
+  "m24a-1"
+ ],
+ "sources": [
+  "class notes p3-p8",
+  "instinct notebook unit 1 (class notes p127 numbering)",
+  "earlier unit1.html"
+ ],
+ "gallery": [
+  {
+   "id": "u1-t3-g1",
+   "concept": "Weight transfer and axle loads under braking and acceleration",
+   "search": "weight transfer braking car diagram axle load",
+   "items": [],
+   "gap": "No free-licensed diagram found yet."
+  }
+ ]
+}

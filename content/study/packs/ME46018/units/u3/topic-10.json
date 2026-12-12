@@ -1,0 +1,656 @@
+{
+ "id": "u3-t10",
+ "unit": "u3",
+ "order": 10,
+ "title": "Anti-lock braking system (ABS)",
+ "priority": "medium",
+ "intro": {
+  "what": "ABS stops a wheel from locking during hard braking by rapidly reducing and re-applying brake pressure, so the wheel keeps turning and the car can still be steered.",
+  "why": "The ABS layout is in the lab journal (Exp 4 p10) and is a likely 7-mark drawing. It was not asked in 2023-2025.",
+  "where": "Almost all modern cars, motorcycles and trucks.",
+  "learn": [
+   "Name the ABS components and what each does.",
+   "Explain the control cycle: apply, hold, release.",
+   "Explain why a locked wheel is bad.",
+   "Draw the ABS layout from the lab journal."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why a locked wheel is a problem",
+   "body": [
+    "If the driver slams the brake, a wheel can stop turning while the car still moves. A sliding tyre grips less than a rolling one, and a sliding front tyre cannot steer. The car goes straight on whatever you do with the steering wheel.",
+    "ABS exists to stop this. It keeps each wheel turning just enough to keep grip and steering."
+   ],
+   "analogy": "Pumping the brake pedal by hand, but a computer does it far faster and for each wheel.",
+   "terms": [
+    {
+     "t": "lock-up",
+     "d": "wheel stops turning while the vehicle still moves"
+    },
+    {
+     "t": "ABS",
+     "d": "anti-lock braking system"
+    }
+   ]
+  },
+  {
+   "h": "The parts",
+   "body": [
+    "Wheel speed sensor at each wheel: reports how fast the wheel is turning.",
+    "ECU (electronic control unit): the small computer that reads the sensors and decides what to do.",
+    "Hydraulic modulator: a block of solenoid valves (inlet and outlet) that raises, holds or lowers the pressure to each brake.",
+    "Return pump and accumulator: take back the fluid released from the caliper.",
+    "Master cylinder, pipes and calipers: the ordinary hydraulic brake, with the modulator in between."
+   ],
+   "terms": [
+    {
+     "t": "ECU",
+     "d": "electronic control unit"
+    },
+    {
+     "t": "solenoid valve",
+     "d": "electrically operated valve"
+    },
+    {
+     "t": "accumulator",
+     "d": "small chamber that temporarily stores released fluid"
+    }
+   ]
+  },
+  {
+   "h": "The control cycle",
+   "body": [
+    "1. The driver brakes hard. Pressure rises. 2. The wheel slows faster than the car, so slip rises. 3. The ECU sees the wheel is about to lock.",
+    "4. It closes the inlet valve and opens the outlet valve: pressure in the caliper falls, the pump returns the fluid. 5. The wheel speeds up again. 6. The ECU holds, then re-applies pressure. This repeats, again and again.",
+    "So each wheel hovers near the best slip instead of locking. The driver feels the pedal pulse."
+   ]
+  },
+  {
+   "h": "What ABS can and cannot do",
+   "body": [
+    "ABS controls slip and keeps steering possible. It does not give the tyre more grip than the road allows, so it does not make the friction coefficient bigger.",
+    "The book's optimum-slip examples are for given conditions: do not memorise a single magic percentage for all roads."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f25",
+   "kind": "img",
+   "src": "img/notebook/nb17.jpg",
+   "alt": "Hand-drawn anti-locking brake system with master cylinder, solenoid and control valve, speed sensor, brake disc and caliper, inlet valve, outlet valve, pressure reducer accumulator, return flow pump and ECU",
+   "caption": "Anti-locking brake system from the lab journal (Exp 4 page 10).",
+   "explain": [
+    "Master cylinder (top left) with the brake pedal: the source of the driver's brake pressure.",
+    "Solenoid and control valve (left): the electrically operated valve block that changes the pressure.",
+    "Speed sensor (left, beside the brake disc) and Brake disc and caliper (bottom left): the sensor reads the wheel speed.",
+    "Inlet valve (centre) and Outlet valve (top): the two valves between the master cylinder and the caliper.",
+    "Pressure reducer accumulator (right middle) and Return flow pump (top right): they take back the fluid released from the caliper.",
+    "ECU (bottom right box): receives the speed signal and controls the valves."
+   ],
+   "source": "lab journal Exp 4 p10 (catalog nb17)"
+  },
+  {
+   "id": "u3-f26",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 450 270\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"8\" y=\"25\" width=\"96\" height=\"44\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"56.0\" y=\"43\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Wheel speed</text><text x=\"56.0\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >sensor</text><rect x=\"124\" y=\"25\" width=\"96\" height=\"44\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"172.0\" y=\"43\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >ECU</text><text x=\"172.0\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(controller)</text><rect x=\"240\" y=\"25\" width=\"100\" height=\"44\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"290.0\" y=\"43\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Hydraulic modulator</text><text x=\"290.0\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >valves and pump</text><rect x=\"352\" y=\"25\" width=\"96\" height=\"44\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"400.0\" y=\"43\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Wheel brake</text><text x=\"400.0\" y=\"58\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(caliper)</text><line x1=\"104\" y1=\"47\" x2=\"124\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3k)\" /><line x1=\"220\" y1=\"47\" x2=\"240\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3k)\" /><line x1=\"340\" y1=\"47\" x2=\"352\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3k)\" /><polyline points=\"400,69 400,110 56,110 56,69\" stroke-width=\"2\" marker-end=\"url(#u3k)\"/><text x=\"228\" y=\"104\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >wheel speed changes: loop repeats</text><text x=\"10\" y=\"145\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >What the ECU asks the modulator to do:</text><text x=\"10\" y=\"168\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >APPLY    inlet valve open, outlet valve closed: pressure rises</text><text x=\"10\" y=\"188\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >HOLD     both valves closed: pressure stays</text><text x=\"10\" y=\"208\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >RELEASE  inlet closed, outlet open: pressure falls, wheel speeds up</text><text x=\"10\" y=\"228\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >The return pump sends the released fluid back to the master cylinder side.</text><text x=\"10\" y=\"252\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >Aim: keep slip in the useful range so the wheel does not lock and can still steer.</text></svg>",
+   "alt": "Flow chart of the ABS control loop: wheel speed sensor to ECU to hydraulic modulator to wheel brake and back through the wheel speed, with apply, hold and release valve states",
+   "caption": "ABS control loop and the three valve states.",
+   "explain": [
+    "Wheel speed sensor reads how fast the wheel turns and sends it to the ECU.",
+    "ECU compares the wheel speed with what it expects and decides: apply, hold or release brake pressure.",
+    "Hydraulic modulator (inlet and outlet valves, return pump) changes the caliper pressure accordingly.",
+    "The wheel speed changes, the sensor reads it, and the cycle repeats continuously while the driver keeps the pedal down.",
+    "Release lowers pressure so the wheel recovers speed; then pressure is applied again."
+   ],
+   "source": "own flow chart after instinct-notebook s10 (Heisler p487, 495-497)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Wheel speed sensors, ECU, hydraulic modulator with inlet and outlet solenoid valves, accumulator, return-flow pump, master cylinder, calipers."
+  ],
+  "working": [
+   "Sensors send wheel speed to the ECU continuously.",
+   "If a wheel slows too quickly (lock-up approaching), the ECU commands pressure release: inlet valve closes, outlet valve opens.",
+   "The return pump moves the released fluid back so pedal pressure is kept.",
+   "When the wheel speeds up, the ECU holds, then re-applies pressure.",
+   "The cycle repeats while the pedal stays down."
+  ],
+  "types": [
+   {
+    "name": "Per-wheel control",
+    "desc": "Each wheel brake is modulated separately."
+   },
+   {
+    "name": "Axle control",
+    "desc": "One modulated circuit serves both wheels of an axle (basic systems)."
+   }
+  ],
+  "functions": [
+   "Prevent wheel lock-up.",
+   "Maintain steerability while braking hard.",
+   "Make use of available tyre grip."
+  ],
+  "advantages": [
+   "Steering control during emergency braking.",
+   "Often shorter stopping distance on slippery roads."
+  ],
+  "disadvantages": [
+   "Added cost and complexity; can lengthen distance on loose gravel or deep snow; the pedal pulses and noise can surprise drivers."
+  ],
+  "applications": [
+   "Cars, light vehicles, trucks, motorcycles."
+  ],
+  "terms": [
+   "wheel speed sensor",
+   "ECU",
+   "hydraulic modulator",
+   "inlet valve",
+   "outlet valve",
+   "accumulator",
+   "return pump",
+   "slip",
+   "lock-up"
+  ]
+ },
+ "gap": "The sensor type (toothed ring and pickup) and the ECU thresholds are not described in the supplied sources, so they are not covered; control rate is described only as repeated.",
+ "definitions": {
+  "dense": "An anti-lock braking system is a closed-loop control in which wheel-speed sensors feed an electronic controller that commands a hydraulic modulator to increase, hold or reduce wheel-brake pressure so that wheel slip stays in the useful range and the wheel does not lock.",
+  "book": "Wheel-speed sensors feed a controller which commands a hydraulic modulator to increase, hold or reduce wheel-brake pressure as a wheel approaches lock; its aim is to control slip and preserve steerability (Heisler p487, 495-497, instinct-notebook s10).",
+  "simple": "ABS lets go of the brake for a moment whenever a wheel is about to lock, many times a second, so you can still steer.",
+  "real": "When you stamp on the brake on a wet road and feel the pedal pulsing, that is ABS working."
+ },
+ "formulas": [
+  {
+   "id": "u3-t10-F1",
+   "name": "Braking slip (reused from topic 4)",
+   "latex": "$$s=\\frac{V-\\omega r_{dyn}}{V}$$",
+   "symbols": [
+    {
+     "sym": "$V$",
+     "meaning": "vehicle speed",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\omega$",
+     "meaning": "wheel angular speed",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$r_{dyn}$",
+     "meaning": "dynamic radius",
+     "unit": "m"
+    }
+   ],
+   "when": "How close a wheel is to lock.",
+   "conditions": "s = 0 free rolling, s = 1 (100 %) locked wheel.",
+   "mistakes": [
+    "Dividing by wheel speed instead of vehicle speed."
+   ]
+  },
+  {
+   "id": "u3-t10-F2",
+   "name": "Wheel angular deceleration",
+   "latex": "$$\\alpha_w=\\frac{\\omega_1-\\omega_2}{\\Delta t}$$",
+   "symbols": [
+    {
+     "sym": "$\\alpha_w$",
+     "meaning": "wheel angular deceleration",
+     "unit": "rad/s^2"
+    },
+    {
+     "sym": "$\\omega_1,\\omega_2$",
+     "meaning": "wheel speeds before and after",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$\\Delta t$",
+     "meaning": "time between samples",
+     "unit": "s"
+    }
+   ],
+   "when": "Seeing that a wheel decelerates much faster than the vehicle, a sign of lock-up.",
+   "conditions": "Illustration; real thresholds are not in the sources.",
+   "mistakes": [
+    "Comparing it with vehicle deceleration in m/s^2 without dividing by r."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t10-e1",
+   "level": "easy",
+   "question": "A car moves at 20 m/s. A wheel of dynamic radius 0.30 m turns at 55 rad/s. Find the braking slip.",
+   "given": [
+    {
+     "sym": "$V$",
+     "val": "20",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$\\omega$",
+     "val": "55",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$r_{dyn}$",
+     "val": "0.30",
+     "unit": "m"
+    }
+   ],
+   "find": "s",
+   "formulaRef": "u3-t10-F1",
+   "why": "Slip compares wheel surface speed with vehicle speed.",
+   "steps": [
+    {
+     "say": "Wheel surface speed.",
+     "latex": "$$v_w=\\omega\\,r=55\\times0.30=16.5\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Slip.",
+     "latex": "$$s=\\frac{V-\\omega r}{V}=\\frac{20-16.5}{20}=0.175=17.5\\%$$"
+    }
+   ],
+   "answer": {
+    "text": "17.5 %"
+   },
+   "interpret": "The wheel is turning but runs 17.5 % slower than the car, so it is braking hard but not locked.",
+   "check": [
+    {
+     "name": "wr",
+     "py": "55*0.3",
+     "expect": 16.5,
+     "tol": 0.001
+    },
+    {
+     "name": "s",
+     "py": "(20-55*0.3)/20*100",
+     "expect": 17.5,
+     "tol": 0.001
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u3-t10-e2",
+   "level": "exam",
+   "question": "A car at 25 m/s brakes hard. The ECU reads wheel speeds of 80, 70 and 45 rad/s at three samples 0.05 s apart (r_dyn = 0.31 m). Find the slip at each sample and the wheel deceleration between the second and third. Compare with the car's deceleration of 8 m/s^2.",
+   "given": [
+    {
+     "sym": "$V$",
+     "val": "25",
+     "unit": "m/s"
+    },
+    {
+     "sym": "$r_{dyn}$",
+     "val": "0.31",
+     "unit": "m"
+    },
+    {
+     "sym": "$\\omega$",
+     "val": "80, 70, 45",
+     "unit": "rad/s"
+    },
+    {
+     "sym": "$\\Delta t$",
+     "val": "0.05",
+     "unit": "s"
+    }
+   ],
+   "find": "slips, wheel deceleration, comparison",
+   "formulaRef": "u3-t10-F1",
+   "why": "A rapidly rising slip and a wheel deceleration far above the car's deceleration signal lock-up. (Speeds assumed to illustrate the idea; V taken constant over the 0.1 s.)",
+   "steps": [
+    {
+     "say": "Surface speeds.",
+     "latex": "$$v_w=\\omega\\,r:\\ 24.8,\\ 21.7,\\ 13.95\\ \\mathrm{m/s}$$"
+    },
+    {
+     "say": "Slips.",
+     "latex": "$$s=\\frac{V-\\omega r}{V}:\\ \\frac{25-24.8}{25}=0.8\\%,\\quad 13.2\\%,\\quad 44.2\\%$$"
+    },
+    {
+     "say": "Wheel deceleration between samples 2 and 3.",
+     "latex": "$$\\alpha_w=\\frac{\\Delta\\omega}{\\Delta t}=\\frac{70-45}{0.05}=500\\ \\mathrm{rad/s^2}$$"
+    },
+    {
+     "say": "Car deceleration expressed at the wheel.",
+     "latex": "$$\\alpha_{car}=\\frac{a}{r}=\\frac{8}{0.31}=25.8\\ \\mathrm{rad/s^2}$$"
+    }
+   ],
+   "answer": {
+    "text": "Slip 0.8 %, 13.2 %, 44.2 %; wheel deceleration 500 rad/s^2, about 19 times the car's 25.8 rad/s^2"
+   },
+   "interpret": "The third sample shows the wheel collapsing toward lock. The ECU would command release: outlet valve open, pressure falls, wheel recovers.",
+   "check": [
+    {
+     "name": "s1",
+     "py": "(25-80*0.31)/25*100",
+     "expect": 0.8,
+     "tol": 0.01
+    },
+    {
+     "name": "s2",
+     "py": "(25-70*0.31)/25*100",
+     "expect": 13.2,
+     "tol": 0.01
+    },
+    {
+     "name": "s3",
+     "py": "(25-45*0.31)/25*100",
+     "expect": 44.2,
+     "tol": 0.01
+    },
+    {
+     "name": "aw",
+     "py": "(70-45)/0.05",
+     "expect": 500,
+     "tol": 0.01
+    },
+    {
+     "name": "ratio",
+     "py": "500/(8/0.31)",
+     "expect": 19.375,
+     "tol": 0.01
+    }
+   ],
+   "source": "own illustration"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Define ABS in two lines and name its main components (sensor, ECU, modulator).",
+   "keywords": [
+    "wheel lock-up",
+    "wheel speed sensor",
+    "ECU",
+    "modulator",
+    "steerability"
+   ],
+   "drawing": "Optional block flow (figure u3-f26)."
+  },
+  "three": {
+   "format": "Explain the control cycle in numbered points: sensing, decision, release, hold, re-apply.",
+   "keywords": [
+    "inlet valve",
+    "outlet valve",
+    "return pump",
+    "slip"
+   ],
+   "drawing": "Flow chart (u3-f26)."
+  },
+  "seven": {
+   "format": "Draw the ABS layout from the lab journal and label every component: master cylinder, solenoid and control valve, speed sensor, brake disc and caliper, inlet valve, outlet valve, pressure reducer accumulator, return flow pump, ECU. Then give the working steps.",
+   "keywords": [
+    "speed sensor",
+    "ECU",
+    "inlet valve",
+    "outlet valve",
+    "accumulator",
+    "return flow pump",
+    "master cylinder"
+   ],
+   "drawing": "Anti-locking brake system from the lab journal (u3-f25).",
+   "structure": [
+    "Define ABS and its purpose.",
+    "Labelled layout.",
+    "Function of each part, one line each.",
+    "Working: sense, decide, release, hold, apply.",
+    "Advantages and closing line."
+   ]
+  },
+  "mistakes": [
+   "Saying ABS increases tyre-road grip.",
+   "Omitting the ECU or the return pump from the drawing.",
+   "Describing the pedal pulse as a fault."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t10-s1",
+    "marks": 2,
+    "q": "What is the purpose of ABS?",
+    "a": "To stop wheels locking during hard braking so the vehicle remains steerable and tyre grip is used well."
+   },
+   {
+    "id": "u3-t10-s2",
+    "marks": 3,
+    "q": "Name the components of an ABS and state the job of the ECU.",
+    "a": "Wheel speed sensors, ECU, hydraulic modulator (inlet and outlet valves), return pump and accumulator. The ECU reads the sensors and commands the valves."
+   },
+   {
+    "id": "u3-t10-s3",
+    "marks": 2,
+    "q": "What happens when the ABS releases pressure?",
+    "a": "The inlet valve closes and the outlet valve opens, caliper pressure drops, the pump returns fluid and the wheel speeds up."
+   },
+   {
+    "id": "u3-t10-s4",
+    "marks": 2,
+    "q": "Why does the pedal pulse during ABS?",
+    "a": "Because pressure is repeatedly released and re-applied, and the pulses are felt through the master cylinder."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t10-m1",
+    "marks": 1,
+    "q": "The ABS ECU gets information from",
+    "options": [
+     "the wheel speed sensors",
+     "the master cylinder piston",
+     "the compressor",
+     "the tyre pressure"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: it reads each wheel speed.",
+     "The master cylinder does not signal the ECU.",
+     "Compressors belong to air brakes.",
+     "Tyre pressure is not the ABS input."
+    ]
+   },
+   {
+    "id": "u3-t10-m2",
+    "marks": 1,
+    "q": "To reduce brake pressure the modulator",
+    "options": [
+     "opens the inlet valve and closes the outlet",
+     "closes the inlet valve and opens the outlet",
+     "opens both valves",
+     "closes both valves"
+    ],
+    "answer": 1,
+    "why": [
+     "That would raise pressure.",
+     "Correct: inlet closed, outlet open.",
+     "Both open would be unstable.",
+     "Both closed holds the pressure."
+    ]
+   },
+   {
+    "id": "u3-t10-m3",
+    "marks": 1,
+    "q": "ABS mainly improves",
+    "options": [
+     "tyre-road friction coefficient",
+     "steerability during hard braking",
+     "engine power",
+     "tyre life only"
+    ],
+    "answer": 1,
+    "why": [
+     "It cannot raise the coefficient of friction.",
+     "Correct: the wheels keep turning, so steering works.",
+     "It does not change engine power.",
+     "Tyre life is a side effect, not the aim."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t10-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "V = 30 m/s and wheel surface speed is 24 m/s. Find the braking slip.",
+    "given": [],
+    "find": "s",
+    "steps": [
+     {
+      "say": "Slip.",
+      "latex": "$$s=\\frac{V-\\omega r}{V}=\\frac{30-24}{30}=20\\%$$"
+     }
+    ],
+    "answer": {
+     "text": "20 %"
+    },
+    "check": [
+     {
+      "name": "s",
+      "py": "(30-24)/30*100",
+      "expect": 20,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Slip ratio, braking",
+      "latex": "$$s=\\frac{V-\\omega r}{V}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t10-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "A wheel slows from 100 rad/s to 60 rad/s in 0.08 s. Find the wheel deceleration.",
+    "given": [],
+    "find": "alpha_w",
+    "steps": [
+     {
+      "say": "Rate of change.",
+      "latex": "$$\\alpha_w=\\frac{\\Delta\\omega}{\\Delta t}=\\frac{100-60}{0.08}=500\\ \\mathrm{rad/s^2}$$"
+     }
+    ],
+    "answer": {
+     "text": "500 rad/s^2"
+    },
+    "check": [
+     {
+      "name": "aw",
+      "py": "(100-60)/0.08",
+      "expect": 500,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Wheel angular acceleration",
+      "latex": "$$\\alpha_w=\\frac{\\Delta\\omega}{\\Delta t}$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t10-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A car at 15 m/s has a wheel (r_dyn = 0.32 m) turning at 30 rad/s. Find the slip. Is it near lock?",
+    "given": [],
+    "find": "s",
+    "steps": [
+     {
+      "say": "Surface speed.",
+      "latex": "$$v_w=\\omega\\,r=9.6\\ \\mathrm{m/s}$$"
+     },
+     {
+      "say": "Slip.",
+      "latex": "$$s=\\frac{V-\\omega r}{V}=\\frac{15-9.6}{15}=36\\%$$"
+     }
+    ],
+    "answer": {
+     "text": "36 %: high slip, the ABS would release pressure"
+    },
+    "check": [
+     {
+      "name": "s",
+      "py": "(15-30*0.32)/15*100",
+      "expect": 36,
+      "tol": 0.001
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Wheel surface speed",
+      "latex": "$$v_w=\\omega\\,r$$"
+     },
+     {
+      "name": "Slip ratio, braking",
+      "latex": "$$s=\\frac{V-\\omega r}{V}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "ABS prevents wheel lock-up in hard braking, keeping the vehicle steerable.",
+   "Components: wheel speed sensors, ECU, hydraulic modulator (inlet and outlet solenoid valves), accumulator and return pump.",
+   "Control cycle: sense, release, hold, re-apply, repeated continuously.",
+   "Release means inlet closed, outlet open; the pump returns fluid.",
+   "ABS controls slip; it does not raise the tyre-road friction coefficient."
+  ],
+  "formulas": [
+   "u3-t10-F1",
+   "u3-t10-F2"
+  ],
+  "mustDraw": [
+   "u3-f25",
+   "u3-f26"
+  ],
+  "oneMinute": "ABS: wheel speed sensor sends signal to ECU; ECU commands modulator (inlet and outlet valves, pump, accumulator) to apply, hold or release caliper pressure. Release: inlet closed, outlet open. Repeats many times; wheel never locks, so steering works. Slip s = (V - omega r)/V."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 7 page 20 (ABS in brake types); journal Exp 4 p10",
+    "page": "p20"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler anti-lock brakes (PDF = printed + 9)",
+    "page": "printed p487, 495-497"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "Heisler p487, 495-497",
+  "instinct-notebook Unit 3 s10",
+  "lab journal Exp 4 p10 (nb17), lab manual Exp 7 p20"
+ ],
+ "gallery": [
+  {
+   "id": "u3-t10-g1",
+   "concept": "ABS: wheel speed sensors and electronic controller",
+   "search": "anti-lock braking system ECU wheel speed sensor hydraulic modulator",
+   "items": [
+    {
+     "file": "img/web/u3/bosch-abs-2-anti-lock-brake-controller-a.jpg",
+     "alt": "Early Bosch ABS-2 controller board",
+     "caption": "Controller reads wheel sensors and drives solenoid valves.",
+     "credit": {
+      "title": "File:Bosch ABS-2 anti-lock brake controller at CHM.jpg",
+      "author": "Tomwsulcer",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bosch_ABS-2_anti-lock_brake_controller_at_CHM.jpg"
+     }
+    }
+   ]
+  }
+ ]
+}

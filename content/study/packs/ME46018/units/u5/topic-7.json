@@ -1,0 +1,728 @@
+{
+ "id": "u5-t7",
+ "unit": "u5",
+ "order": 7,
+ "title": "Final drive, differential and 4WD",
+ "priority": "high",
+ "intro": {
+  "what": "The final drive is the last fixed gear reduction (a pinion driving a crown wheel) before the wheels. The differential lets the left and right wheels turn at different speeds in a corner. Limited-slip and locking differentials and four-wheel drive deal with poor grip.",
+  "why": "The outer wheel in a turn travels farther than the inner wheel. Without a differential one wheel would scrub and slip.",
+  "where": "Differential assembly with crown wheel and pinion tooth contact (2024 Q5d, 7 marks), labelled differential schematic (2025 Q5e, 7 marks), backlash and its measurement (2025 Q5a, 2 marks).",
+  "learn": [
+   "draw the open differential with all labels",
+   "explain tooth contact adjustment and backlash measurement",
+   "explain limited slip, locks and 2WD/4WD"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "What the final drive does",
+   "body": [
+    "The propeller shaft ends in a small bevel gear called the pinion. It meshes with a large crown wheel on the axle. This turns the drive through about 90 degrees and gives a permanent speed reduction, such as 4 to 1.",
+    "The crown wheel is bolted to the differential cage. So the final drive reduces speed and torque is raised by the same factor, and the differential then shares it between the two wheels."
+   ],
+   "terms": [
+    {
+     "t": "pinion",
+     "d": "small bevel gear on the end of the propeller shaft"
+    },
+    {
+     "t": "crown wheel",
+     "d": "large ring gear driven by the pinion, fixed to the cage"
+    }
+   ]
+  },
+  {
+   "h": "Why wheels need a differential",
+   "body": [
+    "In a turn the outer wheel covers a bigger arc than the inner one, so it must turn faster. If both wheels were on one solid shaft, one would have to slip.",
+    "The differential splits the drive so each wheel can turn at its own speed while both are driven."
+   ],
+   "analogy": "Two people carrying a long plank round a bend: the outer person walks faster, but both keep pushing."
+  },
+  {
+   "h": "How an open differential works",
+   "body": [
+    "The crown wheel turns the cage. The cage carries a cross-pin on which small spider (planet) gears turn. They mesh with two side gears, one on each driveshaft.",
+    "In a straight line the spider gears do not spin on their pins; the side gears turn with the cage. In a turn, the spider gears rotate on their pins, so one side gear gains as much speed as the other loses relative to the cage."
+   ],
+   "terms": [
+    {
+     "t": "cage (carrier)",
+     "d": "housing fixed to the crown wheel, carrying the cross-pin"
+    },
+    {
+     "t": "side gear",
+     "d": "bevel gear splined to the driveshaft"
+    },
+    {
+     "t": "spider gear",
+     "d": "small bevel gear turning on the cross-pin; also called planet gear"
+    }
+   ]
+  },
+  {
+   "h": "The weakness: grip",
+   "body": [
+    "An open differential gives equal torque to both wheels. If one wheel is on ice and can only carry a little torque, the other wheel gets no more than that. The car can stay stuck.",
+    "A limited-slip differential (clutch plates and a pressure cam ring) resists large speed differences. A lock couples the two shafts together. Both help in mud or snow, but a lock on dry road makes tyres scrub."
+   ],
+   "terms": [
+    {
+     "t": "limited slip differential",
+     "d": "differential that resists relative wheel motion with friction clutches, but still allows some"
+    },
+    {
+     "t": "differential lock",
+     "d": "coupling that forces both wheels to turn together"
+    }
+   ]
+  },
+  {
+   "h": "Backlash and tooth contact",
+   "body": [
+    "Backlash is the small free clearance between meshing teeth. A dial indicator is fixed to the housing with its probe on a crown wheel tooth; the pinion is held and the crown wheel is rocked gently; the indicator travel is the backlash.",
+    "Tooth contact is checked by painting marking compound on the teeth and turning the gears under light resistance. The pattern must lie evenly in the middle of the tooth."
+   ]
+  },
+  {
+   "h": "2WD and 4WD",
+   "body": [
+    "Four-wheel drive sends drive to both axles. Because the front and back axles travel different distances in a turn, a centre differential or a suitable coupling is used between them, in addition to the left-right differential on each axle.",
+    "A rigid front-to-rear lock on a firm road can wind up the driveline. The torque split between axles is design dependent, not always 25 percent per wheel."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f18",
+   "kind": "img",
+   "src": "img/notebook/nb34.jpg",
+   "alt": "Hand-drawn open differential: propeller shaft, bevel pinion, crown gear, side gears, spider gears, driveshaft, cage and pin",
+   "caption": "Lab manual Exp 5 Fig: open differential. This is the labelled drawing the 7-mark questions ask for.",
+   "explain": [
+    "Top: Propeller shaft ending in the Bevel pinion.",
+    "The pinion meshes with the Crown gear, which is fixed to the Cage (the rectangle).",
+    "Inside the cage: Spider gears on a Pin fixed in the cage, and Side gears connected to the Driveshaft on each side.",
+    "Driveshaft runs horizontally out of the cage to each wheel."
+   ],
+   "source": "lab manual differential experiment"
+  },
+  {
+   "id": "u5-f19",
+   "kind": "img",
+   "src": "img/notebook/nb35.jpg",
+   "alt": "Hand-drawn limited slip differential: propeller shaft, final pinion gear, pressure cam ring, clutch plates, LSD case and driveshaft",
+   "caption": "Lab manual Exp 5: limited slip differential with a friction clutch pack.",
+   "explain": [
+    "Top: Propeller shaft and Final pinion gear.",
+    "In the case: Pressure (CAM) ring and Clutch plates inside the LSD case.",
+    "Driveshafts leave from the case on both sides with arrows for rotation.",
+    "The clutch plates resist large speed difference between the two driveshafts."
+   ],
+   "source": "lab manual differential experiment"
+  },
+  {
+   "id": "u5-f20",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 340 180' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f20' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='40' y='30' width='220' height='90' fill='var(--c1)' fill-opacity='0.15'/><line x1='40' y1='75' x2='260' y2='75' stroke-dasharray='5 3'/><ellipse cx='150' cy='75' rx='60' ry='22' fill='var(--c3)' fill-opacity='0.55'/><text x='150' y='79' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>contact patch</text><text x='150' y='22' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>tip (top land)</text><text x='150' y='138' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>root</text><text x='20' y='55' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>face</text><text x='20' y='100' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>flank</text><text x='280' y='75' text-anchor='start' fill='currentColor' stroke='none' font-size='10'>pitch line</text><text x='60' y='152' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>toe (inner end)</text><text x='240' y='152' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>heel (outer end)</text><text x='150' y='170' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>Tooth height: face above the pitch line, flank below. Tooth length: toe to heel.</text></svg>",
+   "alt": "One crown wheel tooth seen from the side: face, flank, toe, heel, pitch line and a contact patch in the middle",
+   "caption": "Crown wheel tooth with a well-spread contact patch, schematic.",
+   "explain": [
+    "The tooth is shown flat: height runs top to bottom, length runs left to right.",
+    "Face is the working surface above the pitch line, flank the surface below it.",
+    "Toe is the inner end of the tooth and heel the outer end.",
+    "A good contact patch lies in the middle of the tooth and does not reach the edges, tip or root."
+   ],
+   "source": "own simplified schematic"
+  },
+  {
+   "id": "u5-f26",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 350 200' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><path d='M30 170 L30 140 L60 140 L70 110 L100 110 L110 140 L150 140 L160 110 L190 110 L200 140 L240 140 L250 110 L280 110 L290 140 L310 140 L310 170 Z' fill='var(--c1)' fill-opacity='0.15'/><path d='M118 40 L152 40 L150 125 L120 125 Z' fill='var(--c3)' fill-opacity='0.35'/><line x1='312' y1='125' x2='284' y2='125' stroke-width='2.5'/><rect x='312' y='105' width='36' height='40'/><circle cx='330' cy='85' r='14'/><line x1='330' y1='85' x2='336' y2='78'/><line x1='330' y1='99' x2='330' y2='105'/><line x1='95' y1='185' x2='255' y2='185'/><path d='M95 185 L103 181 M95 185 L103 189 M255 185 L247 181 M255 185 L247 189'/><text x='135' y='32' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>pinion tooth (held still)</text><text x='60' y='100' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>crown wheel tooth</text><text x='318' y='62' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>dial indicator</text><text x='348' y='182' text-anchor='end' fill='currentColor' stroke='none' font-size='10'>probe on tooth</text><text x='175' y='198' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>rock the crown wheel to and fro: indicator travel = backlash</text></svg>",
+   "alt": "Schematic of measuring gear backlash: a dial indicator probe touches a crown wheel tooth while the pinion is held and the crown wheel is rocked",
+   "caption": "Measuring backlash with a dial indicator, schematic (not to scale).",
+   "explain": [
+    "The pinion tooth is held still in the gap between two crown wheel teeth.",
+    "The dial indicator is fixed to the housing with its probe resting on a crown wheel tooth.",
+    "The crown wheel is rocked to and fro through its free movement; the indicator reading change is the backlash.",
+    "The reading is compared with the service-manual limit and repeated at several positions around the wheel."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Final drive: bevel pinion on the propeller shaft, crown wheel on the differential cage, bearings and housing.",
+   "Open differential: cage fixed to the crown wheel, cross-pin, 2 or 4 spider gears, two side gears splined to driveshafts.",
+   "LSD: pressure cam ring and clutch plates between the side gears and the case.",
+   "Lock: dog or pin that couples a half shaft to the cage."
+  ],
+  "working": [
+   "Pinion turns the crown wheel and the cage at a reduced speed.",
+   "In straight running the whole assembly turns as one with no spider rotation.",
+   "In a turn the spider gears spin on the pin so the side gears differ in speed; the sum of their speeds equals twice the cage speed.",
+   "On poor grip the open differential cannot send more torque than the weaker wheel can use; LSD or lock restores traction."
+  ],
+  "types": [
+   {
+    "name": "Open differential",
+    "desc": "free speed difference, equal torque"
+   },
+   {
+    "name": "Limited slip differential",
+    "desc": "friction plates resist excessive speed difference"
+   },
+   {
+    "name": "Differential lock",
+    "desc": "positive coupling of the shafts"
+   },
+   {
+    "name": "Centre differential (4WD)",
+    "desc": "allows front/rear speed difference between axles"
+   }
+  ],
+  "functions": [
+   "final speed reduction and torque increase",
+   "turn the drive through about 90 degrees",
+   "allow different wheel speeds in a turn"
+  ],
+  "advantages": [
+   "open: simple, cheap, smooth in turns",
+   "LSD: better traction, still allows turning",
+   "lock: maximum traction off-road"
+  ],
+  "disadvantages": [
+   "open: loses drive when one wheel slips",
+   "LSD: wear of plates",
+   "lock: tyre scrub and driveline wind-up on firm ground"
+  ],
+  "applications": [
+   "every driven axle (open); sports cars and off-road vehicles (LSD, lock, 4WD)"
+  ],
+  "terms": [
+   "pinion",
+   "crown wheel",
+   "cage",
+   "spider gear",
+   "side gear",
+   "backlash",
+   "dial indicator",
+   "limited slip",
+   "centre differential",
+   "tooth contact"
+  ]
+ },
+ "definitions": {
+  "dense": "The differential is a gear mechanism between the driven wheels that divides the final-drive torque equally while allowing the two wheels to rotate at different speeds, the sum of their speeds being twice the cage speed.",
+  "book": "Heisler pp226-238 and 256-258: the final drive gives a permanent reduction; the crownwheel is fastened to the cage and the differential permits different left and right wheel speeds (paraphrased).",
+  "simple": "A set of gears between the two driven wheels that lets them turn at different speeds in a turn while both still get drive.",
+  "real": "Like a seesaw of speed: when one wheel gains speed the other loses the same amount."
+ },
+ "formulas": [
+  {
+   "id": "u5-t7-F1",
+   "name": "Final drive ratio and cage speed",
+   "latex": "$$i_f=\\frac{Z_{crown}}{Z_{pinion}},\\qquad N_{cage}=\\frac{N_{pinion}}{i_f}$$",
+   "symbols": [
+    {
+     "sym": "$Z$",
+     "meaning": "number of teeth",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$N$",
+     "meaning": "speed",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Speed or torque at the differential cage.",
+   "conditions": "No losses; crown wheel always larger so i_f above 1.",
+   "mistakes": [
+    "inverting the tooth counts"
+   ]
+  },
+  {
+   "id": "u5-t7-F2",
+   "name": "Differential speed relation",
+   "latex": "$$N_L+N_R=2N_{cage}$$",
+   "symbols": [
+    {
+     "sym": "$N_L,N_R$",
+     "meaning": "left and right wheel speeds",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$N_{cage}$",
+     "meaning": "cage speed",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Open, symmetric differential.",
+   "conditions": "Output torques are approximately equal; speeds differ.",
+   "mistakes": [
+    "saying torque is unequal in an ideal open differential",
+    "forgetting that speed lost by one wheel is gained by the other"
+   ]
+  },
+  {
+   "id": "u5-t7-F3",
+   "name": "Wheel speed ratio in a turn",
+   "latex": "$$\\frac{N_o}{N_i}=\\frac{R+t/2}{R-t/2}$$",
+   "symbols": [
+    {
+     "sym": "$R$",
+     "meaning": "radius of the path of the axle centre",
+     "unit": "m"
+    },
+    {
+     "sym": "$t$",
+     "meaning": "track width",
+     "unit": "m"
+    },
+    {
+     "sym": "$N_o,N_i$",
+     "meaning": "outer and inner wheel speeds",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Splitting cage speed between the wheels in a steady turn.",
+   "conditions": "No slip; same rolling radius on both wheels.",
+   "mistakes": [
+    "using the radius of the outer wheel for R"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t7-e1",
+   "level": "easy",
+   "question": "The cage turns at 100 rpm and the inner wheel turns at 80 rpm. Find the outer wheel speed.",
+   "given": [
+    {
+     "sym": "$N_{cage}$",
+     "val": "100",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$N_i$",
+     "val": "80",
+     "unit": "rpm"
+    }
+   ],
+   "find": "N outer",
+   "formulaRef": "u5-t7-F2",
+   "why": "Wheel speeds add up to twice the cage speed.",
+   "steps": [
+    {
+     "say": "Apply the relation.",
+     "latex": "$$N_o=2N_{cage}-N_i=2\\times 100-80=120\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "120 rpm"
+   },
+   "interpret": "The outer wheel gains exactly what the inner wheel loses.",
+   "check": [
+    {
+     "name": "No",
+     "py": "2*100-80",
+     "expect": 120,
+     "tol": 0.24
+    }
+   ],
+   "source": "notebook example"
+  },
+  {
+   "id": "u5-t7-e2",
+   "level": "exam",
+   "question": "A rear axle has pinion 10 teeth and crown wheel 41 teeth. The pinion turns at 2400 rpm. The car turns on a path of radius 8 m (axle centre), track 1.4 m. Find the cage speed and the outer and inner wheel speeds.",
+   "given": [
+    {
+     "sym": "$Z_p$",
+     "val": "10",
+     "unit": ""
+    },
+    {
+     "sym": "$Z_c$",
+     "val": "41",
+     "unit": ""
+    },
+    {
+     "sym": "$N_p$",
+     "val": "2400",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$R$",
+     "val": "8",
+     "unit": "m"
+    },
+    {
+     "sym": "$t$",
+     "val": "1.4",
+     "unit": "m"
+    }
+   ],
+   "find": "N cage, N outer, N inner",
+   "formulaRef": "u5-t7-F2",
+   "why": "Cage speed from the final drive, then the sum rule with the geometric speed ratio.",
+   "steps": [
+    {
+     "say": "Final drive ratio.",
+     "latex": "$$i_f=\\frac{Z_{crown}}{Z_{pinion}}=\\frac{41}{10}=4.1$$"
+    },
+    {
+     "say": "Cage speed.",
+     "latex": "$$N_{cage}=\\frac{N_{pinion}}{i_f}=\\frac{2400}{4.1}=585.37\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Speed ratio of the wheels.",
+     "latex": "$$\\frac{N_o}{N_i}=\\frac{R+t/2}{R-t/2}=\\frac{8+0.7}{8-0.7}=1.1918$$"
+    },
+    {
+     "say": "Sum rule N_o + N_i = 2 N_cage, so N_i = 2 N_cage / (1 + ratio).",
+     "latex": "$$N_i=\\frac{2N_{cage}}{1+N_o/N_i}=534.15,\\quad N_o=2N_{cage}-N_i=636.59\\ \\mathrm{rpm}$$"
+    }
+   ],
+   "answer": {
+    "text": "Cage 585.4 rpm, outer 636.6 rpm, inner 534.1 rpm"
+   },
+   "interpret": "Outer wheel faster, inner slower; the average of the two equals the cage speed.",
+   "check": [
+    {
+     "name": "cage",
+     "py": "2400/4.1",
+     "expect": 585.365854,
+     "tol": 1.170732
+    },
+    {
+     "name": "No",
+     "py": "2*(2400/4.1)*(8.7/7.3)/(1+8.7/7.3)",
+     "expect": 636.585366,
+     "tol": 1.273171
+    },
+    {
+     "name": "Ni",
+     "py": "2*(2400/4.1)/(1+8.7/7.3)",
+     "expect": 534.146341,
+     "tol": 1.068293
+    },
+    {
+     "name": "sum",
+     "py": "2*(2400/4.1)*(8.7/7.3)/(1+8.7/7.3)+2*(2400/4.1)/(1+8.7/7.3)-2*(2400/4.1)",
+     "expect": -0.0,
+     "tol": 0.01
+    }
+   ],
+   "source": "own"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Backlash: the free clearance between meshing tooth flanks. Measure with a dial indicator on the housing, probe on a crown wheel tooth, pinion held, crown wheel rocked; the indicator travel is the backlash.",
+   "keywords": [
+    "clearance",
+    "dial indicator",
+    "rock"
+   ],
+   "drawing": "Tooth pair with a gap, indicator on the tooth."
+  },
+  "three": {
+   "format": "Explain differential action in a turn with N_L + N_R = 2 N_cage and a numeric example.",
+   "keywords": [
+    "spider gear",
+    "side gear",
+    "cage"
+   ],
+   "drawing": "Simplified differential."
+  },
+  "seven": {
+   "format": "Draw the differential assembly, label all parts, explain working in a turn, and describe how correct crown wheel and pinion tooth contact is obtained.",
+   "keywords": [
+    "bevel pinion",
+    "crown wheel",
+    "cage",
+    "spider gear",
+    "side gear",
+    "driveshaft",
+    "backlash",
+    "pinion depth",
+    "marking compound",
+    "heel",
+    "toe",
+    "face",
+    "flank"
+   ],
+   "drawing": "Lab manual open differential (u5-f18) and the tooth contact figure (u5-f20); mention LSD (u5-f19) if asked.",
+   "structure": [
+    "purpose",
+    "labelled drawing",
+    "working in a straight line and in a turn",
+    "tooth contact procedure: pinion depth and bearing preload, crown wheel position and backlash, marking compound, inspect pattern",
+    "closing line"
+   ]
+  },
+  "mistakes": [
+   "confusing the crown wheel with the side gear",
+   "saying the differential sends more torque to the slipping wheel",
+   "forgetting backlash and preload when adjusting contact",
+   "mixing face and flank or heel and toe"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t7-s1",
+    "marks": 2,
+    "q": "What is gear backlash and how is it measured?",
+    "a": "Backlash is the free clearance between meshing tooth flanks. Fix a dial indicator to the housing, probe on a crown wheel tooth, hold the pinion, rock the crown wheel through its free movement and read the travel."
+   },
+   {
+    "id": "u5-t7-s2",
+    "marks": 2,
+    "q": "Why is a differential needed?",
+    "a": "In a turn the outer wheel travels farther than the inner, so the wheels must turn at different speeds while both are driven."
+   },
+   {
+    "id": "u5-t7-s3",
+    "marks": 3,
+    "q": "How is proper tooth contact between crown wheel and pinion achieved?",
+    "a": "Set pinion depth and bearing preload, adjust crown wheel position and backlash, apply marking compound, turn under light resistance in both directions and check that the pattern is centred on the tooth; pinion depth chiefly moves contact in height, crown wheel position along the length."
+   },
+   {
+    "id": "u5-t7-s4",
+    "marks": 2,
+    "q": "State one difference between a limited slip differential and a lock.",
+    "a": "An LSD resists excessive speed difference through friction clutches but still allows some; a lock rigidly couples the shafts so both turn together."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t7-m1",
+    "marks": 1,
+    "q": "For an open differential N_L + N_R equals",
+    "options": [
+     "N_cage",
+     "2 N_cage",
+     "N_cage / 2",
+     "zero"
+    ],
+    "answer": 1,
+    "why": [
+     "Half the sum is the cage speed.",
+     "Correct.",
+     "Wrong factor.",
+     "Only when the wheels turn opposite and equally, not in a normal drive."
+    ]
+   },
+   {
+    "id": "u5-t7-m2",
+    "marks": 1,
+    "q": "Heel and toe describe",
+    "options": [
+     "tooth height",
+     "tooth length ends",
+     "backlash",
+     "preload"
+    ],
+    "answer": 1,
+    "why": [
+     "Height uses face and flank.",
+     "Correct: heel outer, toe inner end of the tooth.",
+     "Backlash is a clearance.",
+     "Preload is a bearing force."
+    ]
+   },
+   {
+    "id": "u5-t7-m3",
+    "marks": 1,
+    "q": "An open differential on ice, with one wheel spinning, gives",
+    "options": [
+     "all torque to the good wheel",
+     "about equal low torque to both",
+     "more torque to the spinning wheel",
+     "no torque"
+    ],
+    "answer": 1,
+    "why": [
+     "Torque is limited by the weaker wheel.",
+     "Correct: equal torque, limited by the slipping wheel.",
+     "It does not choose to send more to it.",
+     "Torque is not zero, just low."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t7-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "Pinion 9 teeth, crown wheel 37 teeth, pinion speed 3000 rpm. In a turn the outer wheel runs at 780 rpm. Find the cage speed and the inner wheel speed.",
+    "given": [],
+    "find": "N cage, N inner",
+    "steps": [
+     {
+      "say": "Cage speed.",
+      "latex": "$$N_{cage}=\\frac{N_{pinion}}{i_f}=\\frac{3000}{37/9}=729.7\\ \\mathrm{rpm}$$"
+     },
+     {
+      "say": "Inner wheel.",
+      "latex": "$$N_i=2N_{cage}-N_o=2N_{cage}-780=679.5\\ \\mathrm{rpm}$$"
+     }
+    ],
+    "answer": {
+     "text": "Cage 729.7 rpm, inner wheel 679.5 rpm"
+    },
+    "check": [
+     {
+      "name": "cage",
+      "py": "3000/(37/9)",
+      "expect": 729.72973,
+      "tol": 1.459459
+     },
+     {
+      "name": "Ni",
+      "py": "2*3000/(37/9)-780",
+      "expect": 679.459459,
+      "tol": 1.358919
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Cage speed",
+      "latex": "$$N_{cage}=\\frac{N_{pinion}}{i_f}$$"
+     },
+     {
+      "name": "Differential sum rule",
+      "latex": "$$N_L+N_R=2N_{cage}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The final drive pinion and crown wheel turn the drive through 90 degrees and give a permanent reduction.",
+   "The differential lets wheels turn at different speeds: N_L + N_R = 2 N_cage, with about equal torque.",
+   "An open differential loses drive when one wheel has poor grip; LSD resists slip with friction plates, a lock couples the shafts.",
+   "Backlash is the clearance between teeth, measured with a dial indicator on the crown wheel with the pinion held.",
+   "Tooth contact is set with pinion depth, crown wheel position, preload, marking compound; the patch must lie in the middle of the tooth."
+  ],
+  "formulas": [
+   "u5-t7-F1",
+   "u5-t7-F2",
+   "u5-t7-F3"
+  ],
+  "mustDraw": [
+   "u5-f18",
+   "u5-f20",
+   "u5-f19"
+  ],
+  "oneMinute": "Draw the open differential: propeller shaft, bevel pinion, crown wheel, cage, pin, spider gears, side gears, driveshafts. N_L + N_R = 2 N_cage. LSD: pressure cam ring and clutch plates. Backlash: dial indicator, hold pinion, rock crown wheel. Contact: pinion depth sets height, crown wheel sets length, check with marking compound."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 5 differential gears",
+    "page": "p15"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler final drive, differential, 4WD",
+    "page": "printed p226-238, 254-258 (PDF p235-247, 263-267)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "24-5d",
+  "25-5a",
+  "25-5e"
+ ],
+ "sources": [
+  "lab manual differential experiment drawings",
+  "Heisler p226-238, 254-258",
+  "instinct notebook Unit 5 sections 6 and 7"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g15",
+   "concept": "Differential: open differential and final drive",
+   "search": "differential gear cutaway pinion side gears final drive",
+   "items": [
+    {
+     "file": "img/web/u5/open-differential-carrier.png",
+     "alt": "Photo of an opened differential carrier showing the bevel gears inside, with a red oval drawn around the rim area.",
+     "caption": "Look at the small pinion gears meshing with the side gears inside the carrier.",
+     "credit": {
+      "title": "File:Differential lock.png",
+      "author": "Jemand an Tastatur",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Differential_lock.png"
+     }
+    },
+    {
+     "file": "img/web/u5/differential-cutaway-axle.jpg",
+     "alt": "Photo of a cut-open differential and axle housing with gears and bearings visible, cut surfaces painted red.",
+     "caption": "The cut shows the drive pinion, the gears in the carrier and the shafts going out to the wheels.",
+     "credit": {
+      "title": "File:Differentialgetriebe2.jpg",
+      "author": "DrJunge",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Differentialgetriebe2.jpg"
+     }
+    },
+    {
+     "file": "img/web/u5/rear-axle-differential-display.jpg",
+     "alt": "Photo of a rear axle display: a differential housing with a half shaft on each side and a propeller shaft joint at the left.",
+     "caption": "Propeller shaft in on one side, half shafts out to the wheels on the other.",
+     "credit": {
+      "title": "File:Subaru Crosstrek S-HEV rear differential.jpg",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Subaru_Crosstrek_S-HEV_rear_differential.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g16",
+   "concept": "Limited slip differential",
+   "search": "limited slip differential cutaway clutch pack cone",
+   "items": [
+    {
+     "file": "img/web/u5/limited-slip-diff-cutaway.jpg",
+     "alt": "Photo of a rear axle housing sectioned along its length so the differential assembly inside is visible, cut faces painted red.",
+     "caption": "A sectioned axle with the differential in the carrier. The file title says cone-type limited slip; compare it with the open unit.",
+     "credit": {
+      "title": "File:Limited slip diff cone.jpg",
+      "author": "RB30DE",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Limited_slip_diff_cone.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g17",
+   "concept": "Centre differential for four-wheel drive",
+   "search": "centre differential Torsen four wheel drive gears",
+   "items": [
+    {
+     "file": "img/web/u5/torsen-style-differential-housing.jpeg",
+     "alt": "Photo of a cylindrical differential housing with a window cut out so meshing gears are visible, a bearing at the top.",
+     "caption": "A gear-type differential housing seen through a cut window; the file is titled as part of an Audi quattro system.",
+     "credit": {
+      "title": "File:Audi quattro AWD system.jpeg",
+      "author": "NocturnalA6 2.7",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Audi_quattro_AWD_system.jpeg"
+     }
+    }
+   ]
+  }
+ ]
+}

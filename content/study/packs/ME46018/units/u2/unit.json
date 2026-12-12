@@ -1,0 +1,339 @@
+{
+ "id": "u2",
+ "no": 2,
+ "title": "Steering & Suspension",
+ "syllabus": "Handling/steering: steady-state handling, steering gearbox/power steering/linkages/joints; camber/swivel/castor, roll centres/anti-roll stiffness, independent suspension/MacPherson/Hotchkiss drive, springs and dampers.",
+ "blurb": "How the driver steers the wheels, what angles keep them straight, and how the suspension rolls and handles; mostly labelled sketches plus one roll or slip-angle numerical.",
+ "weight": "Q2 slot: 2+2+3 marks and one 7-mark (with OR). Sketches dominate; the numerical is the roll angle (2025) or turns/ratio at 2 marks, with steady-state slip angles in the mid-sem.",
+ "topicOrder": [
+  "u2-t1",
+  "u2-t2",
+  "u2-t3",
+  "u2-t4",
+  "u2-t5",
+  "u2-t6",
+  "u2-t7",
+  "u2-t8",
+  "u2-t9",
+  "u2-t10"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Steering ratio and turns lock to lock",
+   "formula": "$i=\\frac{360N}{\\theta_s}$",
+   "asked": [
+    "24-2b",
+    "25-2b"
+   ],
+   "how": "State the road-wheel sweep (80 degrees lock to lock), then convert between turns N and ratio i."
+  },
+  {
+   "id": "N2",
+   "name": "Body roll angle",
+   "formula": "$\\phi=\\frac{m a_y h}{K_f+K_r}$",
+   "asked": [
+    "25-2e"
+   ],
+   "how": "F = m ay, lever h = CG to roll axis (not CG height), add front and rear roll stiffness, divide."
+  },
+  {
+   "id": "N3",
+   "name": "Slip angles and understeer/oversteer",
+   "formula": "$\\alpha=\\frac{F}{C},\\ F_f=\\frac{m a_y b}{L},\\ F_r=\\frac{m a_y a}{L}$",
+   "asked": [
+    "m25-2"
+   ],
+   "how": "Lateral force m v^2/R, split by CG position, divide by axle cornering stiffness; alpha_f > alpha_r is understeer."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Steering ratio",
+    "latex": "$i=\\frac{360N}{\\theta_s}$",
+    "symbols": "i ratio, N turns lock to lock, theta_s road-wheel sweep in degrees (assume 80)"
+   },
+   {
+    "name": "Ackermann condition",
+    "latex": "$\\cot\\delta_o-\\cot\\delta_i=\\frac{t}{L}$",
+    "symbols": "delta_o outer, delta_i inner wheel angle, t kingpin track, L wheelbase (m)"
+   },
+   {
+    "name": "Self-aligning torque",
+    "latex": "$T=F_y\\,t_p$",
+    "symbols": "Fy lateral tyre force (N), t_p pneumatic trail (m), T in Nm"
+   },
+   {
+    "name": "Roll angle",
+    "latex": "$\\phi=\\frac{m a_y h}{K_f+K_r}$",
+    "symbols": "m kg, ay m/s2, h CG to roll axis (m), K roll stiffness (Nm/deg)"
+   },
+   {
+    "name": "Slip angle",
+    "latex": "$\\alpha=\\frac{F}{C}$",
+    "symbols": "F axle lateral force (N), C axle cornering stiffness (N/deg)"
+   },
+   {
+    "name": "Natural frequency from deflection",
+    "latex": "$f=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{x}}$",
+    "symbols": "x static deflection (m), f in Hz"
+   },
+   {
+    "name": "Lateral acceleration",
+    "latex": "$a_y=\\frac{v^2}{R}$",
+    "symbols": "v m/s, R m"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Camber",
+    "def": "Tilt of the wheel plane from vertical seen from the front; positive when the top leans outward."
+   },
+   {
+    "term": "Kingpin inclination (KPI)",
+    "def": "Inward tilt of the steering axis from vertical in the front view."
+   },
+   {
+    "term": "Castor",
+    "def": "Backward tilt of the steering axis from vertical in the side view; gives self-centring trail."
+   },
+   {
+    "term": "Lateral reaction distance",
+    "def": "Scrub radius: sideways distance between steering-axis ground point and tyre centre."
+   },
+   {
+    "term": "Longitudinal reaction distance",
+    "def": "Castor trail: fore-aft distance between steering-axis ground point and tyre centre."
+   },
+   {
+    "term": "Toe",
+    "def": "Difference in front and rear distance between the two wheel centre planes seen from above."
+   },
+   {
+    "term": "Realigning couple",
+    "def": "Moment about the steering axis that returns the wheels to straight ahead."
+   },
+   {
+    "term": "Understeer",
+    "def": "Front slip angle greater than rear; the turn opens out and extra steering is needed."
+   },
+   {
+    "term": "Roll centre",
+    "def": "Point in the transverse plane about which the body rolls, found by instant-centre construction."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Steering linkage and layout",
+    "figure": "u2-f1",
+    "marks": "7",
+    "hint": "steering wheel, column, gearbox, drop arm, drag link, steering arms, track rod, stub axles, kingpins"
+   },
+   {
+    "title": "Ackermann principle",
+    "figure": "u2-f4",
+    "marks": "7",
+    "hint": "common centre O on rear axle line, delta_i, delta_o, t, L"
+   },
+   {
+    "title": "Knuckle joint and kingpin",
+    "figure": "u2-f2",
+    "marks": "2",
+    "hint": "yoke, kingpin, stub axle, thrust bearing, steering arm"
+   },
+   {
+    "title": "Castor, camber, KPI with reaction distances",
+    "figure": "u2-f10",
+    "marks": "2-3",
+    "hint": "front and side view with scrub radius and castor trail"
+   },
+   {
+    "title": "Roll centre constructions",
+    "figure": "u2-f17",
+    "marks": "7",
+    "hint": "double wishbone, MacPherson, semi-trailing, rigid axle with instant centres"
+   },
+   {
+    "title": "Coil spring on rear axle",
+    "figure": "u2-f26",
+    "marks": "3",
+    "hint": "coil spring, damper, trailing arm, Panhard rod"
+   }
+  ],
+  "repeatedPYQs": [
+   {
+    "pyq": "23-2d",
+    "note": "steering linkage; again as 2024 Q2(d) layout and 2025 Q2(d) with Ackermann"
+   },
+   {
+    "pyq": "23-2e",
+    "note": "roll centre sketches; extended in 2024 Q2(e) and mid-sem MST-I Q3"
+   },
+   {
+    "pyq": "23-2a",
+    "note": "KPI and castor; camber added in 2024 Q2(a), reaction distances in 2025 Q2(c)"
+   },
+   {
+    "pyq": "24-2b",
+    "note": "steering ratio and turns; inverted in 2025 Q2(b)"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Desired natural frequency of a suspension spring?",
+    "a": "About 1 to 1.5 Hz (walking frequency); rear slightly higher than front."
+   },
+   {
+    "q": "Turns of steering wheel for ratio 25 and 50?",
+    "a": "With 80 degree sweep: 5.56 and 11.11 turns lock to lock."
+   },
+   {
+    "q": "Define castor and KPI.",
+    "a": "Castor: backward tilt of steering axis, side view. KPI: inward tilt, front view."
+   },
+   {
+    "q": "Define camber.",
+    "a": "Tilt of wheel plane from vertical in front view; positive top outward."
+   },
+   {
+    "q": "Sketch a knuckle joint with kingpin.",
+    "a": "Yoke on axle beam, kingpin through yoke and stub axle eye, thrust bearing, steering arm."
+   },
+   {
+    "q": "What is the Ackermann condition?",
+    "a": "cot do - cot di = t/L; all wheel axes meet at one point on the rear axle line."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Steering system layout and linkages",
+    "steps": [
+     "Plan view of vehicle with front axle and stub axles",
+     "Steering wheel, column and gearbox",
+     "Drop arm and drag link to steering arm",
+     "Track rod between the two steering arms",
+     "Kingpins and ball joints marked",
+     "Rack and pinion variant",
+     "Labels"
+    ],
+    "keywords": [
+     "drop arm",
+     "drag link",
+     "track rod",
+     "steering arm",
+     "stub axle",
+     "kingpin",
+     "ball joint"
+    ]
+   },
+   {
+    "title": "Ackermann steering principle",
+    "steps": [
+     "Turning diagram with common centre on rear axle line",
+     "Inner angle greater than outer",
+     "Formula cot do - cot di = t/L",
+     "Trapezium with inward-angled arms approximates it"
+    ],
+    "keywords": [
+     "common centre",
+     "inner wheel",
+     "trapezium",
+     "t/L"
+    ]
+   },
+   {
+    "title": "Roll centre by construction",
+    "steps": [
+     "Draw wheels, body and ground line",
+     "Locate instant centre of each wheel",
+     "Join to contact point",
+     "Intersection on centreline is RC",
+     "Mark roll axis and CG"
+    ],
+    "keywords": [
+     "instant centre",
+     "contact point",
+     "roll centre",
+     "roll axis"
+    ]
+   },
+   {
+    "title": "Roll angle numerical",
+    "steps": [
+     "ay = a x g",
+     "F = m ay",
+     "M = F x h (CG to roll axis)",
+     "K = Kf + Kr",
+     "phi = M/K in degrees"
+    ],
+    "keywords": [
+     "roll stiffness",
+     "roll axis",
+     "lateral force"
+    ]
+   }
+  ],
+  "numericalPatterns": [
+   {
+    "type": "N1",
+    "recipe": "Write sweep assumption 80 degrees; i = 360N/80 or N = i x 80/360."
+   },
+   {
+    "type": "N2",
+    "recipe": "Use the CG to roll axis distance as the lever; add front and rear stiffness; answer in degrees."
+   },
+   {
+    "type": "N3",
+    "recipe": "Convert v to m/s, find m v^2/R, split by b/L and a/L, divide by axle stiffness, compare slip angles."
+   }
+  ],
+  "checklist": [
+   "State the 80 degree sweep before any steering-ratio answer",
+   "Draw front view and side view separately for castor, camber and KPI",
+   "Label scrub radius and castor trail on the sketch",
+   "Use CG to roll axis (not CG height) as the roll lever",
+   "Convert kgf to N (x 9.81) and per tyre to per axle",
+   "Draw the Ackermann common centre on the rear axle line",
+   "Mark instant centres in roll centre sketches"
+  ]
+ },
+ "crisp": [
+  {
+   "h": "Castor / camber / KPI (3m, ×3):",
+   "sub": [
+    "Camber: front view, the wheel tilted from vertical.",
+    "KPI: front view, the kingpin top tilted inward.",
+    "Castor: side view, the kingpin top tilted backward.",
+    "Scrub radius (lateral reaction distance) and castor trail (longitudinal) are the ground distances from the kingpin axis to the contact centre."
+   ]
+  },
+  {
+   "h": "Steering layout and linkages (7m, ×3): steering wheel, column, gearbox, drop arm, drag link, steering arm, track rod (behind the axle, arms angled inward, giving the Ackermann trapezium).",
+   "sub": [
+    "Ackermann condition: $\\cot\\delta_o - \\cot\\delta_i = w/L$ ($w$ = distance between kingpin centres).",
+    "Variants: rack and pinion; idler arm with centre link for independent suspension."
+   ]
+  },
+  {
+   "h": "Roll centre (7m, ×3): the point the body rolls about.",
+   "sub": [
+    "Rigid axle: at spring-seat height.",
+    "Double wishbone: extend both arms to meet at I, join I to the tyre contact point, and the crossing on the centreline is the roll centre (RC).",
+    "MacPherson strut: a line perpendicular to the strut at the top mount, extended until it meets the lower arm line at I, then the same construction."
+   ]
+  },
+  {
+   "h": "Realigning couple (3m): a moment that returns the wheels straight. Causes: pneumatic trail (lateral force × trail), castor trail, and KPI lifting the body.",
+   "sub": []
+  },
+  {
+   "h": "Knuckle joint (2m): Elliot type: a fork on the axle beam, with the knuckle and kingpin between the jaws, thrust bearing under the upper jaw, the stub axle carrying the wheel, and a steering arm. Reversed Elliot: the fork is on the stub axle. Lemoine: an L-shaped stub axle under a plain axle end.",
+   "sub": []
+  },
+  {
+   "h": "Desired natural frequency (2m): 1-1.5 Hz.",
+   "sub": []
+  }
+ ]
+}

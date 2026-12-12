@@ -1,0 +1,136 @@
+{
+ "id": "u1-t1",
+ "unit": "u1",
+ "order": 1,
+ "title": "FEM basics: model, steps, discretization, element, node, DOF, errors, limits",
+ "priority": "medium",
+ "intro": {
+  "what": "FEM replaces a continuous body with small elements joined at nodes, then solves for the unknowns at the nodes.",
+  "why": "The later units all use the same steps.",
+  "learn": [
+   "name the steps of FEM in order",
+   "define element, node and degree of freedom",
+   "state the main limits of FEM"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Model, simulation, prototype",
+   "body": [
+    "A model is an idealised version of a real system. A simulation runs that model on a computer. A prototype is a physical build."
+   ]
+  },
+  {
+   "h": "Discretization",
+   "body": [
+    "Discretization splits the domain into elements. Nodes are the points where elements meet. Each node carries degrees of freedom (DOF), the unknowns such as displacement or temperature."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "FEM approximates the solution of a boundary value problem by dividing the domain into finite elements joined at nodes, with unknowns at the nodes and interpolation inside each element.",
+  "book": "Finite element method: discretization of a continuum into elements, interpolation of the field inside each element by shape functions, and assembly into one global system.",
+  "simple": "Cut the object into small pieces, solve for the corners, then fill in between them.",
+  "real": "A bridge truss cut into bars, where the joint positions are the unknowns."
+ },
+ "exam": {
+  "format": "Definition or ordered list of steps.",
+  "keywords": [
+   "discretization",
+   "element",
+   "node",
+   "DOF",
+   "shape function",
+   "assembly",
+   "boundary conditions"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t1-s1",
+    "marks": 2,
+    "q": "Define element, node and degree of freedom.",
+    "a": "Element: a small piece of the domain. Node: a point where elements connect. DOF: an unknown value at a node, such as displacement or temperature."
+   },
+   {
+    "id": "u1-t1-s2",
+    "marks": 2,
+    "q": "Name the main steps of FEM.",
+    "a": "Discretize the domain, choose shape functions, derive element equations, assemble, apply boundary conditions, solve, post-process."
+   },
+   {
+    "id": "u1-t1-s3",
+    "marks": 3,
+    "q": "State two limits of FEM.",
+    "a": "Results are approximate and depend on mesh quality. Wrong boundary conditions or material data give wrong answers without warning."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t1-m1",
+    "marks": 1,
+    "q": "Which quantity is an unknown at a node?",
+    "options": [
+     "Element stiffness",
+     "Degree of freedom",
+     "Shape function",
+     "Gauss point"
+    ],
+    "answer": 1,
+    "why": [
+     "Stiffness is a property of an element, not a nodal unknown.",
+     "Correct: a DOF is the nodal unknown.",
+     "Shape functions interpolate the field; they are not nodal unknowns.",
+     "Gauss points are integration points inside an element."
+    ]
+   },
+   {
+    "id": "u1-t1-m2",
+    "marks": 1,
+    "q": "Which step joins element equations into one system?",
+    "options": [
+     "Discretization",
+     "Assembly",
+     "Post-processing",
+     "Mesh refinement"
+    ],
+    "answer": 1,
+    "why": [
+     "Discretization creates the elements before any equations exist.",
+     "Correct: assembly builds the global system.",
+     "Post-processing happens after the solve.",
+     "Refinement changes the mesh, not the joining step."
+    ]
+   },
+   {
+    "id": "u1-t1-m3",
+    "marks": 1,
+    "q": "The output of FEM is",
+    "options": [
+     "always an exact closed-form solution",
+     "an approximate solution",
+     "only buckling loads",
+     "only material data"
+    ],
+    "answer": 1,
+    "why": [
+     "Closed-form exactness is not the usual FEM output.",
+     "Correct: FEM gives approximate values that improve with mesh and interpolation order.",
+     "Buckling is one application, not the output type.",
+     "Material data is an input."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "FEM divides a body into elements joined at nodes.",
+   "Each node holds DOF, the unknowns solved for.",
+   "The steps run: discretize, shape functions, element equations, assemble, boundary conditions, solve.",
+   "Results are approximate and depend on the mesh.",
+   "Wrong boundary conditions or data give wrong answers silently."
+  ]
+ }
+}

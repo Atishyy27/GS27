@@ -19,14 +19,11 @@ import os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.normpath(os.path.join(HERE, "..", "public", "study"))
 
-# code -> clean deployed copy (made by the old site's dist step). me46327: the -new copy holds the 2 Dec scroll fixes.
-SITES = {
-    "me46018": "C:/tmp/me46018-x7k2q",
-    "me46020": "C:/tmp/me46020-fea9q",
-    "me46327": "C:/tmp/me46327-dsml4k-new",
-    "me46220": "C:/Users/Atishay Jain/Desktop/cfd-study",
-    "me46051": "C:/Users/Atishay Jain/Desktop/vnc-study",
-}
+# code -> site folder to copy. Since 12 Dec 2026 every site is made from its source pack in content/study by
+# content/study/tools/publish.py (build -> assemble -> extra), which writes content/study/out/<CODE>/ and then runs
+# this script. ME46018's pack has its textbook figures and textbook numericals removed (copyright).
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "content", "study", "out"))
+SITES = {c: os.path.join(OUT, c.upper()) for c in ("me46018", "me46020", "me46327", "me46220", "me46051")}
 
 # per-site files that were for one student's exam night, not for GS27 readers (print/ = 30 MB of PDFs whose
 # questions are already in the site; tasks/likely/check = personal plan pages, likely is inside Quick revise now)
@@ -39,7 +36,7 @@ DROP_LINKS = {"me46051": ("tasks.html", "print/", "likely.html"), "me46220": ("c
 ENGINE = os.path.normpath(os.path.join(HERE, "..", "study-engine"))
 ENGINE_TAG = "gs1"
 # per-site data fixes for GS27 hosting (absolute links that pointed at the old site's own root)
-DATA_FIX = {"me46327": [("data/course.js", '"revisionUrl": "/scroll"', '"revisionUrl": "scroll.html"')]}
+DATA_FIX = {}  # ME46327 revisionUrl is fixed in its pack now
 
 SKIP_NAMES = {".vercel", "vercel.json", "api", "package.json", "node_modules", "SCHEMA.md", "PAGES.md",
               "catalog.json", "catalog-pages.json", "manifest.json", ".DS_Store"}

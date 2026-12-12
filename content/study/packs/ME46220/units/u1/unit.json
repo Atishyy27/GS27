@@ -1,0 +1,183 @@
+{
+ "id": "u1",
+ "no": 1,
+ "title": "Governing equations, boundary conditions and type of PDE",
+ "syllabus": "Continuity, momentum, energy, boundary conditions, turbulence averaging, PDE types (elliptic, parabolic, hyperbolic)",
+ "blurb": "The flow chart of a CFD code, the general transport equation, boundary conditions, and classifying a second-order PDE with B^2 - 4AC.",
+ "weight": "One of five end-semester questions: 14 of 70 marks (part (a) 7 marks theory, then part (b) OR part (c), 7 marks each). MST-1 asks the same flow chart (4 marks) and the velocity-potential classification (6 marks).",
+ "topicOrder": [
+  "u1-t1",
+  "u1-t2",
+  "u1-t3"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Classify a second-order PDE",
+   "formula": "$B^2-4AC$",
+   "asked": [
+    "25-1b",
+    "25-1c",
+    "m26-2",
+    "a1-01"
+   ],
+   "how": "Read A, B, C from the coefficients of phi_xx, phi_xy, phi_yy. Compute B^2 - 4AC. Negative elliptic, zero parabolic, positive hyperbolic. Table the cases."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Discriminant",
+    "latex": "$B^2-4AC$",
+    "symbols": "A, B, C coefficients of phi_xx, phi_xy, phi_yy; < 0 elliptic, = 0 parabolic, > 0 hyperbolic"
+   },
+   {
+    "name": "Velocity-potential discriminant",
+    "latex": "$4(2M_\\infty^2-1)$",
+    "symbols": "M_inf free-stream Mach number; A = C = 1 - M^2, B = -2 M^2"
+   },
+   {
+    "name": "Euler-Tricomi discriminant",
+    "latex": "$-4x$",
+    "symbols": "A = 1, B = 0, C = x"
+   },
+   {
+    "name": "General transport equation",
+    "latex": "$\\dfrac{\\partial(\\rho\\phi)}{\\partial t}+\\nabla\\cdot(\\rho\\phi\\vec V)=S_\\phi+\\nabla\\cdot(\\Gamma\\nabla\\phi)$",
+    "symbols": "phi transported quantity; S source; Gamma diffusion coefficient"
+   },
+   {
+    "name": "Flux BC",
+    "latex": "$q''=-k\\dfrac{dT}{dx}$",
+    "symbols": "q'' heat flux; k conductivity; insulated means dT/dx = 0"
+   },
+   {
+    "name": "Robin BC",
+    "latex": "$-k\\dfrac{dT}{dx}=h(T-T_\\infty)$",
+    "symbols": "h heat transfer coefficient; T_inf fluid temperature"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "CFD",
+    "def": "Numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer."
+   },
+   {
+    "term": "Dirichlet BC",
+    "def": "The value of the variable is specified at the boundary."
+   },
+   {
+    "term": "Neumann BC",
+    "def": "The flux (gradient) is specified at the boundary; insulated means zero gradient."
+   },
+   {
+    "term": "Robin BC",
+    "def": "Convective condition relating gradient and value, -k dT/dx = h (T - T_inf)."
+   },
+   {
+    "term": "Elliptic / parabolic / hyperbolic",
+    "def": "Discriminant B^2 - 4AC negative / zero / positive."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "CFD code flow chart",
+    "hint": "three boxes with arrows: Pre-Processor (5 points), Solver (4 points), Post-Processing (3 points)"
+   },
+   {
+    "title": "Table of PDE type against the parameter",
+    "hint": "columns: case, parameter value, B^2 - 4AC, behaviour"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "Define CFD.",
+    "a": "Numerical simulation of fluid flow and heat transfer by solving the governing equations on a computer."
+   },
+   {
+    "q": "Name the three parts of a CFD code.",
+    "a": "Pre-processor, solver, post-processor."
+   },
+   {
+    "q": "State the discriminant rule.",
+    "a": "B^2 - 4AC < 0 elliptic, = 0 parabolic, > 0 hyperbolic."
+   },
+   {
+    "q": "Write the Robin condition at x = 0.",
+    "a": "-k dT/dx = h (T - T_inf)."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Flow chart of a CFD code (25-1a, m26-1)",
+    "steps": [
+     "three boxes with arrows: Pre-Processor, Solver, Post-Processing",
+     "pre-processor: domain, mesh, physical model, properties, initial and boundary conditions",
+     "solver: pressure-velocity coupling (SIMPLE, SIMPLEC, PISO), discretisation, convergence criterion, initialise",
+     "post-processor: vector and contour plots, line and surface plots, data file"
+    ],
+    "keywords": [
+     "pre-processor",
+     "solver",
+     "post-processor",
+     "SIMPLE",
+     "convergence"
+    ]
+   },
+   {
+    "title": "Type of a second-order PDE (25-1b, 25-1c, m26-2, a1-01)",
+    "steps": [
+     "write the equation and the general form",
+     "read A, B, C",
+     "compute B^2 - 4AC (velocity potential 4(2M^2 - 1), Euler-Tricomi -4x)",
+     "table of cases with value and type",
+     "one-line conclusion"
+    ],
+    "keywords": [
+     "B^2 - 4AC",
+     "elliptic",
+     "parabolic",
+     "hyperbolic",
+     "table"
+    ]
+   }
+  ],
+  "checklist": [
+   "Draw the three boxes before writing bullets",
+   "Write A, B and C before the discriminant",
+   "Use the discriminant, not the eigenvalue slide",
+   "Give D with its sign and the type in every case row"
+  ]
+ },
+ "map": [
+  {
+   "h": "★★★ CFD code flow chart: April 2025 Q1(a) and MST-1 Q1",
+   "sub": [
+    "25-1a (7 marks) = m26-1 (4 marks), same question",
+    "Pre-processor 5 points, solver 4, post-processor 3"
+   ]
+  },
+  {
+   "h": "★★★ Velocity-potential type: 3x (April 2025 Q1(c), MST-1 Q2, Assignment 1 Q1)",
+   "sub": [
+    "D = 4(2M^2 - 1)",
+    "April: M = 1/2, 1, 2 gives -2, 4, 28",
+    "MST-1: M = 1/2, 1/sqrt2, sqrt2 gives -2, 0, 12",
+    "A1: M = 1/sqrt2, 1, 2 gives 0, 4, 28"
+   ]
+  },
+  {
+   "h": "★★ Euler-Tricomi type: April 2025 Q1(b)",
+   "sub": [
+    "D = -4x; elliptic x > 0, parabolic x = 0, hyperbolic x < 0"
+   ]
+  },
+  {
+   "h": "★ Boundary conditions and the transport equation: short theory",
+   "sub": [
+    "Dirichlet, Neumann, Robin, interface",
+    "mass, momentum, energy from one equation"
+   ]
+  }
+ ]
+}

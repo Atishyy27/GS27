@@ -1,0 +1,136 @@
+{
+ "id": "u1-t2",
+ "unit": "u1",
+ "order": 2,
+ "title": "Eigenvalues, eigenvectors and eigen decomposition",
+ "priority": "high",
+ "intro": {
+  "what": "An eigenvector is a direction that a square matrix only stretches; the eigenvalue is the stretch factor.",
+  "why": "Eigen decomposition A = P D P^-1 shows what a matrix does in its own directions, and it is the base of PCA and the SVD.",
+  "learn": [
+   "solve det(A - lambda I) = 0",
+   "find each eigenvector from (A - lambda I) v = 0",
+   "build P, D, P^-1 and check A = P D P^-1"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Characteristic equation",
+   "body": [
+    "For a 2 x 2 matrix, det(A - lambda I) = 0 is a quadratic in lambda. Its roots are the eigenvalues. Check: their sum is the trace and their product is the determinant."
+   ]
+  },
+  {
+   "h": "Eigenvectors and P D P^-1",
+   "body": [
+    "Solve (A - lambda I) v = 0 for each lambda. Put the eigenvectors as columns of P and the eigenvalues on the diagonal of D. Then A = P D P^-1."
+   ]
+  }
+ ],
+ "figures": [],
+ "definitions": {
+  "dense": "For a square matrix A, an eigenvector v and eigenvalue lambda satisfy A v = lambda v with v nonzero. If A has independent eigenvectors, A = P D P^-1 with P the eigenvectors as columns and D diagonal.",
+  "book": "Characteristic equation det(A - lambda I) = 0; A = P D P^-1; trace = sum of eigenvalues, det = product.",
+  "simple": "The directions a matrix only stretches, and by how much.",
+  "real": "The main axes of a stretched rubber sheet."
+ },
+ "exam": {
+  "two": "State det(A - lambda I) = 0 and A v = lambda v, and give one geometric sentence.",
+  "three": "Characteristic equation, both eigenvalues, one eigenvector with its check.",
+  "seven": "Characteristic equation, both eigenvalues, both eigenvectors with checks, P, D, P^-1, check A = P D P^-1, geometry.",
+  "mistakes": [
+   "sign slip in (a - lambda)(d - lambda) - bc",
+   "not checking the eigenvector with A v = lambda v",
+   "P^-1 without the 1/det factor, or swapped entries",
+   "skipping the trace and determinant check"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u1-t2-s1",
+    "marks": 2,
+    "q": "Define an eigenvector and eigenvalue.",
+    "a": "A v = lambda v with v nonzero; v is an eigenvector and lambda its eigenvalue."
+   },
+   {
+    "id": "u1-t2-s2",
+    "marks": 2,
+    "q": "What do the eigenvalues of a 2 x 2 matrix sum to and multiply to?",
+    "a": "Sum = trace, product = determinant."
+   },
+   {
+    "id": "u1-t2-s3",
+    "marks": 3,
+    "q": "Why does A = P D P^-1 need independent eigenvectors?",
+    "a": "P must be invertible to form P^-1, so its columns (the eigenvectors) must be independent."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u1-t2-m1",
+    "marks": 1,
+    "q": "For A = [[2,0],[0,5]] the eigenvalues are",
+    "options": [
+     "2 and 5",
+     "2 and 0",
+     "7 and 0",
+     "1 and 10"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: a diagonal matrix has its diagonal entries as eigenvalues.",
+     "0 is not an eigenvalue here.",
+     "Sum is not an eigenvalue.",
+     "Not the diagonal entries."
+    ]
+   },
+   {
+    "id": "u1-t2-m2",
+    "marks": 1,
+    "q": "The eigenvalues of a matrix with trace 3 and determinant -4 are",
+    "options": [
+     "3 and -4",
+     "4 and -1",
+     "1 and -4",
+     "2 and -2"
+    ],
+    "answer": 1,
+    "why": [
+     "The trace is the sum, not the entry.",
+     "Correct: 4 + (-1) = 3 and 4 x (-1) = -4.",
+     "1 + (-4) = -3, not 3.",
+     "2 + (-2) = 0, not 3."
+    ]
+   },
+   {
+    "id": "u1-t2-m3",
+    "marks": 1,
+    "q": "A v = lambda v with lambda = 10 means A",
+    "options": [
+     "rotates v",
+     "stretches v by 10",
+     "sends v to zero",
+     "shifts v by 10"
+    ],
+    "answer": 1,
+    "why": [
+     "Rotation would change the direction.",
+     "Correct: the direction stays and the length is multiplied by 10.",
+     "Only a zero eigenvalue sends v to zero.",
+     "Eigenvalues scale, they do not shift."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "An eigenvector keeps its direction under A; the eigenvalue is the stretch.",
+   "Solve det(A - lambda I) = 0 for the eigenvalues.",
+   "Sum of eigenvalues = trace; product = determinant (a check).",
+   "A = P D P^-1 with eigenvectors in P and eigenvalues in D.",
+   "Always check A = P D P^-1 by multiplying back."
+  ],
+  "oneMinute": "Eigen decomposition finds the directions a square matrix only stretches. Solve the characteristic equation, find each eigenvector, build P and D, and multiply back to check."
+ }
+}

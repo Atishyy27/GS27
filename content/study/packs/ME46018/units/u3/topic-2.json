@@ -1,0 +1,331 @@
+{
+ "id": "u3-t2",
+ "unit": "u3",
+ "order": 2,
+ "title": "Tread patterns and applications",
+ "priority": "high",
+ "intro": {
+  "what": "The tread pattern is the shape of the grooves and blocks cut into the rubber that touches the road. Each pattern is chosen for one job: steering, driving, mud, snow or water.",
+  "why": "A tread-profile sketch was asked in all three end-semester papers (2023, 2024, 2025), always for 7 marks. It is the most repeated question in the unit.",
+  "where": "Steered truck wheels, driven truck wheels, off-road vehicles, earthmovers, tractors and winter car tyres.",
+  "learn": [
+   "Name what grooves, ribs, blocks and sipes do.",
+   "Draw and label the right pattern for steered, driven, off-road, earthmover, tractor and winter tyres.",
+   "Explain in one line why each pattern suits its job."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why the rubber has grooves at all",
+   "body": [
+    "If a smooth tyre rolls on a wet road, a film of water gets trapped between the tyre and the road and the car slides. Grooves give the water somewhere to go.",
+    "The edges of the blocks also bite into the road surface. More edges mean more grip on soft or slippery ground."
+   ],
+   "analogy": "Like the sole of a hiking boot against a plain leather shoe on a wet floor.",
+   "terms": [
+    {
+     "t": "groove",
+     "d": "channel cut in the tread that carries water away"
+    },
+    {
+     "t": "block",
+     "d": "raised piece of tread rubber between grooves"
+    },
+    {
+     "t": "rib",
+     "d": "raised band running round the tyre"
+    },
+    {
+     "t": "sipe",
+     "d": "thin slit cut in a block to give extra wiping edges"
+    }
+   ]
+  },
+  {
+   "h": "Ribs help steering, bars help driving",
+   "body": [
+    "Ribs run round the tyre in the direction of travel. They give lateral (sideways) support, so a steered wheel holds its line.",
+    "Transverse bars or blocks run across the tyre. Their edges push on the road and transmit driving and braking force. So a driven wheel gets more bar or block pattern.",
+    "Heavy off-road tyres use widely spaced blocks or diagonal bars so mud can fall out and the lugs can dig in."
+   ],
+   "terms": [
+    {
+     "t": "lateral",
+     "d": "sideways"
+    },
+    {
+     "t": "aquaplaning",
+     "d": "the tyre rides on a film of water and loses contact with the road"
+    }
+   ]
+  },
+  {
+   "h": "Which pattern for which job",
+   "body": [
+    "Steered wheel of a truck: mainly zig-zag ribs round the tyre. Good directional stability and sideways response.",
+    "Rear (driven) wheel of a truck: strong angled blocks across the tread to transmit driving and braking force.",
+    "Off-road or off/on-road: bold blocks with wide grooves. Earthmover or rough ground: very strong widely spaced blocks. Tractor or cross-country on soft soil: diagonal herringbone bars with open gaps for traction.",
+    "Winter: many exposed edges and fine cuts (sipes) to bite on snow and clear slush; some have moulded holes for metal studs."
+   ]
+  }
+ ],
+ "figures": [],
+ "academic": {
+  "construction": [
+   "Pattern is moulded into the tread rubber over the belt.",
+   "Parts: ribs, blocks, bars, grooves, sipes, shoulders."
+  ],
+  "working": [
+   "Water enters the grooves and is pushed out sideways and to the rear, keeping the blocks in contact with the road.",
+   "Block edges bite into the surface and transmit tractive and braking force.",
+   "Ribs resist sideways sliding; wide grooves shed mud and stones.",
+   "If water is deep and the vehicle is fast, hydrodynamic pressure in the water film can lift the tread off the road: aquaplaning."
+  ],
+  "types": [
+   {
+    "name": "Steered wheel (truck steer axle)",
+    "desc": "Mainly circumferential zig-zag ribs with channels; directional stability, lateral response."
+   },
+   {
+    "name": "Rear / drive wheel of commercial vehicle",
+    "desc": "Strong angled blocks with drainage gaps to transmit driving and braking force."
+   },
+   {
+    "name": "Off-road / off-on road",
+    "desc": "Bold separated blocks with wide grooves; usable on road and loose ground."
+   },
+   {
+    "name": "Earthmover / rough ground",
+    "desc": "Strong widely separated blocks that penetrate rough ground."
+   },
+   {
+    "name": "Tractor / cross-country",
+    "desc": "Diagonal herringbone bars with open gaps for traction on soft soil."
+   },
+   {
+    "name": "Winter",
+    "desc": "More exposed edges, grooves and sipes for snow and slush; some with stud holes."
+   }
+  ],
+  "functions": [
+   "Drain water and prevent aquaplaning.",
+   "Give edge bite for traction and braking.",
+   "Provide lateral stability for steering.",
+   "Shed mud and stones off-road."
+  ],
+  "advantages": [
+   "Ribs: stable, quiet, low rolling resistance.",
+   "Blocks and bars: strong traction on soft ground.",
+   "Sipes: grip on wet and icy surfaces."
+  ],
+  "disadvantages": [
+   "Big blocks: noisy and wear faster on hard roads.",
+   "Ribs alone: poor traction on mud.",
+   "No one pattern is best everywhere."
+  ],
+  "applications": [
+   "Truck steer axle, truck drive axle, off-road cars, earthmovers, tractors, winter cars."
+  ],
+  "terms": [
+   "groove",
+   "rib",
+   "block",
+   "bar",
+   "sipe",
+   "aquaplaning",
+   "lateral stability",
+   "traction",
+   "stud holes",
+   "herringbone"
+  ]
+ },
+ "definitions": {
+  "dense": "A tread pattern is the arrangement of ribs, blocks, bars, grooves and sipes in the tyre tread that provides water drainage, edge bite for traction and braking, and lateral stability, selected for the working surface.",
+  "book": "Heisler (printed p281-288, fig 8.22-8.27) shows that the pattern is selected for the working surface: ribs for directional support, transverse bars for longitudinal traction, grooves for drainage, sipes for extra wiping edges.",
+  "simple": "A tread pattern is the groove design on the tyre. Different jobs need different designs.",
+  "real": "A tractor tyre has big herringbone bars to dig into mud, while a truck steer-axle tyre has smooth zig-zag ribs to keep the lorry tracking straight on a wet highway."
+ },
+ "exam": {
+  "two": {
+   "format": "One small labelled sketch of one pattern plus one line on why it suits that vehicle.",
+   "keywords": [
+    "groove",
+    "rib",
+    "block",
+    "drainage",
+    "traction"
+   ],
+   "drawing": "One pattern, e.g. truck steer rib (figure u3-f3 h)."
+  },
+  "three": {
+   "format": "Sketch two patterns side by side and give one line each on the job: ribs for steering, blocks for drive.",
+   "keywords": [
+    "circumferential rib",
+    "transverse bar",
+    "lateral stability",
+    "drive force"
+   ],
+   "drawing": "Steer rib and drive block (u3-f3 h and i)."
+  },
+  "seven": {
+   "format": "Draw each requested pattern as a small neat square, label the grooves/ribs/blocks, and write two lines on why it suits the vehicle. 2025 asked five patterns: steered wheel, rear wheel of commercial vehicle, offroader, earthmover, winter. 2024 asked off-road, earthmoving, commercial. 2023 asked commercial, off-roader, tractor, winter.",
+   "keywords": [
+    "steer axle zig-zag rib",
+    "drive axle block",
+    "off/on road blocks",
+    "rough ground blocks",
+    "herringbone bars",
+    "sipes",
+    "stud holes"
+   ],
+   "drawing": "A grid of 4 to 5 labelled pattern squares copied from figures u3-f3 and u3-f4.",
+   "structure": [
+    "One line: purpose of tread pattern (drainage, bite, stability).",
+    "Neat grid of the requested patterns, each with a label.",
+    "Two lines under each: why this pattern suits the vehicle.",
+    "Closing line: pattern is chosen by working surface."
+   ]
+  },
+  "mistakes": [
+   "Drawing identical patterns for all vehicles.",
+   "Not labelling which pattern is which vehicle.",
+   "Writing the reason as 'for grip' only, with no mention of ribs, blocks or drainage."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t2-s1",
+    "marks": 2,
+    "q": "Why does a tyre tread have grooves?",
+    "a": "To drain water from under the contact patch so the blocks stay in contact with the road and to give edges that bite for traction."
+   },
+   {
+    "id": "u3-t2-s2",
+    "marks": 3,
+    "q": "Which tread patterns are used on the steered wheel and the driven wheel of a truck, and why?",
+    "a": "Steered wheel: circumferential zig-zag ribs for directional stability and lateral response. Driven wheel: strong angled blocks to transmit driving and braking force."
+   },
+   {
+    "id": "u3-t2-s3",
+    "marks": 2,
+    "q": "What is a sipe?",
+    "a": "A thin slit cut into a tread block that gives extra wiping edges for wet or icy grip."
+   },
+   {
+    "id": "u3-t2-s4",
+    "marks": 2,
+    "q": "What is aquaplaning?",
+    "a": "A condition where water pressure in a film between tyre and road supports the load, so the tread loses contact with the road."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t2-m1",
+    "marks": 1,
+    "q": "Which pattern best suits a tractor on soft soil?",
+    "options": [
+     "Continuous zig-zag ribs",
+     "Diagonal herringbone bars with open gaps",
+     "Fine sipes only",
+     "Smooth tread"
+    ],
+    "answer": 1,
+    "why": [
+     "Ribs suit a steered road wheel.",
+     "Correct: diagonal bars dig in and clear mud.",
+     "Sipes are for wet or icy roads, not soft soil traction.",
+     "A smooth tread has no bite or drainage."
+    ]
+   },
+   {
+    "id": "u3-t2-m2",
+    "marks": 1,
+    "q": "Circumferential ribs mainly provide",
+    "options": [
+     "lateral (sideways) support",
+     "driving force",
+     "mud clearing",
+     "extra rolling resistance"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: ribs run in the direction of travel and resist sideways slip.",
+     "Driving force comes from transverse bars and blocks.",
+     "Mud clearing is by wide grooves and open blocks.",
+     "Ribs are chosen for low resistance, not extra."
+    ]
+   },
+   {
+    "id": "u3-t2-m3",
+    "marks": 1,
+    "q": "A thin cut in a tread block giving extra wiping edges is a",
+    "options": [
+     "rib",
+     "bead",
+     "sipe",
+     "bar"
+    ],
+    "answer": 2,
+    "why": [
+     "A rib is a band round the tyre.",
+     "A bead is a steel ring at the rim.",
+     "Correct: sipes are fine slits in blocks.",
+     "A bar is a raised transverse bar of rubber."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Grooves drain water; block edges bite; ribs steady the steering; bars give drive force.",
+   "Truck steer axle: zig-zag ribs. Truck drive axle: strong angled blocks.",
+   "Off-road and earthmover: bold widely spaced blocks with wide grooves.",
+   "Tractor: diagonal herringbone bars with open gaps.",
+   "Winter: exposed edges and sipes (some with stud holes). One pattern never suits every surface."
+  ],
+  "formulas": [],
+  "mustDraw": [],
+  "oneMinute": "Tread = grooves for water, edges for bite. Ribs go round the tyre for lateral stability (steered wheel); blocks and bars go across for drive force (rear commercial wheel). Off-road: bold separated blocks. Earthmover: strong widely spaced blocks. Tractor: herringbone bars. Winter: sipes, many edges, stud holes in some."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "heisler",
+    "label": "Heisler tread patterns fig 8.22-8.27 (PDF = printed + 9)",
+    "page": "printed p281-288"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-3e",
+  "24-3d",
+  "25-3d"
+ ],
+ "sources": [
+  "Heisler p281-288 fig 8.25",
+  "instinct-notebook Unit 3 s6 and s12"
+ ],
+ "gap": "Source drawings are representative Heisler figures, not the exact class-note earthmover drawing; they are labelled as such. Compound chemistry (instinct s11) is not part of this tread topic.",
+ "gallery": [
+  {
+   "id": "u3-t2-g1",
+   "concept": "Tread pattern terms: ribs, grooves, sipes, pitches",
+   "search": "tire tread pattern ribs grooves sipes",
+   "items": [
+    {
+     "file": "img/web/u3/tread-pattern-design-nhtsa-the-pneumatic.png",
+     "alt": "Tread pattern design variables",
+     "caption": "Ribs, grooves, sipes and shoulder slots are the design variables.",
+     "credit": {
+      "title": "File:Tread pattern design -- NHTSA The Pneumatic Tire.png",
+      "author": "Employee of the U.S. Department of Transportation",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Tread_pattern_design_--_NHTSA_The_Pneumatic_Tire.png"
+     }
+    }
+   ]
+  }
+ ]
+}

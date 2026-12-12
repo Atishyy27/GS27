@@ -45,9 +45,18 @@ window.COURSE = {
   "storagePrefix": "me46051:",
   "asmtInPyq": true,
   "mergeRevision": true,
-  "navLinks": [{"label": "Unit sheets for ChatGPT (plain text)", "url": "text/all-units.txt"}],
   "pyqOrder": [
     "End-sem",
     "MST"
+  ],
+  "navLinks": [
+    {
+      "label": "Unit sheets for ChatGPT (plain text)",
+      "url": "text/all-units.txt"
+    }
+  ],
+  "extraData": [
+    "data/mocks.js",
+    "data/figs.js"
   ]
 };

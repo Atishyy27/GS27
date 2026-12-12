@@ -1,0 +1,467 @@
+ME46220 CFD study site, plain-text copy of #/mocks/1 (math in LaTeX between $ signs)
+
+Mock 1 (top weight)
+Mock 2 (top weight)
+Show all solutions
+Hide all
+SHRI G. S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE
+B.Tech. VII Semester (Mechanical Engineering) End Semester Examination: MOCK 1
+ME46220 COMPUTATIONAL FLUID DYNAMICS
+Time: 3 Hours
+Max. Marks: 70
+3 questions, 14 marks each: (a) theory 7 + (b) numerical 7.
+This mock: Top weight, part 1: velocity potential (asked 3x word for word), steady FDM (type asked 3x), SIMPLE 3-node (asked 2x word for word). Read each solution fully, then write it once.
+Every part shows its weight (how many times that question or type has been asked). Spend time in proportion.
+Every numerical is a real April 2025 / MST / assignment question with its original values, so if it repeats the numbers will match.
+Q.1 (Unit 1)
+(a)
+Draw the basic structure of computational fluid dynamics code using flow chart.2025 Q1(a), exact values. Weight: CFD-code flowchart: asked 2x (Apr 2025 Q1(a), MST-1 Q1)
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Draw the three-block flow chart of a CFD code (pre-processor, solver, post-processor) and write sir's points under each block.
+
+TERMS IN THE QUESTION
+Pre-processor
+Everything set before the run: domain, mesh, physical model, properties, initial and boundary conditions.
+Solver
+The numerical part: coupling method, discretisation, convergence criterion, initialisation, iteration.
+Post-processor
+Plots and data extraction to read the result.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+PICTURES
+Basic structure of a CFD code (flow chart)
+PRE-PROCESSOR
+- define the computational domain
+- generate the grid / mesh
+- select the physical model
+- define thermo-physical properties of fluid and solid
+- specify the initial and boundary conditions
+SOLVER
+- select the method for pressure-velocity coupling (SIMPLE, SIMPLEC, PISO)
+- specify the discretisation method (first-order accuracy)
+- set the convergence criterion for the solution
+- initialise the solution
+POST-PROCESSOR
+- generate vector and contour plots
+- plot line and 2-D surface plots
+- extract the post-script data file
+Basic structure of a CFD code, in sir's April 2025 order and wording. Draw this for Q1(a) (7 marks) and MST-1 Q1 (4 marks).
+BACKGROUND (HOW THE PART WORKS)
+A CFD program is like a three-room workflow: first you set up the problem, then the computer solves it, then you look at the pictures.
+The pre-processor is where you spend most human time: drawing the shape, making the mesh and entering the boundary conditions.
+The solver solves the discretised equations again and again until the change between two iterations is below the convergence criterion.
+The post-processor turns numbers into contour plots, vector plots and data files.
+
+Why this method. A CFD code always runs in the same order: set up the problem, solve it numerically, then look at the answer. The flow chart shows the data flowing in one direction through these three stages.
+
+ASSUMPTIONS
+Sir's April 2025 page 1 is followed word for word. The iteration until convergence is part of the solver box; he draws no separate loop.
+Exam answer
+WRITE
+Definition: the basic structure of a CFD code has three parts, joined in this order by arrows: Pre-Processor, Solver, Post-Processing. Draw three boxes, one below the other, with an arrow from each to the next.
+Box 1, Pre-Processor, (i) define the computational domain.
+(ii) Generate the grid / mesh.
+(iii) Select the physical model.
+(iv) Define the thermo-physical properties of fluid and solid.
+(v) Specify the initial and boundary conditions.
+Arrow down to Box 2, Solver, (i) select the solution method for pressure-velocity coupling, i.e. SIMPLE, SIMPLEC, PISO.
+(ii) Specify the discretisation method for first-order accuracy.
+(iii) Set the convergence criterion for the solution.
+(iv) Initialise the solution.
+Arrow down to Box 3, Post-Processing, (i) generate the vector and contour plots.
+(ii) Plot the line and 2-D surface plots.
+(iii) Extract the post-script data file.
+IN ONE LINE
+Flow chart: Pre-Processor (domain, mesh, physical model, properties, initial and boundary conditions), then Solver (pressure-velocity coupling SIMPLE/SIMPLEC/PISO, discretisation, convergence criterion, initialise), then Post-Processing (vector and contour plots, line and 2-D surface plots, post-script data file).
+
+Exam tip. Draw the three boxes first (that gets the diagram marks), then write the bullets in his order. Do not forget SIMPLE, SIMPLEC, PISO in the solver box.
+
+(b)
+Consider two-dimensional velocity-potential equation for compressible fluid flow is described as: (1 - M_inf^2) d2phi/dx2 - 2 M_inf^2 d2phi/dxdy + (1 - M_inf^2) d2phi/dy2 = 0, where M_inf is free stream Mach number. Predict the mathematical behaviour of this equation for (i) Subsonic flow [M_inf (= 1/2) < 1], (ii) Sonic flow [M_inf = 1/sqrt(2)] and (iii) Supersonic flow [M_inf (= sqrt(2)) > 1].2026 MST-1 Q2, exact values. Weight: Velocity-potential classification: asked 3x word for word (Apr 2025 Q1(c), MST-1 Q2, A1 Q1). TOP WEIGHT
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Find the type of the velocity-potential equation for M = 1/2, M = 1/sqrt2 (printed as sonic) and M = sqrt2, using B^2 - 4AC.
+
+TERMS IN THE QUESTION
+Discriminant
+$B^2-4AC=4(2M_\infty^2-1)$ for this equation.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Discriminant
+$B^2-4AC=4(2M_\infty^2-1)$
+where A = C = 1 - M^2, B = -2 M^2
+BACKGROUND (HOW THE PART WORKS)
+Same steps as the April question with different Mach numbers.
+At M = 1/sqrt2 the square M^2 is exactly 1/2, so 2 M^2 - 1 = 0 and the equation is parabolic.
+At M = sqrt2, M^2 = 2, so D = 4 x 3 = 12, hyperbolic.
+
+Why this method. Same method as April 2025: the sign of 4(2M^2 - 1) gives the type. The middle value M = 1/sqrt2 makes it exactly zero.
+
+ASSUMPTIONS
+The paper labels M = 1/sqrt2 as sonic; physically sonic is M = 1. The answer uses the value given and notes the label.
+Discriminant method. Sir's eigenvalue slide calls M = 1/sqrt2 hyperbolic because it puts B instead of B/2 in the matrix; use the discriminant result.
+
+Repeat note. Same equation and method as Q1(c) April 2025; Mach numbers 1/2, 1/sqrt2, sqrt2 are given
+
+Exam answer
+GIVEN
+$(1-M_\infty^2)\phi_{xx}-2M_\infty^2\phi_{xy}+(1-M_\infty^2)\phi_{yy}=0$
+$M_\infty=\tfrac12$ (subsonic), $M_\infty=\tfrac1{\sqrt2}$ (printed as sonic), $M_\infty=\sqrt2$ (supersonic)
+TO FIND
+type of the equation in each case
+SOLUTION
+2-D velocity-potential equation for compressible flow:
+$(1-M_\infty^2)\frac{\partial^2\phi}{\partial x^2}-2M_\infty^2\frac{\partial^2\phi}{\partial x\partial y}+(1-M_\infty^2)\frac{\partial^2\phi}{\partial y^2}=0\qquad (1)$
+General second-order differential equation:
+$A\frac{\partial^2\phi}{\partial x^2}+B\frac{\partial^2\phi}{\partial x\partial y}+C\frac{\partial^2\phi}{\partial y^2}=0\qquad (2)$
+Comparing (1) and (2):
+$A=1-M_\infty^2,\qquad B=-2M_\infty^2,\qquad C=1-M_\infty^2$
+Discriminant:
+$B^2-4AC=(-2M_\infty^2)^2-4(1-M_\infty^2)^2=4\left[(M_\infty^2)^2-(1-M_\infty^2)^2\right]=4(2M_\infty^2-1)$
+Rule: B^2 - 4AC < 0 elliptic; = 0 parabolic; > 0 hyperbolic.
+Case I, subsonic flow, $M_\infty=\tfrac12<1$ , $M_\infty^2=\tfrac14$ :
+$B^2-4AC=4\left[\tfrac1{16}-\tfrac9{16}\right]=4(2\cdot\tfrac14-1)=-2<0$
+Case II, printed as sonic flow, $M_\infty=\dfrac1{\sqrt2}$ , $M_\infty^2=\tfrac12$ :
+$B^2-4AC=4\left[\left(\tfrac12\right)^2-\left(\tfrac12\right)^2\right]=4(2\cdot\tfrac12-1)=0$
+Case III, supersonic flow, $M_\infty=\sqrt2>1$ , $M_\infty^2=2$ :
+$B^2-4AC=4\left[2^2-(-1)^2\right]=4(4-1)=12>0$
+Table: mathematical behaviour of the velocity-potential equation.
+$\begin{array}{c|l|c|l} \text{Case} & \text{Flow} & B^2-4AC=4(2M_\infty^2-1) & \text{Behaviour}\\ \hline \text{I} & \text{Subsonic, } M_\infty=\tfrac12<1 & -2<0 & \text{Elliptic PDE}\\ \text{II} & \text{Sonic (as printed), } M_\infty=\tfrac1{\sqrt2} & 0 & \text{Parabolic PDE}\\ \text{III} & \text{Supersonic, } M_\infty=\sqrt2>1 & 12>0 & \text{Hyperbolic PDE}\end{array}$
+Conclusion: elliptic for M = 1/2, parabolic for M = 1/sqrt2 and hyperbolic for M = sqrt2.
+Note: the paper calls M = 1/sqrt2 sonic. Write the value you are given and its D. For true sonic flow, M = 1, D = 4 > 0, so hyperbolic.
+ANSWER
+M = 1/2: D = -2, elliptic. M = 1/sqrt2: D = 0, parabolic. M = sqrt2: D = 12, hyperbolic.
+
+Exam tip. Do not skip the case M = 1/sqrt2: it is the one case that gives zero. State parabolic and add the one-line note about the label.
+
+Q.2 (Unit 2)
+(a)
+Explain the accuracy of finite difference solutions on basis of (i) Consistency (ii) Stability and (iii) Convergence.2025 Q2(a), exact values. Weight: Accuracy (consistency, stability, convergence): asked 1x (Apr 2025 Q2(a)); the only U2 theory ever asked
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Explain the three properties that decide whether a finite difference solution is accurate: consistency, stability and convergence. Write sir's definition for each, add one example, and finish with the Lax theorem.
+
+TERMS IN THE QUESTION
+Truncation error
+The part of the Taylor series dropped when a derivative is replaced by a difference.
+Round-off error
+Error from the finite number of digits a computer keeps.
+FDE and PDE
+Finite difference equation and partial differential equation.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+BACKGROUND (HOW THE PART WORKS)
+Consistency asks: is my equation the right one in the limit?
+Stability asks: if I make a tiny error, does it die or grow?
+Convergence asks: does the answer get better when I refine the grid? You get it for free when the first two hold.
+
+Why this method. A numerical answer can be wrong in three different ways: the equations may not represent the physics (consistency), small errors may grow (stability), or refining the grid may not improve the answer (convergence). Lax shows the third follows from the first two.
+
+ASSUMPTIONS
+Sir's slides write the truncation error only as H.O.T.; the orders O(dx) for forward and backward and O(dx^2) for central are deduced from the Taylor series (slide 100 gives only the three definitions and the Lax theorem).
+Exam answer
+WRITE
+Accuracy of a finite difference solution depends on three properties: consistency, stability and convergence.
+(i) Consistency: a finite difference equation (FDE) is consistent if it becomes the corresponding partial differential equation (PDE) as the grid size and time step approach zero, that is, the truncation errors are zero. FDE tends to PDE.
+Truncation error = PDE minus FDE. From the Taylor series, the central second difference has error O(dx^2) and the forward time difference O(dt), so the explicit and implicit schemes are consistent.
+(ii) Stability: a numerical scheme (that is, the finite difference scheme or the solution of the FDE) is stable if there is no amplification of the numerical perturbation due to the propagation of round-off errors.
+Example: the explicit scheme is stable only for Fo <= 1/2; if Fo > 1/2 the coefficient (1 - 2Fo) is negative and errors grow. The fully implicit scheme is stable for any Fo.
+(iii) Convergence: a finite difference scheme is convergent if its solution approaches that of the PDE as the grid size and time step tend to zero.
+Relation (Lax equivalence theorem, linear problems): consistency + stability = convergence.
+Total error = truncation (discretisation) error + round-off error; refining the grid reduces the first, and a stable scheme keeps the second under control.
+IN ONE LINE
+Consistency: FDE becomes the PDE as dx, dt tend to 0. Stability: round-off errors are not amplified. Convergence: the FD solution approaches the PDE solution as dx, dt tend to 0. Consistency + stability gives convergence (Lax).
+
+Exam tip. Write the three headings (i), (ii), (iii) with sir's sentences, end with the Lax line. Slip: describing stability as truncation error.
+
+(b)
+Consider one dimensional steady-state heat conduction with uniform heat generation of (1273 - T) W/m^3 in plane slab, which is governed by the following governing differential equation: k d2T/dx2 + q_G = 0, 0 cm <= x <= 50 cm, and subjected to boundary conditions: T at x = 0 cm = 373 K and q at x = 50 cm = 1000 W/m^2. Determine the steady-state temperature distribution in plane slab using finite difference method considering 5 equally spaced node points. Take k = 1 W/mK.2026 MST-1 Q3, exact values. Weight: Steady FDM with source: type asked 3x (MST-1 Q3, A1 Q2, Apr 2025 Q2(b)); MST-1 Q3 and A1 Q2 both have a T-dependent source + heater flux
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Steady conduction in a 50 cm slab with generation (1273 - T), T fixed at x = 0 and a heater flux of 1000 W/m^2 at x = 0.5 m. Find the node temperatures by FDM and Gauss elimination. Sir reads '5 equally spaced node points' as 5 divisions, which is 6 nodes.
+
+TERMS IN THE QUESTION
+Heater flux
+Heat flux entering the slab at x = L, so the one-sided row is T_N - T_(N-1) = q dx / k.
+q_G = 1273 - T
+Generation falls as T rises, so the T part goes to the diagonal: 2 + dx^2/k.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Interior equation with T-dependent source
+$-T_{i-1}+(2+\Delta x^2)T_i-T_{i+1}=1273\,\Delta x^2$
+where dx node spacing (m); k = 1
+Flux end
+$T_N-T_{N-1}=\frac{q\,\Delta x}{k}$
+where q = 1000 W/m^2 into the slab
+BACKGROUND (HOW THE PART WORKS)
+Temperature starts at 373 K and climbs towards the heater end.
+The heater pushes 1000 W/m^2 into the slab, which sets the slope near x = 0.5.
+Generation 1273 - T is smaller when the slab is hotter, so the diagonal is a little bigger than 2.
+
+Why this method. The 1273 part is a fixed source, and the -T part acts like a loss that is proportional to T, so it appears on the left with the other T_i terms. The heater end uses the first-order one-sided difference of the flux.
+
+ASSUMPTIONS
+'5 equally spaced node points' is read as 5 divisions, 6 nodes (sir's rule and his slides S58 to S68).
+Literal reading, 5 nodes, dx = 0.125 m: diagonal 2.015625, S_u = 19.890625, flux row right side 125; the result is T = 373.00, 526.49, 668.32, 800.70, 925.70 K at x = 0, 0.125, 0.25, 0.375, 0.5 m. Use this only if the examiner insists on 5 nodes.
+Heater: heat enters the slab at x = 0.5 m. Sir's printed values (373, 497.4, 614.05, 724.08, 828.52, 928.52) differ by 0.1 to 0.3 K because he rounds during hand elimination; the exact solution of the same system is the table above.
+
+Repeat note. Same method as the April 2025 steady FDM, but the source depends on T and one end is a heater flux.
+
+Exam answer
+GIVEN
+$q_G=1273-T\ \mathrm{W/m^3},\ k=1\ \mathrm{W/mK}$
+$L=0.5\ \mathrm{m}$
+$T(0)=373\ \mathrm{K}$
+$q(0.5)=1000\ \mathrm{W/m^2}$ (heater)
+TO FIND
+node temperatures
+SOLUTION
+Step I: develop the GDE.
+$k\frac{d^2T}{dx^2}+q_G=0\ \Rightarrow\ \frac{d^2T}{dx^2}+\frac{1273-T}{k}=0$
+Step II: identify the BCs.
+$T|_{x=0}=373\ \mathrm{K},\qquad -k\frac{dT}{dx}\Big|_{x=0.5}=-1000\ \Rightarrow\ \frac{dT}{dx}\Big|_{x=0.5}=1000/k$
+Step III: discretise the domain. Sir's rule: 5 equally spaced divisions give 6 nodes.
+$\Delta x=\frac{L}{5}=\frac{0.5}{5}=0.10\ \mathrm{m},\qquad N=6,\ x=0,\ 0.1,\ 0.2,\ 0.3,\ 0.4,\ 0.5\ \mathrm{m}$
+Step III: discretise the equation at i = 2 to 5.
+$-T_{i-1}+2T_i-T_{i+1}=(1273-T_i)\Delta x^2\ \Rightarrow\ -T_{i-1}+(2+0.01)T_i-T_{i+1}=12.73$
+Step IV: discretise the BCs.
+$i=1:\ T_1=373,\qquad i=6:\ \frac{k(T_6-T_5)}{\Delta x}=1000\ \Rightarrow\ -T_5+T_6=\frac{q\Delta x}{k}=100$
+Step V: matrix form.
+$\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 \\ -1 & 2.01 & -1 & 0 & 0 & 0 \\ 0 & -1 & 2.01 & -1 & 0 & 0 \\ 0 & 0 & -1 & 2.01 & -1 & 0 \\ 0 & 0 & 0 & -1 & 2.01 & -1 \\ 0 & 0 & 0 & 0 & -1 & 1\end{bmatrix}\begin{bmatrix}T_1 \\ T_2 \\ T_3 \\ T_4 \\ T_5 \\ T_6\end{bmatrix}=\begin{bmatrix}373 \\ 12.73 \\ 12.73 \\ 12.73 \\ 12.73 \\ 100\end{bmatrix}$
+Augmented matrix (coefficients are not rounded; shown to 4 decimals).
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ -1 & 2.01 & -1 & 0 & 0 & 0 & 12.73 \\ 0 & -1 & 2.01 & -1 & 0 & 0 & 12.73 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 1: $R_2\to R_2+R_1$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & -1 & 2.01 & -1 & 0 & 0 & 12.73 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 2: $R_3\to 2.01R_3+R_2$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & -1 & 2.01 & -1 & 0 & 12.73 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 3: $R_4\to 3.0401R_4+R_3$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & -1 & 2.01 & -1 & 12.73 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 4: $R_5\to 4.1006R_5+R_4$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & 0 & 5.2021 & -4.1006 & 502.2184 \\ 0 & 0 & 0 & 0 & -1 & 1 & 100\end{array}\right]$
+Forward elimination, column 5: $R_6\to 5.2021R_6+R_5$
+$\left[\begin{array}{cccccc|c}1 & 0 & 0 & 0 & 0 & 0 & 373 \\ 0 & 2.01 & -1 & 0 & 0 & 0 & 385.73 \\ 0 & 0 & 3.0401 & -2.01 & 0 & 0 & 411.3173 \\ 0 & 0 & 0 & 4.1006 & -3.0401 & 0 & 450.0178 \\ 0 & 0 & 0 & 0 & 5.2021 & -4.1006 & 502.2184 \\ 0 & 0 & 0 & 0 & 0 & 1.1015 & 1022.4292\end{array}\right]$
+Backward substitution (from the last row up)
+$\begin{aligned}T_{6}&=\frac{1022.4292}{1.1015}=928.2095 \\ T_{5}&=\frac{502.2184 + 4.1006(928.2095)}{5.2021}=828.2095 \\ T_{4}&=\frac{450.0178 + 3.0401(828.2095)}{4.1006}=723.7616 \\ T_{3}&=\frac{411.3173 + 2.01(723.7616)}{3.0401}=613.8213 \\ T_{2}&=\frac{385.73 + 613.8213}{2.01}=497.2892 \\ T_{1}&=373\end{aligned}$
+Final temperature distribution.
+$\begin{array}{c|c|c}\text{node} & x\,(\mathrm{m}) & T \\ \hline 1 & 0 & 373 \\ 2 & 0.1 & 497.29 \\ 3 & 0.2 & 613.82 \\ 4 & 0.3 & 723.76 \\ 5 & 0.4 & 828.21 \\ 6 & 0.5 & 928.21\end{array}$
+Check node 6 in the flux row.
+$-T_5+T_6=-828.21+928.21=100\ \checkmark$
+ANSWER
+T = 373.00, 497.29, 613.82, 723.76, 828.21, 928.21 K at x = 0, 0.1, 0.2, 0.3, 0.4, 0.5 m.
+
+Exam tip. State '5 divisions, 6 nodes' in one line, then dx = 0.1. Slip: writing the flux row as T6 - T5 = 1000 without multiplying by dx/k.
+
+Q.3 (Unit 5)
+(a)
+Draw the general solution methodology of SIMPLE algorithm for pressure-velocity coupling in steady flow using flow chart.2025 Q5(a), exact values. Weight: SIMPLE flowchart: asked 1x (Apr 2025 Q5(a)); the only U5 theory ever asked
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Draw the SIMPLE algorithm for pressure-velocity coupling in steady flow as a flow chart, with the equation of each step.
+
+TERMS IN THE QUESTION
+SIMPLE
+Semi-Implicit Method for Pressure-Linked Equations (Patankar and Spalding, 1972): guess the pressure, solve momentum, correct pressure from continuity, repeat.
+Pressure correction P'
+The change that must be added to the guessed pressure so the velocity satisfies continuity.
+Staggered grid
+Pressure at the nodes, velocity at the faces.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Momentum for u*
+$u_e^*=\frac{\sum a_{nb}u_{nb}^*+b}{a_e}+d_e\,[P_P^*-P_E^*]$
+where a = momentum coefficients; d_e = A_e / a_e; P* = guessed pressure
+Pressure correction
+$[C_{AP}]P_P'=[C_{AE}]P_E'+[C_{AW}]P_W'+S_u$
+where CAE = rho_e d_e, CAW = rho_w d_w, CAP = CAE + CAW, Su = rho_w u_w* - rho_e u_e*
+Update
+$P=P^*+P',\qquad u_e=u_e^*+d_e\,[P_P'-P_E']$
+where P' = pressure correction
+PICTURES
+Start
+Step I: initial guess P*, u*
+guess the pressure field P* (u* from it)
+Step II: solve discretised momentum eq
+u_e* = (sum a_nb u_nb)/a_e + d_e [P_P* - P_E*]
+Step III: solve pressure-correction eq
+[CAP] P_P' = [CAE] P_E' + [CAW] P_W' + Su
+Step IV: update pressure and velocity
+P = P* + P' ; u_e = u_e* + d_e [P_P' - P_E']
+Step V: check for convergence
+b = u_w - u_e = 0 ? (mass imbalance)
+YES
+Stop
+NO
+set P* = P, u* = u
+and go back to Step II
+SIMPLE = Semi-Implicit Method for Pressure-Linked Equations
+(Patankar and Spalding, 1972)
+SIMPLE flow chart (own drawing following sir's page 31): five steps and the loop back from the convergence test.
+BACKGROUND (HOW THE PART WORKS)
+You cannot read the pressure from an equation, so you guess it and fix the guess step by step.
+Momentum with the guessed pressure gives velocities that break mass conservation.
+Continuity tells us how much pressure change repairs the mass balance. We add it and test again.
+
+Why this method. There is no separate equation for pressure. SIMPLE guesses it, solves momentum with the guess, then uses continuity to find the correction that fixes the mismatch. The loop repeats until the correction is zero.
+
+ASSUMPTIONS
+Sir's flow chart (page 31 of his April 2025 solution) has exactly these five boxes. SIMPLER, SIMPLEC and PISO are in the syllabus but not in sir's notes, so they are not part of this answer.
+Exam answer
+WRITE
+Start. The flow chart has five boxes joined by arrows, with a loop back from the last box to the second.
+Step I: initial guess. Guess the pressure field P* (and the velocity field u*).
+$P^*,\ u^*$
+Step II: solve the discretised momentum equation with the guessed pressure to get u* (sir's flow chart writes the source term b at the end of the line).
+$u_e^*=\frac{\sum a_{nb}u_{nb}^*+b}{a_e}+d_e\,[P_P^*-P_E^*]$
+Step III: solve the pressure-correction equation (the discretised continuity equation) for P', with C_AE = rho_e d_e, C_AW = rho_w d_w, C_AP = C_AE + C_AW and S_u = rho_w u_w* - rho_e u_e*.
+$[C_{AP}]P_P'=[C_{AE}]P_E'+[C_{AW}]P_W'+S_u$
+Step IV: update the pressure and velocity field.
+$P=P^*+P',\qquad u_e=u_e^*+d_e\,[P_P'-P_E']$
+Step V: check for convergence, that is the mass imbalance b = u_w* - u_e* = 0 (with the updated velocities) at every node.
+$b=u_w^*-u_e^*=0\ ?$
+If NO: set P* = P and u* = u and go back to Step II. This is the loop arrow of the chart.
+If YES: stop. The pressure and velocity fields are the solution.
+Salient features (sir's Unit V sheet): SIMPLE is semi-implicit; it exaggerates the pressure correction because the neighbour velocity corrections are dropped; it is the incompressible version; it uses relaxation, u_new = alpha u_calc + (1 - alpha) u_old; boundary conditions for the corrections: d_e = 0 where u is given and P' = 0 where P is given.
+IN ONE LINE
+SIMPLE flow chart: Start, Step I guess P* and u*, Step II solve momentum for u*, Step III solve pressure-correction equation for P', Step IV update P = P* + P' and u = u* + d (P'P - P'E), Step V converged (b = u_w* - u_e* = 0)? NO: set P* = P, u* = u and return to Step II; YES: stop.
+
+Exam tip. Draw the flow chart first (marks are for the boxes and the loop), then add the five equations inside the boxes. Slip: forgetting the loop arrow 'P* = P, u* = u'.
+
+(b)
+Consider one-dimensional steady flow of a constant-density fluid through a duct with constant c/s area as shown in figure, which is governed by the Navier-Stokes equation: d/dx(rho u) = 0 and d/dx(rho u u) = - dP/dx subjected to boundary conditions: u(x=0) = 15 m/s and P(x=L) = 10 Pa. If the finite volume based discretized momentum equation and pressure correction equation is of the form: u_i = u_i* + d_i [P'_I - P'_(I+1)] and [C_AP] P'_P = [C_AE] P'_E + [C_AW] P'_W + S_u, then determine the corrected pressure field at nodes I = A and B and velocity field at faces i = 2 and 3 using SIMPLE algorithm. Take d2 = 2.5 and d3 = 7.5. Assume initial guessed velocity field: u2* = 5 m/s, and u3* = 5 m/s.2025 Q5(b), exact values. Weight: SIMPLE, constant area, 3 nodes: asked 2x word for word (Apr 2025 Q5(b), A3 Q4); SIMPLE type asked 4x. TOP WEIGHT
+7
+Show solution
+WHAT THE QUESTION ASKS
+
+Find the corrected pressure at nodes A and B and the corrected velocity at faces 2 and 3 for a constant-area duct, using one SIMPLE cycle. Method: write the velocity-correction and pressure-correction equations, find u* from the guess P* = 0, build and solve the 2-node pressure-correction system, then update.
+
+TERMS IN THE QUESTION
+Staggered grid
+Pressure is stored at the nodes, velocity at the faces between nodes.
+u*, P*
+The velocity and pressure we start with (guess). u* does not yet satisfy continuity.
+P'
+The pressure correction. It is solved so that the corrected velocity does satisfy continuity.
+d_i
+The multiplier A_i / a_i that turns a pressure difference into a velocity change.
+DOUBT? ASK AI (KNOWS THIS QUESTION)
+Ask
+ChatGPT
+Copy for Gemini
+FORMULAS FIRST
+Velocity-correction equation
+$u_i=u_i^*+d_i\,[P'_{I}-P'_{I+1}]$
+where u_i* = velocity from the guessed pressure (m/s); d_i = A_i/a_i (given); P' = pressure correction (Pa); I and I+1 are the nodes on the two sides of face i
+Pressure-correction equation
+$[C_{AP}]P'_P=[C_{AE}]P'_E+[C_{AW}]P'_W+S_u$
+where CAW = d_w, CAE = d_e, CAP = d_e + d_w, Su = u_w* - u_e* (b is the mass imbalance)
+Update
+$P=P^*+P',\qquad u_i=u_i^*+d_i[P'_{I}-P'_{I+1}]$
+where P* = guessed pressure (Pa)
+PICTURES
+Staggered grid for a 1-D duct (3 pressure nodes, 3 velocity faces)
+main CV (pressure CV of node B)
+staggered CV (velocity CV of face 2)
+u1 (face i=1)
+u2 (i=2)
+u3 (i=3)
+w of node A
+w of B, e of A
+e of B, w of C
+P1 = node A (I=1)
+P2 = node B (I=2)
+P3 = node C (I=3)
+P3 is given (outlet)
+u1 is given (inlet)
+flow
+Pressure sits at the nodes (dots). Velocity sits at the faces (green bars).
+Staggered grid of a 1-D duct (own drawing following sir's Unit V figure): pressure at the nodes, velocity at the faces, and the two kinds of control volume.
+BACKGROUND (HOW THE PART WORKS)
+We guess the pressure to be zero in the pipe. With it, face 3 is told that the pressure drops from 0 to 10 over its cell, which pushes the fluid backwards: u3* = -70. That breaks mass balance badly.
+The pressure-correction equations measure the mismatch (Su = 10 at node A, 75 at node B) and find the pressures that remove it.
+After the update every face carries 15 m/s, the same as the inlet, which is what continuity demands in a duct of constant area.
+
+Why this method. The guessed pressure gives u* that does not conserve mass. The pressure-correction equation is continuity written in terms of P'. Solving it and adding P' to the pressure (and d P' to the velocity) restores continuity. One cycle is enough here because the momentum equation is exactly linear in the pressure.
+
+ASSUMPTIONS
+P* = 0 at A and B (sir's guess). The velocities 5 m/s and 5 m/s printed in the question are used as u-hat in u_i* = u-hat_i + d_i [P*_(I-1) - P*_I], which gives u_3* = 5 + 7.5(0 - 10) = -70 as sir prints.
+Indexing: the paper writes u_i = u_i* + d_i [P'_I - P'_(I+1)]; face i = 2 lies between nodes I = 1 and I = 2, so u_2 = u_2* + d_2 [P'_1 - P'_2], as in sir's solution.
+Density is constant and cancels, so CAW = d_w, CAE = d_e, Su = u_w* - u_e*; d_1 = 0 at the inlet. Rounding: 7.5 x 11.333 = 85 as sir writes (84.9975 with the 2-decimal value).
+Exam answer
+GIVEN
+$u_1=15\ \mathrm{m/s}$ (inlet)
+$P_C=10\ \mathrm{Pa}$ (outlet, node $I=3$ )
+$d_2=2.5,\ d_3=7.5$
+guessed velocities $u_2=5,\ u_3=5\ \mathrm{m/s}$
+guess $P_A^*=P_B^*=0$
+TO FIND
+$P_A,\ P_B$
+$u_2,\ u_3$
+SOLUTION
+Step I: develop the governing equations (steady, constant density, 1-D, constant area).
+$\text{(i) mass: }\frac{d}{dx}(\rho u)=0\qquad\text{(ii) x-momentum: }\frac{d}{dx}(\rho u u)=-\frac{dP}{dx}$
+Step II: identify the boundary conditions (velocity given at the inlet, pressure given at the outlet).
+$u\big|_{x=0}=15\ \mathrm{m/s}\qquad P\big|_{x=L}=10\ \mathrm{Pa}$
+Step III: discretise the domain (FVM, staggered grid). Velocities u1, ..., u3 sit on the faces i = 1 to 3. Pressures sit at the nodes I = 1 to 3 (I = 1 is node A, I = 3 is node C, the outlet). The main CV is a pressure CV, the staggered CV is a velocity CV.
+Discretised momentum equation (this is the velocity-correction equation), with u_i* the velocity from the guessed pressure:
+$u_i=u_i^*+d_i\,[P'_I-P'_{I+1}]\quad\Rightarrow\quad u_i=u_i^*+d_i\,[P'_{i-1}-P'_{i}]$
+Discretised continuity equation (this is the pressure-correction equation), written for each unknown node:
+$[C_{AP}]P'_P=[C_{AE}]P'_E+[C_{AW}]P'_W+S_u\quad\Rightarrow\quad -[C_{AW}]P'_{I-1}+[C_{AP}]P'_I-[C_{AE}]P'_{I+1}=S_u$
+Table: calculation of coefficients (d_1 = 0 because u_1 is fixed by the inlet condition).
+$\begin{array}{|c|c|c|c|}\hline C_{AW}&C_{AE}&C_{AP}&S_u\\\hline d_w&d_e&d_e+d_w&u_w^*-u_e^*\\\hline\end{array}$
+Step IV: discretise the boundary conditions. The inlet velocity is fixed, so there is no correction there (d_1 = 0). The outlet pressure is fixed, so its correction is zero.
+$u_1=15\ \mathrm{m/s},\qquad P_3=10\ \mathrm{Pa}\ \Rightarrow\ P'_3=0$
+Step V: solve the velocity and pressure field using the SIMPLE algorithm.
+SIMPLE Step I: assume the initial guesses (P* = 0 at the unknown nodes; the given numbers are the guessed velocities).
+$P_1^*,\ P_2^*=0,\ u_2^*=5,\ u_3^*=5\ \ (P_3=10\ \text{is the given outlet pressure})$
+SIMPLE Step II: solve the discretised momentum (velocity-correction) equation with P* to get u*. Table of the velocity field:
+$\begin{array}{|c|c|c|c|}\hline \text{face}&u_i^*\,(\hat u)&d_i&u_i=\hat u+d_i[P^*_{i-1}-P^*_i]\\\hline i=2&5&2.5&5+2.5[0-0]=5\\\hline i=3&5&7.5&5+7.5[0-10]=-70\\\hline \end{array}$
+So the starred velocity field (u_1* is the inlet value):
+$u_1^*=15,\ u_2^*=5,\ u_3^*=-70\ \mathrm{m/s}$
+SIMPLE Step III: solve the discretised continuity (pressure-correction) equation. Table of coefficients:
+$\begin{array}{|c|c|c|c|c|}\hline \text{node}&C_{AW}&C_{AE}&C_{AP}&S_u=u_I^*-u_{I+1}^*\\\hline I=1&d_1=0&d_2=2.5&0+2.5=2.5&15-5=10\\\hline I=2&d_2=2.5&d_3=7.5&2.5+7.5=10&5--70=75\\\hline \end{array}$
+Node I = 1 and I = 2 equations, written from -[CAW]P'(I-1) + [CAP]P'(I) - [CAE]P'(I+1) = Su, with P'_3 = 0:
+$\begin{aligned}2.5P_1'-2.5P_2'&=10&&\Rightarrow\ P_1'-P_2'=4\\-2.5P_1'+10P_2'&=75&&\Rightarrow\ -P_1'+4P_2'=30\end{aligned}$
+In matrix form:
+$\begin{bmatrix}1&-1\\-1&4\end{bmatrix}\begin{bmatrix}P_1'\\P_2'\end{bmatrix}=\begin{bmatrix}4\\30\end{bmatrix}$
+Gauss elimination, forward elimination: R2 to R2 + R1.
+$\left[\begin{array}{cc|c}1&-1&4\\-1&4&30\end{array}\right]\ \xrightarrow{R_2\to R_2+R_1}\ \left[\begin{array}{cc|c}1&-1&4\\0&3&34\end{array}\right]$
+Backward substitution:
+$3P_2'=34\Rightarrow P_2'=\frac{34}{3}=11.333\ \mathrm{Pa}\qquad P_1'=4+P_2'=4+11.333=15.333\ \mathrm{Pa}$
+SIMPLE Step IV: update the pressure and the velocity field (P* = 0 at the unknown nodes, so P = P').
+$\begin{aligned}P_1&=P_1^*+P_1'=0+15.333=15.333\ \mathrm{Pa}\qquad P_2=P_2^*+P_2'=0+11.333=11.333\ \mathrm{Pa}\\u_2&=u_2^*+d_2[P_1'-P_2']=5+2.5[15.333-11.333]=5+2.5\times4=15\ \mathrm{m/s}\\u_3&=u_3^*+d_3[P_2'-P_3']=-70+7.5\,[11.333-0]=-70+85=15\ \mathrm{m/s}\end{aligned}$
+SIMPLE Step V: check for convergence (mass imbalance b = u_w - u_e at every node).
+$\text{node 1: } b=u_1-u_2=15-15=0\qquad \text{node 2: } b=u_2-u_3=15-15=0$
+The corrected pressure and velocity field is given by the table.
+$\begin{array}{|c|c|c|c|}\hline \text{node}&P\ (\mathrm{Pa})&\text{face}&u\ (\mathrm{m/s})\\\hline I=1\ (A)&15.333&i=1&15\\\hline I=2\ (B)&11.333&i=2&15\\\hline I=3\ (C)&10&i=3&15\\\hline\end{array}$
+Shortcut check (not in sir's layout, 1 minute, do it on the side): the final answer does not depend on the pressure guess. Continuity gives the same u in every face of a constant-area duct, and u_i = u_hat_i + d_i (P_(i-1) - P_i) then gives the pressure drop across each face, counted back from the known outlet pressure.
+$P_B=P_C+\frac{u-\hat u_3}{d_3}=10+\frac{15-5}{7.5}=11.333,\qquad P_A=P_B+\frac{u-\hat u_2}{d_2}=11.333+\frac{15-5}{2.5}=15.333$
+ANSWER
+P_A = 15.333 Pa, P_B = 11.333 Pa (P_C = 10 Pa); u_2 = u_3 = 15 m/s (u_1 = 15 m/s). Mass balance b = 0 at both nodes.
+
+Exam tip. Write Steps I to IV exactly as sir does (GDE, BCs, domain with staggered figure, discretised BCs), then SIMPLE Steps I to V with the two tables. Slip: using u_3* = 5 without adding d_3 (0 - 10).
+
+*** END OF PAPER ***

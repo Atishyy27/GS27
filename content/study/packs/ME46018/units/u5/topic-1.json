@@ -1,0 +1,784 @@
+{
+ "id": "u5-t1",
+ "unit": "u5",
+ "order": 1,
+ "title": "Power train layout and the need for a gearbox",
+ "priority": "high",
+ "intro": {
+  "what": "The power train is the chain of parts that carries engine power to the driven wheels. In a rear-wheel-drive car it is engine, flywheel, clutch, gearbox, propeller shaft, final drive with differential, axle shafts and wheels.",
+  "why": "A petrol or diesel engine only works well over a limited speed range and cannot start a car from rest by itself. The gearbox trades speed for torque so the same engine can pull away, climb a hill and cruise.",
+  "where": "Asked as a 7-mark power-flow sketch (2023 Q4e OR) and as a 2-mark output-rpm numerical (2025 Q5b).",
+  "learn": [
+   "draw the rear-wheel-drive power train and name each part in order",
+   "explain in plain words why a gearbox is needed",
+   "calculate gearbox output speed and wheel speed from gear ratios"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Start from the problem",
+   "body": [
+    "An engine spins fast and has modest twisting force (torque). It cannot pull a loaded car from rest by itself, and it stalls if it is slowed too much.",
+    "A car needs very large wheel force to start moving or climb a slope, but only small force at steady highway speed. One fixed link between engine and wheel cannot do both."
+   ],
+   "analogy": "A bicycle with gears: low gear for a steep hill, high gear on a flat road. The car gearbox does the same job.",
+   "terms": [
+    {
+     "t": "torque",
+     "d": "twisting effort on a shaft, measured in newton metre (N m)"
+    },
+    {
+     "t": "rpm",
+     "d": "revolutions per minute, how fast a shaft spins"
+    }
+   ]
+  },
+  {
+   "h": "Walk the power from engine to wheel",
+   "body": [
+    "Power leaves the crankshaft into the flywheel, a heavy disc that smooths the engine pulses. The clutch lets the driver connect or disconnect the engine from the gearbox.",
+    "The gearbox changes speed and torque. A propeller shaft carries power along the car to the rear axle, with universal joints so it can tilt as the axle moves.",
+    "At the rear axle the final drive turns the direction by about 90 degrees and gives one more reduction. The differential splits the drive between the two wheels through the axle shafts."
+   ],
+   "terms": [
+    {
+     "t": "flywheel",
+     "d": "heavy disc on the crankshaft that stores energy and smooths engine pulses"
+    },
+    {
+     "t": "propeller shaft",
+     "d": "long tube carrying drive from the gearbox to the rear axle"
+    },
+    {
+     "t": "final drive",
+     "d": "fixed gear pair (pinion and crown wheel) at the axle giving the last reduction"
+    }
+   ]
+  },
+  {
+   "h": "What a gear ratio means",
+   "body": [
+    "Ratio i = input speed divided by output speed. A ratio of 3:1 means the input turns three times for one turn of the output.",
+    "Output speed becomes one third and, ignoring losses, torque becomes three times. Power stays the same because power is torque times speed. A gearbox never makes free power."
+   ],
+   "analogy": "A long lever: you move your hand far and the load moves little, but the load moves with big force.",
+   "terms": [
+    {
+     "t": "overdrive",
+     "d": "ratio below 1, output turns faster than input"
+    },
+    {
+     "t": "neutral",
+     "d": "no gear carries drive, the engine can run while the car is still"
+    }
+   ]
+  },
+  {
+   "h": "Why more than one gear",
+   "body": [
+    "Low gear (large ratio) gives big wheel force and low road speed: starting and steep hills. High gear (small ratio) keeps engine rpm low at high speed: cruising.",
+    "Reverse needs an extra idler gear because the output must spin the other way. Neutral lets the engine idle with the car stopped."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u5-f1",
+   "kind": "img",
+   "src": "img/notebook/nb31.jpg",
+   "alt": "Hand-drawn power train: engine, flywheel, clutch, gearbox, propeller shaft with U-joints, differential, rear axle shaft and wheel",
+   "caption": "Lab manual Experiment 3, Fig 1: the rear-wheel-drive power train. Learn to redraw this for the 7-mark question.",
+   "explain": [
+    "Left to right: Engine, then Flywheel and Clutch on the same line, then Gearbox.",
+    "A Propeller shaft leaves the gearbox with a U-joint at each end (labelled U-joints).",
+    "The shaft enters the Differential box on the rear axle.",
+    "Rear axle shaft goes from the differential to the Wheel at top and bottom."
+   ],
+   "source": "lab manual Exp 3 p6, Fig 1"
+  },
+  {
+   "id": "u5-f2",
+   "kind": "img",
+   "src": "img/notebook/nb00.png",
+   "alt": "Plan view of a conventional chassis with engine, clutch, flywheel, gearbox, propeller shaft, differential, front and rear axle on the frame with dimensions in inches",
+   "caption": "Layout of the same parts on the chassis frame, seen from above. Dimensions are in inches as drawn.",
+   "explain": [
+    "Engine, Clutch and Gear box sit in a row near the front axle, with Flywheel labelled by the clutch.",
+    "The Propeller shaft runs back to the Differential on the Rear axle.",
+    "Chassis (frame rails) carries all of them; the drawing gives dimensions such as 127 overall and 94 between the axle lines."
+   ],
+   "source": "lab manual drawing of a conventional chassis"
+  },
+  {
+   "id": "u5-f3",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 400 170' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif' font-size='11' stroke='currentColor' fill='none' stroke-width='1.5'><defs><marker id='mu5-f3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='currentColor' stroke='none'/></marker></defs><rect x='10' y='50' width='70' height='50' rx='4' fill='var(--c1)' fill-opacity='0.35'/><text x='45' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Engine</text><rect x='110' y='50' width='70' height='50' rx='4' fill='var(--c2)' fill-opacity='0.35'/><text x='145' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Gearbox</text><text x='145' y='118' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>ratio i_g</text><rect x='210' y='50' width='80' height='50' rx='4' fill='var(--c3)' fill-opacity='0.35'/><text x='250' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Final drive</text><text x='250' y='118' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>ratio i_f</text><rect x='320' y='50' width='70' height='50' rx='4' fill='var(--c4)' fill-opacity='0.35'/><text x='355' y='80' text-anchor='middle' fill='currentColor' stroke='none'>Wheels</text><line x1='80' y1='75' x2='110' y2='75' marker-end='url(#mu5-f3)'/><line x1='180' y1='75' x2='210' y2='75' marker-end='url(#mu5-f3)'/><line x1='290' y1='75' x2='320' y2='75' marker-end='url(#mu5-f3)'/><text x='95' y='40' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>N, T</text><text x='195' y='40' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>N/i_g</text><text x='305' y='40' text-anchor='middle' fill='currentColor' stroke='none' font-size='10'>N/i</text><text x='200' y='150' text-anchor='middle' fill='currentColor' stroke='none' font-size='11'>Speed is divided by each ratio, torque is multiplied (minus losses)</text></svg>",
+   "alt": "Flow chart: engine, gearbox, final drive, wheels, with speed divided and torque multiplied at each stage",
+   "caption": "Ratio flow chart: every reduction stage divides speed and multiplies torque.",
+   "explain": [
+    "Engine delivers speed N and torque T.",
+    "The gearbox divides speed by its ratio i_g and multiplies torque by i_g.",
+    "The final drive does the same with ratio i_f, so the overall ratio is i = i_g x i_f.",
+    "The wheels receive the small speed and the large torque."
+   ],
+   "source": "own simplified schematic"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Engine crankshaft bolts to the flywheel; the clutch sits between flywheel and gearbox input shaft.",
+   "Gearbox output shaft drives the propeller shaft through a universal joint.",
+   "Propeller shaft has a joint at each end and a sliding (slip) joint to allow axle movement.",
+   "Rear axle housing carries the final drive pinion, crown wheel, differential and axle shafts."
+  ],
+  "working": [
+   "Engine power passes through the engaged clutch into the gearbox.",
+   "The selected gear pair changes speed and torque by the gear ratio.",
+   "The propeller shaft carries it to the rear axle and the pinion turns the crown wheel, turning the drive through about 90 degrees.",
+   "The differential splits the drive between left and right axle shafts and the wheels turn."
+  ],
+  "types": [
+   {
+    "name": "Rear-wheel drive (front engine)",
+    "desc": "engine in front, propeller shaft to a rear axle; the layout asked in exams"
+   },
+   {
+    "name": "Front-wheel drive",
+    "desc": "engine and gearbox with final drive combined (transaxle), drive to the front wheels, no propeller shaft"
+   },
+   {
+    "name": "Four-wheel drive",
+    "desc": "drive to both axles, covered in the final drive topic"
+   }
+  ],
+  "functions": [
+   "provide different speed and torque for start, climb and cruise",
+   "allow neutral and reverse",
+   "connect and disconnect the engine from the wheels (with the clutch)",
+   "let the wheels turn at different speeds in a corner (differential)"
+  ],
+  "advantages": [
+   "rear drive: good traction when loaded and weight shifts back on acceleration",
+   "simple, long-established layout"
+  ],
+  "disadvantages": [
+   "propeller shaft tunnel takes cabin space",
+   "extra mass and losses in the long driveline"
+  ],
+  "applications": [
+   "conventional cars, pickups and trucks"
+  ],
+  "terms": [
+   "power train",
+   "flywheel",
+   "clutch",
+   "gearbox",
+   "propeller shaft",
+   "universal joint",
+   "final drive",
+   "differential",
+   "gear ratio",
+   "reverse idler"
+  ]
+ },
+ "definitions": {
+  "dense": "The power train is the assembly that transmits engine torque and speed to the driven wheels at ratios suited to road load: clutch, gearbox, propeller shaft with joints, final drive and differential, and axle shafts.",
+  "book": "Heisler pp60-66 treats the gearbox as the device that gives a range of ratios between engine and driving wheels so that engine torque suits the tractive effort needed (paraphrased from the notebook; check the book page).",
+  "simple": "The power train is everything between the engine and the wheels that makes the wheels turn at the right speed with the right push.",
+  "real": "Like the chain, sprockets and gear lever of a bicycle: the gears choose how hard and how fast the wheel turns for the same legs."
+ },
+ "formulas": [
+  {
+   "id": "u5-t1-F1",
+   "name": "Gear ratio and output speed",
+   "latex": "$$i=\\frac{N_{in}}{N_{out}},\\qquad N_{out}=\\frac{N_{in}}{i}$$",
+   "symbols": [
+    {
+     "sym": "$i$",
+     "meaning": "ratio, input speed / output speed",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$N_{in}$",
+     "meaning": "input speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$N_{out}$",
+     "meaning": "output speed",
+     "unit": "rpm"
+    }
+   ],
+   "when": "Any gear stage. A ratio such as 3:1 means i = 3.",
+   "conditions": "i greater than 1 is a reduction, i less than 1 is overdrive.",
+   "mistakes": [
+    "inverting the ratio and multiplying instead of dividing",
+    "forgetting that 0.8:1 means output faster than input"
+   ]
+  },
+  {
+   "id": "u5-t1-F2",
+   "name": "Overall ratio and wheel torque",
+   "latex": "$$i=i_g\\,i_f,\\qquad T_{w}=\\eta\\,i\\,T_{e}$$",
+   "symbols": [
+    {
+     "sym": "$i_g$",
+     "meaning": "gearbox ratio",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$i_f$",
+     "meaning": "final drive ratio",
+     "unit": "no unit"
+    },
+    {
+     "sym": "$T_e$",
+     "meaning": "engine torque",
+     "unit": "N m"
+    },
+    {
+     "sym": "$T_w$",
+     "meaning": "torque at the wheels",
+     "unit": "N m"
+    },
+    {
+     "sym": "$\\eta$",
+     "meaning": "mechanical efficiency of the line",
+     "unit": "0 to 1"
+    }
+   ],
+   "when": "Finding wheel torque or road speed from engine data.",
+   "conditions": "Steady drive with no slip; use eta = 1 when the question says ideal.",
+   "mistakes": [
+    "multiplying power by the ratio (power is not multiplied)",
+    "using the gearbox ratio alone and forgetting the final drive"
+   ]
+  },
+  {
+   "id": "u5-t1-F3",
+   "name": "Road speed from wheel rpm",
+   "latex": "$$v=\\frac{2\\pi r N_w}{60}\\ \\mathrm{(m/s)},\\qquad v_{km/h}=3.6\\,v$$",
+   "symbols": [
+    {
+     "sym": "$r$",
+     "meaning": "rolling radius of the tyre",
+     "unit": "m"
+    },
+    {
+     "sym": "$N_w$",
+     "meaning": "wheel speed",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$v$",
+     "meaning": "road speed",
+     "unit": "m/s"
+    }
+   ],
+   "when": "Convert wheel rpm to road speed.",
+   "conditions": "No wheel slip; r in metres (mm divided by 1000).",
+   "mistakes": [
+    "using the diameter instead of the radius",
+    "leaving r in mm"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u5-t1-e1",
+   "level": "easy",
+   "question": "The engine turns at 3000 rpm. The gearbox ratio is 3.5:1 and the final drive ratio is 4:1. Find the wheel speed in rpm and the road speed for tyre radius 0.30 m.",
+   "given": [
+    {
+     "sym": "$N_e$",
+     "val": "3000",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$i_g$",
+     "val": "3.5",
+     "unit": ""
+    },
+    {
+     "sym": "$i_f$",
+     "val": "4",
+     "unit": ""
+    },
+    {
+     "sym": "$r$",
+     "val": "0.3",
+     "unit": "m"
+    }
+   ],
+   "find": "wheel rpm and road speed (km/h)",
+   "formulaRef": "u5-t1-F2",
+   "why": "The two ratios act one after the other, so they multiply and the engine speed is divided by the product.",
+   "steps": [
+    {
+     "say": "Overall ratio.",
+     "latex": "$$i=i_g\\times i_f=3.5\\times 4=14$$"
+    },
+    {
+     "say": "Wheel speed.",
+     "latex": "$$N_w=\\frac{N_e}{i}=\\frac{3000}{14}=214.29\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Road speed.",
+     "latex": "$$v=\\frac{2\\pi r N_w}{60}=\\frac{2\\pi(0.30)(214.29)}{60}=6.732\\ \\mathrm{m/s}=24.24\\ \\mathrm{km/h}$$"
+    }
+   ],
+   "answer": {
+    "text": "Wheel speed 214.3 rpm, road speed 24.2 km/h"
+   },
+   "interpret": "The engine turns 14 times for each wheel turn; that is why low gear gives low road speed.",
+   "check": [
+    {
+     "name": "Nw",
+     "py": "3000/(3.5*4)",
+     "expect": 214.285714,
+     "tol": 0.428571
+    },
+    {
+     "name": "v km/h",
+     "py": "3.6*2*pi*0.3*(3000/(3.5*4))/60",
+     "expect": 24.235143,
+     "tol": 0.04847
+    }
+   ],
+   "source": "own"
+  },
+  {
+   "id": "u5-t1-e2",
+   "level": "exam",
+   "question": "An engine at 4000 rpm drives through a five-speed box with first ratio 3.6:1 and fifth ratio 0.82:1 and a final drive 3.9:1. Tyre radius is 0.31 m. Find the gearbox output speed, wheel speed and road speed in first and fifth, and the overall ratio in each.",
+   "given": [
+    {
+     "sym": "$N_e$",
+     "val": "4000",
+     "unit": "rpm"
+    },
+    {
+     "sym": "$i_1$",
+     "val": "3.6",
+     "unit": ""
+    },
+    {
+     "sym": "$i_5$",
+     "val": "0.82",
+     "unit": ""
+    },
+    {
+     "sym": "$i_f$",
+     "val": "3.9",
+     "unit": ""
+    },
+    {
+     "sym": "$r$",
+     "val": "0.31",
+     "unit": "m"
+    }
+   ],
+   "find": "output rpm, wheel rpm, km/h in 1st and 5th",
+   "formulaRef": "u5-t1-F1",
+   "why": "Gearbox output speed uses the gearbox ratio only; wheel speed also divides by the final drive.",
+   "steps": [
+    {
+     "say": "Gearbox output speed.",
+     "latex": "$$N_o=\\frac{N_e}{i_g}:\\quad N_{o1}=\\frac{4000}{3.6}=1111.1,\\quad N_{o5}=\\frac{4000}{0.82}=4878.0\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Overall ratios.",
+     "latex": "$$i=i_g\\times i_f:\\quad i_1=3.6\\times 3.9=14.04,\\quad i_5=0.82\\times 3.9=3.198$$"
+    },
+    {
+     "say": "Wheel speeds.",
+     "latex": "$$N_w=\\frac{N_e}{i}:\\quad N_{w1}=\\frac{4000}{14.04}=284.9,\\quad N_{w5}=\\frac{4000}{3.198}=1250.8\\ \\mathrm{rpm}$$"
+    },
+    {
+     "say": "Road speeds, v = 3.6 x 2 pi r N / 60.",
+     "latex": "$$v=3.6\\times\\frac{2\\pi r N_w}{60}:\\quad v_1=33.3\\ \\mathrm{km/h},\\quad v_5=146.2\\ \\mathrm{km/h}$$"
+    }
+   ],
+   "answer": {
+    "text": "1st: box out 1111 rpm, wheel 285 rpm, 33.3 km/h. 5th: box out 4878 rpm, wheel 1251 rpm, 146.2 km/h."
+   },
+   "interpret": "At the same engine speed the car travels about 4.4 times faster in fifth, and the wheel torque is about 4.4 times smaller.",
+   "check": [
+    {
+     "name": "No1",
+     "py": "4000/3.6",
+     "expect": 1111.111111,
+     "tol": 2.222222
+    },
+    {
+     "name": "No5",
+     "py": "4000/0.82",
+     "expect": 4878.04878,
+     "tol": 9.756098
+    },
+    {
+     "name": "v1",
+     "py": "3.6*2*pi*0.31*(4000/(3.6*3.9))/60",
+     "expect": 33.295512,
+     "tol": 0.066591
+    },
+    {
+     "name": "v5",
+     "py": "3.6*2*pi*0.31*(4000/(0.82*3.9))/60",
+     "expect": 146.175418,
+     "tol": 0.292351
+    }
+   ],
+   "source": "own, method of PYQ 25-5b"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Give the definition or answer in 2-3 lines with one number if asked; show the formula N out = N in / i.",
+   "keywords": [
+    "gear ratio",
+    "speed reduction",
+    "torque multiplication"
+   ],
+   "drawing": "A single block line: engine - clutch - gearbox - propeller shaft - differential - wheels."
+  },
+  "three": {
+   "format": "Short paragraph: why a gearbox is needed (starting torque, hill climb, cruising, reverse, neutral) plus the ratio formula.",
+   "keywords": [
+    "tractive effort",
+    "reverse idler",
+    "neutral"
+   ],
+   "drawing": "Power train block diagram."
+  },
+  "seven": {
+   "format": "Sketch the labelled power train and describe the power flow part by part with the function of each.",
+   "keywords": [
+    "flywheel",
+    "clutch",
+    "gearbox",
+    "propeller shaft",
+    "universal joint",
+    "final drive",
+    "differential",
+    "axle shaft"
+   ],
+   "drawing": "Lab manual Exp 3 Fig 1 (u5-f1): engine, flywheel, clutch, gearbox, propeller shaft with U-joints, differential, axle shaft, wheel.",
+   "structure": [
+    "one-line definition of power train",
+    "labelled sketch of u5-f1",
+    "numbered power flow engine to wheels",
+    "function of each component in one line",
+    "closing line: gears trade speed for torque"
+   ]
+  },
+  "mistakes": [
+   "drawing the clutch after the gearbox",
+   "leaving out the universal joints or the differential",
+   "saying the gearbox increases power",
+   "reading a 0.8:1 ratio as a reduction"
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u5-t1-s1",
+    "marks": 2,
+    "q": "State two reasons why a gearbox is needed.",
+    "a": "The engine delivers useful torque only over a speed range, so the gearbox gives high wheel torque for starting and climbing and low engine speed for cruising. It also gives reverse and neutral."
+   },
+   {
+    "id": "u5-t1-s2",
+    "marks": 2,
+    "q": "Name, in order, the parts that carry power in a rear-wheel-drive car.",
+    "a": "Engine, flywheel, clutch, gearbox, propeller shaft with universal joints, final drive and differential, axle shafts, wheels."
+   },
+   {
+    "id": "u5-t1-s3",
+    "marks": 2,
+    "q": "What is the effect of a gear ratio of 3:1 on speed and torque?",
+    "a": "Output speed is one third of input and ideal output torque is three times input; power stays the same apart from losses."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u5-t1-m1",
+    "marks": 1,
+    "q": "A gearbox ratio of 0.8:1 means",
+    "options": [
+     "output slower than input",
+     "output faster than input",
+     "torque is multiplied by 0.8 only",
+     "the gearbox is in neutral"
+    ],
+    "answer": 1,
+    "why": [
+     "Output slower needs a ratio above 1.",
+     "Input/output = 0.8 means the output turns faster: overdrive.",
+     "Torque falls, it is not just multiplied by 0.8, and this is not the point of the ratio.",
+     "Neutral carries no drive; it has no ratio."
+    ]
+   },
+   {
+    "id": "u5-t1-m2",
+    "marks": 1,
+    "q": "Overall ratio is",
+    "options": [
+     "i_g + i_f",
+     "i_g / i_f",
+     "i_g x i_f",
+     "the larger of i_g and i_f"
+    ],
+    "answer": 2,
+    "why": [
+     "Ratios in series multiply, not add.",
+     "Dividing would not model two reductions in series.",
+     "Correct: each stage divides the speed again.",
+     "Both stages act, so neither is dropped."
+    ]
+   },
+   {
+    "id": "u5-t1-m3",
+    "marks": 1,
+    "q": "Which part lets the driver disconnect the engine from the gearbox?",
+    "options": [
+     "propeller shaft",
+     "differential",
+     "clutch",
+     "flywheel"
+    ],
+    "answer": 2,
+    "why": [
+     "It only carries drive.",
+     "It splits drive between wheels.",
+     "Correct: the clutch connects or disconnects.",
+     "The flywheel only smooths pulses and carries the clutch."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u5-t1-n1",
+    "marks": 2,
+    "level": "easy",
+    "question": "Engine speed is 3500 rpm. Find the gearbox output speed in a) first with ratio 3:1 and b) fifth with ratio 0.8:1.",
+    "given": [],
+    "find": "output rpm in each gear",
+    "steps": [
+     {
+      "say": "Divide by the ratio.",
+      "latex": "$$N_{out}=\\frac{N_{in}}{i}:\\quad N_a=\\frac{3500}{3},\\quad N_b=\\frac{3500}{0.8}$$"
+     }
+    ],
+    "answer": {
+     "text": "a) 1167 rpm  b) 4375 rpm"
+    },
+    "check": [
+     {
+      "name": "a",
+      "py": "3500/3",
+      "expect": 1166.666667,
+      "tol": 2.333333
+     },
+     {
+      "name": "b",
+      "py": "3500/0.8",
+      "expect": 4375.0,
+      "tol": 8.75
+     }
+    ],
+    "source": "own, same pattern as PYQ 25-5b",
+    "formulas": [
+     {
+      "name": "Output speed",
+      "latex": "$$N_{out}=\\frac{N_{in}}{i}$$"
+     }
+    ]
+   },
+   {
+    "id": "u5-t1-n2",
+    "marks": 3,
+    "level": "medium",
+    "question": "Engine torque is 180 N m, gearbox ratio 2.1:1, final drive 3.7:1, efficiency 0.9, tyre radius 0.33 m. Find wheel torque and the drive force at the road.",
+    "given": [],
+    "find": "T_w and F",
+    "steps": [
+     {
+      "say": "Overall ratio.",
+      "latex": "$$i=i_g\\,i_f=2.1\\times 3.7=7.77$$"
+     },
+     {
+      "say": "Wheel torque.",
+      "latex": "$$T_w=\\eta\\,i\\,T_e=0.9\\times 7.77\\times 180=1258.7\\ \\mathrm{N\\,m}$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$F=T_w/r=3814\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "T_w = 1258.7 N m, F = 3814 N"
+    },
+    "check": [
+     {
+      "name": "Tw",
+      "py": "0.9*2.1*3.7*180",
+      "expect": 1258.74,
+      "tol": 2.51748
+     },
+     {
+      "name": "F",
+      "py": "0.9*2.1*3.7*180/0.33",
+      "expect": 3814.363636,
+      "tol": 7.628727
+     }
+    ],
+    "source": "own",
+    "formulas": [
+     {
+      "name": "Overall ratio",
+      "latex": "$$i=i_g\\,i_f$$"
+     },
+     {
+      "name": "Wheel torque",
+      "latex": "$$T_w=\\eta\\,i\\,T_e$$"
+     },
+     {
+      "name": "Tractive force",
+      "latex": "$$F=\\frac{T_w}{r}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "The power train carries drive: engine, flywheel, clutch, gearbox, propeller shaft, final drive and differential, axle shafts, wheels.",
+   "A gearbox is needed because the engine cannot give high torque at low wheel speed by itself.",
+   "Ratio i = input speed / output speed; speed is divided and torque multiplied by i.",
+   "Gearbox and final drive ratios multiply to give the overall ratio.",
+   "Power is never multiplied by gears; losses only reduce it."
+  ],
+  "formulas": [
+   "u5-t1-F1",
+   "u5-t1-F2",
+   "u5-t1-F3"
+  ],
+  "mustDraw": [
+   "u5-f1"
+  ],
+  "oneMinute": "Draw engine, flywheel, clutch, gearbox, propeller shaft with two joints, differential and wheels. Ratio = input/output. Overall ratio = gearbox x final drive. Wheel rpm = engine rpm / overall ratio. Wheel torque = efficiency x ratio x engine torque."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab manual Exp 4 gearbox and power train",
+    "page": "p13-14"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler gearbox need and layout",
+    "page": "printed p60-66 (PDF p69-75)"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [
+  "23-4e"
+ ],
+ "sources": [
+  "lab manual Exp 3 p6 drawing",
+  "Heisler p60-66",
+  "instinct notebook Unit 5 section 1"
+ ],
+ "gallery": [
+  {
+   "id": "u5-g1",
+   "concept": "Front-engine rear-wheel drive versus front-wheel drive layouts",
+   "search": "front engine rear wheel drive vs front wheel drive layout diagram",
+   "items": [
+    {
+     "file": "img/web/u5/layout-front-engine-rear-drive.png",
+     "alt": "Top-view diagram of a car outline with a red engine block at the front, a shaft running back to the rear axle, rear wheels in blue, labelled Front Mid-engine and Rear-wheel drive.",
+     "caption": "Engine at the front, a long shaft carries drive to the driven rear wheels. Note the gap between engine and driven axle.",
+     "credit": {
+      "title": "File:Automotive diagrams 03 En.png",
+      "author": "Moebiusuibeom-en",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automotive_diagrams_03_En.png"
+     }
+    },
+    {
+     "file": "img/web/u5/layout-front-wheel-drive-longitudinal.png",
+     "alt": "Top-view diagram with the red engine ahead of the front axle, mounted lengthwise, front wheels in blue, labelled Front-engine longitudinally-mounted and Front-wheel drive.",
+     "caption": "Engine and driven wheels are together at the front, so no propeller shaft to the rear is needed.",
+     "credit": {
+      "title": "File:Automotive diagrams 08 En.png",
+      "author": "Moebiusuibeom-en",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automotive_diagrams_08_En.png"
+     }
+    },
+    {
+     "file": "img/web/u5/layout-front-wheel-drive-transverse.png",
+     "alt": "Top-view diagram with the red engine block turned sideways across the car at the front, labelled Front-engine transversely-mounted and Front-wheel drive.",
+     "caption": "Transverse engine: its output points sideways, so the drive goes straight out to the two front wheels.",
+     "credit": {
+      "title": "File:Automotive diagrams 10 En.png",
+      "author": "Moebiusuibeom-en",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automotive_diagrams_10_En.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g2",
+   "concept": "Transverse front-drive layout: transmission, differential and driveshafts",
+   "search": "transverse engine front wheel drive transaxle driveshaft differential labelled diagram",
+   "items": [
+    {
+     "file": "img/web/u5/layout-transverse-labelled.png",
+     "alt": "Top-view line drawing of a transverse engine with the flywheel/clutch, transmission and differential beside it and a driveshaft with U-joints to each wheel; parts are labelled and an arrow shows the driving direction.",
+     "caption": "Read the labels: engine, flywheel/clutch, transmission, differential, then a driveshaft with joints to each wheel.",
+     "credit": {
+      "title": "File:Transverse engine layout.png",
+      "author": "Hoikka1",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Transverse_engine_layout.png"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5-g3",
+   "concept": "Four-wheel drive layouts",
+   "search": "four wheel drive layout diagram front engine propeller shaft",
+   "items": [
+    {
+     "file": "img/web/u5/layout-four-wheel-drive-front-engine.png",
+     "alt": "Top-view diagram with a red front engine, a shaft running back to the rear axle and all four wheels in blue, labelled Front-engine and Four-wheel drive.",
+     "caption": "Drive goes to both axles: a shaft carries power from the front-mounted unit to the rear axle.",
+     "credit": {
+      "title": "File:Automotive diagrams 02 En.png",
+      "author": "Moebiusuibeom-en",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automotive_diagrams_02_En.png"
+     }
+    },
+    {
+     "file": "img/web/u5/layout-four-wheel-drive-transverse.png",
+     "alt": "Top-view diagram with a red transverse front engine, a shaft to the rear axle and all four wheels in blue, labelled Front-engine transversely-mounted and Four-wheel drive.",
+     "caption": "Same idea as the front-drive layout, plus a shaft taking part of the drive to the rear wheels.",
+     "credit": {
+      "title": "File:Automotive diagrams 11 En.png",
+      "author": "Moebiusuibeom-en",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Automotive_diagrams_11_En.png"
+     }
+    }
+   ]
+  }
+ ]
+}

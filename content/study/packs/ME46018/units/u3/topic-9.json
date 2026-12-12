@@ -1,0 +1,662 @@
+{
+ "id": "u3-t9",
+ "unit": "u3",
+ "order": 9,
+ "title": "Power brakes: vacuum servo and air brakes",
+ "priority": "medium",
+ "intro": {
+  "what": "Power brakes use an energy source other than the driver's leg: engine vacuum in a vacuum servo, or compressed air in an air brake.",
+  "why": "Cars need the servo to keep pedal effort low; heavy vehicles need air brakes. Not asked by name in 2023-2025, but the vacuum brake drawing is in the lab journal and can be a 7-mark layout.",
+  "where": "Cars and light trucks (vacuum servo), buses, trucks and trailers (air brakes).",
+  "learn": [
+   "Explain how a vacuum servo adds force.",
+   "Draw and label the vacuum brake layout of the lab journal.",
+   "Explain the air brake path from compressor to shoes.",
+   "Describe a spring parking brake."
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Why brakes need help",
+   "body": [
+    "To stop a heavy car fast you need a big force on the brake fluid. The driver's leg is not strong enough to give that comfortably, and a truck needs far more.",
+    "So a power source helps. The brake still works by friction and the same pedal, but extra energy adds to the push."
+   ]
+  },
+  {
+   "h": "Vacuum servo",
+   "body": [
+    "A petrol engine pulls air in through the inlet manifold, which creates a partial vacuum (a pressure lower than the air outside). A vacuum servo uses that low pressure.",
+    "The servo has a piston or diaphragm with vacuum on one side. When you brake, a valve lets outside air in on the other side. Air pressure outside is higher, so the piston is pushed with a force of pressure difference times area. This extra push helps the pedal push the master cylinder.",
+    "A non-return valve and a vacuum reservoir keep some vacuum stored if the engine is switched off or the manifold vacuum drops. Vacuum does not pull fluid through the pipes: it only adds push on the master cylinder."
+   ],
+   "analogy": "Like a vacuum-lifter on a window pane: the air pressure outside does the lifting.",
+   "terms": [
+    {
+     "t": "vacuum",
+     "d": "pressure lower than the atmosphere"
+    },
+    {
+     "t": "servo",
+     "d": "device that adds power to a control effort"
+    },
+    {
+     "t": "non-return valve",
+     "d": "valve that lets air flow one way only"
+    }
+   ]
+  },
+  {
+   "h": "Air brakes",
+   "body": [
+    "Heavy vehicles use air brakes. An engine-driven compressor fills storage tanks (reservoirs) with compressed air, after a dryer removes moisture.",
+    "The driver's pedal works a foot valve that only decides how much air pressure to send. A relay valve near the brakes then lets air from a nearby reservoir flow to the brake chambers. Air pressure on a diaphragm pushes a rod that turns a slack adjuster and S-cam, which pushes the shoes outward.",
+    "On release, the chamber air is exhausted and springs return the parts."
+   ],
+   "analogy": "The pedal is a tap handle; the compressor and tanks are the water supply.",
+   "terms": [
+    {
+     "t": "compressor",
+     "d": "pump that makes compressed air"
+    },
+    {
+     "t": "reservoir",
+     "d": "tank storing compressed air"
+    },
+    {
+     "t": "brake chamber",
+     "d": "air-operated diaphragm unit that pushes the brake rod"
+    },
+    {
+     "t": "relay valve",
+     "d": "valve near the brakes that speeds up application"
+    }
+   ]
+  },
+  {
+   "h": "Spring parking brake",
+   "body": [
+    "In many heavy vehicles the parking brake is a strong spring. Air pressure holds the spring compressed, so the brake is released. When the air is exhausted, the spring pushes and the brake applies.",
+    "So for the normal service brake, air applies the brake; for the spring parking brake, air releases it. Do not swap them. Because it works by spring, the vehicle stays braked if air leaks away."
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u3-f22",
+   "kind": "img",
+   "src": "img/notebook/nb20.jpg",
+   "alt": "Hand-drawn vacuum brake system with brake pedal, master cylinder, control unit with upper and lower valves, atmosphere connection, servo cylinder with vacuum chamber, vacuum reservoir, non-return valve to the inlet manifold and a brake shoe",
+   "caption": "Vacuum brake system from the lab journal (Exp 4 page 13).",
+   "explain": [
+    "Brake pedal and master cylinder: bottom left. The pedal drives the control unit and the master cylinder.",
+    "Control unit (left centre) with an Upper valve at the top (open to 'Atmosphere') and a Lower valve below it: these valves decide which side of the servo gets vacuum and which gets air.",
+    "Servo cylinder (top right) with a piston and a chamber marked 'Vacuum': the pressure difference pushes the piston.",
+    "Vacuum reservoir (middle box) stores vacuum; the 'Non return valve' on the pipe to the 'Inlet manifold' keeps the vacuum when the manifold vacuum falls.",
+    "Brake shoe (far right): a drum brake that is applied through the master cylinder line from the servo."
+   ],
+   "source": "lab journal Exp 4 p13 (catalog nb20), figure drawn sideways in the manual, shown upright here"
+  },
+  {
+   "id": "u3-f23",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 450 250\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3i\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"8\" y=\"20\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"56.0\" y=\"37\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Compressor</text><text x=\"56.0\" y=\"51\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(engine driven)</text><rect x=\"118\" y=\"20\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"166.0\" y=\"37\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Air dryer</text><text x=\"166.0\" y=\"51\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >and protection</text><rect x=\"228\" y=\"20\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"276.0\" y=\"37\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Reservoirs</text><text x=\"276.0\" y=\"51\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(stored air)</text><rect x=\"338\" y=\"20\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"386.0\" y=\"37\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Foot valve</text><text x=\"386.0\" y=\"51\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(driver pedal)</text><rect x=\"338\" y=\"120\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"386.0\" y=\"137\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Relay valve</text><text x=\"386.0\" y=\"151\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(near brakes)</text><rect x=\"228\" y=\"120\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"276.0\" y=\"137\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Brake chamber</text><text x=\"276.0\" y=\"151\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(diaphragm)</text><rect x=\"118\" y=\"120\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"166.0\" y=\"137\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Pushrod, slack</text><text x=\"166.0\" y=\"151\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >adjuster, S-cam</text><rect x=\"8\" y=\"120\" width=\"96\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"56.0\" y=\"137\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Shoes press</text><text x=\"56.0\" y=\"151\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >on the drum</text><line x1=\"104\" y1=\"40\" x2=\"118\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><line x1=\"214\" y1=\"40\" x2=\"228\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><line x1=\"324\" y1=\"40\" x2=\"338\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><line x1=\"386\" y1=\"60\" x2=\"386\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><polyline points=\"276,60 276,95 360,95 360,120\" stroke-width=\"2\" marker-end=\"url(#u3i)\"/><line x1=\"338\" y1=\"140\" x2=\"324\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><line x1=\"228\" y1=\"140\" x2=\"214\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><line x1=\"118\" y1=\"140\" x2=\"104\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><text x=\"396\" y=\"92\" font-size=\"10\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >pedal signal</text><text x=\"284\" y=\"90\" font-size=\"10\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >supply air</text><rect x=\"228\" y=\"195\" width=\"120\" height=\"40\" rx=\"6\" fill=\"var(--c1)\" fill-opacity=\"0.3\"/><text x=\"288.0\" y=\"212\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >Spring parking brake</text><text x=\"288.0\" y=\"226\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >air holds spring off</text><line x1=\"288\" y1=\"195\" x2=\"288\" y2=\"162\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#u3i)\" /><text x=\"360\" y=\"212\" font-size=\"10\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >exhaust air = spring applies</text></svg>",
+   "alt": "Flow chart of an air brake system: compressor, air dryer and protection valves, reservoirs, foot valve, relay valve, brake chambers, pushrod with slack adjuster and S-cam, shoes on drum, and a spring parking brake",
+   "caption": "Air brake flow: from compressor to shoes, and the spring parking brake.",
+   "explain": [
+    "Top row, left to right: the compressor makes compressed air, the dryer and protection valves clean and protect it, reservoirs store it.",
+    "The driver's foot valve (right) only meters a control pressure; it sends a signal down to the relay valve.",
+    "The relay valve sits near the brakes. It admits air from a nearby reservoir (supply air) to the brake chambers, so the response is quick.",
+    "Bottom row, right to left: chamber air pressure acts on a diaphragm; its pushrod turns the slack adjuster and S-cam which pushes the shoes on the drum.",
+    "Parking: air holds a strong spring compressed so the brake is off; exhausting that chamber lets the spring apply the brake."
+   ],
+   "source": "own flow chart after instinct-notebook s14 (Heisler p510-515)"
+  },
+  {
+   "id": "u3-f24",
+   "kind": "svg",
+   "svg": "<svg viewBox=\"0 0 430 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><defs><marker id=\"u3j\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"100\" y=\"40\" width=\"230\" height=\"110\" fill=\"var(--c1)\" fill-opacity=\"0.15\"/><path d=\"M215,40 L215,150\" stroke-width=\"5\"/><path d=\"M215,95 L40,95\" stroke-width=\"4\"/><text x=\"20\" y=\"85\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >to master</text><text x=\"20\" y=\"99\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >cylinder</text><text x=\"157\" y=\"70\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >low pressure p1</text><text x=\"157\" y=\"125\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(vacuum side)</text><text x=\"272\" y=\"70\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >atmosphere p0</text><text x=\"272\" y=\"125\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >(air let in on braking)</text><line x1=\"300\" y1=\"95\" x2=\"222\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"2.5\" marker-end=\"url(#u3j)\" /><line x1=\"300\" y1=\"115\" x2=\"222\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"2.5\" marker-end=\"url(#u3j)\" /><line x1=\"300\" y1=\"75\" x2=\"222\" y2=\"75\" stroke=\"currentColor\" stroke-width=\"2.5\" marker-end=\"url(#u3j)\" /><text x=\"215\" y=\"172\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >assist force = (p0 - p1) x A</text><text x=\"215\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" >A = diaphragm (piston) area</text><path d=\"M330,95 L395,95\" stroke-width=\"3\"/><text x=\"398\" y=\"92\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >pedal</text><text x=\"398\" y=\"106\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\" >rod</text></svg>",
+   "alt": "Sketch of a vacuum servo: a piston with low pressure on one side and atmospheric pressure on the other pushes a rod toward the master cylinder",
+   "caption": "Vacuum servo principle: a pressure difference across a piston.",
+   "explain": [
+    "Left chamber is held at low pressure (vacuum) by a connection to the engine inlet manifold.",
+    "When the driver brakes, a valve lets atmospheric air into the right chamber.",
+    "The pressure difference acts on the piston area A and pushes the output rod toward the master cylinder, adding to the driver's pedal force.",
+    "Assist force = (p0 - p1) x A, before losses."
+   ],
+   "source": "own schematic after instinct-notebook s10 (Heisler p487, 490-491)"
+  }
+ ],
+ "academic": {
+  "construction": [
+   "Vacuum servo: housing, diaphragm/piston, valve unit, vacuum connection with non-return valve, reservoir, output rod to master cylinder.",
+   "Air brake: compressor, dryer, protection valves, reservoirs, foot valve, relay valve, brake chambers, pushrods, slack adjusters, S-cams, spring brake chambers."
+  ],
+  "working": [
+   "Pedal operates the servo valve: vacuum is shut off from one chamber and air admitted.",
+   "Pressure difference pushes the servo piston, adding force to the master cylinder pushrod.",
+   "In air brakes the foot valve meters pressure; the relay valve passes reservoir air to the brake chambers.",
+   "Chamber force F = p A moves the pushrod, slack adjuster and S-cam to apply the shoes.",
+   "On release valves exhaust the chamber and return springs release the brakes."
+  ],
+  "types": [
+   {
+    "name": "Vacuum servo (suspended vacuum)",
+    "desc": "Both sides initially at vacuum; air admitted on braking."
+   },
+   {
+    "name": "Full air brake",
+    "desc": "Compressed air provides the main brake force."
+   },
+   {
+    "name": "Air-over-hydraulic",
+    "desc": "Air pressure drives a hydraulic master cylinder."
+   }
+  ],
+  "functions": [
+   "Reduce pedal effort.",
+   "Provide high brake force for heavy vehicles.",
+   "Allow fail-safe parking brake."
+  ],
+  "advantages": [
+   "Low pedal effort; powerful; air gives a stored energy source.",
+   "Spring parking brake is fail-safe."
+  ],
+  "disadvantages": [
+   "Vacuum servo loses assist if vacuum is lost; air brake needs compressor, dryer and many parts and is slower to respond at the rear without a relay valve."
+  ],
+  "applications": [
+   "Vacuum: cars and vans. Air: trucks, buses, trailers."
+  ],
+  "terms": [
+   "vacuum servo",
+   "diaphragm",
+   "non-return valve",
+   "vacuum reservoir",
+   "compressor",
+   "air dryer",
+   "relay valve",
+   "foot valve",
+   "brake chamber",
+   "slack adjuster",
+   "S-cam",
+   "spring brake"
+  ]
+ },
+ "definitions": {
+  "dense": "A power brake supplements or replaces driver effort with another energy source: a vacuum servo uses a manifold-vacuum pressure difference across a diaphragm to assist the master cylinder, and an air brake uses compressed air acting on chamber diaphragms to operate the foundation brakes.",
+  "book": "In the suspended-vacuum layout both sides initially have low pressure; applying the pedal closes the vacuum connection to one chamber and admits atmospheric air; the pressure difference pushes the master-cylinder rod. In a full air brake, compressor and reservoirs provide the operating energy and the foot valve meters control pressure (Heisler p490-491, 510-515).",
+  "simple": "A vacuum servo uses air pressure to help your foot. An air brake uses stored compressed air to do the pushing.",
+  "real": "A car brake pedal feels very hard if you press it after switching the engine off several times: the stored vacuum is used up and the servo no longer helps."
+ },
+ "formulas": [
+  {
+   "id": "u3-t9-F1",
+   "name": "Assist or chamber force",
+   "latex": "$$F=\\Delta p\\,A$$",
+   "symbols": [
+    {
+     "sym": "$\\Delta p$",
+     "meaning": "pressure difference across the diaphragm (vacuum servo) or gauge pressure (air chamber)",
+     "unit": "Pa"
+    },
+    {
+     "sym": "$A$",
+     "meaning": "effective diaphragm area",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$F$",
+     "meaning": "ideal force before spring force and losses",
+     "unit": "N"
+    }
+   ],
+   "when": "Servo assist or air chamber pushrod force.",
+   "conditions": "Ideal; subtract spring force and losses for a net value.",
+   "mistakes": [
+    "Using kPa without converting to Pa; using diameter for A."
+   ]
+  },
+  {
+   "id": "u3-t9-F2",
+   "name": "Camshaft torque from the slack adjuster",
+   "latex": "$$T=F_{net}\\,L$$",
+   "symbols": [
+    {
+     "sym": "$F_{net}$",
+     "meaning": "net pushrod force",
+     "unit": "N"
+    },
+    {
+     "sym": "$L$",
+     "meaning": "slack adjuster lever length",
+     "unit": "m"
+    }
+   ],
+   "when": "Torque delivered to the S-cam.",
+   "conditions": "Ideal, no friction.",
+   "mistakes": [
+    "Forgetting to subtract the return-spring force."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u3-t9-e1",
+   "level": "easy",
+   "question": "A vacuum servo has a pressure difference of 60 kPa across a diaphragm of area 0.020 m^2. Find the ideal assist force.",
+   "given": [
+    {
+     "sym": "$\\Delta p$",
+     "val": "60",
+     "unit": "kPa"
+    },
+    {
+     "sym": "$A$",
+     "val": "0.020",
+     "unit": "m^2"
+    }
+   ],
+   "find": "F",
+   "formulaRef": "u3-t9-F1",
+   "why": "Pressure times area is the force.",
+   "steps": [
+    {
+     "say": "Convert and multiply.",
+     "latex": "$$F=p\\,A=60\\times10^{3}\\times0.020=1200\\ \\mathrm{N}$$"
+    }
+   ],
+   "answer": {
+    "text": "1200 N"
+   },
+   "interpret": "The servo adds about 1.2 kN to the driver's push.",
+   "check": [
+    {
+     "name": "F",
+     "py": "60e3*0.020",
+     "expect": 1200,
+     "tol": 0.01
+    }
+   ],
+   "source": "instinct-notebook s10"
+  },
+  {
+   "id": "u3-t9-e2",
+   "level": "exam",
+   "question": "An air brake chamber has effective diaphragm area 0.012 m^2 and operating pressure 600 kPa. The return spring exerts 300 N. The slack adjuster lever is 0.15 m. Find the ideal pushrod force, net force and S-cam torque.",
+   "given": [
+    {
+     "sym": "$p$",
+     "val": "600",
+     "unit": "kPa"
+    },
+    {
+     "sym": "$A$",
+     "val": "0.012",
+     "unit": "m^2"
+    },
+    {
+     "sym": "$F_{spring}$",
+     "val": "300",
+     "unit": "N"
+    },
+    {
+     "sym": "$L$",
+     "val": "0.15",
+     "unit": "m"
+    }
+   ],
+   "find": "F, F_net, T",
+   "formulaRef": "u3-t9-F1",
+   "why": "Pressure and area give the push; subtract the spring; the lever gives torque.",
+   "steps": [
+    {
+     "say": "Pushrod force.",
+     "latex": "$$F=p\\,A=600\\times10^3\\times0.012=7200\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Net force.",
+     "latex": "$$F_{net}=F-F_{spring}=7200-300=6900\\ \\mathrm{N}$$"
+    },
+    {
+     "say": "Cam torque.",
+     "latex": "$$T=F_{net}\\,l=6900\\times0.15=1035\\ \\mathrm{N\\,m}$$"
+    }
+   ],
+   "answer": {
+    "text": "F = 7200 N, F_net = 6900 N, T = 1035 N m"
+   },
+   "interpret": "Compressed air gives a large force from a modest pressure by using a big diaphragm area.",
+   "check": [
+    {
+     "name": "F",
+     "py": "600e3*0.012",
+     "expect": 7200,
+     "tol": 0.01
+    },
+    {
+     "name": "Fnet",
+     "py": "600e3*0.012-300",
+     "expect": 6900,
+     "tol": 0.01
+    },
+    {
+     "name": "T",
+     "py": "(600e3*0.012-300)*0.15",
+     "expect": 1035,
+     "tol": 0.01
+    }
+   ],
+   "source": "own, after instinct-notebook s14 example (600 kPa on 0.010 m^2 = 6000 N)"
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "Name the main parts of a vacuum servo or an air brake in order, or state in two lines why a servo is used.",
+   "keywords": [
+    "vacuum",
+    "diaphragm",
+    "non-return valve",
+    "compressor",
+    "reservoir"
+   ],
+   "drawing": "Block sketch of the flow (figure u3-f23)."
+  },
+  "three": {
+   "format": "Explain vacuum servo working in three steps with the pressure difference idea, or the air brake chain with one line per unit.",
+   "keywords": [
+    "pressure difference",
+    "atmospheric air",
+    "vacuum reservoir",
+    "relay valve",
+    "brake chamber"
+   ],
+   "drawing": "Figure u3-f24 or u3-f23."
+  },
+  "seven": {
+   "format": "Draw the vacuum brake layout from the lab journal (page 13) with all labels and explain working. Or draw the air brake layout and explain the service and parking paths.",
+   "keywords": [
+    "servo cylinder",
+    "upper valve",
+    "lower valve",
+    "vacuum reservoir",
+    "non-return valve",
+    "inlet manifold",
+    "master cylinder"
+   ],
+   "drawing": "Vacuum brake layout (u3-f22) or air brake flow (u3-f23).",
+   "structure": [
+    "Definition of power brake.",
+    "Labelled layout.",
+    "Working in numbered steps.",
+    "Advantages and disadvantages.",
+    "Closing line on failure behaviour."
+   ]
+  },
+  "mistakes": [
+   "Saying vacuum pulls the brake fluid.",
+   "Mixing up which side gets air in the servo.",
+   "Saying the spring parking brake needs air to apply (it needs air to release)."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u3-t9-s1",
+    "marks": 2,
+    "q": "What is the purpose of the non-return valve in a vacuum brake?",
+    "a": "It keeps the stored vacuum in the reservoir when manifold vacuum falls or the engine stops."
+   },
+   {
+    "id": "u3-t9-s2",
+    "marks": 3,
+    "q": "Explain how a vacuum servo adds force.",
+    "a": "A valve admits atmospheric air to one side of the diaphragm while the other side stays at vacuum; the pressure difference times area pushes the master cylinder rod."
+   },
+   {
+    "id": "u3-t9-s3",
+    "marks": 2,
+    "q": "What does a relay valve do in an air brake?",
+    "a": "It passes air from a nearby reservoir to the brake chambers when it gets the driver's signal, reducing delay."
+   },
+   {
+    "id": "u3-t9-s4",
+    "marks": 2,
+    "q": "How does a spring parking brake work?",
+    "a": "Air holds a powerful spring compressed so the brake is off; exhausting the air lets the spring apply the brake."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u3-t9-m1",
+    "marks": 1,
+    "q": "In a vacuum servo the force is produced by",
+    "options": [
+     "engine power directly",
+     "a pressure difference across a diaphragm",
+     "a hydraulic pump",
+     "a compressor"
+    ],
+    "answer": 1,
+    "why": [
+     "The engine only supplies the vacuum.",
+     "Correct: (p0 - p1) x A.",
+     "A hydraulic pump is not used.",
+     "A compressor belongs to air brakes."
+    ]
+   },
+   {
+    "id": "u3-t9-m2",
+    "marks": 1,
+    "q": "In a spring parking brake the brake is released by",
+    "options": [
+     "exhausting the air",
+     "applying air pressure",
+     "pressing the pedal",
+     "switching off the engine"
+    ],
+    "answer": 1,
+    "why": [
+     "Exhausting applies it.",
+     "Correct: air compresses the spring and releases the brake.",
+     "The pedal is for service braking.",
+     "The engine state is not the release mechanism."
+    ]
+   },
+   {
+    "id": "u3-t9-m3",
+    "marks": 1,
+    "q": "The air dryer in an air brake system",
+    "options": [
+     "increases air pressure",
+     "removes moisture from the compressed air",
+     "stores the air",
+     "applies the brakes"
+    ],
+    "answer": 1,
+    "why": [
+     "Pressure comes from the compressor.",
+     "Correct: it removes moisture.",
+     "Reservoirs store it.",
+     "The brake chamber applies the brakes."
+    ]
+   }
+  ],
+  "numerical": [
+   {
+    "id": "u3-t9-n1",
+    "marks": 3,
+    "level": "medium",
+    "question": "A servo diaphragm of diameter 0.20 m works with a pressure difference of 70 kPa. Find the assist force.",
+    "given": [],
+    "find": "F",
+    "steps": [
+     {
+      "say": "Area.",
+      "latex": "$$A=\\frac{\\pi d^2}{4}=\\pi(0.2)^2/4=0.0314\\ \\mathrm{m^2}$$"
+     },
+     {
+      "say": "Force.",
+      "latex": "$$F=p\\,A=70\\times10^3\\times0.0314=2199\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "2199 N"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "70e3*pi*0.2**2/4",
+      "expect": 2199.1,
+      "tol": 0.5
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Air chamber force",
+      "latex": "$$F=p\\,A$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t9-n2",
+    "marks": 2,
+    "level": "easy",
+    "question": "An air chamber with area 0.0125 m^2 operates at 700 kPa. Find the force.",
+    "given": [],
+    "find": "F",
+    "steps": [
+     {
+      "say": "Multiply.",
+      "latex": "$$F=p\\,A=700\\times10^3\\times0.0125=8750\\ \\mathrm{N}$$"
+     }
+    ],
+    "answer": {
+     "text": "8750 N"
+    },
+    "check": [
+     {
+      "name": "F",
+      "py": "700e3*0.0125",
+      "expect": 8750,
+      "tol": 0.01
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Air chamber force",
+      "latex": "$$F=p\\,A$$"
+     }
+    ]
+   },
+   {
+    "id": "u3-t9-n3",
+    "marks": 3,
+    "level": "medium",
+    "question": "A servo must give 1500 N with a pressure difference of 50 kPa. Find the needed area and diameter.",
+    "given": [],
+    "find": "A, d",
+    "steps": [
+     {
+      "say": "Area.",
+      "latex": "$$A=\\frac{F}{p}=\\frac{1500}{50\\times10^3}=0.030\\ \\mathrm{m^2}$$"
+     },
+     {
+      "say": "Diameter.",
+      "latex": "$$d=\\sqrt{\\frac{4A}{\\pi}}=0.195\\ \\mathrm{m}$$"
+     }
+    ],
+    "answer": {
+     "text": "A = 0.030 m^2, d = 195 mm"
+    },
+    "check": [
+     {
+      "name": "A",
+      "py": "1500/50e3",
+      "expect": 0.03,
+      "tol": 1e-05
+     },
+     {
+      "name": "d",
+      "py": "sqrt(4*0.03/pi)",
+      "expect": 0.1954,
+      "tol": 0.0005
+     }
+    ],
+    "formulas": [
+     {
+      "name": "Area from force",
+      "latex": "$$A=\\frac{F}{p},\\quad d=\\sqrt{\\frac{4A}{\\pi}}$$"
+     }
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Power brakes add energy to the driver's effort: vacuum servo (cars) or compressed air (heavy vehicles).",
+   "A vacuum servo gives force = (p0 - p1) x A from manifold vacuum; a non-return valve and reservoir store vacuum.",
+   "Air brake chain: compressor, dryer, reservoirs, foot valve, relay valve, brake chambers, slack adjuster and S-cam, shoes.",
+   "The foot valve only meters pressure; the relay valve speeds up application.",
+   "Spring parking brake: air releases it, exhausting air applies it."
+  ],
+  "formulas": [
+   "u3-t9-F1",
+   "u3-t9-F2"
+  ],
+  "mustDraw": [
+   "u3-f22",
+   "u3-f23"
+  ],
+  "oneMinute": "Vacuum servo: vacuum on one side, air let in on the other on braking, force = delta p x A, helps the master cylinder; non-return valve and reservoir keep vacuum. Air brake: compressor, dryer, reservoirs, foot valve, relay valve, chambers, slack adjuster, S-cam. Spring parking brake: air off, spring on."
+ },
+ "resources": {
+  "pdf": [
+   {
+    "key": "lab",
+    "label": "Lab journal Exp 4 page 13 (vacuum brake); lab manual Exp 7",
+    "page": "p19-p20"
+   },
+   {
+    "key": "heisler",
+    "label": "Heisler power brakes and air brakes (PDF = printed + 9)",
+    "page": "printed p490-491, 510-515"
+   }
+  ],
+  "yt": []
+ },
+ "pyqRefs": [],
+ "sources": [
+  "Heisler p490-491, 510-515",
+  "instinct-notebook Unit 3 s10, s14",
+  "lab journal Exp 4 p13 (nb20)"
+ ],
+ "gap": "No real drawing of an air brake layout was available; figure u3-f23 is an own flow chart. Air-over-hydraulic layouts are named only.",
+ "gallery": [
+  {
+   "id": "u3-t9-g1",
+   "concept": "Vacuum servo (brake booster)",
+   "search": "brake vacuum booster servo diaphragm",
+   "items": [
+    {
+     "file": "img/web/u3/2008-05-05-1990-geo-storm-gsi-vacuum-ser.jpg",
+     "alt": "Vacuum brake booster removed from car",
+     "caption": "Large diaphragm canister; pushrod clevis goes to the brake pedal.",
+     "credit": {
+      "title": "File:2008-05-05 1990 Geo Storm GSi vacuum servo.jpg",
+      "author": "Ildar Sagdejev (Specious)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2008-05-05_1990_Geo_Storm_GSi_vacuum_servo.jpg"
+     }
+    }
+   ]
+  },
+  {
+   "id": "u3-t9-g2",
+   "concept": "Air brake system: compressor, reservoir, chamber",
+   "search": "truck air brake system compressor reservoir brake chamber",
+   "items": [],
+   "gap": "No free-licensed image obtained (Commons rate limit or no clear match); use the Google Images link."
+  }
+ ]
+}

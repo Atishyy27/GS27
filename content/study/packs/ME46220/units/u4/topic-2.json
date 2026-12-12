@@ -1,0 +1,395 @@
+{
+ "id": "u4-t2",
+ "unit": "u4",
+ "order": 2,
+ "title": "Properties of schemes: conservativeness, boundedness, transportiveness; assessment of CDS; QUICK, hybrid, power-law",
+ "priority": "high",
+ "intro": {
+  "what": "Three tests that a convection-diffusion scheme must pass: conservativeness (fluxes match at shared faces), boundedness (no values outside the boundary values; Scarborough criterion) and transportiveness (respects the flow direction).",
+  "why": "April 2025 Q4(a) asks for the assessment of CDS on these three properties (7 marks). Assignment A3 adds QUICK, which is not in sir's notes.",
+  "where": "Choosing a scheme in any CFD code.",
+  "learn": [
+   "state each property with sir's criterion",
+   "assess CDS and say where it fails (Pe > 2)",
+   "compare CDS and UDS",
+   "name QUICK, hybrid and power-law in one line each"
+  ]
+ },
+ "beginner": [
+  {
+   "h": "Conservativeness: no flux lost at a face",
+   "body": [
+    "Two neighbouring cells share a face. The flux that leaves one cell through that face must be exactly the flux that enters the other. If each cell used a different face value, the total would not balance.",
+    "Using one face value for both neighbours (as CDS and UDS do) keeps the scheme conservative."
+   ],
+   "analogy": "Money paid from one account must arrive in the other account for the bank to balance.",
+   "terms": [
+    {
+     "t": "consistent flux",
+     "d": "same face value used on both sides of the face"
+    }
+   ]
+  },
+  {
+   "h": "Boundedness: the answer stays between its ends",
+   "body": [
+    "Without a source, the interior values must lie between the boundary values. Scarborough criterion: sum of |neighbour coefficients| divided by |a_P| is at most 1 at every node and below 1 at one node at least. This means the matrix is diagonally dominant.",
+    "CDS coefficients: C_AW = D + F/2, C_AE = D - F/2. For Pe < 2 both are positive and C_AP = C_AW + C_AE, so the ratio is exactly 1: bounded. For Pe > 2, C_AE is negative and the ratio is Pe/2 > 1: not bounded, wiggles appear (see figure u4-f3)."
+   ],
+   "analogy": "A room between a hot wall and a cold wall must not be hotter than the hot wall.",
+   "terms": [
+    {
+     "t": "diagonal dominance",
+     "d": "the diagonal entry is at least the sum of the other entries in its row"
+    },
+    {
+     "t": "Scarborough criterion",
+     "d": "sum|a_nb|/|a_P| <= 1 everywhere and < 1 somewhere"
+    }
+   ]
+  },
+  {
+   "h": "Transportiveness: the scheme must know the flow direction",
+   "body": [
+    "Put a constant source at P. For pure diffusion (Pe tends to 0) it is felt in all directions. For pure convection (Pe tends to infinity) it is felt only downstream (figure u4-f1).",
+    "CDS uses the two neighbours equally, so it does not recognise the flow direction or the strength of convection against diffusion. It is not transportive for Pe > 2. UDS uses the upstream node only and is transportive."
+   ],
+   "analogy": "Smoke from a chimney in strong wind: it goes with the wind, not against it.",
+   "terms": [
+    {
+     "t": "transportive",
+     "d": "reflects the flow direction according to Pe"
+    }
+   ]
+  },
+  {
+   "h": "Assessment table of the schemes",
+   "body": [
+    "CDS: conservative, bounded only for Pe < 2, transportive only for Pe < 2; second-order accurate on a smooth solution. UDS: conservative, bounded for any Pe (all coefficients positive), transportive; first order, with false diffusion.",
+    "This is the textbook picture (Versteeg and Malalasekera). In sir's slides, CDS is limited to Pe <= 2 and UDS is the scheme used above 2."
+   ],
+   "analogy": "CDS is accurate but fragile; UDS is safe but blurry.",
+   "terms": [
+    {
+     "t": "false diffusion",
+     "d": "numerical smearing from first-order upwind"
+    }
+   ]
+  },
+  {
+   "h": "QUICK, hybrid and power-law (not in sir's notes)",
+   "body": [
+    "Not in sir's notes: keep each to a line. QUICK: quadratic upstream interpolation, phi_e = 6/8 phi_P + 3/8 phi_E - 1/8 phi_W for F > 0; conservative and transportive, more accurate, but can be unbounded.",
+    "Hybrid: use CDS for |Pe| < 2 and UDS (diffusion kept, convection upwinded) for |Pe| >= 2; bounded and first order at high Pe. Power-law: Patankar's fit of the exact 1-D solution, a_E/D_e = max[0, (1 - 0.1|Pe|)^5] + max[-Pe, 0]."
+   ],
+   "analogy": "Hybrid switches gear: central for slow, upwind for fast. Power-law follows the exact curve closely.",
+   "terms": [
+    {
+     "t": "QUICK",
+     "d": "quadratic upstream interpolation for convective kinematics"
+    },
+    {
+     "t": "hybrid",
+     "d": "central for low Pe, upwind for high Pe"
+    },
+    {
+     "t": "power-law",
+     "d": "polynomial fit of the exact solution"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "u4-f3",
+   "kind": "svg",
+   "svg": "<svg viewBox='0 0 540 250' role='img'><g stroke='currentColor' fill='none' stroke-width='2'><line x1='60' y1='20' x2='60' y2='220'/><line x1='60' y1='120' x2='500' y2='120'/><line x1='60' y1='40' x2='460' y2='200' stroke='var(--c1)'/><line x1='60' y1='40' x2='460' y2='40' stroke='var(--c3)'/><line x1='260' y1='112' x2='260' y2='128' /></g><g fill='currentColor' font-size='13' font-family='sans-serif'><text x='262' y='140'>Pe = 2</text><text x='455' y='138'>Pe</text><text x='15' y='45'>+1</text><text x='15' y='125'>0</text><text x='12' y='205'>-1</text><text x='70' y='15'>C_AE / D</text><text x='330' y='60'>UDS: C_AE / D = 1</text><text x='340' y='180'>CDS: 1 - Pe/2</text><text x='290' y='225'>CDS goes negative after Pe = 2</text></g></svg>",
+   "alt": "Plot of C_AE over D against the Peclet number for CDS and UDS",
+   "caption": "C_AE / D = 1 - Pe/2 for CDS (negative after Pe = 2) and C_AE / D = 1 for UDS (always positive). Own schematic.",
+   "explain": [
+    "The sloping line is CDS; it crosses zero at Pe = 2.",
+    "Beyond Pe = 2 the coefficient is negative and the Scarborough criterion fails.",
+    "The flat line is UDS: always positive."
+   ],
+   "source": "own schematic"
+  }
+ ],
+ "definitions": {
+  "dense": "A convection-diffusion scheme is judged on conservativeness (the flux leaving a CV through a face equals the flux entering the neighbour through the same face), boundedness (the Scarborough criterion sum|a_nb|/|a_P| <= 1 at all nodes, < 1 at one node, diagonal dominance) and transportiveness (the scheme reflects the flow direction according to Pe = F/D).",
+  "book": "Sir's April 2025 solution pages 21 and 22: conservativeness needs consistent flux expressions; boundedness follows the Scarborough criterion; CDS is not transportive at Pe > 2. QUICK, hybrid and power-law are textbook (Versteeg and Malalasekera chapter 5), not in sir's slides.",
+  "simple": "A good scheme loses no flux, makes no value higher than its ends and follows the wind.",
+  "real": "Like a map of pollution: totals must add up, no spot may be cleaner than the clean source nor dirtier than the dirty one, and the plume must drift with the wind."
+ },
+ "formulas": [
+  {
+   "id": "u4-t2-F1",
+   "name": "Scarborough criterion",
+   "latex": "$$\\frac{\\sum|a_{nb}|}{|a_P|}\\le1\\ \\text{at all nodes},\\quad <1\\ \\text{at one node at least}$$",
+   "symbols": [
+    {
+     "sym": "$a_{nb}$",
+     "meaning": "neighbour coefficients",
+     "unit": "-"
+    },
+    {
+     "sym": "$a_P$",
+     "meaning": "central coefficient",
+     "unit": "-"
+    }
+   ],
+   "when": "Boundedness test.",
+   "conditions": "Sufficient condition for a convergent iterative method.",
+   "mistakes": [
+    "Writing only the <= 1 part."
+   ]
+  },
+  {
+   "id": "u4-t2-F2",
+   "name": "CDS neighbour ratio",
+   "latex": "$$\\frac{C_{AW}+|C_{AE}|}{C_{AP}}=\\begin{cases}1&Pe<2\\\\ Pe/2&Pe>2\\end{cases}$$",
+   "symbols": [
+    {
+     "sym": "$Pe$",
+     "meaning": "cell Peclet number",
+     "unit": "-"
+    }
+   ],
+   "when": "Show where CDS stops being bounded.",
+   "conditions": "Uniform F, D and no source.",
+   "mistakes": [
+    "Forgetting that C_AP = C_AW + C_AE for constant F."
+   ]
+  },
+  {
+   "id": "u4-t2-F3",
+   "name": "QUICK face values (extension)",
+   "latex": "$$\\phi_e=\\tfrac68\\phi_P+\\tfrac38\\phi_E-\\tfrac18\\phi_W\\qquad(F>0)$$",
+   "symbols": [
+    {
+     "sym": "$\\phi_W,\\phi_P,\\phi_E$",
+     "meaning": "nodal values",
+     "unit": "-"
+    }
+   ],
+   "when": "Assignment A3 Q3 (not in sir's notes).",
+   "conditions": "Flow in +x; needs a node WW at the west face.",
+   "mistakes": [
+    "Wrong weights; they sum to 1."
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "u4-t2-e1",
+   "level": "easy",
+   "question": "For F = 2 and D = 0.5 test the boundedness of CDS with the Scarborough ratio.",
+   "given": [
+    {
+     "sym": "$F$",
+     "val": "2",
+     "unit": "-"
+    },
+    {
+     "sym": "$D$",
+     "val": "0.5",
+     "unit": "-"
+    }
+   ],
+   "find": "sum|a_nb| / a_P and the verdict",
+   "formulaRef": "u4-t2-F2",
+   "why": "A ratio above 1 means the scheme is not bounded.",
+   "steps": [
+    {
+     "say": "Coefficients.",
+     "latex": "$$C_{AW}=D+\\frac F2=1.5,\\quad C_{AE}=D-\\frac F2=-0.5,\\quad C_{AP}=1.0$$"
+    },
+    {
+     "say": "Ratio.",
+     "latex": "$$\\frac{1.5+0.5}{1.0}=2.0=\\frac{Pe}{2},\\quad Pe=4$$"
+    }
+   ],
+   "answer": {
+    "text": "Ratio = 2 > 1, so CDS is not bounded at Pe = 4 (use UDS)."
+   },
+   "interpret": "Matches sum|a_nb|/a_P = Pe/2 for Pe > 2.",
+   "check": [
+    {
+     "name": "ratio",
+     "py": "(0.5+2/2+abs(0.5-2/2))/((0.5+2/2)+(0.5-2/2))",
+     "expect": 2.0,
+     "tol": 0.0005
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "two": {
+   "format": "State the Scarborough criterion in one line, or state why CDS fails for Pe > 2.",
+   "keywords": [
+    "Scarborough",
+    "sum|a_nb|/|a_P| <= 1",
+    "diagonally dominant",
+    "Pe > 2"
+   ],
+   "drawing": "none"
+  },
+  "three": {
+   "format": "Define one property with its criterion and say whether CDS satisfies it.",
+   "keywords": [
+    "conservativeness",
+    "boundedness",
+    "transportiveness"
+   ],
+   "drawing": "W, P, E figure or the Pe contour figure"
+  },
+  "seven": {
+   "format": "Three headings (i) conservativeness with the shared-face condition and figure, (ii) boundedness with the Scarborough criterion, CDS coefficients, Pe < 2, (iii) transportiveness with Pe = F/D, pure diffusion and pure convection, CDS does not recognise flow direction at Pe > 2. Close with the verdict.",
+   "keywords": [
+    "conservativeness",
+    "Scarborough criterion",
+    "diagonal dominance",
+    "Pe = F/D",
+    "does not recognise the direction of flow"
+   ],
+   "drawing": "Figures u4-f1 and the W P E control volume",
+   "structure": [
+    "introduction line",
+    "(i) conservativeness with figure",
+    "(ii) boundedness with Scarborough and the CDS coefficients",
+    "(iii) transportiveness with Pe and the contour figure",
+    "verdict: use CDS only for Pe < 2"
+   ]
+  },
+  "mistakes": [
+   "Writing only one inequality of the Scarborough criterion.",
+   "Saying CDS is always bounded: it is only for Pe < 2.",
+   "Mixing transportiveness with conservativeness.",
+   "Writing QUICK facts as if they were in sir's notes."
+  ]
+ },
+ "recall": {
+  "short": [
+   {
+    "id": "u4-t2-s1",
+    "marks": 2,
+    "q": "State the Scarborough criterion.",
+    "a": "sum|a_nb| / |a_P| <= 1 at all nodes and < 1 at at least one node."
+   },
+   {
+    "id": "u4-t2-s2",
+    "marks": 2,
+    "q": "What does conservativeness require?",
+    "a": "The flux of phi leaving a control volume through a face equals the flux entering the adjacent CV through the same face (phi_w of one CV equals phi_e of the neighbour)."
+   },
+   {
+    "id": "u4-t2-s3",
+    "marks": 3,
+    "q": "Why is CDS not transportive at high Peclet number?",
+    "a": "It uses the two neighbours equally, so it does not recognise the flow direction or the strength of convection relative to diffusion; at Pe > 2 it fails."
+   },
+   {
+    "id": "u4-t2-s4",
+    "marks": 2,
+    "q": "Name three schemes not in sir's notes and what each does.",
+    "a": "QUICK (quadratic upstream interpolation), hybrid (central for low Pe, upwind for high Pe), power-law (fit of the exact 1-D solution)."
+   }
+  ],
+  "mcq": [
+   {
+    "id": "u4-t2-m1",
+    "marks": 1,
+    "q": "CDS is bounded only when",
+    "options": [
+     "Pe < 2",
+     "Pe > 2",
+     "Pe = infinity",
+     "F = 0 is impossible"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: C_AE = D - F/2 stays positive.",
+     "Above 2, C_AE is negative.",
+     "Pe infinity is pure convection, C_AE is negative.",
+     "F = 0 is allowed (pure diffusion) and bounded, so the statement is not the condition."
+    ]
+   },
+   {
+    "id": "u4-t2-m2",
+    "marks": 1,
+    "q": "The scheme that is transportive but only first order is",
+    "options": [
+     "UDS",
+     "CDS",
+     "None",
+     "Both"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: UDS follows the flow direction, first order.",
+     "CDS is not transportive at high Pe.",
+     "UDS qualifies.",
+     "CDS is second order, not first."
+    ]
+   },
+   {
+    "id": "u4-t2-m3",
+    "marks": 1,
+    "q": "If CDS neighbour coefficients are 1.5 and -0.5 with C_AP = 1.0, the ratio sum|a_nb|/a_P is",
+    "options": [
+     "2",
+     "1",
+     "0.5",
+     "3"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: (1.5 + 0.5)/1.0 = 2.",
+     "A ratio of 1 needs C_AP = 2.0 (both coefficients positive); here C_AP = 1.0, so the ratio is 2.",
+     "0.5 is not the sum.",
+     "3 is not the sum."
+    ]
+   },
+   {
+    "id": "u4-t2-m4",
+    "marks": 1,
+    "q": "Conservativeness is satisfied when",
+    "options": [
+     "the same face value is used for both neighbours",
+     "all coefficients are negative",
+     "Pe is zero",
+     "the grid is fine"
+    ],
+    "answer": 0,
+    "why": [
+     "Correct: consistent flux at each shared face.",
+     "Negative coefficients violate boundedness.",
+     "Not a requirement.",
+     "A fine grid does not fix inconsistent fluxes."
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "takeaways": [
+   "Conservativeness: flux leaving one CV through a face equals the flux entering the neighbour through the same face; CDS and UDS are conservative.",
+   "Boundedness: Scarborough criterion sum|a_nb|/|a_P| <= 1 everywhere and < 1 somewhere; diagonally dominant matrix.",
+   "CDS is bounded and transportive only for Pe < 2; at Pe > 2, C_AE = D - F/2 is negative and the ratio is Pe/2.",
+   "Transportiveness: Pe = F/D; pure diffusion spreads in all directions, pure convection only downstream; UDS respects this, CDS does not.",
+   "QUICK, hybrid, power-law are not in sir's notes: QUICK is more accurate but can be unbounded, hybrid switches CDS to UDS at Pe = 2, power-law fits the exact solution."
+  ],
+  "formulas": [
+   "u4-t2-F1",
+   "u4-t2-F2",
+   "u4-t2-F3"
+  ],
+  "mustDraw": [
+   "u4-f1",
+   "u4-f3"
+  ],
+  "oneMinute": "Three tests for a scheme: conservative (same face flux both sides), bounded (Scarborough: sum|a_nb|/a_P <= 1, diagonal dominance) and transportive (follows flow, depends on Pe = F/D). CDS passes the first, the second only for Pe < 2, fails the third for Pe > 2. UDS passes all three but is first order. QUICK, hybrid, power-law: not in sir's notes."
+ },
+ "pyqRefs": [
+  "25-4a",
+  "a3-03"
+ ]
+}

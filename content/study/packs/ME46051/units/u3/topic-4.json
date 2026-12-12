@@ -1,0 +1,302 @@
+{
+  "id": "u3-t4",
+  "unit": "u3",
+  "order": 4,
+  "title": "Modal analysis: orthogonality, decoupling, FRF and experimental modal analysis",
+  "priority": "high",
+  "intro": {
+    "what": "Modal analysis writes the motion of a multi-DOF system as a sum of its normal modes. The mode shapes are orthogonal with respect to [M] and [K], so the equations split into independent one-DOF equations, one per mode. In testing, a hammer and an accelerometer give the frequency response function (FRF), from which frequencies, damping and mode shapes are found.",
+    "why": "This topic produced the most short questions: 25-3a, 25-3b, 23-3b, m26b-3a, m26b-3b and m25b-1or are all definitions of orthogonality, FRF (point and cross), sensors and sensitivities.",
+    "learn": [
+      "write the two orthogonality conditions",
+      "define modal mass and stiffness",
+      "state how decoupling works",
+      "define FRF, point FRF and cross FRF",
+      "name the sensors and write the units of sensitivity",
+      "describe the steps of experimental modal analysis"
+    ]
+  },
+  "beginner": [
+    {
+      "h": "Orthogonality",
+      "body": [
+        "Different mode shapes satisfy $\\phi_i^T[M]\\phi_j=0$ and $\\phi_i^T[K]\\phi_j=0$ for $i\\neq j$. For $i=j$ you get the modal mass $M_i$ and modal stiffness $K_i$, and $\\omega_i^2=K_i/M_i$.",
+        "Physical meaning: energy in one mode never flows into another mode."
+      ]
+    },
+    {
+      "h": "Decoupling",
+      "body": [
+        "Write the displacement as a sum of modes, $\\{x\\}=[\\Phi]\\{q\\}$. Premultiply the equation by $[\\Phi]^T$: the matrices $[\\Phi]^T[M][\\Phi]$ and $[\\Phi]^T[K][\\Phi]$ become diagonal, so each modal coordinate $q_i$ obeys its own equation $M_i\\ddot q_i+K_iq_i=\\phi_i^TF$. Solve as 1-DOF and sum the modes (normal mode summation).",
+        "Mass normalisation: scale $\\phi_i$ so that $M_i=1$; then $K_i=\\omega_i^2$."
+      ]
+    },
+    {
+      "h": "FRF",
+      "body": [
+        "The frequency response function is the response over the force in the frequency domain, $H_{ij}(\\omega)=X_i/F_j$. Point FRF: $i=j$. Cross FRF: $i\\neq j$, with $H_{ij}=H_{ji}$. It is measured with a hammer (force) and an accelerometer (response) and an FFT analyser.",
+        "It is complex: magnitude and phase. Peaks give natural frequencies; the half-power width gives damping; cross FRF peak signs give mode shapes."
+      ]
+    },
+    {
+      "h": "Experimental modal analysis",
+      "body": [
+        "Steps: (1) divide the structure into measurement points; (2) excite with a hammer or shaker and measure force and response at each point; (3) FFT gives the FRFs; (4) curve fitting gives frequency, damping and mode shape; (5) animate or validate against the model. Sensors: accelerometer (sensitivity mV per m/s^2), force transducer or impact hammer (mV per N)."
+      ]
+    },
+    {
+      "h": "Units to remember",
+      "body": [
+        "Accelerometer sensitivity: mV/(m/s^2) or mV/g, pC/(m/s^2) for charge type. Impact hammer sensitivity: mV/N. FRF unit depends on the response: m/N (receptance), m/s per N (mobility), m/s^2 per N (accelerance)."
+      ]
+    }
+  ],
+  "figures": [],
+  "definitions": {
+    "dense": "Modal analysis: modal parameters from $[M]$, $[K]$ (analytical) or from measured FRFs (experimental); orthogonality gives modal mass and stiffness, decoupling gives independent 1-DOF equations.",
+    "book": "$\\{\\phi_i\\}^T[M]\\{\\phi_j\\}=0$ and $\\{\\phi_i\\}^T[K]\\{\\phi_j\\}=0$ for $i\\neq j$; $H_{ij}(\\omega)=\\sum_r \\frac{\\phi_{ir}\\phi_{jr}}{M_r(\\omega_r^2-\\omega^2+2j\\zeta_r\\omega_r\\omega)}$.",
+    "simple": "Any motion is a mix of the natural modes, and each mode can be treated alone.",
+    "real": "Tapping a bell with a hammer and listening to its tones: the tones are the modal frequencies."
+  },
+  "formulas": [
+    {
+      "id": "u3-t4-F1",
+      "name": "Orthogonality",
+      "latex": "$$\\phi_i^T[M]\\phi_j=0,\\ \\phi_i^T[K]\\phi_j=0\\ (i\\ne j)$$",
+      "symbols": [
+        {
+          "sym": "$\\phi_i$",
+          "meaning": "mode vector",
+          "unit": "-"
+        }
+      ],
+      "when": "Decoupling.",
+      "conditions": "Symmetric [M], [K], distinct frequencies.",
+      "mistakes": [
+        "writing the condition for i = j"
+      ]
+    },
+    {
+      "id": "u3-t4-F2",
+      "name": "Modal mass, stiffness, frequency",
+      "latex": "$$M_i=\\phi_i^T[M]\\phi_i,\\ K_i=\\phi_i^T[K]\\phi_i,\\ \\omega_i^2=\\frac{K_i}{M_i}$$",
+      "symbols": [
+        {
+          "sym": "$M_i,K_i$",
+          "meaning": "modal mass, modal stiffness",
+          "unit": "kg, N/m"
+        }
+      ],
+      "when": "Any mode.",
+      "conditions": "-",
+      "mistakes": [
+        "forgetting to square omega"
+      ]
+    },
+    {
+      "id": "u3-t4-F3",
+      "name": "FRF",
+      "latex": "$$H_{ij}(\\omega)=\\frac{X_i(\\omega)}{F_j(\\omega)}$$",
+      "symbols": [
+        {
+          "sym": "$X_i$",
+          "meaning": "response at point i",
+          "unit": "m"
+        },
+        {
+          "sym": "$F_j$",
+          "meaning": "force at point j",
+          "unit": "N"
+        }
+      ],
+      "when": "Experimental modal analysis.",
+      "conditions": "Linear system.",
+      "mistakes": [
+        "mixing the indices"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "u3-t4-e1",
+      "level": "exam",
+      "question": "For M = diag(2, 2) kg and K = [[1600, -800], [-800, 1600]] N/m with mode shapes (1, 1) and (1, -1), find the modal masses, modal stiffnesses and check orthogonality. (Practice numbers.)",
+      "given": [
+        {
+          "sym": "$M$",
+          "val": "diag(2, 2)",
+          "unit": "kg"
+        },
+        {
+          "sym": "$K$",
+          "val": "[[1600,-800],[-800,1600]]",
+          "unit": "N/m"
+        }
+      ],
+      "find": "M_1, M_2, K_1, K_2, cross products",
+      "why": "Shows the numbers behind the orthogonality formulas.",
+      "steps": [
+        {
+          "say": "Modal masses.",
+          "latex": "$$M_1=(1,1)\\,M\\,(1,1)^T=4,\\quad M_2=(1,-1)\\,M\\,(1,-1)^T=4$$"
+        },
+        {
+          "say": "Modal stiffnesses: $K\\phi_1=(800,800)$ so $K_1=1600$; $K\\phi_2=(2400,-2400)$ so $K_2=4800$.",
+          "latex": "$$\\omega_1^2=\\frac{1600}{4}=400,\\quad \\omega_2^2=\\frac{4800}{4}=1200$$"
+        },
+        {
+          "say": "Cross product.",
+          "latex": "$$\\phi_1^TK\\phi_2=(1,1)\\cdot(2400,-2400)=0,\\quad \\phi_1^TM\\phi_2=2-2=0$$"
+        }
+      ],
+      "answer": {
+        "text": "$M_{1}$ = $M_{2}$ = 4 kg, $K_{1}$ = 1600, $K_{2}$ = 4800 N/m, $\\omega_{1}^2$ = 400, $\\omega_{2}^2$ = 1200; orthogonal"
+      },
+      "check": [
+        {
+          "name": "M1",
+          "py": "2*1*1+2*1*1",
+          "expect": 4.0,
+          "tol": 4e-06
+        },
+        {
+          "name": "M2",
+          "py": "2*1*1+2*(-1)*(-1)",
+          "expect": 4.0,
+          "tol": 4e-06
+        },
+        {
+          "name": "K1",
+          "py": "1*(1600*1-800*1)+1*(-800*1+1600*1)",
+          "expect": 1600.0,
+          "tol": 0.0015999999999999999
+        },
+        {
+          "name": "K2",
+          "py": "1*(1600*1-800*(-1))+(-1)*(-800*1+1600*(-1))",
+          "expect": 4800.0,
+          "tol": 0.0048
+        },
+        {
+          "name": "cross K",
+          "py": "1*(1600*1-800*(-1))+1*(-800*1+1600*(-1))",
+          "expect": 0.0,
+          "tol": 1e-09
+        },
+        {
+          "name": "omega2^2",
+          "py": "4800/4",
+          "expect": 1200.0,
+          "tol": 0.0012
+        }
+      ],
+      "source": "practice example"
+    }
+  ],
+  "exam": {
+    "two": "Write the orthogonality conditions; differentiate point and cross FRF; define accelerometer or hammer sensitivity (with unit).",
+    "three": "Define FRF and name three response sensors and two excitation sensors.",
+    "seven": "Experimental modal analysis: the steps, sensors, the FRF, point and cross FRF with diagram, and how modal parameters are extracted.",
+    "mistakes": [
+      "writing the unit of accelerometer sensitivity as mV/N",
+      "calling a cross FRF the same as a point FRF",
+      "omitting 'for i not equal to j' in orthogonality"
+    ]
+  },
+  "recall": {
+    "short": [
+      {
+        "id": "u3-t4-s1",
+        "marks": 2,
+        "q": "State the orthogonality conditions.",
+        "a": "phi_i^T M phi_j = 0 and phi_i^T K phi_j = 0 for i not equal to j."
+      },
+      {
+        "id": "u3-t4-s2",
+        "marks": 2,
+        "q": "Unit of accelerometer sensitivity?",
+        "a": "mV per m/s^2 (or mV/g)."
+      },
+      {
+        "id": "u3-t4-s3",
+        "marks": 2,
+        "q": "Unit of impact hammer sensitivity?",
+        "a": "mV per N."
+      }
+    ],
+    "mcq": [
+      {
+        "id": "u3-t4-m1",
+        "marks": 1,
+        "q": "A point FRF has the response measured",
+        "options": [
+          "at a different point",
+          "at the same point as the force",
+          "only at resonance",
+          "in time domain"
+        ],
+        "answer": 1,
+        "why": [
+          "That is the cross FRF.",
+          "Correct: H_ii.",
+          "FRF exists at all frequencies.",
+          "It is a frequency-domain function."
+        ]
+      },
+      {
+        "id": "u3-t4-m2",
+        "marks": 1,
+        "q": "Modal stiffness over modal mass equals",
+        "options": [
+          "omega",
+          "omega squared",
+          "1/omega",
+          "zeta"
+        ],
+        "answer": 1,
+        "why": [
+          "Not omega.",
+          "Correct.",
+          "No.",
+          "No."
+        ]
+      },
+      {
+        "id": "u3-t4-m3",
+        "marks": 1,
+        "q": "An impact hammer measures",
+        "options": [
+          "acceleration",
+          "displacement",
+          "force",
+          "strain only"
+        ],
+        "answer": 2,
+        "why": [
+          "That is the accelerometer.",
+          "No.",
+          "Correct: sensitivity mV/N.",
+          "No."
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "takeaways": [
+      "Mode shapes are orthogonal with respect to [M] and [K] for i not equal to j.",
+      "Modal mass M_i, modal stiffness K_i and omega_i^2 = K_i/M_i.",
+      "Decoupling gives one 1-DOF equation per mode; normal mode summation adds them.",
+      "FRF = X/F; point FRF i = j, cross FRF i not equal j, H_ij = H_ji.",
+      "Units: accelerometer mV/(m/s^2), hammer mV/N."
+    ],
+    "oneMinute": "Orthogonality gives modal mass and stiffness; decoupling gives independent modes; FRF from hammer and accelerometer gives frequency, damping and mode shapes."
+  },
+  "pyqRefs": [
+    "25-3a",
+    "25-3b",
+    "23-3b",
+    "m26b-3a",
+    "m26b-3b",
+    "m25b-1or"
+  ]
+}

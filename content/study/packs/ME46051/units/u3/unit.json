@@ -1,0 +1,265 @@
+{
+ "id": "u3",
+ "no": 3,
+ "title": "Two-DOF systems and modal analysis",
+ "syllabus": "Two-DOF and torsional systems, degenerate systems, coupled pitch-bounce, vehicle suspension, dynamic vibration absorber, modal analysis, orthogonality",
+ "blurb": "Two masses, two equations, two frequencies: write the equations of motion, solve a quadratic in omega squared, get the mode shapes. Then add an absorber to cancel a vibration, and learn the modal words (orthogonality, FRF, sensors).",
+ "weight": "Q3 slot: 14 marks (2 + 2 + 3 + a 7-mark long part with OR in 2023-2025 papers)",
+ "topicOrder": [
+  "u3-t1",
+  "u3-t2",
+  "u3-t3",
+  "u3-t4"
+ ],
+ "numericalTypes": [
+  {
+   "id": "N1",
+   "name": "Two-DOF mass-spring chain (free vibration)",
+   "formula": "$m_1m_2\\lambda^2-(m_1k_{22}+m_2k_{11})\\lambda+(k_{11}k_{22}-k_{12}^2)=0,\\ \\lambda=\\omega^2$",
+   "asked": [
+    "24-3d",
+    "m25b-1",
+    "m24b-1",
+    "25-3c"
+   ],
+   "how": "Free body diagrams, two equations, matrix, determinant to a quadratic in omega squared, two roots, mode shapes with sign, CHECK (sum of roots = trace). A rigid link (25-3c) makes it 1 DOF."
+  },
+  {
+   "id": "N2",
+   "name": "Torsional two-rotor system",
+   "formula": "$k_t=\\dfrac{G\\pi d^4}{32L},\\ J_1\\ddot\\theta_1+(k_{t1}+k_{t2})\\theta_1-k_{t2}\\theta_2=0$",
+   "asked": [
+    "25-3d"
+   ],
+   "how": "Compute each shaft segment stiffness first, then the same 2 x 2 method with J instead of m. A free shaft has a zero root."
+  },
+  {
+   "id": "N3",
+   "name": "Double pendulum with a coupling spring",
+   "formula": "$\\omega_1^2=\\dfrac gL,\\ \\omega_2^2=\\dfrac gL+\\dfrac{2ka^2}{mL^2},\\ \\Theta_2/\\Theta_1=\\pm1$",
+   "asked": [
+    "23-3d",
+    "19-3a"
+   ],
+   "how": "Small-angle moment equations, matrix, determinant, two frequencies, ratios +1 and -1; for 19-3a also show phi_1^T M phi_2 = 0 and phi_1^T K phi_2 = 0."
+  },
+  {
+   "id": "N4",
+   "name": "Pitch and bounce of a vehicle",
+   "formula": "$m\\ddot x+(k_f+k_r)x+(k_rl_2-k_fl_1)\\theta=0,\\ J=mk_g^2$",
+   "asked": [
+    "m19b-2"
+   ],
+   "how": "J = m k_g^2, coupling term k_r l_2 - k_f l_1, 2 x 2 determinant, quadratic, two frequencies and node positions."
+  },
+  {
+   "id": "N5",
+   "name": "Design of an undamped absorber",
+   "formula": "$r_1^2+r_2^2=2+\\mu,\\ r_1^2r_2^2=1,\\ k_2=m_2\\Omega^2$",
+   "asked": [
+    "19-3b",
+    "m19b-3"
+   ],
+   "how": "Trial data gives mu and then m_1. Choose r_1 at the limit of the running range, get mu, then m_2 = mu m_1 and k_2 = m_2 Omega^2."
+  }
+ ],
+ "revision": {
+  "formulas": [
+   {
+    "name": "Frequency equation (2-DOF)",
+    "latex": "$m_1m_2\\lambda^2-(m_1k_{22}+m_2k_{11})\\lambda+(k_{11}k_{22}-k_{12}^2)=0$",
+    "symbols": "lambda = omega squared; k_ij stiffness matrix entries"
+   },
+   {
+    "name": "Mode shape",
+    "latex": "$\\dfrac{X_2}{X_1}=-\\dfrac{k_{11}-m_1\\omega^2}{k_{12}}$",
+    "symbols": "use either row"
+   },
+   {
+    "name": "Torsional stiffness",
+    "latex": "$k_t=\\dfrac{G\\pi d^4}{32L}$",
+    "symbols": "G Pa, d m, L m"
+   },
+   {
+    "name": "Double pendulum frequencies",
+    "latex": "$\\omega_1^2=\\dfrac gL,\\ \\omega_2^2=\\dfrac gL+\\dfrac{2ka^2}{mL^2}$",
+    "symbols": "k spring, a spring distance, L length"
+   },
+   {
+    "name": "Pitch-bounce coupling",
+    "latex": "$k_rl_2-k_fl_1$",
+    "symbols": "J = m k_g^2"
+   },
+   {
+    "name": "Absorber tuning and roots",
+    "latex": "$k_2=m_2\\Omega^2,\\ r^4-(2+\\mu)r^2+1=0$",
+    "symbols": "mu = m_2/m_1; roots multiply to 1"
+   },
+   {
+    "name": "Orthogonality",
+    "latex": "$\\phi_i^T[M]\\phi_j=0,\\ \\phi_i^T[K]\\phi_j=0\\ (i\\ne j)$",
+    "symbols": "modal mass M_i, stiffness K_i, omega_i^2 = K_i/M_i"
+   }
+  ],
+  "definitions": [
+   {
+    "term": "Degree of freedom (DOF)",
+    "def": "Number of independent coordinates needed to fix the position of every mass."
+   },
+   {
+    "term": "Normal mode",
+    "def": "A motion in which all masses move harmonically at one frequency with a fixed amplitude ratio."
+   },
+   {
+    "term": "Semi-definite system",
+    "def": "An unrestrained (free) system that can move as a rigid body; one natural frequency is zero and |K| = 0."
+   },
+   {
+    "term": "Dynamic vibration absorber",
+    "def": "An auxiliary spring-mass tuned to the forcing frequency so that the main mass stays at rest."
+   },
+   {
+    "term": "Frequency response function",
+    "def": "Response over force in the frequency domain, H = X/F; point FRF i = j, cross FRF i not equal j."
+   },
+   {
+    "term": "Modal analysis",
+    "def": "Finding natural frequencies, damping ratios and mode shapes, analytically or from measured FRFs."
+   }
+  ],
+  "mustDraw": [
+   {
+    "title": "Two-DOF chain with free body diagrams",
+    "hint": "wall, k1, m1, k2, m2, k3, wall; arrows x1, x2; forces on each mass"
+   },
+   {
+    "title": "Amplitude vs frequency ratio for the absorber",
+    "hint": "main mass zero at r = 1, two peaks, absorber curve above; label r_1 and r_2"
+   },
+   {
+    "title": "Point and cross FRF set-ups",
+    "hint": "structure with hammer and accelerometer at the same point and at two points"
+   }
+  ],
+  "twoMarkers": [
+   {
+    "q": "State the orthogonality conditions.",
+    "a": "phi_i^T M phi_j = 0 and phi_i^T K phi_j = 0 for i not equal to j."
+   },
+   {
+    "q": "Differentiate point FRF and cross FRF.",
+    "a": "Point: force and response at the same point (H_ii). Cross: different points (H_ij), H_ij = H_ji."
+   },
+   {
+    "q": "What is a semi-definite system?",
+    "a": "A free system that can move as a rigid body: one zero natural frequency and a singular K."
+   },
+   {
+    "q": "Unit of accelerometer sensitivity.",
+    "a": "mV per m/s^2 (or mV/g)."
+   },
+   {
+    "q": "Condition for the DVA to cancel vibration.",
+    "a": "k_2/m_2 = omega^2 (tuned): X_1 = 0, X_2 = -F_0/k_2."
+   }
+  ],
+  "sevenMarkers": [
+   {
+    "title": "Two-DOF numerical (chain, torsional, pendulum)",
+    "steps": [
+     "free body diagrams",
+     "equations of motion",
+     "matrix form",
+     "determinant to a quadratic in omega^2",
+     "two frequencies in rad/s and Hz",
+     "mode shapes with sign",
+     "CHECK line"
+    ],
+    "keywords": [
+     "free body diagram",
+     "[M], [K]",
+     "omega^2",
+     "mode shape",
+     "sign change"
+    ]
+   },
+   {
+    "title": "Undamped dynamic vibration absorber",
+    "steps": [
+     "definition and principle",
+     "equations of motion",
+     "X_1 and X_2",
+     "X_1 = 0 at tuned frequency",
+     "plot of both amplitudes",
+     "r^4 - (2+mu) r^2 + 1 = 0",
+     "effect of mass ratio",
+     "limitation"
+    ],
+    "keywords": [
+     "tuned",
+     "two resonances",
+     "mass ratio",
+     "force balance"
+    ]
+   },
+   {
+    "title": "Experimental modal analysis and FRF",
+    "steps": [
+     "define FRF",
+     "point and cross FRF",
+     "sensors",
+     "FFT analyser",
+     "curve fit",
+     "modal parameters"
+    ],
+    "keywords": [
+     "hammer",
+     "accelerometer",
+     "FRF",
+     "mode shape"
+    ]
+   }
+  ],
+  "checklist": [
+   "Draw the free body diagram before the equations of motion",
+   "Write the matrix form [M] x'' + [K] x = 0",
+   "Show the determinant and the quadratic in omega squared",
+   "Give omega in rad/s and f in Hz",
+   "Write the mode shapes with sign and one CHECK line",
+   "For the absorber draw both curves and label r = 1",
+   "Write units of sensitivities: mV/(m/s^2) and mV/N"
+  ]
+ },
+ "map": [
+  {
+   "h": "Two-DOF chain numericals: 4 times (24-3d, m25b-1, m24b-1, 25-3c)",
+   "sub": [
+    "24-3d: base k1 m1 k2 m2, k = 3000 and 6000",
+    "m25b-1: m and 3m with three springs k",
+    "m24b-1: equal masses, three springs, modes (1, 1) and (1, -1)",
+    "25-3c: rigid link, 1 DOF, 2 rad/s"
+   ]
+  },
+  {
+   "h": "Torsional and double pendulum: 3 times (25-3d, 23-3d, 19-3a)",
+   "sub": [
+    "25-3d: fixed-fixed stepped shaft with two discs, 3 segments",
+    "23-3d and 19-3a: coupled double pendulum, frequencies and orthogonality"
+   ]
+  },
+  {
+   "h": "Dynamic vibration absorber: 6 times (25-3e, 24-3e, 23-3c, 18-3b, 19-3b, m19b-3)",
+   "sub": [
+    "Theory with plots 4 times",
+    "Design of absorber (motor-generator) 2 times"
+   ]
+  },
+  {
+   "h": "Modal analysis words: 8 times (25-3a, 25-3b, 24-3b, 23-3b, m26b-3a, m26b-3b, m25b-1or, m19b-2 pitch-bounce)",
+   "sub": [
+    "orthogonality, FRF, sensors and sensitivities, semi-definite system",
+    "m19b-2 pitch and bounce (numerical)"
+   ]
+  }
+ ]
+}
