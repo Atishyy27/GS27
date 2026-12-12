@@ -624,3 +624,25 @@ body.lb-open { overflow: hidden; }
 }
 
 #rv-sheet,#rv-top,[id^="rv-u"]{scroll-margin-top:120px}
+
+/* UI polish 9 Dec: collapsible type cards, kind badges, sticky mock toolbar, stacked tables on small phones */
+details.tyc{padding:0;overflow:hidden}
+details.tyc>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px}
+details.tyc>summary::-webkit-details-marker{display:none}
+details.tyc>summary::after{content:"▾";margin-left:auto;opacity:.5;transition:transform .15s}
+details.tyc[open]>summary::after{transform:rotate(180deg)}
+details.tyc>.tycb{padding:0 12px 10px;border-top:1px solid rgba(0,0,0,.08)}
+.tyk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:700 12px system-ui,sans-serif;color:#fff;flex:0 0 22px}
+.tyk.nu{background:#1f5fbf}.tyk.th{background:#b45309}
+.tyasked{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.mockpage .mbar{position:sticky;top:56px;z-index:15;background:#fff;padding:6px 0;border-bottom:1px solid #e5e5e5}
+.mockpage .qchip{min-width:44px;text-align:center}
+.mockpage .qn{scroll-margin-top:140px}
+@media (max-width:520px){
+  .sheet table,.sheet tbody,.sheet tr,.sheet td,.sheet th{display:block;width:100%}
+  .sheet table{overflow:visible}
+  .sheet tr:first-child{display:none}
+  .sheet tr{border:1px solid #ddd;border-radius:6px;margin:6px 0;padding:4px 6px;background:#fafbff}
+  .sheet td{border:none;padding:2px 0}
+  .sheet td:first-child{font-weight:700;color:#1f3a5f}
+}

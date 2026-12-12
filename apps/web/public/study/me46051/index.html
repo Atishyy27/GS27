@@ -14,10 +14,10 @@
 <title>Study platform</title>
 <meta name="storage-prefix" content="me46051:">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="assets/app.css?v=vnc9">
+<link rel="stylesheet" href="assets/app.css?v=gs1">
 <link id="katex-css" rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="preload" href="vendor/katex/katex.min.js" as="script">
-<link rel="preload" href="assets/app.js?v=vnc9" as="script">
+<link rel="preload" href="assets/app.js?v=gs1" as="script">
 <link rel="preload" href="data/course.js?v=vnc9" as="script">
 <script>
 window.ME_BASE = "";
@@ -51,7 +51,7 @@ window.ME_MISSING = [];
       batch(us.map(function (u) { return "data/" + u.id + ".js"; }), done);
     });
   }
-  function app() { load("assets/app.js?v=vnc9", function () {}, function () { document.getElementById("main").innerHTML = "<p class='boot-err'>assets/app.js?v=vnc9 failed to load.</p>"; }); }
+  function app() { load("assets/app.js?v=gs1", function () {}, function () { document.getElementById("main").innerHTML = "<p class='boot-err'>assets/app.js?v=gs1 failed to load.</p>"; }); }
   load("vendor/katex/katex.min.js", function () { data(app); }, function () {
     load(CDN + "katex.min.js", function () { data(app); }, function () { data(app); }, true);
   });

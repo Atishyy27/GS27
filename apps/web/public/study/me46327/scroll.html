@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>DS/ML scroll: every question type, every step, unit by unit</title>
-<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
 body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:10px;background:#fdfcf8;color:#111}
 h1{font-size:19px;margin:2px 0 4px}p.s{margin:0 0 8px;color:#555;font-size:13px}
@@ -16,7 +16,7 @@ td:first-child{width:22%}td:last-child{width:22%;color:#0b5a2a;font-size:14px}
 @media(max-width:800px){td,th{display:block;width:auto!important}tr{display:block;border-bottom:3px solid #1f3a5f}}
 </style></head><body>
 <h1>DS/ML ME46327: the scroll (question types, steps, why, answer to check)</h1>
-<p class="s">One row = one type of question. Left: what it is and how to spot it. Middle: the steps to WRITE, with <span class="why">red = why / when (the bit you forget)</span>. Right: our checked answer from the past paper. Full working: <a href="/#/oneshot">One-shot</a>.</p>
+<p class="s">One row = one type of question. Left: what it is and how to spot it. Middle: the steps to WRITE, with <span class="why">red = why / when (the bit you forget)</span>. Right: our checked answer from the past paper. Full working: <a href="index.html#/oneshot">One-shot</a>.</p>
 <p class="s"><b>Exam strategy:</b> each Q is (a) OR (b), 14 marks; take the numerical option; 2025 Q4 was "any 2 of 3" at 7 each. Yellow NEW = past question added; pink = never asked but on sir's board list.</p><div style="background:#e9f7ee;border:2px solid #9c9;border-radius:8px;padding:8px 12px;margin:6px 0"><b>TYPES (theory lists)</b><ul>
 <li><b>Regression types</b>: simple linear, multiple linear, polynomial, ridge (L2), lasso (L1), elastic net, logistic (classification), kernel, KNN regression, stepwise (forward / backward).</li>
 <li><b>KNN types</b>: KNN classification (vote), KNN regression (average), weighted KNN (1/d); distances Euclidean, Manhattan, Minkowski, cosine, Hamming.</li>
@@ -200,6 +200,6 @@ td:first-child{width:22%}td:last-child{width:22%;color:#0b5a2a;font-size:14px}
 <li>Output feeds the confusion matrix and ROC (vary the 0.5 threshold).</li></ol></td><td>$z=0$ → $p=0.5$; $z=2$ → $p=0.881$</td></tr>
 <tr><td><b>All performance measures</b> <span style="background:#ffe08a;padding:0 4px;border-radius:4px;font-size:12px">NEW</span><br>2022 Q5(b).</td><td>Accuracy, error rate $=1-$acc, precision, recall/TPR, specificity, FPR, F1, ROC-AUC, PR curve, log loss (BCE), Cohen's κ, MCC: formula + one line each; draw the 2×2 matrix.</td><td>2025 matrix: κ = 0.4, MCC = 0.408</td></tr></table>
 <p class="s">Rule: in the exam, choose the numerical option. Write formula, then table, then answer, then one line of meaning.</p>
-<script src="/vendor/katex/katex.min.js"></script><script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/contrib/auto-render.min.js"></script>
 <script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});</script>
 </body></html>

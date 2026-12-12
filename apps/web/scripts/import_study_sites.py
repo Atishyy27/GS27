@@ -34,6 +34,13 @@ EXTRA_SKIP = {"me46051": {"print", "tasks.html", "likely.html", "lookup.html"}, 
 # menu links that pointed at those files
 DROP_LINKS = {"me46051": ("tasks.html", "print/", "likely.html"), "me46220": ("check.html",)}
 
+# one engine for every site: study-engine/app.js + app.css replace each copy's own (older) engine, so a fix lands
+# in all subjects at once. index.html loads them with ?v=<ENGINE_TAG>; bump it after editing the engine.
+ENGINE = os.path.normpath(os.path.join(HERE, "..", "study-engine"))
+ENGINE_TAG = "gs1"
+# per-site data fixes for GS27 hosting (absolute links that pointed at the old site's own root)
+DATA_FIX = {"me46327": [("data/course.js", '"revisionUrl": "/scroll"', '"revisionUrl": "scroll.html"')]}
+
 SKIP_NAMES = {".vercel", "vercel.json", "api", "package.json", "node_modules", "SCHEMA.md", "PAGES.md",
               "catalog.json", "catalog-pages.json", "manifest.json", ".DS_Store"}
 TEXT_EXT = {".html", ".js", ".json", ".css", ".webmanifest", ".svg", ".txt"}
@@ -94,6 +101,30 @@ def import_site(code, src):
     for d, subdirs, files in sorted(os.walk(img_root, topdown=False), reverse=False):
         if d != img_root and not os.listdir(d):
             os.rmdir(d)
+
+    for f in ("app.js", "app.css"):
+        shutil.copyfile(os.path.join(ENGINE, f), os.path.join(dest, "assets", f))
+    idx = os.path.join(dest, "index.html")
+    ih = open(idx, encoding="utf-8").read()
+    ih = re.sub(r"assets/(app\.js|app\.css)(\?v=[a-z0-9]+)?", lambda m: f"assets/{m.group(1)}?v={ENGINE_TAG}", ih)
+    open(idx, "w", encoding="utf-8", newline="").write(ih)
+    for rel, old, new in DATA_FIX.get(code, []):
+        fp = os.path.join(dest, rel); t = open(fp, encoding="utf-8").read()
+        if old not in t:
+            sys.exit(f"{code}: data fix not found in {rel}: {old}")
+        open(fp, "w", encoding="utf-8", newline="").write(t.replace(old, new))
+
+    # root-absolute links (/vendor/..., /scroll) worked on each site's own domain but point at GS27's root here
+    rooted = 0
+    for p in walk(dest):
+        if p.endswith(".html"):
+            t = open(p, encoding="utf-8").read()
+            t2, n = re.subn(r'(src|href)="/(vendor|assets|data|img|scroll)', r'\1="\2', t)
+            t2, n2 = re.subn(r'href="/#/', 'href="index.html#/', t2); n += n2
+            if n:
+                open(p, "w", encoding="utf-8", newline="").write(t2); rooted += n
+    if rooted:
+        print(f"{code}: root-absolute links made relative {rooted}")
 
     patched = 0
     for p in walk(dest):

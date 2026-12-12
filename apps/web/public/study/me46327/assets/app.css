@@ -604,3 +604,45 @@ body.lb-open { overflow: hidden; }
   #pyq-list, [id^="pq-list-"], [id^="pyqs-"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
   #pyq-list > *, [id^="pq-list-"] > *, [id^="pyqs-"] > * { margin: 0; min-width: 0; }
 }
+
+/* phone: the unit picker on Quick revise must not push the page wider than the screen */
+.qsel{max-width:100%;min-width:0}
+.qsel select{max-width:100%;min-width:0}
+
+/* revise tab: sticky jump bar so the long page is navigable on a phone */
+.rvjump{position:sticky;top:56px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin:4px 0 8px;background:var(--bg,#f6f3ee);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rvjump::-webkit-scrollbar{display:none}
+.rvjump a{flex:0 0 auto;padding:6px 12px;border-radius:16px;border:1px solid #1f3a5f;color:#1f3a5f;background:#fff;font:600 13px system-ui,sans-serif;text-decoration:none}
+/* phone: the floating Focus timer and Hide-answers pills sit above the bottom tab bar, small, out of the reading column */
+@media (max-width:700px){
+  #pomo,#ans-toggle{transform:scale(.8);opacity:.85}
+  #pomo{transform-origin:left bottom}
+  #ans-toggle{transform-origin:right bottom}
+  .qkpage .qk{padding:8px 10px}
+  .qkpage ol{padding-left:20px}
+  .qkpage h3{font-size:16px;margin-top:14px}
+}
+
+#rv-sheet,#rv-top,[id^="rv-u"]{scroll-margin-top:120px}
+
+/* UI polish 9 Dec: collapsible type cards, kind badges, sticky mock toolbar, stacked tables on small phones */
+details.tyc{padding:0;overflow:hidden}
+details.tyc>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px}
+details.tyc>summary::-webkit-details-marker{display:none}
+details.tyc>summary::after{content:"▾";margin-left:auto;opacity:.5;transition:transform .15s}
+details.tyc[open]>summary::after{transform:rotate(180deg)}
+details.tyc>.tycb{padding:0 12px 10px;border-top:1px solid rgba(0,0,0,.08)}
+.tyk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:700 12px system-ui,sans-serif;color:#fff;flex:0 0 22px}
+.tyk.nu{background:#1f5fbf}.tyk.th{background:#b45309}
+.tyasked{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.mockpage .mbar{position:sticky;top:56px;z-index:15;background:#fff;padding:6px 0;border-bottom:1px solid #e5e5e5}
+.mockpage .qchip{min-width:44px;text-align:center}
+.mockpage .qn{scroll-margin-top:140px}
+@media (max-width:520px){
+  .sheet table,.sheet tbody,.sheet tr,.sheet td,.sheet th{display:block;width:100%}
+  .sheet table{overflow:visible}
+  .sheet tr:first-child{display:none}
+  .sheet tr{border:1px solid #ddd;border-radius:6px;margin:6px 0;padding:4px 6px;background:#fafbff}
+  .sheet td{border:none;padding:2px 0}
+  .sheet td:first-child{font-weight:700;color:#1f3a5f}
+}

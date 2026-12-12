@@ -227,5 +227,5 @@ window.COURSE = {
     "booklet": {},
     "correction": ""
   },
-  "revisionUrl": "/scroll"
+  "revisionUrl": "scroll.html"
 };

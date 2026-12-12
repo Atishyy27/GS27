@@ -126,6 +126,10 @@ UL.forEach(u => {
   });
 });
 (function () {
+  const fa = window.FIG_ATTACH || {};
+  Object.keys(UNITS).forEach(k => arr((UNITS[k] || {}).pyqs).forEach(p => { if (fa[p.id] && p.solution) p.solution.figures = arr(p.solution.figures).concat(fa[p.id]); }));
+})();
+(function () {
   const f = window.FIGURES;
   const list = Array.isArray(f) ? f : (f && typeof f === "object" ? Object.keys(f).map(k => Object.assign({ id: k }, f[k])) : []);
   list.forEach(x => {
@@ -136,6 +140,8 @@ UL.forEach(u => {
 })();
 
 const YEAR_RANK = y => { const m = /^(\d{4})$/.exec(String(y)); return m ? 3000 - Number(m[1]) : 3100; };
+// pyqOrder (course flag): list the exam families in this order, for example end-sem first, then mid-sems, then assignments
+const examRankC = p => { const o = COURSE.pyqOrder; if (!o || !o.length) return 0; const e = String(p.exam || ""); const i = o.findIndex(k => e.indexOf(k) === 0); return i < 0 ? o.length : i; };
 UL.forEach(u => u.pyqs.forEach(p => PYQS.push(p)));
 PYQS.forEach(p => { P[p.id] = p; });
 PYQS.forEach(p => {
@@ -144,7 +150,7 @@ PYQS.forEach(p => {
 });
 PYQS.sort((a, b) => {
   const ua = pyqUnit(a), ub = pyqUnit(b);
-  return ua.localeCompare(ub) || YEAR_RANK(a.year) - YEAR_RANK(b.year) || String(a.label).localeCompare(String(b.label), undefined, { numeric: true });
+  return ua.localeCompare(ub) || examRankC(a) - examRankC(b) || YEAR_RANK(a.year) - YEAR_RANK(b.year) || String(a.label).localeCompare(String(b.label), undefined, { numeric: true });
 });
 
 function anchorOf(p) {
@@ -490,6 +496,7 @@ function partSteps(steps) {
   flush();
   return h;
 }
+function qfigHtml(p) { return p && p.fig ? '<figure class="qfig"><img loading="lazy" width="' + (p.figW || 600) + '" height="' + (p.figH || 300) + '" src="' + esc(p.fig) + '" alt="Figure from the paper"><figcaption>Figure from the paper</figcaption></figure>' : ""; }
 function pyqSolution(p) {
   const s = solSource(p).solution || {};
   const num = p.kind === "numerical" || p.kind === "mixed" || arr(s.given).length;
@@ -509,6 +516,7 @@ function pyqSolution(p) {
   if (p.repeat && p.repeat.note && p.repeat.type !== "none") u += '<p class="small"><b>Repeat note.</b> ' + fmt(p.repeat.note) + "</p>";
   u += gapNote(s) + gapNote(p);
   ans += '<div class="examhead">Exam answer</div>';
+  if (window.SIRPAGES) { const seenSir = {}; [p].concat(typeof OCC !== "undefined" ? arr(OCC[p.id]) : []).forEach(q => { const sp = window.SIRPAGES[q.id]; if (!sp || (q !== p && sp.near) || seenSir[sp.pages.join(",")]) return; seenSir[sp.pages.join(",")] = 1; ans += '<details class="sirsol" open><summary><b>' + esc(sp.label) + '</b></summary>' + sp.pages.map(x => '<a href="' + esc(x) + '" target="_blank" rel="noopener"><img loading="lazy" style="max-width:100%;border:1px solid #ccc;margin:6px 0" src="' + esc(x) + '"></a>').join("") + "</details>"; }); }   // local-only: sir's own handwritten or slide solution for this question and its folded twins
   if (s.short) ans += '<div class="shortans"><b class="lbl">Write this (' + esc(marksText(p)) + ')</b><div>' + fmt(s.short).replace(/\n/g, "<br>") + '</div></div><details class="fullans"><summary>Full explanation</summary><div>';
   if (arr(s.given).length) ans += '<div class="gf"><span class="lbl">Given</span><ul class="given">' + s.given.map(g => "<li>" + fmt(g) + "</li>").join("") + "</ul></div>";
   if (arr(s.find).length) ans += '<div class="gf"><span class="lbl">To find</span><ul class="given">' + s.find.map(g => "<li>" + fmt(g) + "</li>").join("") + "</ul></div>";
@@ -528,7 +536,15 @@ function pyqSolution(p) {
       (arr(ms.find).length ? '<div class="gf"><span class="lbl">To find</span><ul class="given">' + ms.find.map(g => "<li>" + fmt(g) + "</li>").join("") + "</ul></div>" : "") +
       partSteps(ms.steps) + (ms.answer ? '<div class="answer"><b class="lbl">Answer</b>' + fmt(answerText(ms.answer)) + "</div>" : "") + "</details>";
   });
-  return '<div class="solgrid"><div class="sg-u">' + u + '</div><div class="sg-a">' + ans + "</div></div>";
+  const kin = PYQS.some(isAsmt) ? PYQS.filter(x => x !== p && parentOf(x) === p) : [];
+  const tierOf = x => (x.repeat && x.repeat.tier) || (repeatClass(x) === "exact" ? "identical" : "different");
+  const idn = kin.filter(x => tierOf(x) === "identical"), sim = kin.filter(x => tierOf(x) === "similar"), dif = kin.filter(x => tierOf(x) === "different");
+  const full = k => '<details class="exfold"><summary><b>' + esc(pyqName(k)) + "</b> " + esc(marksText(k)) + '<span class="exq">' + esc(String(k.text).slice(0, 120)) + (String(k.text).length > 120 ? "..." : "") + "</span></summary>" + '<div class="osbox osq"><b>Question (' + esc(pyqName(k)) + "):</b> " + esc(k.text) + "</div>" + pyqSolution(k) + "</details>";
+  const same = kin.length ? '<div class="samepat"><h4>Same topic in other papers (' + kin.length + ')</h4>' +
+    (idn.length ? '<p class="tier"><b>Identical, write the same answer:</b> ' + idn.map(k => esc(pyqName(k))).join(", ") + "</p>" : "") +
+    (sim.length ? '<p class="tier"><b>Nearly the same (short):</b></p>' + sim.map(k => '<div class="simrow"><b>' + esc(pyqName(k)) + "</b>: " + esc(String(k.text).slice(0, 140)) + '<div class="qka">' + fmt(answerText((k.solution || {}).answer) || "") + "</div>" + full(k) + "</div>").join("") : "") +
+    (dif.length ? '<p class="tier"><b>Same topic, different working (solved in full):</b></p>' + dif.map(full).join("") : "") + "</div>" : "";
+  return qfigHtml(p) + '<div class="solgrid"><div class="sg-u">' + u + '</div><div class="sg-a">' + ans + "</div></div>" + same;
 }
 
 function pyqCard(p, o) {
@@ -661,7 +677,21 @@ function secFormulas(t) {
 }
 function secExamples(t) {
   const e = arr(t.examples);
-  if (!e.length) return '<p class="muted">This topic has no calculation.</p>';
+  if (!e.length) {
+    const ps = topicPyqs(t).filter(p => !parentOf(p) && !isAsmt(p)).sort((x, y) => examRankC(x) - examRankC(y) || mk7(y) - mk7(x) || YEAR_RANK(x.year) - YEAR_RANK(y.year));
+    if (!ps.length) return '<p class="muted">This topic has no calculation.</p>';
+    return '<p class="muted small">Solved past questions for this topic. Tap one to open its solution.</p>' + ps.map(p => {
+      const s = p.solution || {}, kids = childrenOf(p);
+      return '<details class="exfold"><summary><b>' + esc(pyqName(p)) + "</b>" + (kids.length ? ' <span class="repchip">Repeat &times;' + (kids.length + 1) + "</span>" : "") + '<span class="exq">' + esc(String(p.text).slice(0, 110)) + (String(p.text).length > 110 ? "..." : "") + "</span></summary>" +
+        '<p class="qkq">' + esc(p.text) + "</p>" +
+        (arr(s.given).length ? '<div class="qkg"><b>Given:</b> ' + s.given.map(fmt).join(" &middot; ") + "</div>" : "") +
+        (arr(s.find).length ? '<div class="qkg"><b>To find:</b> ' + s.find.map(fmt).join(" &middot; ") + "</div>" : "") +
+        (arr(s.formulas).length ? '<div class="qkf">' + s.formulas.map(x => mathBlock(x.latex || x)).join("") + "</div>" : "") +
+        (arr(s.steps).length ? '<div class="qks">' + partSteps(s.steps) + "</div>" : "") +
+        '<div class="qka"><b>Answer: </b>' + fmt(answerText(s.answer) || "") + "</div>" +
+        '<p class="small"><a href="#/pyq/' + esc(p.id) + '">Open full answer card</a></p></details>';
+    }).join("");
+  }
   const easy = e.filter(x => x.level !== "exam"), exam = e.filter(x => x.level === "exam");
   return (easy.length ? "<h3 class=\"sub\">Start here: easy</h3><div class=\"exgrid\">" + easy.map(x => exampleCard(x, t)).join("") + "</div>" : "") +
     (exam.length ? "<h3 class=\"sub\">Then: exam level</h3><div class=\"exgrid\">" + exam.map(x => exampleCard(x, t)).join("") + "</div>" : "");
@@ -681,7 +711,7 @@ function secExam(t, full) {
   if (!full) return h;
   const ps = topicPyqs(t);
   h += '<div class="sub-h"><h3 class="sub">Previous year questions on this topic</h3>' + (ps.length ? solToggle("#pyqs-" + t.id, false, "solutions") : "") + "</div>";
-  h += ps.length ? '<p class="muted small">' + ps.length + " question" + (ps.length === 1 ? "" : "s") + ' matched to this topic.</p><div id="pyqs-' + esc(t.id) + '">' + ps.map(p => pyqCard(p, { mini: true, miniOpen: true })).join("") + "</div>" : '<p class="muted">No past question is matched to this topic yet.</p>';
+  h += ps.length ? '<p class="muted small">' + ps.length + " question" + (ps.length === 1 ? "" : "s") + ' matched to this topic.</p><div id="pyqs-' + esc(t.id) + '">' + ps.filter(p => !parentOf(p)).sort((x, y) => examRankC(x) - examRankC(y) || mk7(y) - mk7(x) || YEAR_RANK(x.year) - YEAR_RANK(y.year)).map(p => { const kids = childrenOf(p); return '<details class="exfold"><summary><b>' + esc(pyqName(p)) + "</b>" + (isAsmt(p) ? ' <span class="muted small">assignment</span>' : "") + (kids.length ? ' <span class="repchip">Repeat &times;' + (kids.length + 1) + "</span>" : "") + '<span class="exq">' + esc(String(p.text).slice(0, 110)) + (String(p.text).length > 110 ? "..." : "") + "</span></summary>" + pyqCard(p, { mini: true, miniOpen: true }) + "</details>"; }).join("") + "</div>" : '<p class="muted">No past question is matched to this topic yet.</p>';
   return h;
 }
 function secRecall(t) {
@@ -868,7 +898,7 @@ function viewDashboard() {
         const p = unitProg(u);
         return '<a class="card ucard" href="#/unit/' + u.id + '"><span class="no">Unit ' + u.no + "</span><h3>" + esc(u.title) + '</h3><p class="muted small">' + esc(u.short || u.data.blurb || "") + "</p>" + pbar(p.pct, p.topicsDone + " of " + u.topics.length + " topics done") + "</a>";
       }).join("") + "</div></div>" +
-      '<div class="sect"><h2>Quick access</h2><div class="quick"><a href="#/pyq"><strong>Past questions</strong><span>' + quickPyq + ' in the archive</span></a><a href="#/test/pyq-all"><strong>Mock paper</strong><span>PYQ-based, timed</span></a><a href="#/tests"><strong>All tests</strong><span>unit, mixed, numerical, rapid-fire</span></a><a href="#/numericals"><strong>Numericals</strong><span>' + numLabel() + '</span></a><a href="#/revise"><strong>Rapid revision</strong><span>printable sheets</span></a></div></div>' +
+      '<div class="sect"><h2>Quick access</h2><div class="quick">' + (COURSE.revisionUrl ? '<a href="' + esc(COURSE.revisionUrl) + '" style="border:2px solid #1f3a5f"><strong>Revision scroll</strong><span>every question type, steps + why, answers</span></a>' : '') + '<a href="#/pyq"><strong>Past questions</strong><span>' + quickPyq + ' in the archive</span></a>' + (window.MOCKS ? '<a href="#/mocks" style="border:2px solid #1f3a5f"><strong>Mock papers</strong><span>exam-style, 2 papers, solutions</span></a>' : '<a href="#/test/pyq-all"><strong>Mock paper</strong><span>PYQ-based, timed</span></a>') + '<a href="#/tests"><strong>All tests</strong><span>unit, mixed, numerical, rapid-fire</span></a><a href="#/numericals"><strong>Numericals</strong><span>' + numLabel() + '</span></a><a href="#/revise"><strong>Rapid revision</strong><span>printable sheets</span></a></div></div>' +
       '<div class="grid g2 sect"><div class="card"><h2 style="font-size:1.15rem">Recent activity</h2>' + (acts.length ? '<ul class="list-plain">' + acts.map(a => "<li>" + (a.href ? '<a href="' + esc(a.href) + '">' + esc(a.text) + "</a>" : esc(a.text)) + '<span class="act-t">' + timeAgo(a.t) + "</span></li>").join("") + "</ul>" : '<p class="muted">Nothing yet. Open a lesson to begin.</p>') + "</div>" +
       '<div class="card"><h2 style="font-size:1.15rem">What the faculty said</h2>' + ul(COURSE.facultyHints) + (COURSE.paperShape ? '<p class="small muted"><b>Paper shape.</b> ' + esc(COURSE.paperShape) + "</p>" : "") + "</div></div>" +
       '<div class="sect"><h2>Key resources</h2><div class="btn-row">' + keyRes.map(k => pdfButton(k, "", RES.pdfs[k].label)).join("") + '<a class="btn" href="#/resources">All resources</a></div></div></div>',
@@ -876,13 +906,15 @@ function viewDashboard() {
   };
 }
 
-const PF_KEYS = ["q", "year", "unit", "topic", "marks", "kind", "rep", "status", "rv", "grp"];
+const PF_KEYS = ["q", "year", "unit", "topic", "marks", "kind", "rep", "status", "rv", "grp", "src"];
+const isAsmt = p => !COURSE.asmtInPyq && /^Assignment/.test(p.exam || "");   // asmtInPyq: assignments are ordinary past questions
 const BYTOPIC = () => PF.grp === "topic";
 let PF = {};
 function pfFromQuery(q) { PF = {}; PF_KEYS.forEach(k => { PF[k] = (q && q[k]) || ""; }); }
 function inSet(v, f) { return !f || String(f).split("|").indexOf(String(v)) >= 0; }
 function pyqMatch(p, F) {
   const q = (F.q || "").trim().toLowerCase();
+  if (F.src === "asmt" ? !isAsmt(p) : isAsmt(p)) return false;
   if (!inSet(p.year, F.year)) return false;
   if (!inSet(pyqUnit(p), F.unit)) return false;
   if (F.topic && p.topic !== F.topic) return false;
@@ -949,13 +981,14 @@ function pyqListHtml() {
   };
 }
 let PSEL = "";
-function exGroup(p) { return PYQS.filter(x => anchorOf(x) === anchorOf(p) && (x === p || repeatClass(x) === "exact" || repeatClass(p) === "exact")); }
+function exGroup(p) { const tw = y => repeatClass(y) === "exact" || anchorOf(y) === y; return PYQS.filter(x => anchorOf(x) === anchorOf(p) && (x === p || (tw(x) && tw(p)))); }
 function newestTwin(p) { return exGroup(p).reduce((b, x) => YEAR_RANK(x.year) < YEAR_RANK(b.year) ? x : b, p); }
 function isTwinOfSel(p) { const s = P[PSEL]; return !!s && s !== p && exGroup(s).indexOf(p) >= 0; }
 function isKinOfSel(p) { const s = P[PSEL]; if (!s || s === p || isTwinOfSel(p)) return false; const r = x => (x.repeat && x.repeat.type !== "none" && x.repeat.of) || ""; return r(p) === s.id || r(s) === p.id || (r(p) && r(p) === r(s)); }
 function masterOf(m) {
   const h = m.repeat && m.repeat.type === "concept" && P[m.repeat.of];
   if (!h || h === m) return null;
+  if (PYQS.some(isAsmt)) return isAsmt(m) || isAsmt(h) ? null : h;
   const txt = JSON.stringify((h.solution || {}).steps || []), yr = (String(m.year).match(/\d{4}/) || ["@@"])[0];
   return txt.indexOf("Also asked as") >= 0 && txt.indexOf(m.label) >= 0 && txt.indexOf(yr) >= 0 ? h : null;
 }
@@ -1025,8 +1058,8 @@ function viewPyq(q) {
   if (!PYQS.length) return { title: "Past questions", html: '<div class="page"><header><h1>Past questions</h1></header><div class="card"><p>No past questions are loaded yet. They arrive with the unit data, so this archive fills up as units are finished.</p></div></div>' };
   const L = pyqListHtml();
   return {
-    title: "Past questions",
-    html: '<div class="page pyqpage"><header><h1>Past questions</h1></header>' +
+    title: PF.src === "asmt" ? "Assignment" : "Past questions",
+    html: '<div class="page pyqpage"><header><h1>' + (PF.src === "asmt" ? "Assignment" : "Past questions") + '</h1></header>' +
       pyqBarHtml() +
       progHtml(L) + '<p class="muted small" id="pyq-count" aria-live="polite">' + L.count + '</p><div class="pqmd"><div id="pyq-list">' + L.html + '</div><div id="pyq-detail">' + pqDetailHtml(L.ids) + "</div></div></div>"
   };
@@ -1361,17 +1394,61 @@ function viewDraw() {
     DRAW.map(d => '<section class="dsec"><h2>' + esc(d.t) + "</h2>" + '<p class="dq">Past questions: ' + qlinks(d.q) + "</p>" + '<div class="dgrid">' + d.items.map(vis).join("") + "</div>" + (d.note ? '<p class="dnote">' + fmt(d.note) + "</p>" : "") + "</section>").join("") +
     '<section class="dsec"><h2>Numericals that come most</h2>' + DRAW_NUM.map(n => '<div class="qk"><div class="qkh"><b>' + esc(n.t) + "</b> " + qlinks(n.q) + "</div>" + n.f.map(x => '<div class="qkf">' + fmt(x) + "</div>").join("") + "</div>").join("") + "</section></div>" };
 }
+function goRevision(u) {
+  if (window === window.top && /^#\/(quick|revise)/.test(location.hash)) location.replace(COURSE.revisionUrl + (u ? "#" + u : ""));
+  return { title: "Revision", html: '<div class="page"><p><a href="' + esc(COURSE.revisionUrl) + '">Open the revision scroll</a></p></div>' };
+}
+function viewOneshot() {
+  const O = COURSE.oneshot;
+  if (!O) return { title: "One-shot", html: '<div class="page"><header><h1>One-shot</h1></header><p class="muted">No one-shot plan for this course.</p></div>' };
+  const go = id => ' href="javascript:void 0" onclick="var e=document.getElementById(\'' + id + '\');if(e)e.scrollIntoView({behavior:\'smooth\'})"';
+  const imgs = ns => ns.map(n => '<img class="osbk" loading="lazy" src="booklet/p' + n + '.png" alt="Booklet page ' + (n - 1) + '">').join("");
+  let n = 0, toc = "", body = "";
+  O.plan.forEach(([unit, topics], ui) => {
+    body += '<h2 class="osunit">' + esc(unit) + "</h2>";
+    toc += '<li class="ostu"><b>' + esc(unit) + "</b> " + '<span class="muted small">(' + topics.length + " topics: #" + (n + 1) + "-" + (n + topics.length) + ")</span></li>";
+    topics.forEach(([title, weight, qid, vq]) => {
+      const p = P[qid]; if (!p) return;
+      n++;
+      const s = p.solution || {}, id = "os-t" + n;
+      const kids = PYQS.filter(x => x !== p && x.repeat && x.repeat.of === qid);
+      toc += "<li><a" + go(id) + ">" + esc(title) + '</a> <span class="muted small">' + esc(weight) + "</span></li>";
+      body += '<section class="ostopic" id="' + id + '"><h3>' + n + ". " + esc(title) + '</h3><p class="small oswt">Weight: ' + esc(weight) + "</p>" +
+        '<p class="small"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(vq + " " + (O.vqSuffix == null ? "FEM" : O.vqSuffix)) + '&sp=EgIYAw%253D%253D">Watch a 4-20 min video</a> <span class="muted">(then write the PYQ below)</span></p>' +
+        (arr(s.formulas).length ? '<div class="osbox osf"><b>Formulas</b>' + s.formulas.map(f => '<div class="osfm"><span class="osfn">' + fmt(f.name || "") + "</span>" + mathBlock(f.latex || f) + '<div class="small muted">' + fmt(f.where || "") + "</div></div>").join("") + "</div>" : "") +
+        (s.why ? '<p class="small"><b>Idea:</b> ' + fmt(s.why) + "</p>" : "") +
+        '<div class="osbox osq"><b>PYQ ' + esc(pyqName(p)) + "</b><p>" + esc(p.text) + "</p>" + qfigHtml(p) + (kids.length ? '<p class="small">Also came as: ' + kids.map(k => esc(pyqName(k))).join(", ") + "</p>" : "") + "</div>" +
+        (arr(s.given).length ? '<p class="small"><b>Given:</b> ' + s.given.map(fmt).join(" &middot; ") + "</p>" : "") +
+        (arr(s.find).length ? '<p class="small"><b>To find:</b> ' + s.find.map(fmt).join(" &middot; ") + "</p>" : "") +
+        (arr(s.steps).length ? '<div class="qks">' + partSteps(s.steps) + "</div>" : "") +
+        '<div class="osbox osa"><b>Answer: </b>' + fmt(answerText(s.answer) || "") + "</div>" +
+        (arr(s.assumptions).length ? '<p class="small muted"><b>Assumptions:</b> ' + s.assumptions.map(fmt).join(" ") + "</p>" : "") +
+        (s.examTip ? '<p class="small ostip"><b>Exam tip:</b> ' + fmt(s.examTip) + "</p>" : "") + "</section>";
+    });
+  });
+  const B = O.booklet || {};
+  const hasB = arr(B.sheet).length || arr(B.diagrams).length || arr(B.quickrev).length;
+  const top = !hasB ? "" : '<div class="btn-row"><a class="btn sm"' + go("os-sheet") + '>Formula sheet</a><a class="btn sm"' + go("os-dia") + '>Diagrams</a><a class="btn sm"' + go("os-qr") + '>Quick revision</a></div>';
+  const html = '<div class="page ospage"><header><h1>One-shot</h1><p class="lead">' + n + ' topics in order of weight: formula, idea, then the PYQ solved. Read, close, write it yourself.</p>' + top + "</header>" +
+    '<div class="ostocw"><p class="small"><b>' + n + ' topics overall, unit-wise</b></p><ol class="ostoc">' + toc + "</ol></div>" +
+    (hasB ? '<section id="os-sheet"><h2 class="osunit">A. Formula sheet (booklet pp 41-43)</h2>' + imgs(arr(B.sheet)) + "</section>" +
+    '<section id="os-dia"><h2 class="osunit">B. Diagram atlas (booklet pp 44-48)</h2><p class="small">Copy each figure once by hand.</p>' + imgs(arr(B.diagrams)) + "</section>" : "") +
+    body + (!hasB ? "</div>" :
+    '<section id="os-qr"><h2 class="osunit">C. Quick revision (booklet pp 49-50)</h2>' + (O.correction ? '<div class="tip"><b>Correction:</b> ' + esc(O.correction) + "</div>" : "") + imgs(arr(B.quickrev)) + "</section></div>");
+  return { title: "One-shot", html };
+}
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.rvjump a'); if (!a) return; e.preventDefault(); if (a.hasAttribute('data-rvall')) { const o = a.getAttribute('data-rvall') === '1'; document.querySelectorAll('.qkpage details.tyc').forEach(d => d.open = o); return; } const t = document.getElementById(a.getAttribute('data-rv')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 function viewQuick(uid) {
   const units = UL.filter(u => u.data);
   const pick = uid && UBY[uid] ? [UBY[uid]] : units;
   const sel = '<label class="qsel">Unit <select data-act="quick-unit"><option value="">All units</option>' + units.map(u => '<option value="' + u.id + '"' + (u.id === uid ? " selected" : "") + ">U" + u.no + ": " + esc(u.title) + "</option>").join("") + "</select></label>";
   const unitBlock = u => {
-    const qs = PYQS.filter(p => pyqUnit(p) === u.id);
+    const qs = PYQS.filter(p => pyqUnit(p) === u.id && !isAsmt(p));
     const parents = qs.filter(p => !parentOf(p)).sort((a, b) => mk7(b) - mk7(a) || childrenOf(b).length - childrenOf(a).length);
     const card = p => {
       const s = (p.solution || {}), kids = childrenOf(p);
       const f = arr(s.formulas).slice(0, 2).map(x => mathBlock(x.latex || x)).join("");
-      return '<div class="qk"><div class="qkh"><b>' + esc(pyqName(p)) + "</b> " + badge(mk7(p) ? mk7(p) + "m" : "?", "marks") + (kids.length ? ' <span class="repchip">Repeat &times;' + (kids.length + 1) + "</span>" : "") + ' <a class="small" href="#/pyq/' + esc(p.id) + '">open</a></div><p class="qkq">' + esc(p.text) + '</p>' +
+      return '<div class="qk"><div class="qkh"><b>' + esc(pyqName(p)) + "</b> " + badge(mk7(p) ? mk7(p) + "m" : "?", "marks") + (kids.length ? ' <span class="repchip">Repeat &times;' + (kids.length + 1) + "</span>" : "") + ' <a class="small" href="#/pyq/' + esc(p.id) + '">open</a></div><p class="qkq">' + esc(p.text) + '</p>' + qfigHtml(p) +
         (arr(s.given).length ? '<div class="qkg"><b>Given:</b> ' + s.given.map(fmt).join(" &middot; ") + "</div>" : "") +
         (arr(s.find).length ? '<div class="qkg"><b>To find:</b> ' + s.find.map(fmt).join(" &middot; ") + "</div>" : "") +
         (f ? '<div class="qkf">' + f + "</div>" : "") +
@@ -1384,12 +1461,24 @@ function viewQuick(uid) {
     const seen = {}, defs = [];
     qs.forEach(p => arr((p.solution || {}).terms).forEach(x => { const k = plain(x.t || "").toLowerCase(); if (k && !seen[k]) { seen[k] = 1; defs.push(x); } }));
     return '<section class="qkunit"><h2>U' + u.no + ": " + esc(u.title) + ' <span class="muted small">' + parents.length + " questions to know</span></h2>" +
+      (arr(u.data.map).length ? '<details open><summary>Unit map: what comes, how often, what to write</summary><ul class="crisp">' + u.data.map.map(c => "<li><b>" + fmt(c.h) + "</b>" + (arr(c.sub).length ? "<ul>" + c.sub.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>" : "") + "</li>").join("") + "</ul></details>" : "") +
+      ((PYQS.some(isAsmt) || COURSE.oneshot || COURSE.mergeRevision) && parents.length ? '<details open><summary>Questions with quick steps (' + parents.length + ')</summary>' + parents.map(p => card(p) + (childrenOf(p).length ? '<p class="small muted">Also covers: ' + childrenOf(p).map(k => esc(pyqName(k))).join(", ") + ' (full solutions in Past Qs card)</p>' : "")).join("") + "</details>" : "") +
       (arr(u.data.crisp).length ? '<details open><summary>Crisp theory (most asked)</summary><ul class="crisp">' + u.data.crisp.map(c => "<li>" + fmt(c.h) + (arr(c.sub).length ? "<ul>" + c.sub.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>" : "") + "</li>").join("") + "</ul></details>" : "") +
       (() => { const seenF = {}, fl = []; qs.forEach(p => arr((p.solution || {}).formulas).forEach(x => { const key = String(x.latex || x).replace(/\s+/g, ""), nk = plain(x.name || "").toLowerCase().trim(); if (key && !seenF[key] && !(nk && seenF["n:" + nk])) { seenF[key] = 1; if (nk) seenF["n:" + nk] = 1; fl.push(x); } })); return fl.length ? '<details open><summary>All formulas (' + fl.length + ')</summary><div class="fdense">' + fl.map(x => '<div class="fd"><span class="fdn">' + fmt(x.name || "") + "</span>" + mathBlock(x.latex || x) + "</div>").join("") + "</div></details>" : ""; })() +
       (pat ? '<details open><summary>Numerical recipes</summary>' + pat + "</details>" : "") +
-      (defs.length ? '<details><summary>Definitions (' + defs.length + ')</summary><dl class="terms2">' + defs.map(x => "<dt>" + fmt(x.t) + "</dt><dd>" + fmt(x.d) + "</dd>").join("") + "</dl></details>" : "") + "</section>";
+      (defs.length ? '<details><summary>Definitions (' + defs.length + ')</summary><dl class="terms2">' + defs.map(x => "<dt>" + fmt(x.t) + "</dt><dd>" + fmt(x.d) + "</dd>").join("") + "</dl></details>" : "") + (COURSE.mergeRevision && u.data.revision ? '<details open><summary>Rapid sheet: formulas, definitions, diagrams to draw, 2- and 7-mark answers, patterns, checklist</summary>' + reviseSheet(u) + "</details>" : "") + "</section>";
   };
-  return { title: "Quick revise", html: '<div class="page qkpage"><header><h1>Quick revise</h1>' + sel + '<a class="btn sm primary" href="#/draw">Must-draw diagrams</a></header>' + pick.map(unitBlock).join("") + "</div>" };
+  const TY = (window.TYPES || []).filter(t => !uid || String(t.u).toLowerCase() === uid);
+  const nEx = t => arr(t.asked).filter(id => !/^a\d/.test(id)).length, nAs = t => arr(t.asked).filter(id => /^a\d/.test(id)).length;
+  const freq = t => nEx(t) ? "asked " + nEx(t) + "x in end-sem/MST" + (nAs(t) ? " + " + nAs(t) + " assignment" : "") : (nAs(t) ? nAs(t) + " assignment" : "backup, not asked yet");
+  const tyCard = (t, k) => '<details class="qk tyc"' + (nEx(t) >= 2 ? " open" : "") + '><summary class="qkh"><span class="tyk ' + (t.kind === "Theory" ? "th" : "nu") + '">' + esc(t.kind === "Theory" ? "T" : "N") + '</span><b>' + esc(t.u) + " " + fmt(t.name) + '</b> <span class="repchip">' + esc(freq(t)) + "</span></summary>" + '<div class="tycb">' + (arr(t.asked).filter(id => P[id]).length ? '<p class="tyasked">' + arr(t.asked).filter(id => P[id]).map(id => '<a class="chip" href="#/pyq/' + esc(id) + '">' + esc(pyqName(P[id])) + "</a>").join(" ") + "</p>" : "") + '<p class="small"><i>Spot it:</i> ' + fmt(t.spot) + "</p><ol>" + arr(t.steps).map(x => "<li>" + fmt(x) + "</li>").join("") + "</ol>" + (t.key ? '<p class="small"><b>Key:</b> ' + fmt(t.key) + "</p>" : "") + "</div></details>";
+  const byW = (a, b) => nEx(b) - nEx(a) || nAs(b) - nAs(a);
+  const top = TY.filter(t => nEx(t) >= 2).sort(byW);
+  const tyUnits = uniq(TY.map(t => t.u));
+  const tyHtml = TY.length ? '<section class="qkunit"><details open><summary><b>Every question type, highest weightage first</b> (' + TY.filter(t => t.kind === "Numerical").length + " numerical, " + TY.filter(t => t.kind === "Theory").length + ' theory). Every unit is 14 marks: (a) theory 7 + (b) numerical 7, so theory is HALF the paper.</summary>' +
+    (uid ? "" : '<h3 id="rv-top">1. Asked 2+ times in end-sem/MST: do these first</h3>' + top.map(tyCard).join("")) +
+    tyUnits.map(u => '<h3 id="rv-' + esc(u.toLowerCase()) + '">' + esc(u) + ': 14 marks = theory 7 + numerical 7</h3><p class="small"><b>Theory (7 marks)</b></p>' + TY.filter(t => t.u === u && t.kind === "Theory").sort(byW).map(tyCard).join("") + '<p class="small"><b>Numerical (7 marks)</b></p>' + TY.filter(t => t.u === u && t.kind === "Numerical").sort(byW).map(tyCard).join("")).join("") + "</details></section>" : "";
+  return { title: "Quick revise", html: '<div class="page qkpage"><header><h1>' + (COURSE.mergeRevision ? "Revise: quick, rapid and one-shot in one page" : "Quick revise") + '</h1>' + sel + ((PYQS.some(isAsmt) || COURSE.oneshot) ? '<a class="btn sm primary" href="#/oneshot">One-shot (formulas, diagrams, PYQs)</a>' : '<a class="btn sm primary" href="#/draw">Must-draw diagrams</a>') + '</header>' + (window.TYPES ? '<nav class="rvjump">' + (!uid ? '<a href="#" data-rv="rv-sheet">Formulas</a><a href="#" data-rv="rv-top">Top weight</a>' : '') + uniq((window.TYPES || []).map(t => t.u)).filter(u => !uid || u.toLowerCase() === uid).map(u => '<a href="#" data-rv="rv-' + u.toLowerCase() + '">' + u + '</a>').join('') + '<a href="#" data-rvall="1">Open all</a><a href="#" data-rvall="0">Close all</a></nav>' : '') + (!uid && window.MOCKS && window.MOCKS.sheet ? '<details open id="rv-sheet"><summary><b>' + esc(window.MOCKS.sheetTitle || "Formula sheet: read the question, GDE, small numbers, FDM | FVM, CDS | UDS, boundary rows, variations, theory frame") + '</b></summary>' + mathHtml(window.MOCKS.sheet) + '</details>' : '') + (!uid && window.MOCKS && window.MOCKS.likely ? '<details id="rv-likely"><summary><b>Not asked yet: likely new topics (15)</b></summary>' + mathHtml(window.MOCKS.likely) + '</details>' : '') + tyHtml + pick.map(unitBlock).join("") + "</div>" };
 }
 function viewRevise(uid) {
   const built = unitSheetIds();
@@ -1491,7 +1580,7 @@ function viewBookmarks() {
 const JSERR = [];
 let CUR = { parts: [], q: {}, raw: "" };
 let SELF = false;
-let DATA_UNDEF = null;
+let DATA_UNDEF = null, DATA_NAN = null;
 let timers = [];
 let lastFocus = null;
 
@@ -1578,14 +1667,37 @@ const ROUTES = {
   numericals: (p, q) => viewNumericals(q),
   tests: () => viewTests(),
   test: p => viewTest(p[1]),
-  revise: p => viewQuick(p[1]),
-  quick: p => viewQuick(p[1]),
+  revise: p => COURSE.revisionUrl ? goRevision(p[1]) : viewQuick(p[1]),
+  quick: p => COURSE.revisionUrl ? goRevision(p[1]) : viewQuick(p[1]),
+  oneshot: () => COURSE.mergeRevision ? viewQuick() : viewOneshot(),
   draw: () => viewDraw(),
   resources: () => viewResources(),
   search: (p, q) => viewSearch(q),
   bookmarks: () => viewBookmarks(),
-  selftest: () => viewSelftest()
+  selftest: () => viewSelftest(),
+  mocks: p => viewMocks(p[1])
 };
+function mathHtml(h) {   // KaTeX on an HTML string whose only $ signs are math (mock papers)
+  return String(h).replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => '<span class="math-d">' + tex(t.trim(), true) + "</span>").replace(/\$([^$\n]+?)\$/g, (m, t) => tex(t.trim(), false));
+}
+function exactPaper(no, spec) {   // a mock built from real past questions (exact values) with the site's own verified solutions; spec item = [unit, id, id, ...]
+  const M = window.MOCKS || {};
+  const lab = (p, k) => { const m = /\(([a-z])\)/i.exec((p && p.label) || ""); return "(" + (m ? m[1].toLowerCase() : "abcdefgh"[k]) + ")"; };
+  const prt = (id, k) => { if (/^T:/.test(id)) { const t = id.split(":"); return mathHtml(((M.theory || {})[t[1]] || [])[+t[2]] || "").replace('<span class="pl">(a)</span>', '<span class="pl">' + "(" + "abcdefgh"[k] + ")" + '</span>'); } const p = P[id]; if (!p) return ""; return (p.or ? '<p style="text-align:center;font-weight:bold;margin:2px 0">OR</p>' : "") + '<div class="part"><div class="pq"><span class="pl">' + lab(p, k) + '</span><div class="ptxt">' + fmt(p.text) + '<div class="rel"><b>' + esc(pyqName(p)) + ', exact values.</b>' + ((M.weights || {})[id] ? " Weight: " + esc(M.weights[id]) : "") + "</div>" + qfigHtml(p) + '</div><span class="pm">' + esc(String(p.marks || 7)) + '</span></div><details class="sol"><summary>Show solution</summary><div class="sbody">' + pyqSolution(p) + "</div></details></div>"; };
+  const intro = M.intro ? M.intro.map(x => "<li>" + x + "</li>").join("") : "<li>3 questions, 14 marks each: (a) theory 7 + (b) numerical 7.</li><li>Every part shows its <b>weight</b> (how many times that question or type has been asked). Spend time in proportion.</li><li>Every numerical is a real April 2025 / MST / assignment question with its original values, so if it repeats the numbers will match.</li>";
+  return '<div class="paper"><div class="hd"><div class="u">SHRI G. S. INSTITUTE OF TECHNOLOGY AND SCIENCE, INDORE</div><div>B.Tech. VII Semester (Mechanical Engineering) End Semester Examination: ' + esc(((M.labels || {})[no]) || ("MOCK " + no)) + '</div><div class="c">' + esc(COURSE.code + " " + String(COURSE.title).toUpperCase()) + '</div></div><div class="meta"><span>Time: ' + esc(((M.time || {})[no]) || "3 Hours") + '</span><span>Max. Marks: ' + esc(((M.max || {})[no]) || "70") + '</span></div><ol class="ins"><li><b>This mock:</b> ' + esc(((M.purpose || {})[no]) || "") + "</li>" + intro + "</ol>" +
+    spec.map((q, i) => '<section class="qn"><h3>Q.' + (i + 1) + ' <span class="un">(Unit ' + q[0] + ")</span></h3>" + q.slice(1).map((id, k) => prt(id, k)).join("") + "</section>").join("") + '<div class="end">*** END OF PAPER ***</div></div>';
+}
+
+function viewMocks(n) {   // window.MOCKS (data/mocks.js): exam-style mock papers rendered inside the app
+  const M = window.MOCKS;
+  if (!M) return viewDashboard();
+  const EX = M.exact || {};
+  const m = (M["p" + n] || EX[n]) ? n : "1";
+  const btn = (h, t, on) => '<a class="btn sm' + (on ? " primary" : "") + '" href="' + h + '">' + t + "</a>";
+  const tog = o => "document.querySelectorAll('.mockpage details.sol').forEach(function(d){d.open=" + o + "})";
+  return { title: "Mock papers", html: '<style>' + M.css + '</style><div class="page mockpage"><div class="mbar">' +  Object.keys(EX).sort().map(k => btn("#/mocks/" + k, ((M.labels || {})[k]) || ("Mock " + k + " (top weight)"), m === k)).join("") + (EX[m] ? EX[m].map((q, i) => '<a class="btn sm qchip" href="#" onclick="var q=document.querySelectorAll(\'.mockpage .qn\')[' + i + '];if(q)q.scrollIntoView({behavior:\'smooth\',block:\'start\'});return false;">Q' + (i + 1) + '</a>').join("") : "") + '<span style="flex:1"></span><button type="button" class="btn sm" onclick="' + tog(true) + '">Show all solutions</button><button type="button" class="btn sm" onclick="' + tog(false) + '">Hide all</button></div>' + (EX[m] ? exactPaper(m, EX[m]) : mathHtml(M["p" + m])) + "</div>" };
+}
 
 function curUnitId(r) {
   const p = r.parts;
@@ -1597,7 +1709,10 @@ function curUnitId(r) {
 
 function renderSide() {
   const r = CUR, p = r.parts, cu = curUnitId(r), open = store.get("sideopen", {});
-  const nav = [["#/", "Dashboard", p.length === 0], ["#/search", "Search", p[0] === "search"], ["#/pyq", "Past questions", p[0] === "pyq"], ["#/numericals", "Numericals", p[0] === "numericals"], ["#/tests", "Tests", p[0] === "tests" || p[0] === "test"], ["#/revise", "Rapid revision", p[0] === "revise"], ["#/resources", "Resources", p[0] === "resources"], ["#/bookmarks", "Bookmarks", p[0] === "bookmarks"]];
+  const nav = [["#/", "Dashboard", p.length === 0], ["#/search", "Search", p[0] === "search"], ["#/pyq", "Past questions", p[0] === "pyq" && PF.src !== "asmt"]].concat(window.MOCKS ? [["#/mocks", "Mock papers", p[0] === "mocks"]] : []).concat(arr(COURSE.navLinks).map(l => [l.url, esc(l.label), false])).concat((PYQS.some(isAsmt) || COURSE.oneshot) ? [["#/oneshot", "One-shot", p[0] === "oneshot"], ["#/quick", "Quick revise", p[0] === "quick"]].concat(PYQS.some(isAsmt) ? [["#/pyq?src=asmt", "Assignment", p[0] === "pyq" && PF.src === "asmt"]] : []) : []).concat([["#/numericals", "Numericals", p[0] === "numericals"], ["#/tests", "Tests", p[0] === "tests" || p[0] === "test"], ["#/revise", "Rapid revision", p[0] === "revise"], ["#/resources", "Resources", p[0] === "resources"], ["#/bookmarks", "Bookmarks", p[0] === "bookmarks"]]);
+  if (COURSE.mergeRevision) { for (let i = nav.length - 1; i >= 0; i--) if (["#/oneshot", "#/revise", "#/quick"].indexOf(nav[i][0]) >= 0) nav.splice(i, 1); nav.splice(3, 0, ["#/quick", "Revise (quick + rapid + one-shot)", p[0] === "quick" || p[0] === "revise" || p[0] === "oneshot"]); }   // mergeRevision: one revision page
+  const RV = COURSE.revisionUrl;
+  if (RV) { for (let i = nav.length - 1; i >= 0; i--) { if (nav[i][0] === "#/revise") nav.splice(i, 1); else if (nav[i][0] === "#/quick") nav[i] = [RV, "Revision scroll", false]; } }
   $("#side").innerHTML = '<div class="brand"><a href="#/"><strong>' + esc(COURSE.code) + "</strong><span>" + esc(COURSE.title) + '</span></a><button type="button" class="btn icon side-x" data-act="nav-close" aria-label="Close course menu">&times;</button></div><nav aria-label="Main"><ul class="navlist">' +
     nav.map(n => '<li><a href="' + n[0] + '"' + (n[2] ? ' aria-current="page"' : "") + ">" + n[1] + "</a></li>").join("") + '</ul></nav><h2>Course</h2><nav aria-label="Units and topics">' +
     UL.map(u => {
@@ -1646,7 +1761,9 @@ function renderTabbar() {
   const tb = $("#tabbar");
   if (!tb) return;
   const p = CUR.parts, k = p[0] || "";
-  const tab = [["home", "Home", "#/", k === ""], ["units", "Units", null, k === "unit" || k === "topic"], ["pyq", "Past Qs", "#/pyq", k === "pyq"], ["revise", "Quick", "#/quick" + (curUnitId(CUR) ? "/" + curUnitId(CUR) : ""), k === "quick"], ["map", "Draw", "#/draw", k === "draw"]];
+  const tab = [["home", "Home", "#/", k === ""], ["units", "Units", null, k === "unit" || k === "topic"], ["pyq", "Past Qs", "#/pyq", k === "pyq" && PF.src !== "asmt"], ["revise", COURSE.revisionUrl ? "Revision" : (COURSE.mergeRevision ? "Revise" : "Quick"), COURSE.revisionUrl ? COURSE.revisionUrl + (curUnitId(CUR) ? "#" + curUnitId(CUR) : "") : "#/quick" + (curUnitId(CUR) ? "/" + curUnitId(CUR) : ""), k === "quick"], PYQS.some(isAsmt) ? ["pyq", "Assignment", "#/pyq?src=asmt", k === "pyq" && PF.src === "asmt"] : COURSE.oneshot ? ["map", "One-shot", "#/oneshot", k === "oneshot"] : ["map", "Draw", "#/draw", k === "draw"]];
+  if (PYQS.some(isAsmt)) tab.splice(4, 0, ["map", "One-shot", "#/oneshot", k === "oneshot"]);
+  if (window.MOCKS) tab[tab.length - 1] = ["map", "Mock", "#/mocks", k === "mocks"];   // mocksUrl: Mock replaces the last quick tab
   tb.innerHTML = tab.map(x => x[2]
     ? '<a href="' + x[2] + '"' + (x[3] ? ' aria-current="page"' : "") + ">" + svgIcon(x[0]) + "<span>" + x[1] + "</span></a>"
     : '<button type="button" data-act="nav-toggle" aria-expanded="false" aria-controls="side"' + (x[3] ? ' class="on"' : "") + ">" + svgIcon(x[0]) + "<span>" + x[1] + "</span></button>").join("");
@@ -2227,7 +2344,9 @@ function validateMain(routePath) {
   if (DATA_UNDEF === null) DATA_UNDEF = (JSON.stringify([UNITS, COURSE, RES]).match(/undefined/g) || []).length;
   const un = txt.match(/\bundefined\b/g) || [];
   if (un.length > DATA_UNDEF) errs.push(un.length + " 'undefined' on page but only " + DATA_UNDEF + " in data");
-  const bad = /\[object |\bNaN\b/.exec(txt);
+  if (DATA_NAN === null) DATA_NAN = (JSON.stringify([UNITS, COURSE, RES]).match(/\bNaN\b/g) || []).length;
+  const nan = txt.match(/\bNaN\b/g) || [];
+  const bad = /\[object /.exec(txt) || (nan.length > DATA_NAN ? /\bNaN\b/.exec(txt) : null);
   if (bad) errs.push("leaked token '" + bad[0] + "' near: " + txt.slice(Math.max(0, bad.index - 40), bad.index + 40).replace(/\s+/g, " "));
   const nb = $$("button", m).filter(b => !(b.textContent.trim() || b.getAttribute("aria-label")));
   if (nb.length) errs.push(nb.length + " button(s) without a name");
