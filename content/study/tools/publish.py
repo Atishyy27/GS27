@@ -4,7 +4,7 @@
   python content/study/tools/publish.py ME46051          # one subject
   python content/study/tools/publish.py all              # every pack
 
-Steps: build.py checks the pack and writes packs/<CODE>/built/ (stops on any error) -> assemble.py makes the
+Steps: questions_md.py turns packs/<CODE>/questions/*.md into the JSON the build reads -> build.py checks the pack and writes packs/<CODE>/built/ (stops on any error) -> assemble.py makes the
 site in content/study/out/<CODE>/ -> packs/<CODE>/extra/ is copied on top (pages and data the generators made
 once: mocks, graphs, plain-text sheets, print pages) -> apps/web/scripts/import_study_sites.py copies it into
 apps/web/public/study/<code>/ with the shared engine. Each step is logged to ~/claude-logs or ./logs and the
@@ -39,6 +39,11 @@ def publish(code):
     code = code.upper()
     if not os.path.isfile(os.path.join(STUDY, "packs", code, "course.json")):
         log(f"{code}: no packs/{code}/course.json"); return False
+    if os.path.isdir(os.path.join(STUDY, "packs", code, "questions")):
+        rc, last = run([os.path.join(HERE, "questions_md.py"), "import", code])
+        log(f"{code}: questions -> {last}")
+        if rc != 0:
+            return False
     rc, last = run([os.path.join(HERE, "build.py"), "--pack", code])
     log(f"{code}: build -> {last}")
     if rc != 0:

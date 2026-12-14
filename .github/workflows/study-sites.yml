@@ -1,0 +1,49 @@
+name: study-sites
+# A class rep edits content/study/packs/<CODE>/questions/*.md (or units) on GitHub.
+# Pull request: every pack is converted and built; any wrong number, broken field or missing solution fails the check.
+# Push: the sites are rebuilt into apps/web/public/study and committed back, so the next deploy carries the change.
+on:
+  pull_request:
+    paths: ["content/study/**"]
+  push:
+    paths: ["content/study/**"]
+permissions:
+  contents: write
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: Convert and build every pack
+        run: |
+          fail=0
+          for p in content/study/packs/*/; do
+            code=$(basename "$p")
+            if [ -d "$p/questions" ]; then python content/study/tools/questions_md.py import "$code" || fail=1; fi
+            python content/study/tools/build.py --pack "$code" | tail -3 || fail=1
+            python content/study/tools/build.py --pack "$code" > /dev/null 2>&1 || { echo "BUILD FAILED: $code"; fail=1; }
+          done
+          exit $fail
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - run: python content/study/tools/publish.py all
+      - name: Commit the rebuilt sites
+        run: |
+          git add apps/web/public/study
+          if git diff --cached --quiet; then echo "sites already up to date"; exit 0; fi
+          git config user.name "study-sites bot"
+          git config user.email "study-sites-bot@users.noreply.github.com"
+          git commit -m "Rebuild study sites from content/study"
+          git push

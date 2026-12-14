@@ -1,3 +1,7 @@
 packs/*/built/
 out/
 __pycache__/
+logs/
+# made from packs/<CODE>/questions/*.md by tools/questions_md.py import
+packs/*/pyq-source.json
+packs/*/units/*/pyq-solutions.json
